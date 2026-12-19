@@ -1039,6 +1039,22 @@
     "contenu": "L’Antiquité grecque a toujours été une source d’inspiration pour l’art contemporain, depuis l’époque romaine jusqu’à nos jours. Mais suivre un chantier de fouilles, vivre au rythme des découvertes et être témoin de l’émergence d’objets antiques constitue..."
   },
   {
+    "id": "5c68e82380f3",
+    "source_id": "efeo",
+    "source": "École française d'Extrême-Orient (EFEO)",
+    "titre": "The ancient Mon Buddhist culture of the Middle Mekong Valley: A forgotten chapter in the history of Laos",
+    "chapo": "",
+    "lien": "https://www.efeo.fr/actualites/the-ancient-mon-buddhist-culture-of-the-middle-mekong-valley-a-forgotten-chapter-in-the-history-of-laos/",
+    "date": "2026-11-12T17:19:39+00:00",
+    "image": "https://www.efeo.fr/uploads/2026/10/2026-11-24_poster_ncku-efeo_michel-lorrillard-848x1200.jpg",
+    "contenu": "",
+    "zone": "Monde",
+    "periode": "",
+    "statut": "a_valider",
+    "collecte_le": "2026-12-19T20:44:59+00:00",
+    "issue": 92
+  },
+  {
     "id": "28b0cabe5b2f",
     "source_id": "arar",
     "source": "Laboratoire ArAr — Archéologie et Archéométrie",
@@ -2920,8 +2936,9 @@
     "image": "",
     "zone": "France",
     "periode": "",
-    "statut": "ancien",
-    "collecte_le": "2026-12-19T19:14:53+00:00"
+    "statut": "a_valider",
+    "collecte_le": "2026-12-19T19:14:53+00:00",
+    "issue": 93
   },
   {
     "id": "28038af0838c",
@@ -2934,8 +2951,9 @@
     "image": "",
     "zone": "France",
     "periode": "Préhistoire",
-    "statut": "ancien",
-    "collecte_le": "2026-12-19T19:14:53+00:00"
+    "statut": "a_valider",
+    "collecte_le": "2026-12-19T19:14:53+00:00",
+    "issue": 94
   },
   {
     "id": "9d4da40234c7",
@@ -2948,8 +2966,9 @@
     "image": "",
     "zone": "France",
     "periode": "Préhistoire",
-    "statut": "ancien",
-    "collecte_le": "2026-12-19T19:14:53+00:00"
+    "statut": "a_valider",
+    "collecte_le": "2026-12-19T19:14:53+00:00",
+    "issue": 95
   },
   {
     "id": "d442fad81be7",
@@ -2962,8 +2981,9 @@
     "image": "",
     "zone": "France",
     "periode": "",
-    "statut": "ancien",
-    "collecte_le": "2026-12-19T19:14:53+00:00"
+    "statut": "a_valider",
+    "collecte_le": "2026-12-19T19:14:53+00:00",
+    "issue": 96
   },
   {
     "id": "3864722aec31",
@@ -2976,8 +2996,9 @@
     "image": "",
     "zone": "France",
     "periode": "",
-    "statut": "ancien",
-    "collecte_le": "2026-12-19T19:14:53+00:00"
+    "statut": "a_valider",
+    "collecte_le": "2026-12-19T19:14:53+00:00",
+    "issue": 97
   },
   {
     "id": "c952532039e8",
@@ -2990,8 +3011,9 @@
     "image": "",
     "zone": "France",
     "periode": "",
-    "statut": "ancien",
-    "collecte_le": "2026-12-19T19:14:53+00:00"
+    "statut": "a_valider",
+    "collecte_le": "2026-12-19T19:14:53+00:00",
+    "issue": 98
   },
   {
     "id": "b5158eebe23f",
@@ -3004,8 +3026,9 @@
     "image": "",
     "zone": "France",
     "periode": "",
-    "statut": "ancien",
-    "collecte_le": "2026-12-19T19:14:53+00:00"
+    "statut": "a_valider",
+    "collecte_le": "2026-12-19T19:14:53+00:00",
+    "issue": 99
   },
   {
     "id": "ea6a26c243c8",
@@ -3018,8 +3041,9 @@
     "image": "",
     "zone": "France",
     "periode": "Préhistoire",
-    "statut": "ancien",
-    "collecte_le": "2026-12-19T19:14:53+00:00"
+    "statut": "a_valider",
+    "collecte_le": "2026-12-19T19:14:53+00:00",
+    "issue": 100
   },
   {
     "id": "1a880d7cc739",
@@ -3032,8 +3056,9 @@
     "image": "",
     "zone": "France",
     "periode": "",
-    "statut": "ancien",
-    "collecte_le": "2026-12-19T19:14:53+00:00"
+    "statut": "a_valider",
+    "collecte_le": "2026-12-19T19:14:53+00:00",
+    "issue": 101
   },
   {
     "id": "0e809fa9707c",
@@ -3046,7 +3071,8 @@
     "image": "",
     "zone": "France",
     "periode": "",
-    "statut": "ancien",
-    "collecte_le": "2026-12-19T19:14:53+00:00"
+    "statut": "a_valider",
+    "collecte_le": "2026-12-19T19:14:53+00:00",
+    "issue": 102
   }
 ]
