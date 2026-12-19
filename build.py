@@ -100,6 +100,10 @@ def construire() -> int:
         liste = [a for a in publies if zone is None or a["zone"] == zone]
         (SORTIE / f"{slug}.html").write_text(page(slug, titre, liste), encoding="utf-8")
     (SORTIE / "rss.xml").write_text(rss(publies), encoding="utf-8")
+    # Page de validation (protégée par la clé GitHub de l'éditeur, non indexée)
+    admin = BASE / "admin" / "validation.html"
+    if admin.exists():
+        (SORTIE / "validation.html").write_text(admin.read_text(encoding="utf-8"), encoding="utf-8")
     print(f"Site généré : {len(publies)} article(s) publié(s) dans {SORTIE}")
     return len(publies)
 

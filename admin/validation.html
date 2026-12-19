@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Validation · Arkeosena</title>
+<style>
+:root{--fond:#f5f3ef;--carte:#fff;--texte:#1f1b16;--doux:#6b6358;--ligne:#e2dcd2;--terre:#5b3a22;--ok:#22693a;--non:#b3261e;--bleu:#1f4e9c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fond);color:var(--texte);height:100vh;display:flex;flex-direction:column}
+header{background:var(--terre);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;font-weight:600}
+header .compte{margin-left:auto;font-size:13px;opacity:.9}
+header button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}
+main{flex:1;display:grid;grid-template-columns:260px minmax(0,440px) minmax(0,1fr);min-height:0}
+@media(max-width:1100px){main{grid-template-columns:220px minmax(0,1fr)}#cadre{display:none}}
+@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}#liste{max-height:30vh}}
+#liste{overflow:auto;border-right:1px solid var(--ligne);background:#faf8f5}
+#liste button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--ligne);background:none;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
+#liste button[aria-current]{background:#fff;box-shadow:inset 4px 0 0 var(--terre)}
+#liste .s{font-size:12px;color:var(--doux);display:block}
+#liste .t{font-size:14px;display:block;margin-top:2px}
+#fiche{overflow:auto;padding:16px 18px;border-right:1px solid var(--ligne);background:var(--carte)}
+.entete{border:1px solid var(--ligne);border-radius:10px;padding:12px 14px;background:#faf8f5;margin-bottom:14px}
+.site{font-size:20px;font-weight:700;line-height:1.2}
+.domaine{font-size:13px;color:var(--doux)}
+.date{font-size:18px;font-weight:600;color:var(--terre);margin-top:6px}
+.date.vide{color:var(--non);font-weight:500;font-size:15px}
+.entete a{color:var(--bleu);font-size:14px}
+label{display:block;font-size:12px;color:var(--doux);margin:12px 0 4px;font-weight:600;text-transform:none}
+input,textarea,select{width:100%;font:15px/1.4 inherit;font-family:inherit;padding:8px 10px;border:1px solid var(--ligne);border-radius:6px;background:#fff;color:inherit}
+textarea{min-height:90px;resize:vertical}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.boutons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 8px;position:sticky;bottom:0;background:var(--carte);padding:10px 0}
+.boutons button{min-height:48px;border:0;border-radius:8px;font:600 16px inherit;font-family:inherit;color:#fff;cursor:pointer}
+.valide{background:var(--ok)}.nonvalide{background:var(--non)}
+button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+fieldset{border:1px solid var(--ligne);border-radius:8px;margin:14px 0 0;padding:8px 12px}
+legend{font-size:12px;color:var(--doux);font-weight:600}
+fieldset label{display:flex;gap:8px;align-items:flex-start;font-weight:400;color:var(--texte);font-size:14px;margin:6px 0}
+fieldset input{width:auto;margin-top:3px}
+.extrait{font-size:14px;color:#3b352d;background:#faf8f5;border-left:3px solid var(--ligne);padding:8px 12px;margin-top:14px;white-space:pre-wrap;max-height:220px;overflow:auto}
+#cadre{display:flex;flex-direction:column;min-height:0}
+#cadre .barre{padding:8px 12px;font-size:13px;color:var(--doux);border-bottom:1px solid var(--ligne);display:flex;gap:10px;align-items:center;background:#faf8f5}
+#cadre .barre a{color:var(--bleu);margin-left:auto}
+#cadre iframe{flex:1;border:0;width:100%;background:#fff}
+#message{padding:40px;color:var(--doux)}
+.cle{max-width:620px;margin:40px auto;background:#fff;border:1px solid var(--ligne);border-radius:10px;padding:20px 24px}
+.cle ol{padding-left:20px}.cle button{margin-top:12px;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--terre);color:#fff;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px}
+</style></head><body>
+<header><h1>Arkeosena · validation</h1><span id="compte" class="compte"></span><button id="recharger" hidden>Actualiser</button><button id="oublier" hidden>Se déconnecter</button></header>
+<div id="app"></div>
+<script>
+{
+const DEPOT = "arkotheapp-rgb/Arkeosena";
+const API = "https://api.github.com/repos/" + DEPOT;
+const MOTIFS = [
+  "Hors sujet : ce n'est pas de l'archéologie",
+  "Vie interne de l'organisme (événement, colloque, parution, visite…)",
+  "Trop ancien ou déjà publié",
+  "Trop technique ou trop pointu pour le grand public",
+  "Ne plus suivre cette source",
+];
+const ZONES = ["France", "Europe", "Monde"];
+const PERIODES = ["Non précisée", "Préhistoire", "Protohistoire", "Antiquité", "Moyen Âge", "Époque moderne et contemporaine"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cle = null, fiches = [], courante = null;
+try { cle = localStorage.getItem("arkeosena-cle"); } catch (e) {}
+
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 3500); }
+
+async function gh(chemin, options = {}) {
+  const r = await fetch(API + chemin, { ...options, headers: { Authorization: "Bearer " + cle, Accept: "application/vnd.github+json", "Content-Type": "application/json" } });
+  if (!r.ok) throw new Error(r.status + " " + (await r.text()).slice(0, 200));
+  return r.status === 204 ? null : r.json();
+}
+
+function section(corps, nom) {
+  const m = corps.match(new RegExp("^### " + nom.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[^\\n]*\\n([\\s\\S]*?)(?=^### |$(?![\\s\\S]))", "m"));
+  return m ? m[1].trim() : "";
+}
+function remplacer(corps, nom, valeur) {
+  const re = new RegExp("(^### " + nom.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[^\\n]*\\n)([\\s\\S]*?)(?=^### |$(?![\\s\\S]))", "m");
+  return re.test(corps) ? corps.replace(re, (_, t) => t + valeur + "\n\n") : corps + "\n### " + nom + "\n" + valeur + "\n";
+}
+
+function lire(issue) {
+  const b = issue.body || "";
+  const src = b.match(/\*\*Source\*\* : (.*?) · \*\*\[Ouvrir l'article original\]\((.*?)\)\*\* · ?([^\n]*)/) || [];
+  const extrait = (b.match(/<summary>[\s\S]*?<\/summary>\s*([\s\S]*?)<\/details>/) || [, ""])[1]
+    .split("\n").map(l => l.replace(/^> ?/, "")).join("\n").trim();
+  const img = (b.match(/!\[\]\((.*?)\)/) || [])[1] || "";
+  return { n: issue.number, corps: b, source: src[1] || "Source inconnue", lien: src[2] || "", date: (src[3] || "").trim(),
+           titre: section(b, "Titre"), chapo: section(b, "Chapô"), zone: section(b, "Zone"), periode: section(b, "Période"),
+           extrait, img };
+}
+
+function dateLisible(d) {
+  if (!/^\d{4}-\d{2}-\d{2}/.test(d)) return "";
+  return new Date(d.slice(0, 10) + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+}
+const domaine = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+
+function ecranCle() {
+  $("#app").innerHTML = `<div class="cle"><h2>Connexion</h2>
+  <p>Cette page agit sur les fiches du dépôt GitHub. Elle a besoin d'une clé d'accès personnelle, créée une seule fois :</p>
+  <ol><li>Ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la création de clé sur GitHub</a>.</li>
+  <li>Nom : « Arkeosena validation ». Expiration : 1 an.</li>
+  <li><b>Repository access</b> : « Only select repositories », puis choisissez <b>Arkeosena</b>.</li>
+  <li><b>Permissions → Issues</b> : « Read and write ». Rien d'autre.</li>
+  <li>Cliquez sur « Generate token », copiez la clé et collez-la ici.</li></ol>
+  <label for="champ-cle">Clé d'accès</label><input id="champ-cle" type="password" autocomplete="off" placeholder="github_pat_…">
+  <p style="font-size:13px;color:var(--doux)">La clé reste dans ce navigateur. Elle ne donne accès qu'aux fiches de ce dépôt.</p>
+  <button id="valider-cle">Se connecter</button></div>`;
+  $("#valider-cle").onclick = async () => {
+    cle = $("#champ-cle").value.trim();
+    try { await gh("/issues?per_page=1"); try { localStorage.setItem("arkeosena-cle", cle); } catch (e) {} demarrer(); }
+    catch (e) { toast("Clé refusée par GitHub : vérifiez le dépôt choisi et la permission Issues."); }
+  };
+}
+
+async function charger() {
+  $("#app").innerHTML = `<p id="message">Chargement des fiches…</p>`;
+  fiches = [];
+  for (let page = 1; page < 10; page++) {
+    const lot = await gh(`/issues?state=open&labels=${encodeURIComponent("à valider")}&per_page=100&page=${page}`);
+    fiches.push(...lot.filter(i => !i.pull_request).map(lire));
+    if (lot.length < 100) break;
+  }
+  fiches.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+}
+
+function afficher() {
+  if (!fiches.length) { $("#app").innerHTML = `<p id="message">Plus aucune fiche à valider. La prochaine collecte en apportera d'autres.</p>`; $("#compte").textContent = "0 à valider"; return; }
+  if (!courante || !fiches.find(f => f.n === courante)) courante = fiches[0].n;
+  const f = fiches.find(x => x.n === courante);
+  $("#compte").textContent = fiches.length + " à valider";
+  const dl = dateLisible(f.date);
+  $("#app").style.cssText = "flex:1;display:flex;min-height:0";
+  $("#app").innerHTML = `<main style="flex:1">
+  <nav id="liste" aria-label="Fiches à valider">${fiches.map(x => `<button data-n="${x.n}" ${x.n === f.n ? 'aria-current="true"' : ""}>
+    <span class="s">${esc(x.source)} · ${esc(x.date ? x.date.slice(0, 10) : "sans date")}</span><span class="t">${esc(x.titre)}</span></button>`).join("")}</nav>
+  <section id="fiche">
+    <div class="entete">
+      <div class="site">${esc(f.source)}</div>
+      <div class="domaine">${esc(domaine(f.lien))}</div>
+      <div class="date ${dl ? "" : "vide"}">${dl ? "Paru le " + esc(dl) : "Date de parution non fournie par la source"}</div>
+      <a href="${esc(f.lien)}" target="_blank" rel="noopener noreferrer">Ouvrir l'article dans un nouvel onglet</a>
+    </div>
+    <label for="f-titre">Titre</label><input id="f-titre" value="${esc(f.titre)}">
+    <label for="f-chapo">Chapô</label><textarea id="f-chapo">${esc(f.chapo)}</textarea>
+    <div class="deux"><div><label for="f-zone">Zone</label><select id="f-zone">${ZONES.map(z => `<option${z === f.zone ? " selected" : ""}>${z}</option>`).join("")}</select></div>
+    <div><label for="f-periode">Période</label><select id="f-periode">${PERIODES.map(p => `<option${p === (f.periode || "Non précisée") ? " selected" : ""}>${esc(p)}</option>`).join("")}</select></div></div>
+    <fieldset><legend>Si non validé : motifs</legend>${MOTIFS.map((m, i) => `<label><input type="checkbox" id="m${i}" value="${esc(m)}"> ${esc(m)}</label>`).join("")}</fieldset>
+    <label for="f-mots">À l'avenir, écarter les titres contenant (un par ligne)</label><textarea id="f-mots" style="min-height:50px"></textarea>
+    <label for="f-com">Commentaire</label><textarea id="f-com" style="min-height:60px" placeholder="Pourquoi ce choix, que faire à l'avenir…"></textarea>
+    ${f.extrait ? `<label>Texte fourni par la source</label><div class="extrait">${esc(f.extrait)}</div>` : ""}
+    <div class="boutons"><button class="valide" id="b-oui">Validé</button><button class="nonvalide" id="b-non">Non validé</button></div>
+  </section>
+  <section id="cadre"><div class="barre">Page source<a href="${esc(f.lien)}" target="_blank" rel="noopener noreferrer">Si la page reste blanche, l'ouvrir ici</a></div>
+    <iframe src="${esc(f.lien)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" title="Page source"></iframe></section>
+  </main>`;
+  $("#liste").onclick = e => { const b = e.target.closest("button"); if (b) { courante = +b.dataset.n; afficher(); } };
+  $("#b-oui").onclick = () => decider(f, "publier");
+  $("#b-non").onclick = () => decider(f, "rejeter");
+}
+
+async function decider(f, etiquette) {
+  for (const b of document.querySelectorAll(".boutons button")) b.disabled = true;
+  let corps = f.corps;
+  corps = remplacer(corps, "Titre", $("#f-titre").value.trim());
+  corps = remplacer(corps, "Chapô", $("#f-chapo").value.trim());
+  corps = remplacer(corps, "Zone", $("#f-zone").value);
+  corps = remplacer(corps, "Période", $("#f-periode").value);
+  const coches = MOTIFS.filter((m, i) => $("#m" + i).checked);
+  corps = remplacer(corps, "Motifs de rejet", MOTIFS.map(m => `- [${coches.includes(m) ? "x" : " "}] ${m}`).join("\n"));
+  corps = remplacer(corps, "À l'avenir, écarter les titres contenant", $("#f-mots").value.trim());
+  corps = remplacer(corps, "Commentaire", $("#f-com").value.trim());
+  try {
+    await gh(`/issues/${f.n}`, { method: "PATCH", body: JSON.stringify({ body: corps }) });
+    await gh(`/issues/${f.n}/labels`, { method: "POST", body: JSON.stringify({ labels: [etiquette] }) });
+    const i = fiches.findIndex(x => x.n === f.n);
+    fiches.splice(i, 1);
+    courante = fiches[Math.min(i, fiches.length - 1)]?.n ?? null;
+    toast(etiquette === "publier" ? "Validé : en ligne d'ici une à deux minutes." : "Non validé : fiche écartée.");
+    afficher();
+  } catch (e) {
+    toast("Échec de l'enregistrement : " + e.message);
+    for (const b of document.querySelectorAll(".boutons button")) b.disabled = false;
+  }
+}
+
+async function demarrer() {
+  $("#recharger").hidden = $("#oublier").hidden = false;
+  try { await charger(); afficher(); }
+  catch (e) { toast("Impossible de lire les fiches : " + e.message); ecranCle(); }
+}
+$("#recharger").onclick = demarrer;
+$("#oublier").onclick = () => { try { localStorage.removeItem("arkeosena-cle"); } catch (e) {} cle = null; $("#recharger").hidden = $("#oublier").hidden = true; $("#compte").textContent = ""; ecranCle(); };
+cle ? demarrer() : ecranCle();
+}
+</script>
+</body></html>
