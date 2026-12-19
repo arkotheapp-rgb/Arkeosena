@@ -20,5 +20,18 @@
     "mots_exclus": [],
     "commentaire": "Ce ne sont pas des news mais un appel à communication pour un colloque en 2027",
     "le": "2026-12-19T22:28:28+00:00"
+  },
+  {
+    "issue": 40,
+    "id": "038d676075ad",
+    "source_id": "archeorient",
+    "titre": "Baitima : renouer avec le patrimoine archéologique de la Bekaa",
+    "decision": "rejete",
+    "motifs": [
+      "Vie interne de l'organisme (événement, colloque, parution, visite…)"
+    ],
+    "mots_exclus": [],
+    "commentaire": "Pas de news sur des découvertes archéologiques",
+    "le": "2026-12-19T22:29:27+00:00"
   }
 ]
