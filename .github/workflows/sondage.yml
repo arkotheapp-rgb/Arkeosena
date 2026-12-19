@@ -1,0 +1,32 @@
+# Cherche un flux d'actualités pour chaque site de tools/sources_a_sonder.csv
+# et enregistre le résultat dans tools/rapport_sondage.csv.
+name: Sondage des sources
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/sources_a_sonder.csv", "tools/sonder.py"]
+permissions:
+  contents: write
+concurrency:
+  group: donnees
+  cancel-in-progress: false
+jobs:
+  sonder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python tools/sonder.py
+      - name: Enregistrer le rapport
+        run: |
+          git config user.name "arkeosena-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/rapport_sondage.csv
+          git diff --cached --quiet || git commit -m "Rapport de sondage des sources"
+          git pull --rebase
+          git push
