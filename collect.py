@@ -81,6 +81,28 @@ def texte_propre(s: str | None, limite: int = 400) -> str:
     return s
 
 
+def texte_long(s: str | None, limite: int = 3000) -> str:
+    """Texte de l'article en paragraphes (pour la relecture), sans balises."""
+    if not s:
+        return ""
+    soup = BeautifulSoup(s, "html.parser")
+    for br in soup.find_all(["br", "p", "div", "li", "h2", "h3", "h4"]):
+        br.insert_after("\n\n")
+    t = html.unescape(soup.get_text())
+    paras = [re.sub(r"\s+", " ", p).strip() for p in t.split("\n\n")]
+    t = "\n\n".join(p for p in paras if p)
+    if len(t) > limite:
+        t = t[:limite].rsplit(" ", 1)[0] + " […]"
+    return t
+
+
+def premiere_image(s: str | None) -> str:
+    if not s:
+        return ""
+    img = BeautifulSoup(s, "html.parser").find("img")
+    return img.get("src", "") if img else ""
+
+
 def contient(t: str, mots: list[str]) -> bool:
     """Vrai si un des mots apparaît en début de mot (« inde » ne trouve pas « indépendant »… sauf en préfixe)."""
     return any(re.search(r"(?<![\w])" + re.escape(m), t) for m in mots)
@@ -158,12 +180,14 @@ def depuis_rss(source: dict, contenu: bytes) -> list[dict]:
         for enc in e.get("enclosures", []):
             if not image and enc.get("type", "").startswith("image"):
                 image = enc.get("href", "")
+        corps = (e.get("content") or [{}])[0].get("value") or e.get("summary") or e.get("description")
         sortie.append({
             "titre": texte_propre(e.get("title"), 200),
             "chapo": texte_propre(e.get("summary") or e.get("description")),
             "lien": e.get("link", ""),
             "date": date,
-            "image": image,
+            "image": image or premiere_image(corps),
+            "contenu": texte_long(corps),
         })
     return sortie
 
@@ -203,6 +227,7 @@ def depuis_html(source: dict, contenu: bytes) -> list[dict]:
             "lien": urljoin(source["url"], lien["href"]),
             "date": date,
             "image": urljoin(source["url"], img["src"]) if img and img.get("src") else "",
+            "contenu": texte_propre(resume.get_text() if resume else "", 3000),
         })
     return sortie
 
@@ -219,12 +244,30 @@ def enregistrer(articles: list[dict]) -> None:
     DATA.write_text(json.dumps(articles, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+REGLES = BASE / "data" / "regles.json"
+
+
+def charger_regles() -> dict:
+    """Règles tirées de vos rejets : sources ignorées et mots à écarter."""
+    if REGLES.exists():
+        return json.loads(REGLES.read_text(encoding="utf-8"))
+    return {"sources_ignorees": [], "mots_exclus": {"*": []}}
+
+
+def exclu_par_regles(regles: dict, source_id: str, titre: str) -> bool:
+    t = titre.lower()
+    mots = regles.get("mots_exclus", {})
+    return any(m.lower() in t for m in mots.get("*", []) + mots.get(source_id, []))
+
+
 def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path | None = None) -> list[dict]:
     sources = yaml.safe_load((BASE / "sources.yaml").read_text(encoding="utf-8"))["sources"]
     articles = charger()
     connus = {a["id"] for a in articles}
     nouveaux = []
-    actives = {s["id"] for s in sources if s.get("actif", True)}
+    regles = charger_regles()
+    actives = {s["id"] for s in sources if s.get("actif", True)
+               and s["id"] not in regles.get("sources_ignorees", [])}
     bilan: dict[str, int] = {}
     deja_suivies = {a["source_id"] for a in articles}
     for s in sources:
@@ -241,6 +284,8 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
             if not it["lien"] or not it["titre"]:
                 continue
             texte = f"{it['titre']} {it['chapo']}"
+            if exclu_par_regles(regles, s["id"], it["titre"]):
+                continue
             if EXCLURE_TITRES.search(it["titre"]) or (s.get("exclure") and re.search(s["exclure"], it["titre"], re.I)):
                 continue  # offres d'emploi, pages administratives…
             if s.get("filtre") == "strict" and not contient(texte.lower(), MOTS_STRICTS):

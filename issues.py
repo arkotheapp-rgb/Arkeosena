@@ -36,11 +36,35 @@ def actif() -> bool:
     return bool(os.environ.get("GITHUB_TOKEN") and os.environ.get("GITHUB_REPOSITORY"))
 
 
-def corps(f: dict) -> str:
-    return f"""<!-- arkeosena:id={f['id']} -->
-**Source** : {f['source']} · [voir l'original]({f['lien']}) · {f.get('date', '')[:10]}
+MOTIFS = [
+    "Hors sujet : ce n'est pas de l'archéologie",
+    "Vie interne de l'organisme (événement, colloque, parution, visite…)",
+    "Trop ancien ou déjà publié",
+    "Trop technique ou trop pointu pour le grand public",
+    "Ne plus suivre cette source",
+]
 
-Relisez et corrigez le texte sous chaque titre si besoin (bouton « Edit »), puis posez l'étiquette **publier** ou **rejeter**.
+
+def _citation(texte: str) -> str:
+    return "\n".join("> " + l if l else ">" for l in texte.splitlines())
+
+
+def corps(f: dict) -> str:
+    image = f"\n![]({f['image']})\n" if f.get("image") else ""
+    texte = f.get("contenu") or f.get("chapo") or "_La source ne fournit pas de texte : ouvrez l'original._"
+    motifs = "\n".join(f"- [ ] {m}" for m in MOTIFS)
+    return f"""<!-- arkeosena:id={f['id']} source={f.get('source_id', '')} -->
+**Source** : {f['source']} · **[Ouvrir l'article original]({f['lien']})** · {f.get('date', '')[:10]}
+{image}
+<details open><summary><b>Texte de la source</b> (extrait du flux officiel)</summary>
+
+{_citation(texte)}
+
+</details>
+
+---
+Pour **publier** : corrigez si besoin le texte ci-dessous (bouton « Edit »), puis posez l'étiquette **publier**.
+Pour **rejeter** : cochez un ou plusieurs motifs, ajoutez un commentaire si utile, puis posez l'étiquette **rejeter**.
 
 ### Titre
 {f['titre']}
@@ -53,17 +77,51 @@ Relisez et corrigez le texte sous chaque titre si besoin (bouton « Edit »), pu
 
 ### Période
 {f.get('periode', '') or 'Non précisée'}
+
+### Motifs de rejet
+{motifs}
+
+### À l'avenir, écarter les titres contenant (un mot ou une expression par ligne)
+
+
+### Commentaire
+
 """
 
 
 def lire_corps(texte: str) -> tuple[str | None, dict]:
     m = re.search(r"arkeosena:id=([0-9a-f]+)", texte or "")
     champs = {}
-    for nom in CHAMPS:
-        m2 = re.search(rf"^### {nom}\s*\n(.*?)(?=^### |\Z)", texte or "", re.S | re.M)
+    for nom in CHAMPS + ["Motifs de rejet", "Commentaire"]:
+        m2 = re.search(rf"^### {re.escape(nom)}[^\n]*\n(.*?)(?=^### |\Z)", texte or "", re.S | re.M)
         if m2:
             champs[nom] = m2.group(1).strip()
+    m3 = re.search(r"^### À l'avenir, écarter[^\n]*\n(.*?)(?=^### |\Z)", texte or "", re.S | re.M)
+    champs["mots"] = [l.strip(" -•\t") for l in (m3.group(1) if m3 else "").splitlines() if l.strip(" -•\t")]
+    champs["motifs"] = re.findall(r"^- \[[xX]\] (.+)$", champs.get("Motifs de rejet", ""), re.M)
     return (m.group(1) if m else None), champs
+
+
+def noter_decision(fiche: dict, decision: str, champs: dict, issue: int) -> None:
+    """Garde une trace de chaque décision et en tire des règles pour les prochaines collectes."""
+    chemin = collect.BASE / "data" / "decisions.json"
+    journal = json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else []
+    journal.append({"issue": issue, "id": fiche["id"], "source_id": fiche["source_id"],
+                    "titre": fiche["titre"], "decision": decision, "motifs": champs.get("motifs", []),
+                    "mots_exclus": champs.get("mots", []), "commentaire": champs.get("Commentaire", ""),
+                    "le": collect.datetime.now(collect.timezone.utc).isoformat(timespec="seconds")})
+    chemin.write_text(json.dumps(journal, ensure_ascii=False, indent=2), encoding="utf-8")
+    if decision != "rejete":
+        return
+    regles = collect.charger_regles()
+    if "Ne plus suivre cette source" in champs.get("motifs", []):
+        if fiche["source_id"] not in regles["sources_ignorees"]:
+            regles["sources_ignorees"].append(fiche["source_id"])
+    for mot in champs.get("mots", []):
+        liste = regles.setdefault("mots_exclus", {}).setdefault("*", [])
+        if mot not in liste:
+            liste.append(mot)
+    collect.REGLES.write_text(json.dumps(regles, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def creer_etiquettes(s: requests.Session, depot: str) -> None:
@@ -111,6 +169,7 @@ def traiter_evenement(chemin: str) -> bool:
         fiche["statut"] = "publie"
     else:
         fiche["statut"] = "rejete"
+    noter_decision(fiche, fiche["statut"], champs, issue["number"])
     collect.enregistrer(articles)
     if actif():
         s, depot = _session()
@@ -121,5 +180,49 @@ def traiter_evenement(chemin: str) -> bool:
     return True
 
 
+def rafraichir() -> None:
+    """Relit les sources pour compléter les fiches ouvertes (texte, image), puis réécrit leurs issues."""
+    import yaml
+    sources = yaml.safe_load((collect.BASE / "sources.yaml").read_text(encoding="utf-8"))["sources"]
+    articles = collect.charger()
+    ouvertes = [a for a in articles if a["statut"] == "a_valider"]
+    par_lien = {a["lien"]: a for a in ouvertes}
+    for s in sources:
+        if s.get("actif", True) is False or s["id"] not in {a["source_id"] for a in ouvertes}:
+            continue
+        try:
+            brut = collect.lire(s, None)
+            items = collect.depuis_rss(s, brut) if s["type"] == "rss" else collect.depuis_html(s, brut)
+        except Exception as exc:
+            print(f"[{s['id']}] échec : {exc}", file=sys.stderr)
+            continue
+        for it in items:
+            a = par_lien.get(it["lien"])
+            if a:
+                a["contenu"] = it.get("contenu", "")
+                a["image"] = a.get("image") or it.get("image", "")
+    collect.enregistrer(articles)
+    s, depot = _session()
+    par_id = {a["id"]: a for a in ouvertes}
+    page = 1
+    while True:
+        r = s.get(f"{API}/repos/{depot}/issues", params={"state": "open", "per_page": 100, "page": page})
+        lot = r.json()
+        if not lot:
+            break
+        for issue in lot:
+            aid, champs = lire_corps(issue.get("body", ""))
+            if aid in par_id:
+                a = par_id[aid]  # garder les corrections déjà faites dans l'issue
+                a["titre"] = champs.get("Titre") or a["titre"]
+                a["chapo"] = champs.get("Chapô", a.get("chapo", ""))
+                s.patch(f"{API}/repos/{depot}/issues/{issue['number']}", json={"body": corps(par_id[aid])})
+        page += 1
+    print(f"{len(ouvertes)} fiche(s) rafraîchie(s)")
+
+
 if __name__ == "__main__":
-    traiter_evenement(os.environ["GITHUB_EVENT_PATH"])
+    if "--rafraichir" in sys.argv:
+        rafraichir()
+    else:
+        traiter_evenement(os.environ["GITHUB_EVENT_PATH"])
