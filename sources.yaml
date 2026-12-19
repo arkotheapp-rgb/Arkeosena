@@ -1,0 +1,53 @@
+# Sources officielles suivies par le collecteur.
+# type: rss  -> flux RSS/Atom
+# type: html -> page d'actualités lue directement (pas de flux disponible)
+# filtre: true -> ne garder que les articles qui parlent d'archéologie (source généraliste)
+# zone: zone par défaut (France, Europe, Monde) ; le collecteur l'affine avec les mots-clés.
+
+sources:
+  - id: inrap
+    nom: Inrap
+    type: rss
+    url: https://www.inrap.fr/rss.xml?modele=kml2.xml&output=stdout
+    zone: France
+    filtre: false
+
+  - id: cnrs-journal
+    nom: CNRS le Journal
+    type: rss
+    url: https://lejournal.cnrs.fr/rss/289
+    zone: France
+    filtre: false
+
+  - id: cnrs-inshs
+    nom: CNRS Sciences humaines & sociales
+    type: rss
+    url: https://www.inshs.cnrs.fr/fr/taxonomy/term/434/feed
+    zone: France
+    filtre: true
+
+  - id: nature
+    nom: Nature (Archaeology)
+    type: rss
+    url: https://www.nature.com/subjects/archaeology/nature.rss
+    zone: Monde
+    filtre: false
+
+  - id: culture-archeo
+    nom: Ministère de la Culture
+    type: html
+    url: https://www.culture.gouv.fr/thematiques/archeologie
+    zone: France
+    filtre: false
+    # Cartes du système de design de l'État (DSFR). Seules les cartes datées
+    # (« Publié le … ») sont des actualités ; les autres sont des pages de fond.
+    selecteurs:
+      article: ".fr-card"
+      titre: ".fr-card__title"
+      lien: ".fr-card__title a"
+      resume: ".fr-card__desc"
+      date: ".fr-card__detail, .fr-card__end, time"
+    exiger_date: true
+
+# À ajouter ensuite : les pages d'actualités de chaque DRAC (la page commune
+# « actualités des régions » n'est presque plus alimentée : dernière actualité en février 2026).

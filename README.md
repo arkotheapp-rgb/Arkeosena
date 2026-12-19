@@ -1,0 +1,34 @@
+# Arkeosena
+
+Les actualités de l'archéologie en France, en Europe et dans le monde, d'après les sources officielles uniquement (ministère de la Culture, Inrap, CNRS, universités, centres de recherche).
+
+## Comment ça marche
+1. **Collecte** (toutes les 30 minutes, workflow `Collecte`) : `collect.py` lit les sources de `sources.yaml`, écarte les doublons et les sujets hors archéologie, et prépare une fiche par nouveauté (titre, chapô, zone, période, lien).
+2. **À valider** : chaque fiche devient une issue avec l'étiquette « à valider ». GitHub vous prévient (courriel ou application mobile).
+3. **Validation** : corrigez le texte de l'issue si besoin (bouton *Edit*), puis posez l'étiquette **publier** ou **rejeter**.
+4. **Mise en ligne** (workflow `Validation`, puis `Site`) : la fiche est enregistrée dans `data/articles.json`, le site est reconstruit par `build.py` et publié sur GitHub Pages en une à deux minutes.
+
+## Réglages à faire une fois dans GitHub
+- *Settings → Pages → Build and deployment → Source* : **GitHub Actions**.
+- *Settings → Actions → General → Workflow permissions* : **Read and write permissions**.
+- Onglet *Actions* : lancer une première fois **Collecte** puis **Site** (bouton *Run workflow*).
+
+## Fichiers
+- `sources.yaml` : les sources suivies et leurs réglages.
+- `collect.py` : la collecte et la préparation des fiches.
+- `issues.py` : la validation par issues GitHub.
+- `build.py` : la génération du site (accueil, France, Europe, Monde, flux RSS).
+- `admin.py` : une page de validation locale, utile pour essayer sans GitHub.
+
+## Essai local (sans réseau)
+```
+pip install -r requirements.txt
+python collect.py --fixtures tests/fixtures --depuis-jours 9999
+python admin.py        # puis ouvrir http://127.0.0.1:8000
+```
+Les fichiers de `tests/fixtures` sont des données d'exemple : leurs liens ne mènent pas à de vrais articles.
+
+## Points ouverts
+- L'Inrap refuse les robots (erreur 403) : demander l'autorisation de reprendre son flux RSS.
+- Ajouter la page d'actualités de chaque DRAC.
+- Compléter les sources : universités, UMR, écoles françaises à l'étranger, DRASSM.

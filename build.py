@@ -1,0 +1,108 @@
+"""Génère le site public (HTML statique + flux RSS) à partir des fiches publiées."""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from email.utils import format_datetime
+from html import escape
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+DATA = BASE / "data" / "articles.json"
+SORTIE = BASE / "public"
+NOM_SITE = "Arkeosena"
+URL_SITE = "https://arkotheapp-rgb.github.io/arkeosena"  # adresse GitHub Pages, en attendant un nom de domaine
+
+RUBRIQUES = [("index", "À la une", None), ("france", "France", "France"),
+             ("europe", "Europe", "Europe"), ("monde", "Monde", "Monde")]
+
+CSS = """
+:root{--fond:#faf7f2;--texte:#2b2620;--doux:#6b6358;--accent:#8a4b2a;--ligne:#e4ddd2}
+*{box-sizing:border-box}body{margin:0;font:17px/1.55 Georgia,serif;background:var(--fond);color:var(--texte)}
+header{border-bottom:1px solid var(--ligne);padding:1.2rem 1rem;text-align:center}
+header h1{margin:0;font-size:1.7rem;letter-spacing:.02em}header p{margin:.2rem 0 0;color:var(--doux);font:14px system-ui,sans-serif}
+nav{display:flex;justify-content:center;gap:1.4rem;padding:.7rem;border-bottom:1px solid var(--ligne);font:15px system-ui,sans-serif}
+nav a{color:var(--texte);text-decoration:none}nav a.actif{color:var(--accent);font-weight:600}
+main{max-width:820px;margin:0 auto;padding:1rem}
+article{display:grid;grid-template-columns:1fr 160px;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--ligne)}
+article.sans-image{grid-template-columns:1fr}
+article img{width:160px;height:110px;object-fit:cover;border-radius:4px}
+.meta{font:13px system-ui,sans-serif;color:var(--doux);margin-bottom:.3rem}
+.meta b{color:var(--accent);font-weight:600}
+article h2{font-size:1.2rem;margin:.1rem 0 .4rem}article h2 a{color:inherit;text-decoration:none}
+article p{margin:0}.source{font:13px system-ui,sans-serif;margin-top:.5rem}.source a{color:var(--accent)}
+footer{max-width:820px;margin:2rem auto;padding:1rem;color:var(--doux);font:13px system-ui,sans-serif}
+@media(max-width:600px){article{grid-template-columns:1fr}article img{width:100%;height:180px}}
+"""
+
+
+def date_fr(iso: str) -> str:
+    if not iso:
+        return ""
+    mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+            "septembre", "octobre", "novembre", "décembre"]
+    try:
+        d = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    except ValueError:
+        return iso
+    return f"{d.day} {mois[d.month - 1]} {d.year}"
+
+
+def carte(a: dict) -> str:
+    img = f'<img src="{escape(a["image"])}" alt="" loading="lazy">' if a.get("image") else ""
+    meta = " · ".join(x for x in [f"<b>{escape(a['zone'])}</b>", escape(a.get("periode", "")),
+                                  escape(date_fr(a.get("date", "")))] if x)
+    return f"""<article class="{'' if img else 'sans-image'}"><div>
+<div class="meta">{meta}</div>
+<h2><a href="{escape(a['lien'])}" rel="noopener">{escape(a['titre'])}</a></h2>
+<p>{escape(a.get('chapo', ''))}</p>
+<div class="source">Source officielle : <a href="{escape(a['lien'])}" rel="noopener">{escape(a['source'])}</a></div>
+</div>{img}</article>"""
+
+
+def page(slug: str, titre: str, articles: list[dict]) -> str:
+    nav = "".join(f'<a href="{s}.html" class="{"actif" if s == slug else ""}">{t}</a>'
+                  for s, t, _ in RUBRIQUES)
+    corps = "\n".join(carte(a) for a in articles) or "<p>Aucune actualité pour le moment.</p>"
+    return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(titre)} · {NOM_SITE}</title>
+<link rel="alternate" type="application/rss+xml" href="rss.xml" title="{NOM_SITE}">
+<style>{CSS}</style></head><body>
+<header><h1>{NOM_SITE}</h1><p>Les découvertes et la recherche archéologiques, d'après les sources officielles</p></header>
+<nav>{nav}</nav><main>{corps}</main>
+<footer>Chaque article résume une publication officielle et renvoie vers elle. <a href="rss.xml">Flux RSS</a></footer>
+</body></html>"""
+
+
+def rss(articles: list[dict]) -> str:
+    items = []
+    for a in articles[:50]:
+        try:
+            d = format_datetime(datetime.fromisoformat(a["date"].replace("Z", "+00:00")))
+        except Exception:
+            d = ""
+        items.append(f"<item><title>{escape(a['titre'])}</title><link>{escape(a['lien'])}</link>"
+                     f"<guid isPermaLink=\"false\">{a['id']}</guid><description>{escape(a.get('chapo', ''))}</description>"
+                     f"{f'<pubDate>{d}</pubDate>' if d else ''}<source url=\"{escape(a['lien'])}\">{escape(a['source'])}</source></item>")
+    now = format_datetime(datetime.now(timezone.utc))
+    return (f'<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel><title>{NOM_SITE}</title>'
+            f"<link>{URL_SITE}</link><description>Actualités archéologiques issues de sources officielles</description>"
+            f"<language>fr</language><lastBuildDate>{now}</lastBuildDate>{''.join(items)}</channel></rss>")
+
+
+def construire() -> int:
+    articles = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else []
+    publies = sorted((a for a in articles if a["statut"] == "publie"),
+                     key=lambda a: a.get("date") or "", reverse=True)
+    SORTIE.mkdir(exist_ok=True)
+    for slug, titre, zone in RUBRIQUES:
+        liste = [a for a in publies if zone is None or a["zone"] == zone]
+        (SORTIE / f"{slug}.html").write_text(page(slug, titre, liste), encoding="utf-8")
+    (SORTIE / "rss.xml").write_text(rss(publies), encoding="utf-8")
+    print(f"Site généré : {len(publies)} article(s) publié(s) dans {SORTIE}")
+    return len(publies)
+
+
+if __name__ == "__main__":
+    construire()

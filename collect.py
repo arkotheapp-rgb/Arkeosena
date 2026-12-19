@@ -1,0 +1,262 @@
+"""Collecteur : lit les sources officielles et prépare des fiches « à valider ».
+
+Usage :
+    python collect.py                       # collecte réelle (réseau)
+    python collect.py --fixtures tests/fixtures   # lit <id>.xml / <id>.html en local
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
+import json
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import urljoin
+
+import feedparser
+import requests
+import yaml
+from bs4 import BeautifulSoup
+
+BASE = Path(__file__).resolve().parent
+DATA = BASE / "data" / "articles.json"
+UA = "ActuArcheoBot/0.1 (collecte d'actualites officielles)"
+
+MOTS_ARCHEO = [
+    "archéolog", "archeolog", "fouille", "vestige", "nécropole", "necropole",
+    "sépulture", "sepulture", "préhistoire", "prehistoire", "néolithique",
+    "paléolithique", "âge du bronze", "âge du fer", "gallo-romain", "antique",
+    "antiquité", "médiéval", "mérovingien", "carolingien", "oppidum", "épave",
+    "archaeolog", "excavation", "ancient", "neolithic", "palaeolithic",
+    "paleolithic", "bronze age", "iron age", "roman", "burial", "ancient dna",
+]
+
+PERIODES = [
+    ("Préhistoire", ["préhistoir", "paléolithique", "néolithique", "mésolithique",
+                     "neolithic", "paleolithic", "palaeolithic", "neandert", "néandert"]),
+    ("Protohistoire", ["âge du bronze", "âge du fer", "gaulois", "celte", "bronze age", "iron age"]),
+    ("Antiquité", ["antiquité", "antique", "gallo-romain", "romain", "grec", "égypt",
+                   "roman", "greek", "egypt"]),
+    ("Moyen Âge", ["moyen âge", "médiéval", "mérovingien", "carolingien", "medieval", "viking"]),
+    ("Époque moderne et contemporaine", ["xviie", "xviiie", "moderne", "contemporain",
+                                         "grande guerre", "1914"]),
+]
+
+PAYS_EUROPE = [
+    "allemagne", "espagne", "italie", "royaume-uni", "angleterre", "écosse", "irlande",
+    "belgique", "suisse", "étrusque", "rome", "pompéi", "portugal", "grèce", "pays-bas", "danemark", "suède",
+    "norvège", "pologne", "autriche", "croatie", "roumanie", "bulgarie", "europe",
+    "germany", "spain", "italy", "britain", "england", "scotland", "ireland",
+    "greece", "denmark", "sweden", "norway", "poland", "european",
+]
+PAYS_MONDE = [
+    "arabie", "égypte", "egypte", "soudan", "irak", "iran", "syrie", "jordanie", "liban",
+    "turquie", "israël", "afrique", "maroc", "tunisie", "algérie", "libye", "éthiopie",
+    "kenya", "chine", "japon", "inde ", "l'inde", "mongolie", "sibérie", "indonésie", "australie",
+    "pérou", "mexique", "maya", "amazonie", "amérique", "egypt", "africa",
+    "china", "india", "peru", "mexico", "america", "arabia", "asia", "asie",
+]
+MOTS_FRANCE = ["france", "français", "inrap", "drac", "bretagne", "normandie",
+               "occitanie", "provence", "alsace", "île-de-france", "paris", "lyon"]
+
+
+def texte_propre(s: str | None, limite: int = 400) -> str:
+    if not s:
+        return ""
+    s = BeautifulSoup(s, "html.parser").get_text(" ")
+    s = html.unescape(re.sub(r"\s+", " ", s)).strip()
+    if len(s) > limite:
+        s = s[:limite].rsplit(" ", 1)[0] + "…"
+    return s
+
+
+def contient(t: str, mots: list[str]) -> bool:
+    """Vrai si un des mots apparaît en début de mot (« inde » ne trouve pas « indépendant »… sauf en préfixe)."""
+    return any(re.search(r"(?<![\w])" + re.escape(m), t) for m in mots)
+
+
+def est_archeo(texte: str) -> bool:
+    t = texte.lower()
+    return contient(t, MOTS_ARCHEO)
+
+
+def detecter_periode(texte: str) -> str:
+    t = texte.lower()
+    for nom, mots in PERIODES:
+        if contient(t, mots):
+            return nom
+    return ""
+
+
+def detecter_zone(texte: str, defaut: str) -> str:
+    t = texte.lower()
+    if contient(t, PAYS_MONDE) and not contient(t, MOTS_FRANCE):
+        return "Monde"
+    if defaut == "France" and not contient(t, MOTS_FRANCE):
+        # Une source française peut parler d'un chantier à l'étranger.
+        if contient(t, PAYS_EUROPE):
+            return "Europe"
+    if defaut == "Monde" and contient(t, PAYS_EUROPE):
+        return "Europe"
+    if defaut != "France" and contient(t, MOTS_FRANCE[:2]):
+        return "France"
+    return defaut
+
+
+def recent(date: str, jours: int) -> bool:
+    """Une fiche sans date est gardée ; sinon elle doit dater de moins de `jours` jours."""
+    if not date:
+        return True
+    try:
+        d = datetime.fromisoformat(date.replace("Z", "+00:00"))
+    except ValueError:
+        return True
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=timezone.utc)
+    return d >= datetime.now(timezone.utc) - timedelta(days=jours)
+
+
+def identifiant(lien: str) -> str:
+    return hashlib.sha1(lien.strip().encode()).hexdigest()[:12]
+
+
+def lire(source: dict, fixtures: Path | None) -> bytes:
+    if fixtures:
+        ext = "xml" if source["type"] == "rss" else "html"
+        return (fixtures / f"{source['id']}.{ext}").read_bytes()
+    r = requests.get(source["url"], headers={"User-Agent": UA}, timeout=30)
+    r.raise_for_status()
+    return r.content
+
+
+def depuis_rss(source: dict, contenu: bytes) -> list[dict]:
+    flux = feedparser.parse(contenu)
+    sortie = []
+    for e in flux.entries:
+        date = ""
+        for cle in ("published_parsed", "updated_parsed"):
+            if e.get(cle):
+                date = datetime(*e[cle][:6], tzinfo=timezone.utc).isoformat()
+                break
+        image = ""
+        for m in e.get("media_content", []) + e.get("media_thumbnail", []):
+            if m.get("url"):
+                image = m["url"]
+                break
+        for enc in e.get("enclosures", []):
+            if not image and enc.get("type", "").startswith("image"):
+                image = enc.get("href", "")
+        sortie.append({
+            "titre": texte_propre(e.get("title"), 200),
+            "chapo": texte_propre(e.get("summary") or e.get("description")),
+            "lien": e.get("link", ""),
+            "date": date,
+            "image": image,
+        })
+    return sortie
+
+
+MOIS = {m: i for i, m in enumerate(["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+                                     "août", "septembre", "octobre", "novembre", "décembre"], 1)}
+
+
+def date_texte(s: str) -> str:
+    """« Publié le 1 décembre 2026 » ou « 2026-12-01 » -> date ISO, sinon chaîne vide."""
+    s = s.strip()
+    m = re.search(r"(\d{1,2})(?:er)?\s+([a-zéû]+)\s+(\d{4})", s.lower())
+    if m and m.group(2) in MOIS:
+        return f"{m.group(3)}-{MOIS[m.group(2)]:02d}-{int(m.group(1)):02d}"
+    m = re.search(r"\d{4}-\d{2}-\d{2}", s)
+    return m.group(0) if m else ""
+
+
+def depuis_html(source: dict, contenu: bytes) -> list[dict]:
+    sel = source.get("selecteurs", {})
+    soup = BeautifulSoup(contenu, "html.parser")
+    sortie = []
+    for bloc in soup.select(sel.get("article", "article")):
+        titre = bloc.select_one(sel.get("titre", "h2, h3"))
+        lien = bloc.select_one(sel.get("lien", "a"))
+        if not titre or not lien or not lien.get("href"):
+            continue
+        date_el = bloc.select_one(sel.get("date", "time"))
+        date = date_texte(date_el.get("datetime") or date_el.get_text(" ")) if date_el else ""
+        if source.get("exiger_date") and not date:
+            continue  # carte sans date : page de fond, pas une actualité
+        img = bloc.select_one("img")
+        resume = bloc.select_one(sel.get("resume", "p"))
+        sortie.append({
+            "titre": texte_propre(titre.get_text(), 200),
+            "chapo": texte_propre(resume.get_text() if resume else ""),
+            "lien": urljoin(source["url"], lien["href"]),
+            "date": date,
+            "image": urljoin(source["url"], img["src"]) if img and img.get("src") else "",
+        })
+    return sortie
+
+
+def charger() -> list[dict]:
+    if DATA.exists():
+        return json.loads(DATA.read_text(encoding="utf-8"))
+    return []
+
+
+def enregistrer(articles: list[dict]) -> None:
+    DATA.parent.mkdir(parents=True, exist_ok=True)
+    articles.sort(key=lambda a: a.get("date") or "", reverse=True)
+    DATA.write_text(json.dumps(articles, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def collecter(fixtures: Path | None = None, depuis_jours: int = 30) -> list[dict]:
+    sources = yaml.safe_load((BASE / "sources.yaml").read_text(encoding="utf-8"))["sources"]
+    articles = charger()
+    connus = {a["id"] for a in articles}
+    nouveaux = []
+    for s in sources:
+        try:
+            brut = lire(s, fixtures)
+            items = depuis_rss(s, brut) if s["type"] == "rss" else depuis_html(s, brut)
+        except Exception as exc:  # une source en panne ne bloque pas les autres
+            print(f"[{s['id']}] échec : {exc}", file=sys.stderr)
+            continue
+        for it in items:
+            if not it["lien"] or not it["titre"]:
+                continue
+            texte = f"{it['titre']} {it['chapo']}"
+            if s.get("filtre") and not est_archeo(texte):
+                continue
+            aid = identifiant(it["lien"])
+            if aid in connus:
+                continue
+            connus.add(aid)
+            fiche = {
+                "id": aid,
+                "source_id": s["id"],
+                "source": s["nom"],
+                **it,
+                "zone": detecter_zone(texte, s.get("zone", "France")),
+                "periode": detecter_periode(texte),
+                "statut": "a_valider" if recent(it["date"], depuis_jours) else "ancien",
+                "collecte_le": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            }
+            nouveaux.append(fiche)
+        print(f"[{s['id']}] {len(items)} lus")
+    a_valider = [f for f in nouveaux if f["statut"] == "a_valider"]
+    import issues  # validation par issues GitHub, active seulement dans GitHub Actions
+    issues.ouvrir(a_valider)
+    articles.extend(nouveaux)
+    enregistrer(articles)
+    print(f"{len(a_valider)} nouvelle(s) fiche(s) à valider, {len(nouveaux) - len(a_valider)} trop ancienne(s)")
+    return a_valider
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--fixtures", type=Path, help="dossier de fichiers locaux à lire au lieu du réseau")
+    p.add_argument("--depuis-jours", type=int, default=30,
+                   help="âge maximal d'une actualité pour être proposée à la validation")
+    args = p.parse_args()
+    collecter(args.fixtures, args.depuis_jours)
