@@ -100,6 +100,7 @@ sources:
     url: "https://www.pacea.u-bordeaux.fr/feed/"
     zone: France
     filtre: false
+    exclure: "^[A-ZÀ-Ý'-]{2,}( [A-ZÀ-Ý'-]{2,})* [A-ZÀ-Ý][a-zà-ÿ-]+$"  # pages de présentation des chercheurs
 
   - id: archeorient
     nom: "Archéorient — laboratoire CNRS"
@@ -209,6 +210,7 @@ sources:
     url: "https://www.ifao.eg/rss"
     zone: Monde
     filtre: true
+    exclure: "^\\[ouvrage\\]"  # annonces de parutions
 
   - id: ifpo
     nom: "Institut français du Proche-Orient (Ifpo)"

@@ -34,6 +34,11 @@ MOTS_ARCHEO = [
     "paleolithic", "bronze age", "iron age", "roman", "burial", "ancient dna",
 ]
 
+# Titres jamais retenus, quelle que soit la source (vie interne des organismes).
+EXCLURE_TITRES = re.compile(
+    r"recrute|recrutement|offre d.emploi|offre de stage|fiche de poste|soutenance|formations?\b|"
+    r"fermeture|v(?:œ|oe)ux|appel à candidatures|appel d.offres|marché public", re.I)
+
 # Pour les flux généraux (mairies, départements) : il faut un mot sans ambiguïté.
 MOTS_STRICTS = ["archéolog", "archeolog", "fouille", "paléolithique", "néolithique", "nécropole"]
 
@@ -221,9 +226,11 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
     nouveaux = []
     actives = {s["id"] for s in sources if s.get("actif", True)}
     bilan: dict[str, int] = {}
+    deja_suivies = {a["source_id"] for a in articles}
     for s in sources:
         if s["id"] not in actives:
             continue
+        premiere_fois = s["id"] not in deja_suivies
         try:
             brut = lire(s, fixtures)
             items = depuis_rss(s, brut) if s["type"] == "rss" else depuis_html(s, brut)
@@ -234,7 +241,7 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
             if not it["lien"] or not it["titre"]:
                 continue
             texte = f"{it['titre']} {it['chapo']}"
-            if s.get("exclure") and re.search(s["exclure"], it["titre"], re.I):
+            if EXCLURE_TITRES.search(it["titre"]) or (s.get("exclure") and re.search(s["exclure"], it["titre"], re.I)):
                 continue  # offres d'emploi, pages administratives…
             if s.get("filtre") == "strict" and not contient(texte.lower(), MOTS_STRICTS):
                 continue
@@ -251,7 +258,10 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
                 **it,
                 "zone": detecter_zone(texte, s.get("zone", "France")),
                 "periode": detecter_periode(texte),
-                "statut": "a_valider" if recent(it["date"], depuis_jours) else "ancien",
+                # Un article sans date vu lors de la toute première lecture d'une source
+                # est sans doute ancien : on ne le propose pas.
+                "statut": "a_valider" if recent(it["date"], depuis_jours)
+                and not (premiere_fois and not it["date"]) else "ancien",
                 "collecte_le": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             }
             nouveaux.append(fiche)
