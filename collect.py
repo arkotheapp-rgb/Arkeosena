@@ -163,6 +163,14 @@ def lire(source: dict, fixtures: Path | None) -> bytes:
     return r.content
 
 
+def lien_propre(lien: str) -> str:
+    """Certains flux (Drupal mal réglé) mettent une balise <a href="…"> dans le lien : on en extrait l'adresse."""
+    from urllib.parse import unquote
+    brut = unquote(lien or "")
+    m = re.search(r'href="([^"]+)"', brut)
+    return m.group(1) if m else (lien or "")
+
+
 def depuis_rss(source: dict, contenu: bytes) -> list[dict]:
     flux = feedparser.parse(contenu)
     sortie = []
@@ -184,7 +192,7 @@ def depuis_rss(source: dict, contenu: bytes) -> list[dict]:
         sortie.append({
             "titre": texte_propre(e.get("title"), 200),
             "chapo": texte_propre(e.get("summary") or e.get("description")),
-            "lien": e.get("link", ""),
+            "lien": lien_propre(e.get("link", "")),
             "date": date,
             "image": image or premiere_image(corps),
             "contenu": texte_long(corps),
@@ -263,7 +271,7 @@ def exclu_par_regles(regles: dict, source_id: str, titre: str) -> bool:
 def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path | None = None) -> list[dict]:
     sources = yaml.safe_load((BASE / "sources.yaml").read_text(encoding="utf-8"))["sources"]
     articles = charger()
-    connus = {a["id"] for a in articles}
+    connus = {a["id"] for a in articles} | {identifiant(a["lien"]) for a in articles}
     nouveaux = []
     regles = charger_regles()
     actives = {s["id"] for s in sources if s.get("actif", True)
