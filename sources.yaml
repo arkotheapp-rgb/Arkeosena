@@ -12,6 +12,33 @@ sources:
     zone: France
     filtre: false
 
+  # Opérateurs d'archéologie préventive habilités par l'État
+  - id: eveha
+    nom: Éveha
+    type: rss
+    url: https://www.eveha.fr/index.php/feed/
+    zone: France
+    filtre: false
+    exclure: "recrute|recrutement|offre d'emploi"
+
+  - id: archeodunum
+    nom: Archeodunum
+    type: rss
+    url: https://www.archeodunum.com/feed/
+    zone: France
+    filtre: false
+    exclure: "recrute|recrutement|offre d'emploi"
+
+  # Services archéologiques des collectivités
+  - id: autun
+    nom: Service archéologique de la Ville d'Autun
+    type: rss
+    url: https://archeologie.autun.com/feed/
+    zone: France
+    filtre: true
+    exclure: "mentions légales|plan du site|confidentialité|accessibilité"
+    # L'essentiel de ses nouvelles est publié sur Facebook, que l'on ne peut pas collecter automatiquement.
+
   - id: cnrs-journal
     nom: CNRS le Journal
     type: rss

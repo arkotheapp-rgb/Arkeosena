@@ -127,7 +127,8 @@ def lire(source: dict, fixtures: Path | None) -> bytes:
     if fixtures:
         ext = "xml" if source["type"] == "rss" else "html"
         return (fixtures / f"{source['id']}.{ext}").read_bytes()
-    r = requests.get(source["url"], headers={"User-Agent": UA}, timeout=30)
+    # Une session garde les cookies : certains hébergeurs en posent un avant de servir la page.
+    r = requests.Session().get(source["url"], headers={"User-Agent": UA}, timeout=30)
     r.raise_for_status()
     return r.content
 
@@ -229,6 +230,8 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90) -> list[dict
             if not it["lien"] or not it["titre"]:
                 continue
             texte = f"{it['titre']} {it['chapo']}"
+            if s.get("exclure") and re.search(s["exclure"], it["titre"], re.I):
+                continue  # offres d'emploi, pages administratives…
             if s.get("filtre") and not est_archeo(texte):
                 continue
             aid = identifiant(it["lien"])
