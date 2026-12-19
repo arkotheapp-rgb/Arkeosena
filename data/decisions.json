@@ -33,5 +33,18 @@
     "mots_exclus": [],
     "commentaire": "Pas de news sur des découvertes archéologiques",
     "le": "2026-12-19T22:29:27+00:00"
+  },
+  {
+    "issue": 27,
+    "id": "87ae2a9fc289",
+    "source_id": "ccj",
+    "titre": "Découverte d'une épave de l'époque républicaine en Croatie",
+    "decision": "rejete",
+    "motifs": [
+      "Vie interne de l'organisme (événement, colloque, parution, visite…)"
+    ],
+    "mots_exclus": [],
+    "commentaire": "C'est une conférence",
+    "le": "2026-12-19T22:31:19+00:00"
   }
 ]
