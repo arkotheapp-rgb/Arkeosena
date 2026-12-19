@@ -34,6 +34,9 @@ MOTS_ARCHEO = [
     "paleolithic", "bronze age", "iron age", "roman", "burial", "ancient dna",
 ]
 
+# Pour les flux généraux (mairies, départements) : il faut un mot sans ambiguïté.
+MOTS_STRICTS = ["archéolog", "archeolog", "fouille", "paléolithique", "néolithique", "nécropole"]
+
 PERIODES = [
     ("Préhistoire", ["préhistoir", "paléolithique", "néolithique", "mésolithique",
                      "neolithic", "paleolithic", "palaeolithic", "neandert", "néandert"]),
@@ -211,12 +214,13 @@ def enregistrer(articles: list[dict]) -> None:
     DATA.write_text(json.dumps(articles, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def collecter(fixtures: Path | None = None, depuis_jours: int = 90) -> list[dict]:
+def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path | None = None) -> list[dict]:
     sources = yaml.safe_load((BASE / "sources.yaml").read_text(encoding="utf-8"))["sources"]
     articles = charger()
     connus = {a["id"] for a in articles}
     nouveaux = []
     actives = {s["id"] for s in sources if s.get("actif", True)}
+    bilan: dict[str, int] = {}
     for s in sources:
         if s["id"] not in actives:
             continue
@@ -232,7 +236,9 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90) -> list[dict
             texte = f"{it['titre']} {it['chapo']}"
             if s.get("exclure") and re.search(s["exclure"], it["titre"], re.I):
                 continue  # offres d'emploi, pages administratives…
-            if s.get("filtre") and not est_archeo(texte):
+            if s.get("filtre") == "strict" and not contient(texte.lower(), MOTS_STRICTS):
+                continue
+            if s.get("filtre") is True and not est_archeo(texte):
                 continue
             aid = identifiant(it["lien"])
             if aid in connus:
@@ -250,12 +256,22 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90) -> list[dict
             }
             nouveaux.append(fiche)
         print(f"[{s['id']}] {len(items)} lus")
+        bilan[s["id"]] = len(items)
     # Une fiche jugée trop ancienne lors d'une collecte précédente redevient proposable
     # si la fenêtre a été élargie.
     repechees = [a for a in articles if a["statut"] == "ancien" and a["source_id"] in actives and recent(a.get("date", ""), depuis_jours)]
     for a in repechees:
         a["statut"] = "a_valider"
     a_valider = [f for f in nouveaux if f["statut"] == "a_valider"] + repechees
+    if essai:  # simulation : rien n'est enregistré ni ouvert, on écrit seulement un rapport
+        import csv
+        with open(essai, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["source", "date", "zone", "periode", "titre", "lien"])
+            for a in sorted(a_valider, key=lambda a: (a["source_id"], a.get("date") or "")):
+                w.writerow([a["source"], (a.get("date") or "")[:10], a["zone"], a["periode"], a["titre"], a["lien"]])
+        print(f"Essai : {len(a_valider)} fiche(s) seraient proposées -> {essai}")
+        return a_valider
     import issues  # validation par issues GitHub, active seulement dans GitHub Actions
     issues.ouvrir(a_valider)
     articles.extend(nouveaux)
@@ -269,5 +285,6 @@ if __name__ == "__main__":
     p.add_argument("--fixtures", type=Path, help="dossier de fichiers locaux à lire au lieu du réseau")
     p.add_argument("--depuis-jours", type=int, default=90,
                    help="âge maximal d'une actualité pour être proposée à la validation")
+    p.add_argument("--essai", type=Path, help="simulation : écrit les fiches proposées dans ce CSV, sans rien publier")
     args = p.parse_args()
-    collecter(args.fixtures, args.depuis_jours)
+    collecter(args.fixtures, args.depuis_jours, args.essai)

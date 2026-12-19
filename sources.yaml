@@ -85,5 +85,280 @@ sources:
       date: ".fr-card__detail, .fr-card__end, time"
     exiger_date: true
 
+  # ---- Sources ajoutées d'après la liste de Marc (sondage du 19/12/2026) ----
+  # Flux consacrés à l'archéologie (opérateurs, services, laboratoires, revues)
+  - id: ccj
+    nom: "Centre Camille Jullian (CCJ)"
+    type: rss
+    url: "https://ccj.cnrs.fr/spip.php?page=backend"
+    zone: France
+    filtre: false
+
+  - id: pacea
+    nom: "PACEA — Université de Bordeaux/CNRS"
+    type: rss
+    url: "https://www.pacea.u-bordeaux.fr/feed/"
+    zone: France
+    filtre: false
+
+  - id: archeorient
+    nom: "Archéorient — laboratoire CNRS"
+    type: rss
+    url: "https://archeorient.hypotheses.org/feed"
+    zone: Monde
+    filtre: false
+
+  - id: antea
+    nom: "Antea-Archéologie"
+    type: rss
+    url: "https://www.antea-archeologie.com/feed/"
+    zone: France
+    filtre: false
+    exclure: "recrute|recrutement|offre d.emploi|offre de stage|poste"
+
+  - id: loiret
+    nom: "Service d’archéologie préventive du Loiret"
+    type: rss
+    url: "https://archeologie.loiret.fr/rss.xml"
+    zone: France
+    filtre: false
+
+  - id: traces
+    nom: "TRACES — UMR 5608"
+    type: rss
+    url: "https://traces.univ-tlse2.fr/adminsite/webservices/export_rss.jsp?NOMBRE=10&CODE_RUBRIQUE=TRACES&LANGUE=0"
+    zone: France
+    filtre: false
+
+  - id: sda04
+    nom: "Service départemental d’archéologie des Alpes-de-Haute-Provence"
+    type: rss
+    url: "https://sda04.hypotheses.org/feed"
+    zone: France
+    filtre: false
+
+  - id: paleotime
+    nom: "Paléotime"
+    type: rss
+    url: "https://www.paleotime.fr/feed/"
+    zone: France
+    filtre: false
+    exclure: "recrute|recrutement|offre d.emploi|offre de stage|poste"
+
+  - id: hades
+    nom: "Hadès Archéologie"
+    type: rss
+    url: "https://www.hades-archeologie.com/feed/"
+    zone: France
+    filtre: false
+    exclure: "recrute|recrutement|offre d.emploi|offre de stage|poste"
+
+  - id: arkemine
+    nom: "ArkeMine"
+    type: rss
+    url: "https://arkemine.fr/feed/"
+    zone: France
+    filtre: false
+    exclure: "recrute|recrutement|offre d.emploi|offre de stage|poste"
+
+  - id: pasdecalais
+    nom: "Direction de l’archéologie du Pas-de-Calais"
+    type: rss
+    url: "https://www.archeologie.pasdecalais.fr/rss.xml"
+    zone: France
+    filtre: false
+
+  - id: adlfi
+    nom: "Archéologie de la France – Informations (ADLFI)"
+    type: rss
+    url: "https://journals.openedition.org/adlfi/backend?format=rssdocuments"
+    zone: France
+    filtre: false
+
+  - id: baefe
+    nom: "BAEFE — Bulletin archéologique des Écoles françaises à l'étranger"
+    type: rss
+    url: "https://journals.openedition.org/baefe/backend?format=rssdocuments"
+    zone: Monde
+    filtre: false
+
+  - id: mom
+    nom: "Maison de l'Orient et de la Méditerranée (MOM)"
+    type: rss
+    url: "https://www.mom.fr/rss.xml"
+    zone: Monde
+    filtre: true
+
+  - id: arar
+    nom: "Laboratoire ArAr — Archéologie et Archéométrie"
+    type: rss
+    url: "https://www.arar.mom.fr/rss.xml"
+    zone: France
+    filtre: true
+
+  - id: aoroc
+    nom: "AOROC — CNRS/ENS/EPHE"
+    type: rss
+    url: "https://archeo.ens.fr/feed/"
+    zone: France
+    filtre: true
+
+  - id: ifao
+    nom: "Institut français d'archéologie orientale (IFAO)"
+    type: rss
+    url: "https://www.ifao.eg/rss"
+    zone: Monde
+    filtre: true
+
+  - id: ifpo
+    nom: "Institut français du Proche-Orient (Ifpo)"
+    type: rss
+    url: "https://www.ifporient.org/feed/"
+    zone: Monde
+    filtre: true
+
+  - id: efa
+    nom: "École française d'Athènes (EFA)"
+    type: rss
+    url: "https://www.efa.gr/feed/"
+    zone: Europe
+    filtre: true
+
+  - id: efeo
+    nom: "École française d'Extrême-Orient (EFEO)"
+    type: rss
+    url: "https://www.efeo.fr/feed/"
+    zone: Monde
+    filtre: true
+
+  - id: romanite
+    nom: "Musée de la Romanité (Nîmes)"
+    type: rss
+    url: "https://museedelaromanite.fr/feed"
+    zone: France
+    filtre: true
+
+  - id: gisacum
+    nom: "Mission archéologique départementale de l’Eure (MADE)"
+    type: rss
+    url: "https://www.gisacum-normandie.fr/feed/"
+    zone: France
+    filtre: true
+
+  - id: atemporelle
+    nom: "Atemporelle"
+    type: rss
+    url: "https://atemporelle.org/rss.xml"
+    zone: France
+    filtre: true
+
+  # Flux généraux de collectivités : seuls les articles qui parlent explicitement
+  # d'archéologie ou de fouilles sont gardés (filtre strict).
+  - id: autun-ville
+    nom: "Service archéologique de la ville d’Autun"
+    type: rss
+    url: "https://www.autun.com/feed/"
+    zone: France
+    filtre: strict
+
+  - id: aix
+    nom: "Direction Archéologie et muséum de la ville d’Aix-en-Provence"
+    type: rss
+    url: "https://www.aixenprovence.fr/spip.php?page=backend"
+    zone: France
+    filtre: strict
+
+  - id: besancon
+    nom: "Service commun d’archéologie préventive de Besançon"
+    type: rss
+    url: "https://www.grandbesancon.fr/feed/"
+    zone: France
+    filtre: strict
+
+  - id: bethune
+    nom: "Direction de l’archéologie de Béthune-Bruay, Artois-Lys Romane"
+    type: rss
+    url: "https://www.bethunebruay.fr/rss.xml"
+    zone: France
+    filtre: strict
+
+  - id: seine-et-marne
+    nom: "Service départemental d’archéologie de Seine-et-Marne"
+    type: rss
+    url: "https://seine-et-marne.fr/fr/rss.xml"
+    zone: France
+    filtre: strict
+
+  - id: sete
+    nom: "Service Archéologie préventive de Sète Agglopôle Méditerranée"
+    type: rss
+    url: "https://www.agglopole.fr/feed/"
+    zone: France
+    filtre: strict
+
+  - id: frejus
+    nom: "Direction de l’archéologie et du patrimoine de la ville de Fréjus"
+    type: rss
+    url: "https://www.ville-frejus.fr/feed/"
+    zone: France
+    filtre: strict
+
+  - id: haute-savoie
+    nom: "Service Archéologie et patrimoine bâti de la Haute-Savoie"
+    type: rss
+    url: "https://hautesavoie.fr/feed/"
+    zone: France
+    filtre: strict
+
+  - id: saint-denis
+    nom: "Unité d’archéologie de la ville de Saint-Denis"
+    type: rss
+    url: "https://www.saintdenis.fr/rss.xml"
+    zone: France
+    filtre: strict
+
+  - id: bordeaux-metropole
+    nom: "Centre d’archéologie de Bordeaux Métropole"
+    type: rss
+    url: "https://www.bordeaux-metropole.fr/rss.xml"
+    zone: France
+    filtre: strict
+
+  - id: pyrenees-orientales
+    nom: "Service archéologique départemental des Pyrénées-Orientales"
+    type: rss
+    url: "https://www.ledepartement66.fr/feed/"
+    zone: France
+    filtre: strict
+
+  - id: nice
+    nom: "Service d’archéologie Nice-Côte d’Azur"
+    type: rss
+    url: "https://www.nice.fr/feed/"
+    zone: France
+    filtre: strict
+
+  - id: laval
+    nom: "Service Archéologie et inventaire général de Laval"
+    type: rss
+    url: "https://patrimoine.laval.fr/lavalpatrimoine/feed/"
+    zone: France
+    filtre: strict
+
+  - id: aisne
+    nom: "Service archéologique du département de l’Aisne"
+    type: rss
+    url: "https://aisne.com/rss.xml"
+    zone: France
+    filtre: strict
+
+  - id: lot
+    nom: "Cellule départementale d’archéologie du Lot"
+    type: rss
+    url: "https://lot.fr/rss.xml"
+    zone: France
+    filtre: strict
+
+
 # À ajouter ensuite : les pages d'actualités de chaque DRAC (la page commune
 # « actualités des régions » n'est presque plus alimentée : dernière actualité en février 2026).

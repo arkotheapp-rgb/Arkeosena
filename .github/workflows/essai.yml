@@ -1,0 +1,32 @@
+# Simulation de collecte à chaque changement de la liste des sources :
+# écrit tools/essai_collecte.csv (les fiches qui seraient proposées), sans ouvrir d'issue.
+name: Essai de collecte
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["sources.yaml", "collect.py"]
+permissions:
+  contents: write
+concurrency:
+  group: donnees
+  cancel-in-progress: false
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python collect.py --essai tools/essai_collecte.csv 2>&1 | tee tools/essai_journal.txt
+      - name: Enregistrer le rapport
+        run: |
+          git config user.name "arkeosena-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/essai_collecte.csv tools/essai_journal.txt
+          git diff --cached --quiet || git commit -m "Essai de collecte"
+          git pull --rebase
+          git push
