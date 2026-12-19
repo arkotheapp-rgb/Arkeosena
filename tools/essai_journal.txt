@@ -1,0 +1,59 @@
+[inrap] échec : 403 Client Error: Forbidden for url: https://www.inrap.fr/rss.xml?modele=kml2.xml&output=stdout
+/home/runner/work/Arkeosena/Arkeosena/collect.py:72: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a URL than HTML or XML.
+
+If you meant to use Beautiful Soup to parse the web page found at a certain URL, then something has gone wrong. You should use an Python package like 'requests' to fetch the content behind the URL. Once you have the content as a string, you can feed that string into Beautiful Soup.
+
+However, if you want to parse some data that happens to look like a URL, then nothing has gone wrong: you are using Beautiful Soup correctly, and this warning is spurious and can be filtered. To make this warning go away, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import MarkupResemblesLocatorWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
+    
+  s = BeautifulSoup(s, "html.parser").get_text(" ")
+[romanite] échec : 403 Client Error: Forbidden for url: https://museedelaromanite.fr/feed
+[eveha] 10 lus
+[archeodunum] 5 lus
+[autun] 12 lus
+[cnrs-journal] 10 lus
+[cnrs-journal-tout] 10 lus
+[cnrs-inshs] 10 lus
+[culture-archeo] 3 lus
+[ccj] 10 lus
+[pacea] 10 lus
+[archeorient] 5 lus
+[antea] 10 lus
+[loiret] 10 lus
+[traces] 10 lus
+[sda04] 15 lus
+[paleotime] 5 lus
+[hades] 10 lus
+[arkemine] 10 lus
+[pasdecalais] 10 lus
+[adlfi] 10 lus
+[baefe] 10 lus
+[mom] 10 lus
+[arar] 10 lus
+[aoroc] 13 lus
+[ifao] 13 lus
+[ifpo] 10 lus
+[efa] 10 lus
+[efeo] 12 lus
+[gisacum] 5 lus
+[atemporelle] 8 lus
+[autun-ville] 10 lus
+[aix] 13 lus
+[besancon] 25 lus
+[bethune] 10 lus
+[seine-et-marne] 10 lus
+[sete] 10 lus
+[frejus] 10 lus
+[haute-savoie] 15 lus
+[saint-denis] 10 lus
+[bordeaux-metropole] 10 lus
+[pyrenees-orientales] 12 lus
+[nice] 24 lus
+[laval] 10 lus
+[aisne] 10 lus
+[lot] 10 lus
+Essai : 106 fiche(s) seraient proposées -> tools/essai_collecte.csv
