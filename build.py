@@ -11,7 +11,7 @@ BASE = Path(__file__).resolve().parent
 DATA = BASE / "data" / "articles.json"
 SORTIE = BASE / "public"
 NOM_SITE = "Arkeosena"
-URL_SITE = "https://arkotheapp-rgb.github.io/arkeosena"  # adresse GitHub Pages, en attendant un nom de domaine
+URL_SITE = "https://arkotheapp-rgb.github.io/Arkeosena"  # adresse GitHub Pages, en attendant un nom de domaine
 
 RUBRIQUES = [("index", "À la une", None), ("france", "France", "France"),
              ("europe", "Europe", "Europe"), ("monde", "Monde", "Monde")]
