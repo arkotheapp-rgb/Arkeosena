@@ -11,7 +11,6 @@ However, if you want to parse some data that happens to look like a URL, then no
     warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
     
   s = BeautifulSoup(s, "html.parser").get_text(" ")
-[arkemine] échec : 500 Server Error: Internal Server Error for url: https://arkemine.fr/feed/
 [romanite] échec : 403 Client Error: Forbidden for url: https://museedelaromanite.fr/feed
 [eveha] 10 lus
 [archeodunum] 5 lus
@@ -29,6 +28,7 @@ However, if you want to parse some data that happens to look like a URL, then no
 [sda04] 15 lus
 [paleotime] 5 lus
 [hades] 10 lus
+[arkemine] 10 lus
 [pasdecalais] 10 lus
 [adlfi] 10 lus
 [baefe] 10 lus
@@ -56,4 +56,4 @@ However, if you want to parse some data that happens to look like a URL, then no
 [laval] 10 lus
 [aisne] 10 lus
 [lot] 10 lus
-Essai : 11 fiche(s) seraient proposées -> tools/essai_collecte.csv
+Essai : 0 fiche(s) seraient proposées -> tools/essai_collecte.csv
