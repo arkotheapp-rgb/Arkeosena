@@ -19,6 +19,13 @@ sources:
     zone: France
     filtre: false
 
+  - id: cnrs-journal-tout
+    nom: CNRS le Journal
+    type: rss
+    url: https://lejournal.cnrs.fr/rss
+    zone: France
+    filtre: true
+
   - id: cnrs-inshs
     nom: CNRS Sciences humaines & sociales
     type: rss
@@ -32,6 +39,8 @@ sources:
     url: https://www.nature.com/subjects/archaeology/nature.rss
     zone: Monde
     filtre: false
+    # En pause : articles en anglais. À réactiver avec une traduction automatique.
+    actif: false
 
   - id: culture-archeo
     nom: Ministère de la Culture

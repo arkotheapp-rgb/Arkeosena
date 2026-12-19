@@ -210,12 +210,15 @@ def enregistrer(articles: list[dict]) -> None:
     DATA.write_text(json.dumps(articles, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def collecter(fixtures: Path | None = None, depuis_jours: int = 30) -> list[dict]:
+def collecter(fixtures: Path | None = None, depuis_jours: int = 90) -> list[dict]:
     sources = yaml.safe_load((BASE / "sources.yaml").read_text(encoding="utf-8"))["sources"]
     articles = charger()
     connus = {a["id"] for a in articles}
     nouveaux = []
+    actives = {s["id"] for s in sources if s.get("actif", True)}
     for s in sources:
+        if s["id"] not in actives:
+            continue
         try:
             brut = lire(s, fixtures)
             items = depuis_rss(s, brut) if s["type"] == "rss" else depuis_html(s, brut)
@@ -244,19 +247,24 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 30) -> list[dict
             }
             nouveaux.append(fiche)
         print(f"[{s['id']}] {len(items)} lus")
-    a_valider = [f for f in nouveaux if f["statut"] == "a_valider"]
+    # Une fiche jugée trop ancienne lors d'une collecte précédente redevient proposable
+    # si la fenêtre a été élargie.
+    repechees = [a for a in articles if a["statut"] == "ancien" and a["source_id"] in actives and recent(a.get("date", ""), depuis_jours)]
+    for a in repechees:
+        a["statut"] = "a_valider"
+    a_valider = [f for f in nouveaux if f["statut"] == "a_valider"] + repechees
     import issues  # validation par issues GitHub, active seulement dans GitHub Actions
     issues.ouvrir(a_valider)
     articles.extend(nouveaux)
     enregistrer(articles)
-    print(f"{len(a_valider)} nouvelle(s) fiche(s) à valider, {len(nouveaux) - len(a_valider)} trop ancienne(s)")
+    print(f"{len(a_valider)} fiche(s) à valider, dont {len(repechees)} repêchée(s)")
     return a_valider
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--fixtures", type=Path, help="dossier de fichiers locaux à lire au lieu du réseau")
-    p.add_argument("--depuis-jours", type=int, default=30,
+    p.add_argument("--depuis-jours", type=int, default=90,
                    help="âge maximal d'une actualité pour être proposée à la validation")
     args = p.parse_args()
     collecter(args.fixtures, args.depuis_jours)
