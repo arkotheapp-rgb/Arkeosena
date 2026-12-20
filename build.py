@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from html import escape
@@ -12,6 +13,12 @@ DATA = BASE / "data" / "articles.json"
 SORTIE = BASE / "public"
 NOM_SITE = "Arkeosena"
 URL_SITE = "https://arkotheapp-rgb.github.io/Arkeosena"  # adresse GitHub Pages, en attendant un nom de domaine
+
+def fond(prefixe: str) -> str:
+    """Sanglier gaulois en filigrane, très pâle, fixe derrière le texte."""
+    return (f"body{{background:var(--fond) url({prefixe}sanglier.webp) no-repeat center 55%/min(1200px,96vw);"
+            "background-attachment:fixed}")
+
 
 RUBRIQUES = [("index", "À la une", None), ("france", "France", "France"),
              ("europe", "Europe", "Europe"), ("monde", "Monde", "Monde")]
@@ -86,7 +93,7 @@ def page_article(a: dict) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(a['titre'])} · {NOM_SITE}</title>
 <meta name="description" content="{escape(a.get('chapo', ''))}">
-<style>{CSS}{CSS_ARTICLE}</style></head><body>
+<style>{CSS}{CSS_ARTICLE}{fond('../')}</style></head><body>
 <header><h1><a href="../index.html" style="color:inherit;text-decoration:none">{NOM_SITE}</a></h1></header>
 <nav>{nav}</nav><main class="lecture">
 <div class="meta">{surtitre(a)}</div>
@@ -146,7 +153,7 @@ def page(slug: str, titre: str, articles: list[dict]) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(titre)} · {NOM_SITE}</title>
 <link rel="alternate" type="application/rss+xml" href="rss.xml" title="{NOM_SITE}">
-<style>{CSS}</style></head><body>
+<style>{CSS}{fond('')}</style></head><body>
 <header><h1>{NOM_SITE}</h1><p>Les découvertes et la recherche archéologiques, d'après les sources officielles</p></header>
 <nav>{nav}</nav><main>{corps}</main>
 <footer>Chaque article résume une publication officielle et renvoie vers elle. <a href="rss.xml">Flux RSS</a></footer>
@@ -183,6 +190,7 @@ def construire() -> int:
         if a.get("redaction"):
             (SORTIE / "articles" / f"{a['id']}.html").write_text(page_article(a), encoding="utf-8")
     # Page de validation (protégée par la clé GitHub de l'éditeur, non indexée)
+    shutil.copy(BASE / "assets" / "sanglier.webp", SORTIE / "sanglier.webp")
     admin = BASE / "admin" / "validation.html"
     if admin.exists():
         (SORTIE / "validation.html").write_text(admin.read_text(encoding="utf-8"), encoding="utf-8")
