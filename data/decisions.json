@@ -57,5 +57,18 @@
     "mots_exclus": [],
     "commentaire": "",
     "le": "2026-12-19T22:32:04+00:00"
+  },
+  {
+    "issue": 34,
+    "id": "f4282906b949",
+    "source_id": "pacea",
+    "titre": "Évolution humaine : quand fossiles et biomolécules racontent notre histoire",
+    "decision": "rejete",
+    "motifs": [
+      "Trop technique ou trop pointu pour le grand public"
+    ],
+    "mots_exclus": [],
+    "commentaire": "",
+    "le": "2026-12-20T11:24:09+00:00"
   }
 ]
