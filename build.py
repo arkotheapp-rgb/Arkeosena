@@ -93,7 +93,7 @@ def page_article(a: dict) -> str:
 <h1 class="titre">{escape(a['titre'])}</h1>
 <p class="chapo">{escape(a.get('chapo', ''))}</p>{img}
 {corps}
-<ul class="fiche">{lignes}<li><b>🔗</b> <a href="{escape(a['lien'])}" rel="noopener">Voir la publication originale</a></li></ul>
+<ul class="fiche">{lignes}<li><b>🔗</b> <a href="{escape(a['lien'])}" target="_blank" rel="noopener">Voir la publication originale</a></li></ul>
 <p class="avert">Article rédigé par Arkeosena d'après la publication officielle citée, qui fait foi.</p>
 </main></body></html>"""
 
@@ -116,9 +116,9 @@ def illustration(a: dict) -> tuple[str, str] | None:
     if choisie and choisie.get("url"):
         lic = escape(choisie.get("licence", ""))
         if choisie.get("licence_url"):
-            lic = f'<a href="{escape(choisie["licence_url"])}" rel="license noopener">{lic}</a>'
+            lic = f'<a href="{escape(choisie["licence_url"])}" target="_blank" rel="license noopener">{lic}</a>'
         credit = (f'Photo : {escape(choisie.get("auteur", ""))}, {lic}, '
-                  f'via <a href="{escape(choisie.get("page", ""))}" rel="noopener">Wikimedia Commons</a>')
+                  f'via <a href="{escape(choisie.get("page", ""))}" target="_blank" rel="noopener">Wikimedia Commons</a>')
         return choisie["url"], credit
     if a.get("image") and a.get("credit_image"):
         return a["image"], f'Photo : {escape(a["credit_image"])}'
@@ -132,9 +132,9 @@ def carte(a: dict) -> str:
     meta = surtitre(a)
     return f"""<article class="{'' if img else 'sans-image'}"><div>
 <div class="meta">{meta}</div>
-<h2><a href="{lien_article(a)}">{escape(a['titre'])}</a></h2>
+<h2><a href="{lien_article(a)}"{'' if a.get('redaction') else ' target="_blank" rel="noopener"'}>{escape(a['titre'])}</a></h2>
 <p>{escape(a.get('chapo', ''))}</p>
-<div class="source">Source officielle : <a href="{escape(a['lien'])}" rel="noopener">{escape(a['source'])}</a></div>
+<div class="source">Source officielle : <a href="{escape(a['lien'])}" target="_blank" rel="noopener">{escape(a['source'])}</a></div>
 </div>{img}</article>"""
 
 
