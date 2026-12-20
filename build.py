@@ -36,6 +36,15 @@ footer{max-width:820px;margin:2rem auto;padding:1rem;color:var(--doux);font:13px
 """
 
 
+CSS_ARTICLE = """
+.lecture{max-width:720px}.titre{font-size:2rem;line-height:1.15;margin:.3rem 0 .8rem}
+.chapo{font-size:1.2rem;color:#3d362e;margin:0 0 1.2rem}.une{width:100%;max-height:420px;object-fit:cover;border-radius:6px}
+.lecture h2{font-size:1.25rem;margin:1.8rem 0 .5rem;color:var(--accent)}.lecture p{margin:0 0 .9rem}
+.fiche{list-style:none;padding:1rem 1.2rem;margin:2rem 0 1rem;border:1px solid var(--ligne);border-radius:8px;background:#fff;font:15px/1.8 system-ui,sans-serif}
+.fiche b{display:inline-block;min-width:7.5rem}.avert{font:13px system-ui,sans-serif;color:var(--doux)}
+"""
+
+
 def date_fr(iso: str) -> str:
     if not iso:
         return ""
@@ -48,13 +57,50 @@ def date_fr(iso: str) -> str:
     return f"{d.day} {mois[d.month - 1]} {d.year}"
 
 
+def lien_article(a: dict, prefixe: str = "") -> str:
+    """Page Arkeosena si l'article a été rédigé, sinon la source."""
+    return f"{prefixe}articles/{a['id']}.html" if a.get("redaction") else escape(a["lien"])
+
+
+def paragraphes(t: str) -> str:
+    return "".join(f"<p>{escape(p.strip())}</p>" for p in (t or "").split("\n\n") if p.strip())
+
+
+def page_article(a: dict) -> str:
+    r = a["redaction"]
+    quand = r.get("datation") or ("" if r.get("periode") == "Non précisée" else r.get("periode", ""))
+    ou = ", ".join(x for x in [r.get("lieu"), r.get("pays")] if x)
+    fiche = [("📍 Où ?", ou), ("📅 Quand ?", quand), ("⛏ Fouilles", r.get("fouilles", "")),
+             ("🏛 Source", a["source"])]
+    lignes = "".join(f"<li><b>{k}</b> {escape(v)}</li>" for k, v in fiche if v)
+    img = f'<img class="une" src="{escape(a["image"])}" alt="">' if a.get("image") else ""
+    sections = [("Ce qui a été découvert", r.get("decouverte")), ("Pourquoi c'est intéressant", r.get("interet")),
+                ("Ce que l'on sait", r.get("ce_que_l_on_sait")), ("Ce que l'on ne sait pas encore", r.get("ce_que_l_on_ne_sait_pas"))]
+    corps = "".join(f"<h2>{t}</h2>{paragraphes(v)}" for t, v in sections if v)
+    nav = "".join(f'<a href="../{s}.html">{t}</a>' for s, t, _ in RUBRIQUES)
+    return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(a['titre'])} · {NOM_SITE}</title>
+<meta name="description" content="{escape(a.get('chapo', ''))}">
+<style>{CSS}{CSS_ARTICLE}</style></head><body>
+<header><h1><a href="../index.html" style="color:inherit;text-decoration:none">{NOM_SITE}</a></h1></header>
+<nav>{nav}</nav><main class="lecture">
+<div class="meta"><b>{escape(a['zone'])}</b> · {escape(date_fr(a.get('date', '')))}</div>
+<h1 class="titre">{escape(a['titre'])}</h1>
+<p class="chapo">{escape(a.get('chapo', ''))}</p>{img}
+{corps}
+<ul class="fiche">{lignes}<li><b>🔗</b> <a href="{escape(a['lien'])}" rel="noopener">Voir la publication originale</a></li></ul>
+<p class="avert">Article rédigé par Arkeosena d'après la publication officielle citée, qui fait foi.</p>
+</main></body></html>"""
+
+
 def carte(a: dict) -> str:
     img = f'<img src="{escape(a["image"])}" alt="" loading="lazy">' if a.get("image") else ""
     meta = " · ".join(x for x in [f"<b>{escape(a['zone'])}</b>", escape(a.get("periode", "")),
                                   escape(date_fr(a.get("date", "")))] if x)
     return f"""<article class="{'' if img else 'sans-image'}"><div>
 <div class="meta">{meta}</div>
-<h2><a href="{escape(a['lien'])}" rel="noopener">{escape(a['titre'])}</a></h2>
+<h2><a href="{lien_article(a)}">{escape(a['titre'])}</a></h2>
 <p>{escape(a.get('chapo', ''))}</p>
 <div class="source">Source officielle : <a href="{escape(a['lien'])}" rel="noopener">{escape(a['source'])}</a></div>
 </div>{img}</article>"""
@@ -100,6 +146,10 @@ def construire() -> int:
         liste = [a for a in publies if zone is None or a["zone"] == zone]
         (SORTIE / f"{slug}.html").write_text(page(slug, titre, liste), encoding="utf-8")
     (SORTIE / "rss.xml").write_text(rss(publies), encoding="utf-8")
+    (SORTIE / "articles").mkdir(exist_ok=True)
+    for a in publies:
+        if a.get("redaction"):
+            (SORTIE / "articles" / f"{a['id']}.html").write_text(page_article(a), encoding="utf-8")
     # Page de validation (protégée par la clé GitHub de l'éditeur, non indexée)
     admin = BASE / "admin" / "validation.html"
     if admin.exists():

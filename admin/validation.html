@@ -47,6 +47,9 @@ fieldset input{width:auto;margin-top:3px}
 #message{padding:40px;color:var(--doux)}
 .cle{max-width:620px;margin:40px auto;background:#fff;border:1px solid var(--ligne);border-radius:10px;padding:20px 24px}
 .cle ol{padding-left:20px}.cle button{margin-top:12px;min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--terre);color:#fff;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.avis{border-radius:8px;padding:8px 12px;font-size:14px;margin-bottom:10px}.avis.oui{background:#e6f2e9;color:#1d4d2b}.avis.non{background:#fbe4e2;color:#7a1d17}
+.apercu{border:1px dashed var(--ligne);border-radius:8px;padding:8px 12px;margin-bottom:4px}.apercu span{display:block;font-size:12px;color:var(--doux)}.apercu strong{font-size:17px}
+textarea.long{min-height:130px}.note{font-size:13px;color:var(--doux)}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px}
 </style></head><body>
 <header><h1>Arkeosena · validation</h1><span id="compte" class="compte"></span><button id="recharger" hidden>Actualiser</button><button id="oublier" hidden>Se déconnecter</button></header>
@@ -63,7 +66,7 @@ const MOTIFS = [
   "Ne plus suivre cette source",
 ];
 const ZONES = ["France", "Europe", "Monde"];
-const PERIODES = ["Non précisée", "Préhistoire", "Protohistoire", "Antiquité", "Moyen Âge", "Époque moderne et contemporaine"];
+const PERIODES = ["Non précisée", "Préhistoire", "Protohistoire", "Antiquité", "Moyen Âge", "Époque moderne et contemporaine", "Plusieurs périodes"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let cle = null, fiches = [], courante = null;
@@ -92,9 +95,12 @@ function lire(issue) {
   const extrait = (b.match(/<summary>[\s\S]*?<\/summary>\s*([\s\S]*?)<\/details>/) || [, ""])[1]
     .split("\n").map(l => l.replace(/^> ?/, "")).join("\n").trim();
   const img = (b.match(/!\[\]\((.*?)\)/) || [])[1] || "";
+  let red = null;
+  const mr = b.match(/<!-- arkeosena:redaction (\{[\s\S]*?\}) -->/);
+  if (mr) { try { red = JSON.parse(mr[1]); } catch (e) {} }
   return { n: issue.number, corps: b, source: src[1] || "Source inconnue", lien: src[2] || "", date: (src[3] || "").trim(),
            titre: section(b, "Titre"), chapo: section(b, "Chapô"), zone: section(b, "Zone"), periode: section(b, "Période"),
-           extrait, img };
+           extrait, img, red };
 }
 
 function dateLisible(d) {
@@ -132,6 +138,39 @@ async function charger() {
   fiches.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
 }
 
+const CHAMPS_RED = [
+  ["titre", "Titre réécrit (sans pays ni période)", "input"],
+  ["chapo", "Chapô : le texte affiché sur la page d'accueil", "area"],
+  ["decouverte", "Ce qui a été découvert", "area"],
+  ["interet", "Pourquoi c'est intéressant", "area"],
+  ["ce_que_l_on_sait", "Ce que l'on sait", "area"],
+  ["ce_que_l_on_ne_sait_pas", "Ce que l'on ne sait pas encore", "area"],
+];
+function titreComplet(r) { return [r.pays, r.periode === "Non précisée" ? "" : r.periode, r.titre].filter(Boolean).join(" · "); }
+function formRedaction(f) {
+  const r = f.red;
+  const avis = r.avis === "hors_cadre"
+    ? `<div class="avis non">Arkeosena juge cette fiche hors cadre : ${esc(r.motif_avis)}</div>`
+    : `<div class="avis oui">Arkeosena propose de publier : ${esc(r.motif_avis)}</div>`;
+  return `${avis}
+    <div class="apercu"><span>Titre publié</span><strong id="apercu">${esc(titreComplet(r))}</strong></div>
+    <div class="deux"><div><label for="r-pays">Pays</label><input id="r-pays" value="${esc(r.pays)}"></div>
+    <div><label for="r-periode">Période</label><select id="r-periode">${PERIODES.map(p => `<option${p === r.periode ? " selected" : ""}>${esc(p)}</option>`).join("")}</select></div></div>
+    ${CHAMPS_RED.map(([k, l, t]) => `<label for="r-${k}">${l}</label>` + (t === "input"
+      ? `<input id="r-${k}" value="${esc(r[k])}">` : `<textarea id="r-${k}" class="${k === "chapo" ? "" : "long"}">${esc(r[k])}</textarea>`)).join("")}
+    <div class="deux"><div><label for="r-lieu">Où ? (lieu)</label><input id="r-lieu" value="${esc(r.lieu)}"></div>
+    <div><label for="r-datation">Quand ? (datation)</label><input id="r-datation" value="${esc(r.datation)}"></div></div>
+    <div class="deux"><div><label for="r-fouilles">Fouilles</label><input id="r-fouilles" value="${esc(r.fouilles)}"></div>
+    <div><label for="r-zone">Rubrique</label><select id="r-zone">${ZONES.map(z => `<option${z === r.zone ? " selected" : ""}>${z}</option>`).join("")}</select></div></div>`;
+}
+function lireRedaction(f) {
+  const r = { ...f.red };
+  for (const k of ["pays", "periode", "lieu", "datation", "fouilles", "zone", ...CHAMPS_RED.map(c => c[0])]) {
+    const e = document.getElementById("r-" + k); if (e) r[k] = e.value.trim();
+  }
+  return r;
+}
+
 function afficher() {
   if (!fiches.length) { $("#app").innerHTML = `<p id="message">Plus aucune fiche à valider. La prochaine collecte en apportera d'autres.</p>`; $("#compte").textContent = "0 à valider"; return; }
   if (!courante || !fiches.find(f => f.n === courante)) courante = fiches[0].n;
@@ -149,10 +188,12 @@ function afficher() {
       <div class="date ${dl ? "" : "vide"}">${dl ? "Paru le " + esc(dl) : "Date de parution non fournie par la source"}</div>
       <a href="${esc(f.lien)}" target="_blank" rel="noopener noreferrer">Ouvrir l'article dans un nouvel onglet</a>
     </div>
+    ${f.red ? formRedaction(f) : `
     <label for="f-titre">Titre</label><input id="f-titre" value="${esc(f.titre)}">
-    <label for="f-chapo">Chapô</label><textarea id="f-chapo">${esc(f.chapo)}</textarea>
+    <label for="f-chapo">Chapô (texte affiché sur Arkeosena)</label><textarea id="f-chapo">${esc(f.chapo)}</textarea>
     <div class="deux"><div><label for="f-zone">Zone</label><select id="f-zone">${ZONES.map(z => `<option${z === f.zone ? " selected" : ""}>${z}</option>`).join("")}</select></div>
     <div><label for="f-periode">Période</label><select id="f-periode">${PERIODES.map(p => `<option${p === (f.periode || "Non précisée") ? " selected" : ""}>${esc(p)}</option>`).join("")}</select></div></div>
+    <p class="note">Pas encore de proposition de rédaction Arkeosena pour cette fiche.</p>`}
     <fieldset><legend>Si non validé : motifs</legend>${MOTIFS.map((m, i) => `<label><input type="checkbox" id="m${i}" value="${esc(m)}"> ${esc(m)}</label>`).join("")}</fieldset>
     <label for="f-mots">À l'avenir, écarter les titres contenant (un par ligne)</label><textarea id="f-mots" style="min-height:50px"></textarea>
     <label for="f-com">Commentaire</label><textarea id="f-com" style="min-height:60px" placeholder="Pourquoi ce choix, que faire à l'avenir…"></textarea>
@@ -163,6 +204,7 @@ function afficher() {
     <iframe src="${esc(f.lien)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" title="Page source"></iframe></section>
   </main>`;
   $("#liste").onclick = e => { const b = e.target.closest("button"); if (b) { courante = +b.dataset.n; afficher(); } };
+  if (f.red) $("#fiche").addEventListener("input", () => { const a = $("#apercu"); if (a) a.textContent = titreComplet(lireRedaction(f)); });
   $("#b-oui").onclick = () => decider(f, "publier");
   $("#b-non").onclick = () => decider(f, "rejeter");
 }
@@ -170,10 +212,20 @@ function afficher() {
 async function decider(f, etiquette) {
   for (const b of document.querySelectorAll(".boutons button")) b.disabled = true;
   let corps = f.corps;
-  corps = remplacer(corps, "Titre", $("#f-titre").value.trim());
-  corps = remplacer(corps, "Chapô", $("#f-chapo").value.trim());
-  corps = remplacer(corps, "Zone", $("#f-zone").value);
-  corps = remplacer(corps, "Période", $("#f-periode").value);
+  if (f.red) {
+    const r = lireRedaction(f);
+    const j = JSON.stringify(r).replace(/--/g, "-\\u002d");
+    corps = corps.replace(/<!-- arkeosena:redaction \{[\s\S]*?\} -->/, () => `<!-- arkeosena:redaction ${j} -->`);
+    corps = remplacer(corps, "Titre", titreComplet(r));
+    corps = remplacer(corps, "Chapô", r.chapo);
+    corps = remplacer(corps, "Zone", r.zone);
+    corps = remplacer(corps, "Période", r.periode === "Plusieurs périodes" ? "Non précisée" : r.periode);
+  } else {
+    corps = remplacer(corps, "Titre", $("#f-titre").value.trim());
+    corps = remplacer(corps, "Chapô", $("#f-chapo").value.trim());
+    corps = remplacer(corps, "Zone", $("#f-zone").value);
+    corps = remplacer(corps, "Période", $("#f-periode").value);
+  }
   const coches = MOTIFS.filter((m, i) => $("#m" + i).checked);
   corps = remplacer(corps, "Motifs de rejet", MOTIFS.map(m => `- [${coches.includes(m) ? "x" : " "}] ${m}`).join("\n"));
   corps = remplacer(corps, "À l'avenir, écarter les titres contenant", $("#f-mots").value.trim());

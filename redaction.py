@@ -1,0 +1,138 @@
+"""Rédaction Arkeosena : propose, pour chaque fiche, un article grand public structuré.
+
+L'article est rédigé par Claude à partir du texte de la source officielle, sans rien inventer.
+Il reste une proposition : l'éditeur la relit et la corrige dans la page de validation.
+
+Usage :
+    python redaction.py --ouvertes   # rédige les fiches à valider qui n'ont pas encore d'article
+Nécessite la variable ANTHROPIC_API_KEY (secret du dépôt GitHub).
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+from typing import Literal
+
+import anthropic
+import requests
+from pydantic import BaseModel, Field
+
+import collect
+
+MODELE = "claude-opus-5-5"
+
+PERIODES = Literal["Préhistoire", "Protohistoire", "Antiquité", "Moyen Âge",
+                   "Époque moderne et contemporaine", "Plusieurs périodes", "Non précisée"]
+
+
+class Article(BaseModel):
+    avis: Literal["a_publier", "hors_cadre"] = Field(
+        description="a_publier si c'est une actualité archéologique (découverte, fouille, résultat de recherche) "
+                    "intéressante pour le grand public ; hors_cadre sinon (vie interne, offre d'emploi, agenda "
+                    "sans contenu scientifique, publication purement technique…)")
+    motif_avis: str = Field(description="Une phrase qui justifie l'avis")
+    pays: str = Field(description="Pays du site archéologique, en français (ex. France, Italie, Égypte)")
+    lieu: str = Field(description="Commune ou site et sa région ou son département, tels que donnés par la source ; "
+                                  "vide si la source ne le dit pas")
+    zone: Literal["France", "Europe", "Monde"]
+    periode: PERIODES
+    datation: str = Field(description="Datation précise donnée par la source (ex. IIe siècle apr. J.-C.) ; "
+                                      "vide si la source ne la donne pas")
+    titre: str = Field(description="Titre réécrit, accrocheur mais exact, 90 caractères maximum, sans le pays ni la période")
+    chapo: str = Field(description="Chapô de 2 phrases (300 caractères maximum) qui donne envie de lire, sans reprendre "
+                                   "les premières lignes de la source")
+    decouverte: str = Field(description="« Ce qui a été découvert » : 2 ou 3 paragraphes très accessibles, séparés par une ligne vide")
+    interet: str = Field(description="« Pourquoi c'est intéressant » : mise en contexte historique, 1 ou 2 paragraphes")
+    ce_que_l_on_sait: str = Field(description="Les faits établis par la source, en phrases courtes")
+    ce_que_l_on_ne_sait_pas: str = Field(
+        description="Les questions ouvertes, hypothèses et analyses en cours mentionnées par la source. "
+                    "Si la source n'en mentionne aucune, écrire : « La source ne précise pas les points encore à l'étude. »")
+    fouilles: str = Field(description="Qui a fouillé ou mené l'étude (organisme), d'après la source ; vide si inconnu")
+
+
+CONSIGNES = """Tu es le rédacteur d'Arkeosena, un site qui raconte l'actualité de l'archéologie au grand public, \
+uniquement d'après des sources officielles (ministère de la Culture, Inrap, services archéologiques, CNRS, universités, \
+opérateurs agréés).
+
+La promesse faite au lecteur : en deux minutes, il comprend la découverte sans lire un communiqué scientifique.
+
+Règles de rédaction :
+- Français clair, phrases courtes, aucun jargon non expliqué (si un terme technique est utile, explique-le entre parenthèses).
+- Fidélité absolue à la source : n'ajoute aucun fait, chiffre, date, lieu ou nom qui n'y figure pas. \
+Ne transforme jamais une hypothèse en fait : écris « selon les archéologues », « pourrait », « l'hypothèse est que ».
+- Le contexte historique de « Pourquoi c'est intéressant » peut s'appuyer sur des connaissances générales bien établies \
+(par exemple ce qu'est une villa romaine), sans rien affirmer de nouveau sur le site lui-même.
+- Le titre et le chapô sont réécrits : ne recopie pas les premières lignes de la source.
+- Pas de superlatifs non justifiés par la source (« exceptionnel », « unique ») ; pas d'emoji.
+- Si la source est trop mince pour remplir une rubrique, dis-le simplement plutôt que de délayer."""
+
+
+def texte_integral(lien: str) -> str:
+    """Récupère le texte principal de la page officielle (pour une rédaction plus riche que l'extrait du flux)."""
+    try:
+        import trafilatura
+        r = requests.get(lien, headers={"User-Agent": collect.UA}, timeout=30)
+        if r.ok:
+            return (trafilatura.extract(r.text, include_comments=False, include_tables=False) or "")[:15000]
+    except Exception as exc:
+        print(f"Texte intégral indisponible pour {lien} : {exc}", file=sys.stderr)
+    return ""
+
+
+def rediger(fiche: dict, client: anthropic.Anthropic | None = None) -> dict | None:
+    client = client or anthropic.Anthropic()
+    texte = texte_integral(fiche["lien"]) or fiche.get("contenu") or fiche.get("chapo", "")
+    demande = (f"Source : {fiche['source']}\nDate de parution : {fiche.get('date', '')[:10] or 'non indiquée'}\n"
+               f"Lien : {fiche['lien']}\nTitre d'origine : {fiche['titre']}\n\nTexte de la source :\n{texte}")
+    try:
+        r = client.messages.parse(
+            model=MODELE,
+            max_tokens=16000,
+            output_config={"effort": "medium"},
+            system=CONSIGNES,
+            messages=[{"role": "user", "content": demande}],
+            output_format=Article,
+        )
+    except anthropic.APIStatusError as exc:
+        print(f"Rédaction échouée pour {fiche['id']} : {exc.status_code} {exc.message}", file=sys.stderr)
+        return None
+    except anthropic.APIConnectionError as exc:
+        print(f"Rédaction échouée pour {fiche['id']} : réseau ({exc})", file=sys.stderr)
+        return None
+    if r.stop_reason == "refusal" or r.parsed_output is None:
+        print(f"Rédaction refusée ou vide pour {fiche['id']} ({r.stop_reason})", file=sys.stderr)
+        return None
+    return r.parsed_output.model_dump()
+
+
+def actif() -> bool:
+    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+
+
+def rediger_toutes(fiches: list[dict]) -> int:
+    if not actif():
+        return 0
+    client = anthropic.Anthropic()
+    n = 0
+    for f in fiches:
+        if f.get("redaction"):
+            continue
+        red = rediger(f, client)
+        if red:
+            f["redaction"] = red
+            n += 1
+    print(f"{n} article(s) rédigé(s)")
+    return n
+
+
+if __name__ == "__main__":
+    if "--ouvertes" in sys.argv:
+        import issues
+        articles = collect.charger()
+        ouvertes = [a for a in articles if a["statut"] == "a_valider"]
+        if not actif():
+            sys.exit("ANTHROPIC_API_KEY absente : ajoutez le secret dans Settings > Secrets and variables > Actions.")
+        if rediger_toutes(ouvertes):
+            collect.enregistrer(articles)
+            issues.rafraichir(relire_sources=False)

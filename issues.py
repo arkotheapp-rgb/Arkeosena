@@ -49,13 +49,44 @@ def _citation(texte: str) -> str:
     return "\n".join("> " + l if l else ">" for l in texte.splitlines())
 
 
+def titre_complet(f: dict) -> str:
+    """« Pays · Période · Titre » si Arkeosena a rédigé l'article, sinon le titre d'origine."""
+    r = f.get("redaction")
+    if not r:
+        return f["titre"]
+    return " · ".join(x for x in [r.get("pays"), r.get("periode") if r.get("periode") != "Non précisée" else "",
+                                  r.get("titre")] if x)
+
+
+def bloc_redaction(f: dict) -> str:
+    if not f.get("redaction"):
+        return ""
+    # JSON caché dans un commentaire HTML : « -- » est interdit dans un commentaire, on l'échappe.
+    j = json.dumps(f["redaction"], ensure_ascii=False).replace("--", "-\\u002d")
+    r = f["redaction"]
+    avis = "Hors cadre selon Arkeosena" if r.get("avis") == "hors_cadre" else "À publier selon Arkeosena"
+    return f"""<!-- arkeosena:redaction {j} -->
+**Avis** : {avis}. {r.get('motif_avis', '')}
+"""
+
+
+def lire_redaction(texte: str) -> dict | None:
+    m = re.search(r"<!-- arkeosena:redaction (\{.*?\}) -->", texte or "", re.S)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group(1))
+    except ValueError:
+        return None
+
+
 def corps(f: dict) -> str:
     image = f"\n![]({f['image']})\n" if f.get("image") else ""
     texte = f.get("contenu") or f.get("chapo") or "_La source ne fournit pas de texte : ouvrez l'original._"
     motifs = "\n".join(f"- [ ] {m}" for m in MOTIFS)
     return f"""<!-- arkeosena:id={f['id']} source={f.get('source_id', '')} -->
 **Source** : {f['source']} · **[Ouvrir l'article original]({f['lien']})** · {f.get('date', '')[:10]}
-{image}
+{bloc_redaction(f)}{image}
 <details open><summary><b>Texte de la source</b> (extrait du flux officiel)</summary>
 
 {_citation(texte)}
@@ -67,10 +98,10 @@ Pour **publier** : corrigez si besoin le texte ci-dessous (bouton « Edit »), p
 Pour **rejeter** : cochez un ou plusieurs motifs, ajoutez un commentaire si utile, puis posez l'étiquette **rejeter**.
 
 ### Titre
-{f['titre']}
+{titre_complet(f)}
 
 ### Chapô
-{f.get('chapo', '')}
+{(f.get('redaction') or {}).get('chapo') or f.get('chapo', '')}
 
 ### Zone
 {f['zone']}
@@ -159,7 +190,12 @@ def traiter_evenement(chemin: str) -> bool:
     if not fiche:
         print("Fiche introuvable pour l'issue", issue["number"], file=sys.stderr)
         return False
+    red = lire_redaction(issue.get("body", ""))
+    if red:
+        fiche["redaction"] = red
     if etiquette == "publier":
+        if not fiche.get("titre_source"):
+            fiche["titre_source"] = fiche["titre"]
         fiche["titre"] = champs.get("Titre") or fiche["titre"]
         fiche["chapo"] = champs.get("Chapô", fiche.get("chapo", ""))
         if champs.get("Zone") in ("France", "Europe", "Monde"):
@@ -180,14 +216,14 @@ def traiter_evenement(chemin: str) -> bool:
     return True
 
 
-def rafraichir() -> None:
+def rafraichir(relire_sources: bool = True) -> None:
     """Relit les sources pour compléter les fiches ouvertes (texte, image), puis réécrit leurs issues."""
     import yaml
     sources = yaml.safe_load((collect.BASE / "sources.yaml").read_text(encoding="utf-8"))["sources"]
     articles = collect.charger()
     ouvertes = [a for a in articles if a["statut"] == "a_valider"]
     par_lien = {a["lien"]: a for a in ouvertes}
-    for s in sources:
+    for s in (sources if relire_sources else []):
         if s.get("actif", True) is False or s["id"] not in {a["source_id"] for a in ouvertes}:
             continue
         try:
@@ -214,8 +250,9 @@ def rafraichir() -> None:
             aid, champs = lire_corps(issue.get("body", ""))
             if aid in par_id:
                 a = par_id[aid]  # garder les corrections déjà faites dans l'issue
-                a["titre"] = champs.get("Titre") or a["titre"]
-                a["chapo"] = champs.get("Chapô", a.get("chapo", ""))
+                if not a.get("redaction") and not lire_redaction(issue.get("body", "")):
+                    a["titre"] = champs.get("Titre") or a["titre"]
+                    a["chapo"] = champs.get("Chapô", a.get("chapo", ""))
                 s.patch(f"{API}/repos/{depot}/issues/{issue['number']}", json={"body": corps(par_id[aid])})
         page += 1
     print(f"{len(ouvertes)} fiche(s) rafraîchie(s)")
