@@ -2938,7 +2938,8 @@
     "periode": "",
     "statut": "a_valider",
     "collecte_le": "2026-12-19T19:14:53+00:00",
-    "issue": 93
+    "issue": 93,
+    "contenu": ""
   },
   {
     "id": "28038af0838c",
@@ -2953,7 +2954,8 @@
     "periode": "Préhistoire",
     "statut": "a_valider",
     "collecte_le": "2026-12-19T19:14:53+00:00",
-    "issue": 94
+    "issue": 94,
+    "contenu": ""
   },
   {
     "id": "9d4da40234c7",
@@ -2968,7 +2970,8 @@
     "periode": "Préhistoire",
     "statut": "a_valider",
     "collecte_le": "2026-12-19T19:14:53+00:00",
-    "issue": 95
+    "issue": 95,
+    "contenu": ""
   },
   {
     "id": "d442fad81be7",
@@ -2983,7 +2986,8 @@
     "periode": "",
     "statut": "a_valider",
     "collecte_le": "2026-12-19T19:14:53+00:00",
-    "issue": 96
+    "issue": 96,
+    "contenu": ""
   },
   {
     "id": "3864722aec31",
@@ -2998,7 +3002,8 @@
     "periode": "",
     "statut": "a_valider",
     "collecte_le": "2026-12-19T19:14:53+00:00",
-    "issue": 97
+    "issue": 97,
+    "contenu": ""
   },
   {
     "id": "c952532039e8",
@@ -3013,7 +3018,8 @@
     "periode": "",
     "statut": "a_valider",
     "collecte_le": "2026-12-19T19:14:53+00:00",
-    "issue": 98
+    "issue": 98,
+    "contenu": ""
   },
   {
     "id": "b5158eebe23f",
@@ -3028,7 +3034,8 @@
     "periode": "",
     "statut": "a_valider",
     "collecte_le": "2026-12-19T19:14:53+00:00",
-    "issue": 99
+    "issue": 99,
+    "contenu": ""
   },
   {
     "id": "ea6a26c243c8",
@@ -3043,7 +3050,8 @@
     "periode": "Préhistoire",
     "statut": "a_valider",
     "collecte_le": "2026-12-19T19:14:53+00:00",
-    "issue": 100
+    "issue": 100,
+    "contenu": "À l’occasion du lancement de l’exposition \"SENSationnel Néandertal ! Il y a 240 000 ans à Biache-Saint-Vaast\", la Maison de l’archéologie a accueilli plus de 200 visiteurs sur l’ensemble du week-end, entre vernissage et premières ouvertures au public."
   },
   {
     "id": "1a880d7cc739",
@@ -3058,7 +3066,8 @@
     "periode": "",
     "statut": "a_valider",
     "collecte_le": "2026-12-19T19:14:53+00:00",
-    "issue": 101
+    "issue": 101,
+    "contenu": ""
   },
   {
     "id": "0e809fa9707c",
@@ -3073,6 +3082,7 @@
     "periode": "",
     "statut": "a_valider",
     "collecte_le": "2026-12-19T19:14:53+00:00",
-    "issue": 102
+    "issue": 102,
+    "contenu": ""
   }
 ]
