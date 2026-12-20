@@ -35,3 +35,14 @@ Les fichiers de `tests/fixtures` sont des données d'exemple : leurs liens ne m�
 - L'Inrap refuse les robots (erreur 403) : demander l'autorisation de reprendre son flux RSS.
 - Ajouter la page d'actualités de chaque DRAC.
 - Compléter les sources : universités, UMR, écoles françaises à l'étranger, DRASSM.
+
+## Photos
+
+Les photos des sources sont protégées par le droit d'auteur : Arkeosena ne les publie pas, sauf si
+la source l'autorise. Dans ce cas, ajoutez à la source dans `sources.yaml` la ligne
+`images_autorisees: "© Nom de l'auteur ou de l'organisme"` : ce crédit s'affiche sous la photo.
+
+Sinon, à la rédaction, Arkeosena cherche sur Wikimedia Commons des photos du site archéologique
+sous licence libre (Creative Commons BY ou BY-SA, CC0, domaine public). Dans l'onglet « À relire »
+de la page de validation, vous choisissez l'une d'elles, en cherchez d'autres, ou n'en mettez
+aucune. L'auteur et la licence s'affichent sous la photo, comme ces licences l'exigent.

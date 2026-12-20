@@ -49,6 +49,10 @@ class Article(BaseModel):
         description="Les questions ouvertes, hypothèses et analyses en cours mentionnées par la source. "
                     "Si la source n'en mentionne aucune, écrire : « La source ne précise pas les points encore à l'étude. »")
     fouilles: str = Field(description="Qui a fouillé ou mené l'étude (organisme), d'après la source ; vide si inconnu")
+    recherche_image: str = Field(
+        description="Mots pour chercher une photo du site archéologique sur Wikimedia Commons : nom du site ou du "
+                    "monument et sa commune (ex. « Camp de César Orcet », « oppidum de Bibracte ») ; à défaut la commune ; "
+                    "vide si aucun lieu n'est identifiable")
 
 
 CONSIGNES = """Tu es le rédacteur d'Arkeosena, un site qui raconte l'actualité de l'archéologie au grand public, \
@@ -103,7 +107,11 @@ def rediger(fiche: dict, client: anthropic.Anthropic | None = None) -> dict | No
     if r.stop_reason == "refusal" or r.parsed_output is None:
         print(f"Rédaction refusée ou vide pour {fiche['id']} ({r.stop_reason})", file=sys.stderr)
         return None
-    return r.parsed_output.model_dump()
+    red = r.parsed_output.model_dump()
+    import images
+    red["images_proposees"] = images.proposer(red)
+    red["image"] = None
+    return red
 
 
 def actif() -> bool:

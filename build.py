@@ -27,12 +27,14 @@ main{max-width:820px;margin:0 auto;padding:1rem}
 article{display:grid;grid-template-columns:1fr 160px;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--ligne)}
 article.sans-image{grid-template-columns:1fr}
 article img{width:160px;height:110px;object-fit:cover;border-radius:4px}
+figure{margin:0}figcaption{font-size:.7rem;color:#7a7063;line-height:1.3;margin-top:.2rem}
+.vignette figcaption{width:160px}.illus{margin:0 0 1.2rem}
 .meta{font:13px system-ui,sans-serif;color:var(--doux);margin-bottom:.3rem}
 .meta b{color:var(--accent);font-weight:600}
 article h2{font-size:1.2rem;margin:.1rem 0 .4rem}article h2 a{color:inherit;text-decoration:none}
 article p{margin:0}.source{font:13px system-ui,sans-serif;margin-top:.5rem}.source a{color:var(--accent)}
 footer{max-width:820px;margin:2rem auto;padding:1rem;color:var(--doux);font:13px system-ui,sans-serif}
-@media(max-width:600px){article{grid-template-columns:1fr}article img{width:100%;height:180px}}
+@media(max-width:600px){article{grid-template-columns:1fr}article img{width:100%;height:180px}.vignette figcaption{width:auto}}
 """
 
 
@@ -73,7 +75,9 @@ def page_article(a: dict) -> str:
     fiche = [("📍 Où ?", ou), ("📅 Quand ?", quand), ("⛏ Fouilles", r.get("fouilles", "")),
              ("🏛 Source", a["source"])]
     lignes = "".join(f"<li><b>{k}</b> {escape(v)}</li>" for k, v in fiche if v)
-    img = f'<img class="une" src="{escape(a["image"])}" alt="">' if a.get("image") else ""
+    ill = illustration(a)
+    img = (f'<figure class="illus"><img class="une" src="{escape(ill[0])}" alt="">'
+           f'<figcaption>{ill[1]}</figcaption></figure>') if ill else ""
     sections = [("Ce qui a été découvert", r.get("decouverte")), ("Pourquoi c'est intéressant", r.get("interet")),
                 ("Ce que l'on sait", r.get("ce_que_l_on_sait")), ("Ce que l'on ne sait pas encore", r.get("ce_que_l_on_ne_sait_pas"))]
     corps = "".join(f"<h2>{t}</h2>{paragraphes(v)}" for t, v in sections if v)
@@ -106,8 +110,25 @@ def surtitre(a: dict) -> str:
                                   escape(periode), escape(date_fr(a.get("date", "")))] if x)
 
 
+def illustration(a: dict) -> tuple[str, str] | None:
+    """(adresse de l'image, crédit HTML) seulement si la reprise est permise, sinon None."""
+    choisie = (a.get("redaction") or {}).get("image")
+    if choisie and choisie.get("url"):
+        lic = escape(choisie.get("licence", ""))
+        if choisie.get("licence_url"):
+            lic = f'<a href="{escape(choisie["licence_url"])}" rel="license noopener">{lic}</a>'
+        credit = (f'Photo : {escape(choisie.get("auteur", ""))}, {lic}, '
+                  f'via <a href="{escape(choisie.get("page", ""))}" rel="noopener">Wikimedia Commons</a>')
+        return choisie["url"], credit
+    if a.get("image") and a.get("credit_image"):
+        return a["image"], f'Photo : {escape(a["credit_image"])}'
+    return None
+
+
 def carte(a: dict) -> str:
-    img = f'<img src="{escape(a["image"])}" alt="" loading="lazy">' if a.get("image") else ""
+    ill = illustration(a)
+    img = (f'<figure class="vignette"><img src="{escape(ill[0])}" alt="" loading="lazy">'
+           f'<figcaption>{ill[1]}</figcaption></figure>') if ill else ""
     meta = surtitre(a)
     return f"""<article class="{'' if img else 'sans-image'}"><div>
 <div class="meta">{meta}</div>

@@ -52,6 +52,10 @@ fieldset input{width:auto;margin-top:3px}
 textarea.long{min-height:130px}.note{font-size:13px;color:var(--doux)}
 .onglet{font:inherit;font-size:13px;padding:4px 10px;margin-left:4px;border:1px solid #ccc;border-radius:6px;background:#fff;cursor:pointer}
 .onglet[aria-current]{background:#1f4e9c;color:#fff;border-color:#1f4e9c}
+#grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:8px}
+.photo{display:flex;flex-direction:column;border:1px solid var(--ligne);border-radius:6px;padding:4px;font-size:11px;cursor:pointer;font-weight:normal}
+.photo img{width:100%;height:100px;object-fit:cover;border-radius:4px}.photo:has(input:checked){outline:3px solid #1f4e9c}
+.photo.aucune{justify-content:center;align-items:center;min-height:100px;font-size:13px}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px}
 </style></head><body>
 <header><h1>Arkeosena · validation</h1><span id="compte" class="compte"></span><button id="recharger" hidden>Actualiser</button><button id="oublier" hidden>Se déconnecter</button></header>
@@ -169,13 +173,51 @@ function formRedaction(f) {
     <div class="deux"><div><label for="r-lieu">Où ? (lieu)</label><input id="r-lieu" value="${esc(r.lieu)}"></div>
     <div><label for="r-datation">Quand ? (datation)</label><input id="r-datation" value="${esc(r.datation)}"></div></div>
     <div class="deux"><div><label for="r-fouilles">Fouilles</label><input id="r-fouilles" value="${esc(r.fouilles)}"></div>
-    <div><label for="r-zone">Rubrique</label><select id="r-zone">${ZONES.map(z => `<option${z === r.zone ? " selected" : ""}>${z}</option>`).join("")}</select></div></div>`;
+    <div><label for="r-zone">Rubrique</label><select id="r-zone">${ZONES.map(z => `<option${z === r.zone ? " selected" : ""}>${z}</option>`).join("")}</select></div></div>
+    <fieldset id="photos"><legend>Photo (licence libre, Wikimedia Commons)</legend>
+      <div id="grille">${grillePhotos(r)}</div>
+      <div class="deux" style="align-items:end"><div><label for="r-cherche">Chercher d'autres photos</label>
+      <input id="r-cherche" value="${esc(r.recherche_image || "")}"></div><div><button type="button" id="b-cherche">Chercher</button></div></div>
+      <p class="note">Les photos de la source ne sont pas reprises : elles sont protégées par le droit d'auteur. Seules ces photos libres, créditées sous l'image, sont publiées.</p>
+    </fieldset>`;
+}
+function grillePhotos(r) {
+  const props = r.images_proposees || [];
+  const choisie = r.image?.url || "";
+  const une = (p, i) => `<label class="photo"><input type="radio" name="photo" value="${i}" ${p.url === choisie ? "checked" : ""}>
+      <img src="${esc(p.url)}" alt="" loading="lazy"><span>${esc(p.titre)}<br><i>${esc(p.auteur)} · ${esc(p.licence)}</i>
+      <a href="${esc(p.page)}" target="_blank" rel="noopener noreferrer">voir</a></span></label>`;
+  return `<label class="photo aucune"><input type="radio" name="photo" value="" ${choisie ? "" : "checked"}><span>Pas de photo</span></label>`
+    + (props.length ? props.map(une).join("") : `<p class="note">Aucune photo libre trouvée automatiquement.</p>`);
+}
+const LIC_OK = /^(CC BY(-SA)? [0-9.]+( [A-Za-z-]+)?|CC0|Public domain|PD.*|Domaine public|Licence Ouverte.*|Attribution.*)$/i;
+const LIC_NON = /\bNC\b|\bND\b|non commercial|no derivatives|fair use/i;
+const sansHtml = s => { const d = document.createElement("div"); d.innerHTML = s || ""; return d.textContent.replace(/\s+/g, " ").trim(); };
+async function chercherPhotos(terme) {
+  const u = new URL("https://commons.wikimedia.org/w/api.php");
+  Object.entries({ action: "query", format: "json", origin: "*", generator: "search", gsrnamespace: 6,
+    gsrsearch: terme + " filetype:bitmap", gsrlimit: 20, prop: "imageinfo", iiprop: "url|extmetadata|size", iiurlwidth: 800 })
+    .forEach(([k, v]) => u.searchParams.set(k, v));
+  const pages = Object.values((await (await fetch(u)).json()).query?.pages || {}).sort((a, b) => a.index - b.index);
+  const res = [];
+  for (const p of pages) {
+    const i = (p.imageinfo || [{}])[0], m = i.extmetadata || {};
+    const lic = sansHtml(m.LicenseShortName?.value);
+    if (!lic || LIC_NON.test(lic) || !LIC_OK.test(lic) || (i.width || 0) < 500) continue;
+    res.push({ url: i.thumburl || i.url, page: i.descriptionurl || "", titre: p.title.replace(/^File:/, "").replace(/\.[^.]+$/, ""),
+      description: sansHtml(m.ImageDescription?.value).slice(0, 200), auteur: (sansHtml(m.Artist?.value) || "Auteur inconnu").slice(0, 120),
+      licence: lic, licence_url: m.LicenseUrl?.value || "" });
+    if (res.length >= 8) break;
+  }
+  return res;
 }
 function lireRedaction(f) {
   const r = { ...f.red };
   for (const k of ["pays", "periode", "lieu", "datation", "fouilles", "zone", ...CHAMPS_RED.map(c => c[0])]) {
     const e = document.getElementById("r-" + k); if (e) r[k] = e.value.trim();
   }
+  const choix = document.querySelector('input[name="photo"]:checked');
+  r.image = choix && choix.value !== "" ? (r.images_proposees || [])[+choix.value] || null : null;
   return r;
 }
 
@@ -225,6 +267,19 @@ function afficher() {
     <iframe src="${esc(f.lien)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" title="Page source"></iframe></section>
   </main>`;
   $("#liste").onclick = e => { const b = e.target.closest("button"); if (b) { courante = +b.dataset.n; afficher(); } };
+  if (f.red) $("#b-cherche").onclick = async () => {
+    const b = $("#b-cherche"); b.disabled = true; b.textContent = "Recherche…";
+    try {
+      const trouvees = await chercherPhotos($("#r-cherche").value.trim());
+      const garde = document.querySelector('input[name="photo"]:checked');
+      const actuelle = garde && garde.value !== "" ? f.red.images_proposees[+garde.value] : null;
+      f.red.images_proposees = [...(actuelle ? [actuelle] : []), ...trouvees.filter(t => t.url !== actuelle?.url)];
+      f.red.image = actuelle;
+      $("#grille").innerHTML = grillePhotos(f.red);
+      if (!trouvees.length) toast("Aucune photo sous licence libre pour cette recherche.");
+    } catch (e) { toast("Recherche impossible : " + e.message); }
+    b.disabled = false; b.textContent = "Chercher";
+  };
   if (f.red) $("#fiche").addEventListener("input", () => { const a = $("#apercu"); if (a) a.textContent = titreComplet(lireRedaction(f)); });
   $("#b-oui").onclick = () => decider(f, f.etape === "relire" ? "publier" : "valide");
   $("#b-non").onclick = () => decider(f, "rejeter");

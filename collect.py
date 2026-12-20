@@ -311,6 +311,8 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
                 **it,
                 "zone": detecter_zone(texte, s.get("zone", "France")),
                 "periode": detecter_periode(texte),
+                # Crédit à afficher si la source autorise la reprise de ses photos (sources.yaml).
+                "credit_image": s.get("images_autorisees", ""),
                 # Un article sans date vu lors de la toute première lecture d'une source
                 # est sans doute ancien : on ne le propose pas.
                 "statut": "a_valider" if recent(it["date"], depuis_jours)
