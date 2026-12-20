@@ -21,6 +21,8 @@ ETIQUETTES = {
     "à valider": ("d9a441", "Fiche préparée automatiquement, en attente de relecture"),
     "publier": ("2f6d3a", "Poser cette étiquette pour mettre l'article en ligne"),
     "rejeter": ("b0b0b0", "Poser cette étiquette pour écarter l'article"),
+    "valide": ("1f4e9c", "Sujet retenu : Arkeosena rédige une proposition d'article"),
+    "à relire": ("8a4b2a", "Article rédigé par Arkeosena, à relire avant publication"),
 }
 CHAMPS = ["Titre", "Chapô", "Zone", "Période"]
 
@@ -180,10 +182,16 @@ def ouvrir(fiches: list[dict]) -> None:
 def traiter_evenement(chemin: str) -> bool:
     ev = json.load(open(chemin, encoding="utf-8"))
     etiquette = (ev.get("label") or {}).get("name")
-    if etiquette not in ("publier", "rejeter"):
+    if etiquette not in ("publier", "rejeter", "valide"):
         print("Étiquette sans effet :", etiquette)
         return False
     issue = ev["issue"]
+    if etiquette == "valide":
+        return rediger_issue(issue)
+    return traiter(etiquette, issue)
+
+
+def traiter(etiquette: str, issue: dict) -> bool:
     aid, champs = lire_corps(issue.get("body", ""))
     articles = collect.charger()
     fiche = next((a for a in articles if a["id"] == aid), None)
@@ -209,10 +217,45 @@ def traiter_evenement(chemin: str) -> bool:
     collect.enregistrer(articles)
     if actif():
         s, depot = _session()
-        s.delete(f"{API}/repos/{depot}/issues/{issue['number']}/labels/{requests.utils.quote('à valider')}")
+        for lab in ("à valider", "à relire"):
+            s.delete(f"{API}/repos/{depot}/issues/{issue['number']}/labels/{requests.utils.quote(lab)}")
         s.patch(f"{API}/repos/{depot}/issues/{issue['number']}",
                 json={"state": "closed", "state_reason": "completed" if etiquette == "publier" else "not_planned"})
     print(f"Fiche {aid} : {fiche['statut']}")
+    return True
+
+
+def rediger_issue(issue: dict) -> bool:
+    """Sujet retenu : Arkeosena rédige l'article, puis la fiche passe « à relire »."""
+    import redaction
+    aid, champs = lire_corps(issue.get("body", ""))
+    articles = collect.charger()
+    fiche = next((a for a in articles if a["id"] == aid), None)
+    if not fiche:
+        print("Fiche introuvable pour l'issue", issue["number"], file=sys.stderr)
+        return False
+    s, depot = _session()
+    num = issue["number"]
+    if not redaction.actif():
+        # Pas de clé API : on publie directement le texte tel que corrigé.
+        print("Pas de clé API Claude : publication directe")
+        return traiter("publier", issue)
+    fiche["titre"] = champs.get("Titre") or fiche["titre"]
+    fiche["chapo"] = champs.get("Chapô", fiche.get("chapo", ""))
+    red = redaction.rediger(fiche)
+    s.delete(f"{API}/repos/{depot}/issues/{num}/labels/{requests.utils.quote('valide')}")
+    if not red:
+        s.post(f"{API}/repos/{depot}/issues/{num}/comments",
+               json={"body": "La rédaction automatique a échoué. Reposez l'étiquette « valide » pour réessayer, "
+                             "ou publiez le texte tel quel avec « publier »."})
+        return False
+    fiche["redaction"] = red
+    collect.enregistrer(articles)
+    creer_etiquettes(s, depot)
+    s.patch(f"{API}/repos/{depot}/issues/{num}", json={"body": corps(fiche)})
+    s.delete(f"{API}/repos/{depot}/issues/{num}/labels/{requests.utils.quote('à valider')}")
+    s.post(f"{API}/repos/{depot}/issues/{num}/labels", json={"labels": ["à relire"]})
+    print(f"Fiche {aid} rédigée, à relire")
     return True
 
 

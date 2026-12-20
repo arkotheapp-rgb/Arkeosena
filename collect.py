@@ -335,8 +335,6 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
                 w.writerow([a["source"], (a.get("date") or "")[:10], a["zone"], a["periode"], a["titre"], a["lien"]])
         print(f"Essai : {len(a_valider)} fiche(s) seraient proposées -> {essai}")
         return a_valider
-    import redaction  # proposition d'article par Arkeosena (si la clé API Claude est configurée)
-    redaction.rediger_toutes(a_valider)
     import issues  # validation par issues GitHub, active seulement dans GitHub Actions
     issues.ouvrir(a_valider)
     articles.extend(nouveaux)

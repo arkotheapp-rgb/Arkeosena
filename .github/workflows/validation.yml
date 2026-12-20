@@ -1,5 +1,5 @@
-# Quand l'étiquette « publier » ou « rejeter » est posée sur une issue,
-# la fiche est mise à jour, puis le site est reconstruit et mis en ligne.
+# « valide » : Arkeosena rédige l'article et la fiche passe « à relire ».
+# « publier » ou « rejeter » : la fiche est mise à jour, puis le site est reconstruit et mis en ligne.
 name: Validation
 on:
   issues:
@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   valider:
-    if: github.event.label.name == 'publier' || github.event.label.name == 'rejeter'
+    if: github.event.label.name == 'publier' || github.event.label.name == 'rejeter' || github.event.label.name == 'valide'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +26,7 @@ jobs:
       - run: python issues.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Enregistrer la décision
         run: |
           git config user.name "arkeosena-bot"
