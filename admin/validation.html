@@ -203,7 +203,7 @@ async function chercherPhotos(terme) {
   for (const p of pages) {
     const i = (p.imageinfo || [{}])[0], m = i.extmetadata || {};
     const lic = sansHtml(m.LicenseShortName?.value);
-    if (!lic || LIC_NON.test(lic) || !LIC_OK.test(lic) || (i.width || 0) < 500) continue;
+    if (!lic || LIC_NON.test(lic) || !LIC_OK.test(lic) || (i.width || 0) < 500 || /^File:\d{5}-|\b(carte|map|plan|blason|logo|coat of arms|locator|localisation)\b|\.(png|svg)$/i.test(p.title)) continue;
     res.push({ url: i.thumburl || i.url, page: i.descriptionurl || "", titre: p.title.replace(/^File:/, "").replace(/\.[^.]+$/, ""),
       description: sansHtml(m.ImageDescription?.value).slice(0, 200), auteur: (sansHtml(m.Artist?.value) || "Auteur inconnu").slice(0, 120),
       licence: lic, licence_url: m.LicenseUrl?.value || "" });
