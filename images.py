@@ -12,6 +12,7 @@ import sys
 
 import requests
 
+DETAIL = False
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "ArkeosenaBot/0.1 (https://github.com/arkotheapp-rgb/Arkeosena)"
 # Licences qui permettent la reprise avec crédit, y compris sur un site public.
@@ -43,6 +44,8 @@ def chercher(terme: str, nombre: int = 4, session: requests.Session | None = Non
         info = (p.get("imageinfo") or [{}])[0]
         meta = info.get("extmetadata") or {}
         licence = sans_html((meta.get("LicenseShortName") or {}).get("value", ""))
+        if DETAIL:
+            print("  vu :", p.get("title"), "|", licence, "|", info.get("width"), file=sys.stderr)
         if not licence or LICENCES_NON.search(licence) or not LICENCES_OK.match(licence):
             continue
         if info.get("width", 0) < 500:
@@ -77,5 +80,6 @@ def proposer(redaction: dict) -> list[dict]:
 
 
 if __name__ == "__main__":
+    DETAIL = True
     for i in proposer({"recherche_image": " ".join(sys.argv[1:])}):
         print(i["licence"], "|", i["auteur"], "|", i["url"])
