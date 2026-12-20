@@ -52,12 +52,9 @@ def _citation(texte: str) -> str:
 
 
 def titre_complet(f: dict) -> str:
-    """« Pays · Période · Titre » si Arkeosena a rédigé l'article, sinon le titre d'origine."""
+    """Titre réécrit par Arkeosena (pays et période s'affichent à part, au-dessus), sinon le titre d'origine."""
     r = f.get("redaction")
-    if not r:
-        return f["titre"]
-    return " · ".join(x for x in [r.get("pays"), r.get("periode") if r.get("periode") != "Non précisée" else "",
-                                  r.get("titre")] if x)
+    return (r or {}).get("titre") or f["titre"]
 
 
 def bloc_redaction(f: dict) -> str:

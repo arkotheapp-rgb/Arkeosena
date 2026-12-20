@@ -85,7 +85,7 @@ def page_article(a: dict) -> str:
 <style>{CSS}{CSS_ARTICLE}</style></head><body>
 <header><h1><a href="../index.html" style="color:inherit;text-decoration:none">{NOM_SITE}</a></h1></header>
 <nav>{nav}</nav><main class="lecture">
-<div class="meta"><b>{escape(a['zone'])}</b> · {escape(date_fr(a.get('date', '')))}</div>
+<div class="meta">{surtitre(a)}</div>
 <h1 class="titre">{escape(a['titre'])}</h1>
 <p class="chapo">{escape(a.get('chapo', ''))}</p>{img}
 {corps}
@@ -94,10 +94,21 @@ def page_article(a: dict) -> str:
 </main></body></html>"""
 
 
+def surtitre(a: dict) -> str:
+    """Petite ligne au-dessus du titre : zone · pays · période · date."""
+    r = a.get("redaction") or {}
+    pays = r.get("pays", "")
+    periode = r.get("periode") or a.get("periode", "")
+    if periode == "Non précisée":
+        periode = ""
+    return " · ".join(x for x in [f"<b>{escape(a['zone'])}</b>",
+                                  escape(pays) if pays and pays != a["zone"] else "",
+                                  escape(periode), escape(date_fr(a.get("date", "")))] if x)
+
+
 def carte(a: dict) -> str:
     img = f'<img src="{escape(a["image"])}" alt="" loading="lazy">' if a.get("image") else ""
-    meta = " · ".join(x for x in [f"<b>{escape(a['zone'])}</b>", escape(a.get("periode", "")),
-                                  escape(date_fr(a.get("date", "")))] if x)
+    meta = surtitre(a)
     return f"""<article class="{'' if img else 'sans-image'}"><div>
 <div class="meta">{meta}</div>
 <h2><a href="{lien_article(a)}">{escape(a['titre'])}</a></h2>

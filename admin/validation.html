@@ -154,14 +154,14 @@ const CHAMPS_RED = [
   ["ce_que_l_on_sait", "Ce que l'on sait", "area"],
   ["ce_que_l_on_ne_sait_pas", "Ce que l'on ne sait pas encore", "area"],
 ];
-function titreComplet(r) { return [r.pays, r.periode === "Non précisée" ? "" : r.periode, r.titre].filter(Boolean).join(" · "); }
+function titreComplet(r) { return r.titre; }
 function formRedaction(f) {
   const r = f.red;
   const avis = r.avis === "hors_cadre"
     ? `<div class="avis non">Arkeosena juge cette fiche hors cadre : ${esc(r.motif_avis)}</div>`
     : `<div class="avis oui">Arkeosena propose de publier : ${esc(r.motif_avis)}</div>`;
   return `${avis}
-    <div class="apercu"><span>Titre publié</span><strong id="apercu">${esc(titreComplet(r))}</strong></div>
+    <div class="apercu"><span>Titre publié (pays et période s'affichent en petit au-dessus)</span><strong id="apercu">${esc(titreComplet(r))}</strong></div>
     <div class="deux"><div><label for="r-pays">Pays</label><input id="r-pays" value="${esc(r.pays)}"></div>
     <div><label for="r-periode">Période</label><select id="r-periode">${PERIODES.map(p => `<option${p === r.periode ? " selected" : ""}>${esc(p)}</option>`).join("")}</select></div></div>
     ${CHAMPS_RED.map(([k, l, t]) => `<label for="r-${k}">${l}</label>` + (t === "input"
