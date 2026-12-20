@@ -13,6 +13,8 @@ import sys
 import requests
 
 DETAIL = False
+# Cartes, plans, blasons et logos : ce ne sont pas des photos du site.
+PAS_PHOTO = re.compile(r"^File:\d{5}-|\b(carte|map|plan|blason|logo|coat of arms|locator|localisation)\b|\.(png|svg)$", re.I)
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "ArkeosenaBot/0.1 (https://github.com/arkotheapp-rgb/Arkeosena)"
 # Licences qui permettent la reprise avec crédit, y compris sur un site public.
@@ -48,7 +50,7 @@ def chercher(terme: str, nombre: int = 4, session: requests.Session | None = Non
             print("  vu :", p.get("title"), "|", licence, "|", info.get("width"), file=sys.stderr)
         if not licence or LICENCES_NON.search(licence) or not LICENCES_OK.match(licence):
             continue
-        if info.get("width", 0) < 500:
+        if info.get("width", 0) < 500 or PAS_PHOTO.search(p.get("title", "")):
             continue
         auteur = sans_html((meta.get("Artist") or {}).get("value", "")) or "Auteur inconnu"
         resultats.append({
