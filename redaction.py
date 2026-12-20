@@ -20,7 +20,7 @@ from pydantic import BaseModel, Field
 
 import collect
 
-MODELE = "claude-opus-5-5"
+MODELE = "claude-haiku-5-5"  # Haiku 5.5 : le moins cher. Pour plus de qualité : "claude-sonnet-5-5" ou "claude-opus-5-5"
 
 PERIODES = Literal["Préhistoire", "Protohistoire", "Antiquité", "Moyen Âge",
                    "Époque moderne et contemporaine", "Plusieurs périodes", "Non précisée"]
