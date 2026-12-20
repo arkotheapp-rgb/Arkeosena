@@ -707,7 +707,23 @@
     "statut": "a_valider",
     "collecte_le": "2026-12-19T19:14:29+00:00",
     "issue": 18,
-    "contenu": "Les fouilles archéologiques menées sur le site de Orcet (63) – Rue de la Mornesse et rue du Camp Romain ont été réalisées par le bureau d’études Éveha, sous la responsabilité de Hervé Delhoofs, dans le cadre du projet d’aménagement porté par SAS Michel Hostin. Les investigations archéologiques ont permis de mettre au jour des … Continuer la lecture de « ORCET (63) – Rue de la Mornesse, rue du Camp Romain »"
+    "contenu": "Les fouilles archéologiques menées sur le site de Orcet (63) – Rue de la Mornesse et rue du Camp Romain ont été réalisées par le bureau d’études Éveha, sous la responsabilité de Hervé Delhoofs, dans le cadre du projet d’aménagement porté par SAS Michel Hostin. Les investigations archéologiques ont permis de mettre au jour des … Continuer la lecture de « ORCET (63) – Rue de la Mornesse, rue du Camp Romain »",
+    "redaction": {
+      "avis": "a_publier",
+      "motif_avis": "Fouille avec découvertes concrètes (fours de l'époque de César, aqueduc romain, habitat néolithique) intéressantes pour le grand public.",
+      "pays": "France",
+      "lieu": "Orcet (Puy-de-Dôme), dans le secteur de la Serre d'Orcet, près de Clermont-Ferrand, sur le site du « Grand Camp de César »",
+      "zone": "France",
+      "periode": "Plusieurs périodes",
+      "datation": "Du Néolithique moyen / âge du Bronze (vers -4300 à -800 av. J.-C.) jusqu'à l'époque contemporaine ; les fours sont liés à la période césarienne (58-51 av. J.-C.)",
+      "titre": "Sur le site du Camp de César à Orcet, des fours de légionnaires et un aqueduc romain refont surface",
+      "chapo": "Une fouille préventive menée sur 4 300 m² à Orcet, dans le Puy-de-Dôme, a livré près de 150 structures couvrant plusieurs millénaires. Au cœur du site, des fours qui pourraient avoir été utilisés par les soldats de César retiennent l'attention des archéologues.",
+      "decouverte": "La fouille, conduite par le bureau d'études Éveha pour un projet d'aménagement, a mis au jour près de 150 structures datant du Néolithique à l'époque moderne. Les plus anciennes sont des fosses, des trous de poteau et les traces d'un bâtiment quadrangulaire, dont la datation reste à affiner grâce au mobilier retrouvé.\n\nLe vestige le plus marquant est une structure de combustion bien conservée, mesurant 2,90 m de long pour 1,10 m de large. Identifiée dès le diagnostic comme un « four de légionnaire », elle pourrait être liée à la Guerre des Gaules. Les archéologues ont relevé de nombreux clous dans sa fosse de travail, ce qui devrait permettre de reconstituer les bois rejetés à son abandon. Des prélèvements vont permettre de préciser sa datation.\n\nDans la partie médiane du site, sept tranchées alignées correspondent très vraisemblablement à un captage d'eau de type galerie drainante, comparable à un aqueduc romain, aussi repéré par l'Inrap en 2020 dans la parcelle voisine.",
+      "interet": "Le site se trouve dans l'angle sud-est du Grand Camp de César, lié à la bataille de Gergovie, qui opposa en -52 av. J.-C. les armées de Vercingétorix à celles de César. Les fours de type culinaire découverts dans la région permettent d'imaginer comment les troupes romaines s'alimentaient pendant la campagne.\n\nLe captage souterrain repose sur un principe simple : une galerie creusée à partir de puits régulièrement espacés capte l'eau des nappes phréatiques. Ces ouvrages montrent comment les occupations humaines se sont adaptées au paysage et à ses ressources au fil du temps.",
+      "ce_que_l_on_sait": "Près de 150 structures ont été mises au jour, du Néolithique à l'époque moderne.\nUn bâtiment néolithique ou protohistorique à six trous de poteau a été identifié au nord-ouest de la fouille.\nUn four bien conservé, de 2,90 m de long, est identifié comme un four de légionnaire.\nSept tranchées alignées correspondent au tracé d'un système hydraulique romain.\nDes fossés et des murets de pierres sèches témoignent d'une activité agricole à la fin du Moyen Âge ou à l'époque moderne.\nLes fondations d'une tonne de vigne, petite construction paysanne d'Auvergne, datent de la fin de l'époque moderne.",
+      "ce_que_l_on_ne_sait_pas": "La datation précise du four, du second four possible et des silos doit encore être établie, notamment par mesures archéomagnétiques et datations radiocarbone. Le second four culinaire, dans l'angle nord-est, reste hypothétique : la source ne sait pas s'il s'agit d'un four ou d'un simple rejet de foyer. L'habitat associée aux silos n'a pas encore été retrouvé. Les analyses des restes végétaux et animaux, ainsi que la synthèse avec les fouilles voisines, restent à mener.",
+      "fouilles": "Bureau d'études Éveha, sous la responsabilité de Hervé Delhoofs, pour le compte de SAS Michel Hostin dans le cadre d'un projet d'aménagement"
+    }
   },
   {
     "id": "d9c198e2ba79",
