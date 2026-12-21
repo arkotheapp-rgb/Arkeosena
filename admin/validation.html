@@ -54,6 +54,7 @@ textarea.long{min-height:130px}.note{font-size:13px;color:var(--doux)}
 header .onglet{font:inherit;font-size:13px;padding:4px 10px;margin-left:4px;border:1px solid #e8dccb;border-radius:6px;background:#f3ebe0;color:#4a2e14;cursor:pointer}
 header .onglet:hover{background:#fff}
 header .onglet[aria-current]{background:#1f4e9c;color:#fff;border-color:#1f4e9c}
+#photos input:not([type=radio]){width:100%;margin-top:0}#photos .deux{grid-template-columns:1fr auto}#b-cherche{min-height:40px;padding:0 12px;font:inherit}
 #grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:8px}
 .photo{display:flex;flex-direction:column;border:1px solid var(--ligne);border-radius:6px;padding:4px;font-size:11px;cursor:pointer;font-weight:normal}
 .photo img{width:100%;height:100px;object-fit:cover;border-radius:4px}.photo:has(input:checked){outline:3px solid #1f4e9c}
@@ -109,7 +110,7 @@ function lire(issue) {
   // La photo publiée doit toujours figurer parmi les choix, sinon elle serait perdue à l'enregistrement.
   if (red?.image?.url && !(red.images_proposees || []).some(p => p.url === red.image.url))
     red.images_proposees = [red.image, ...(red.images_proposees || [])];
-  return { n: issue.number, enLigne: b.includes("<!-- arkeosena:en-ligne -->"), corps: b, source: src[1] || "Source inconnue", lien: src[2] || "", date: (src[3] || "").trim(),
+  return { n: issue.number, id: (b.match(/arkeosena:id=([0-9a-f]+)/) || [])[1] || "", enLigne: b.includes("<!-- arkeosena:en-ligne -->"), corps: b, source: src[1] || "Source inconnue", lien: src[2] || "", date: (src[3] || "").trim(),
            titre: red?.titre || section(b, "Titre"), chapo: section(b, "Chapô"), zone: section(b, "Zone"), periode: section(b, "Période"),
            extrait, img, red };
 }
@@ -186,19 +187,23 @@ function formRedaction(f) {
     <div><label for="r-datation">Quand ? (datation)</label><input id="r-datation" value="${esc(r.datation)}"></div></div>
     <div class="deux"><div><label for="r-fouilles">Fouilles</label><input id="r-fouilles" value="${esc(r.fouilles)}"></div>
     <div><label for="r-zone">Rubrique</label><select id="r-zone">${ZONES.map(z => `<option${z === r.zone ? " selected" : ""}>${z}</option>`).join("")}</select></div></div>
-    <fieldset id="photos"><legend>Photo (licence libre, Wikimedia Commons)</legend>
+    <fieldset id="photos"><legend>Photo</legend>
       <div id="grille">${grillePhotos(r)}</div>
-      <div class="deux" style="align-items:end"><div><label for="r-cherche">Chercher d'autres photos</label>
+      <div class="deux" style="align-items:end"><div><label for="r-cherche">Chercher d'autres photos libres (Wikimedia Commons)</label>
       <input id="r-cherche" value="${esc(r.recherche_image || "")}"></div><div><button type="button" id="b-cherche">Chercher</button></div></div>
-      <p class="note">Les photos de la source ne sont pas reprises : elles sont protégées par le droit d'auteur. Seules ces photos libres, créditées sous l'image, sont publiées.</p>
+      <p class="note">Les photos de la source ne sont pas reprises : elles sont protégées par le droit d'auteur.</p>
+      <label for="r-fichier">Ou ajouter une image depuis votre ordinateur</label><input id="r-fichier" type="file" accept="image/*">
+      <div id="bloc-credit"><label for="r-credit">Crédit affiché sous l'image (auteur ou organisme)</label>
+      <input id="r-credit" placeholder="ex. Marie Dupont, Inrap"></div>
+      <p class="note">N'envoyez que vos propres images ou celles dont vous avez l'autorisation.</p>
     </fieldset>`;
 }
 function grillePhotos(r) {
   const props = r.images_proposees || [];
   const choisie = r.image?.url || "";
   const une = (p, i) => `<label class="photo"><input type="radio" name="photo" value="${i}" ${p.url === choisie ? "checked" : ""}>
-      <img src="${esc(p.url)}" alt="" loading="lazy"><span>${esc(p.titre)}<br><i>${esc(p.auteur)} · ${esc(p.licence)}</i>
-      <a href="${esc(p.page)}" target="_blank" rel="noopener noreferrer">voir</a></span></label>`;
+      <img src="${esc(envois.get(p.url)?.apercu || p.url)}" alt="" loading="lazy"><span>${esc(p.titre)}<br><i>${esc([p.auteur, p.licence].filter(Boolean).join(" · "))}</i>
+      ${p.page ? `<a href="${esc(p.page)}" target="_blank" rel="noopener noreferrer">voir</a>` : ""}</span></label>`;
   return `<label class="photo aucune"><input type="radio" name="photo" value="" ${choisie ? "" : "checked"}><span>Pas de photo</span></label>`
     + (props.length ? props.map(une).join("") : `<p class="note">Aucune photo libre trouvée automatiquement.</p>`);
 }
@@ -223,13 +228,55 @@ async function chercherPhotos(terme) {
   }
   return res;
 }
+// Images de l'ordinateur : adresse future sur le site -> { apercu (data:), envoyee }.
+// La clé d'accès ne permet pas d'écrire de fichier dans le dépôt : l'image, réduite, voyage en base64
+// dans des commentaires de l'issue ; issues.py la recompose dans data/images puis les efface.
+const envois = new Map();
+const deOrdinateur = p => (p?.url || "").startsWith("images/");
+const MAX_IMAGE = 150000, MORCEAU = 60000;  // caractères base64 ; un commentaire en accepte 65 536
+async function reduireImage(fichier) {
+  let source;
+  try { source = await createImageBitmap(fichier); }
+  catch (e) { throw new Error("format non reconnu, choisissez une image JPEG, PNG ou WebP"); }
+  for (let cote = 1400; cote >= 500; cote -= 150) {
+    const k = Math.min(1, cote / Math.max(source.width, source.height));
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(source.width * k)); c.height = Math.max(1, Math.round(source.height * k));
+    const x = c.getContext("2d");
+    x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(source, 0, 0, c.width, c.height);
+    for (const q of [.85, .75, .65]) {
+      const url = c.toDataURL("image/jpeg", q);
+      if (url.length <= MAX_IMAGE) return url;
+    }
+  }
+  throw new Error("image trop lourde, même réduite");
+}
+async function envoyerImage(f, url) {
+  const e = envois.get(url);
+  if (!e || e.envoyee) return;
+  const donnees = e.apercu.split(",")[1], total = Math.ceil(donnees.length / MORCEAU);
+  for (let i = 0; i < total; i++)
+    await gh(`/issues/${f.n}/comments`, { method: "POST", body: JSON.stringify({
+      body: `<!-- arkeosena:image ${url} ${i + 1}/${total} -->\nImage en cours d'envoi.\n<!-- ${donnees.slice(i * MORCEAU, (i + 1) * MORCEAU)} -->` }) });
+  e.envoyee = true;
+}
+function photoChoisie(f) {
+  const c = document.querySelector('input[name="photo"]:checked');
+  return c && c.value !== "" ? (f.red.images_proposees || [])[+c.value] || null : null;
+}
+function majCredit(f) {
+  const p = photoChoisie(f);
+  $("#bloc-credit").hidden = !deOrdinateur(p);
+  $("#r-credit").value = deOrdinateur(p) ? p.auteur : "";
+}
 function lireRedaction(f) {
   const r = { ...f.red };
   for (const k of ["pays", "periode", "lieu", "datation", "fouilles", "zone", ...CHAMPS_RED.map(c => c[0])]) {
     const e = document.getElementById("r-" + k); if (e) r[k] = e.value.trim();
   }
-  const choix = document.querySelector('input[name="photo"]:checked');
-  r.image = choix && choix.value !== "" ? (r.images_proposees || [])[+choix.value] || null : null;
+  r.image = photoChoisie(f);
+  // Une image de l'ordinateur ni choisie ni envoyée n'existera pas sur le site.
+  r.images_proposees = (r.images_proposees || []).filter(p => p.url === r.image?.url || !envois.has(p.url) || envois.get(p.url).envoyee);
   return r;
 }
 
@@ -299,15 +346,35 @@ function afficher() {
     const b = $("#b-cherche"); b.disabled = true; b.textContent = "Recherche…";
     try {
       const trouvees = await chercherPhotos($("#r-cherche").value.trim());
-      const garde = document.querySelector('input[name="photo"]:checked');
-      const actuelle = garde && garde.value !== "" ? f.red.images_proposees[+garde.value] : null;
-      f.red.images_proposees = [...(actuelle ? [actuelle] : []), ...trouvees.filter(t => t.url !== actuelle?.url)];
+      const actuelle = photoChoisie(f);
+      const gardees = (f.red.images_proposees || []).filter(p => p === actuelle || deOrdinateur(p));
+      f.red.images_proposees = [...gardees, ...trouvees.filter(t => t.url !== actuelle?.url)];
       f.red.image = actuelle;
       $("#grille").innerHTML = grillePhotos(f.red);
       if (!trouvees.length) toast("Aucune photo sous licence libre pour cette recherche.");
     } catch (e) { toast("Recherche impossible : " + e.message); }
     b.disabled = false; b.textContent = "Chercher";
   };
+  if (f.red) {
+    majCredit(f);
+    $("#grille").addEventListener("change", () => { f.red.image = photoChoisie(f); majCredit(f); });
+    $("#r-credit").oninput = e => { const p = photoChoisie(f); if (deOrdinateur(p)) p.auteur = e.target.value.trim(); };
+    $("#r-fichier").onchange = async e => {
+      const fichier = e.target.files[0]; if (!fichier) return;
+      const champ = e.target;
+      try {
+        const apercu = await reduireImage(fichier);
+        const url = `images/${f.id}-${Date.now().toString(36)}.jpg`;
+        envois.set(url, { apercu, envoyee: false });
+        f.red.image = { url, page: "", titre: fichier.name.replace(/\.[^.]+$/, ""), description: "", auteur: "", licence: "", licence_url: "" };
+        f.red.images_proposees = [f.red.image, ...(f.red.images_proposees || [])];
+        if (courante !== f.n || !champ.isConnected) return;
+        $("#grille").innerHTML = grillePhotos(f.red);
+        majCredit(f); $("#r-credit").focus();
+      } catch (err) { toast("Image refusée : " + err.message + "."); }
+      champ.value = "";
+    };
+  }
   if (f.red) $("#fiche").addEventListener("input", () => { const a = $("#apercu"); if (a) a.textContent = titreComplet(lireRedaction(f)); });
   $("#b-oui").onclick = () => decider(f, { trier: "valide", relire: "publier", publie: "modifier" }[f.etape]);
   $("#b-non").onclick = e => {
@@ -319,11 +386,18 @@ function afficher() {
 }
 
 async function decider(f, etiquette) {
+  const enLigne = etiquette === "publier" || etiquette === "modifier";
+  if (f.red && enLigne && deOrdinateur(photoChoisie(f)) && !photoChoisie(f).auteur) {
+    toast("Indiquez le crédit de l'image avant de publier."); $("#r-credit").focus(); return;
+  }
   const boutons = document.querySelectorAll(".boutons button, #b-rediger");
   for (const b of boutons) b.disabled = true;
   let corps = f.corps;
   if (f.red) {
     const r = lireRedaction(f);
+    if (!enLigne && envois.has(r.image?.url) && !envois.get(r.image.url).envoyee) {
+      r.images_proposees = r.images_proposees.filter(p => p !== r.image); r.image = null;
+    }
     const j = JSON.stringify(r).replace(/--/g, "-\\u002d");
     corps = corps.replace(/<!-- arkeosena:redaction \{[\s\S]*?\} -->/, () => `<!-- arkeosena:redaction ${j} -->`);
     corps = remplacer(corps, "Titre", titreComplet(r));
@@ -341,6 +415,7 @@ async function decider(f, etiquette) {
   corps = remplacer(corps, "À l'avenir, écarter les titres contenant", $("#f-mots").value.trim());
   corps = remplacer(corps, "Commentaire", $("#f-com").value.trim());
   try {
+    if (f.red && enLigne) { const p = photoChoisie(f); if (p) await envoyerImage(f, p.url); }
     await gh(`/issues/${f.n}`, { method: "PATCH", body: JSON.stringify({ body: corps }) });
     // Une étiquette déjà posée ne déclenche rien : on l'enlève d'abord pour que chaque clic compte.
     await gh(`/issues/${f.n}/labels/${etiquette}`, { method: "DELETE" }).catch(e => { if (!e.message.startsWith("404")) throw e; });
