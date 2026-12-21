@@ -264,7 +264,7 @@ def rafraichir(relire_sources: bool = True) -> None:
     ouvertes = [a for a in articles if a["statut"] == "a_valider"]
     par_lien = {a["lien"]: a for a in ouvertes}
     for s in (sources if relire_sources else []):
-        if s.get("actif", True) is False or s["id"] not in {a["source_id"] for a in ouvertes}:
+        if s.get("actif", True) is False or not ({s["id"], *(f"fb-{str(p).lower()}" for p in s.get("pages", {}))} & {a["source_id"] for a in ouvertes}):
             continue
         try:
             brut = collect.lire(s, None)

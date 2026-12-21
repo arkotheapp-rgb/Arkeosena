@@ -50,7 +50,8 @@ aucune. L'auteur et la licence s'affichent sous la photo, comme ces licences l'e
 ## Pages Facebook
 
 Facebook ne fournit pas de flux RSS et interdit la lecture automatique de ses pages. Arkeosena lit donc
-un flux créé avec RSS.app. Pour ajouter une page, créez son flux sur RSS.app, puis ajoutez une source
-dans `sources.yaml` avec `facebook: true` et `site:` (le domaine de l'organisme), sur le modèle de
-`paleotime-facebook`. Les publications sans texte sont écartées, les photos ne sont pas reprises, et
-la rédaction s'appuie sur le texte du flux et sur la page du site de l'organisme quand la publication y renvoie.
+un flux groupé créé avec RSS.app. Pour ajouter une page, ajoutez-la à ce flux sur RSS.app, puis à la liste
+`pages` de la source `facebook` dans `sources.yaml`. Une page absente de cette liste est ignorée.
+Les publications sans texte et les annonces (expositions, conférences, recrutements) sont écartées, et
+les photos ne sont pas reprises. La rédaction s'appuie sur le texte du flux et sur la page du site de
+l'organisme quand la publication en donne l'adresse complète.

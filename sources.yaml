@@ -362,18 +362,27 @@ sources:
     filtre: strict
 
 
-  # ---- Pages Facebook, lues par un flux RSS.app ----
+  # ---- Pages Facebook, lues par un flux RSS.app groupé ----
   # facebook: true -> met les publications au propre et écarte celles sans texte
-  # site: domaine de l'organisme ; si la publication y renvoie, la rédaction lit cette page
-  - id: paleotime-facebook
-    nom: "Paléotime (page Facebook)"
+  # pages : l'identifiant de chaque page (la fin de son adresse Facebook), son nom et le site de l'organisme.
+  # Une page absente de cette liste est ignorée, même si elle est dans le flux.
+  - id: facebook
+    nom: "Pages Facebook"
     type: rss
-    url: "https://rss.app/feeds/jsVc23THN1GAwb3x.xml"
+    url: "https://rss.app/feeds/_nNrDTmnauzIhPfMC.xml"
     zone: France
     filtre: true
     facebook: true
-    site: paleotime.fr
-    exclure: "recrute|recrutement|offre d.emploi|offre de stage|\\bposte\\b|conférence|participera|rendez-vous|représentera"
+    exclure: "recrute|recrutement|offre d.emploi|offre de stage|\\bposte\\b|conférence|participera|rendez-vous|représentera|formation|invitation|exposition|vacances|atelier|journées régionales|retour sur 20|fêté ses|soutenait|marché d.artisans"
+    pages:
+      InrapOfficiel: {nom: "Inrap", site: inrap.fr}
+      EvehaArcheo: {nom: "Éveha", site: eveha.fr}
+      Archeodunum: {nom: "Archeodunum", site: archeodunum.com}
+      Arkemine: {nom: "ArkeMine", site: arkemine.fr}
+      paleotime: {nom: "Paléotime", site: paleotime.fr}
+      archeonationale: {nom: "Musée d'Archéologie nationale", site: musee-archeologienationale.fr}
+      BibracteMusee: {nom: "Bibracte", site: bibracte.fr}
+      service.archeo.autun: {nom: "Service archéologique de la Ville d'Autun", site: autun.com}
 
 # À ajouter ensuite : les pages d'actualités de chaque DRAC (la page commune
 # « actualités des régions » n'est presque plus alimentée : dernière actualité en février 2026).
