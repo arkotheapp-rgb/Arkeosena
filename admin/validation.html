@@ -54,7 +54,7 @@ textarea.long{min-height:130px}.note{font-size:13px;color:var(--doux)}
 header .onglet{font:inherit;font-size:13px;padding:4px 10px;margin-left:4px;border:1px solid #e8dccb;border-radius:6px;background:#f3ebe0;color:#4a2e14;cursor:pointer}
 header .onglet:hover{background:#fff}
 header .onglet[aria-current]{background:#1f4e9c;color:#fff;border-color:#1f4e9c}
-#photos input:not([type=radio]){width:100%;margin-top:0}#photos .deux{grid-template-columns:1fr auto}#b-cherche{min-height:40px;padding:0 12px;font:inherit}
+#photos input:not([type=radio]){width:100%;margin-top:0}#photos .secondaire{margin:6px 0 10px}#grille{max-height:330px;overflow:auto;padding:4px}#photos .deux{grid-template-columns:1fr auto}#b-cherche{min-height:40px;padding:0 12px;font:inherit}
 #grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:8px}
 .photo{display:flex;flex-direction:column;border:1px solid var(--ligne);border-radius:6px;padding:4px;font-size:11px;cursor:pointer;font-weight:normal}
 .photo img{width:100%;height:100px;object-fit:cover;border-radius:4px}.photo:has(input:checked){outline:3px solid #1f4e9c}
@@ -179,6 +179,17 @@ function formRedaction(f) {
     : `<div class="avis oui">Arkeosena propose de publier : ${esc(r.motif_avis)}</div>`;
   return `${avis}
     <div class="apercu"><span>Titre publié (pays et période s'affichent en petit au-dessus)</span><strong id="apercu">${esc(titreComplet(r))}</strong></div>
+    <fieldset id="photos"><legend>Photo</legend>
+      <button type="button" class="secondaire" id="b-fichier">Ajouter une image depuis mon PC</button>
+      <input id="r-fichier" type="file" accept="image/*" hidden>
+      <div id="bloc-credit"><label for="r-credit">Crédit affiché sous l'image (auteur ou organisme)</label>
+      <input id="r-credit" placeholder="ex. Marie Dupont, Inrap">
+      <p class="note">N'envoyez que vos propres images ou celles dont vous avez l'autorisation.</p></div>
+      <div id="grille">${grillePhotos(r)}</div>
+      <div class="deux" style="align-items:end"><div><label for="r-cherche">Chercher d'autres photos libres (Wikimedia Commons)</label>
+      <input id="r-cherche" value="${esc(r.recherche_image || "")}"></div><div><button type="button" id="b-cherche">Chercher</button></div></div>
+      <p class="note">Les photos de la source ne sont pas reprises : elles sont protégées par le droit d'auteur.</p>
+    </fieldset>
     <div class="deux"><div><label for="r-pays">Pays</label><input id="r-pays" value="${esc(r.pays)}"></div>
     <div><label for="r-periode">Période</label><select id="r-periode">${PERIODES.map(p => `<option${p === r.periode ? " selected" : ""}>${esc(p)}</option>`).join("")}</select></div></div>
     ${CHAMPS_RED.map(([k, l, t]) => `<label for="r-${k}">${l}</label>` + (t === "input"
@@ -186,17 +197,7 @@ function formRedaction(f) {
     <div class="deux"><div><label for="r-lieu">Où ? (lieu)</label><input id="r-lieu" value="${esc(r.lieu)}"></div>
     <div><label for="r-datation">Quand ? (datation)</label><input id="r-datation" value="${esc(r.datation)}"></div></div>
     <div class="deux"><div><label for="r-fouilles">Fouilles</label><input id="r-fouilles" value="${esc(r.fouilles)}"></div>
-    <div><label for="r-zone">Rubrique</label><select id="r-zone">${ZONES.map(z => `<option${z === r.zone ? " selected" : ""}>${z}</option>`).join("")}</select></div></div>
-    <fieldset id="photos"><legend>Photo</legend>
-      <div id="grille">${grillePhotos(r)}</div>
-      <div class="deux" style="align-items:end"><div><label for="r-cherche">Chercher d'autres photos libres (Wikimedia Commons)</label>
-      <input id="r-cherche" value="${esc(r.recherche_image || "")}"></div><div><button type="button" id="b-cherche">Chercher</button></div></div>
-      <p class="note">Les photos de la source ne sont pas reprises : elles sont protégées par le droit d'auteur.</p>
-      <label for="r-fichier">Ou ajouter une image depuis votre ordinateur</label><input id="r-fichier" type="file" accept="image/*">
-      <div id="bloc-credit"><label for="r-credit">Crédit affiché sous l'image (auteur ou organisme)</label>
-      <input id="r-credit" placeholder="ex. Marie Dupont, Inrap"></div>
-      <p class="note">N'envoyez que vos propres images ou celles dont vous avez l'autorisation.</p>
-    </fieldset>`;
+    <div><label for="r-zone">Rubrique</label><select id="r-zone">${ZONES.map(z => `<option${z === r.zone ? " selected" : ""}>${z}</option>`).join("")}</select></div></div>`;
 }
 function grillePhotos(r) {
   const props = r.images_proposees || [];
@@ -359,6 +360,7 @@ function afficher() {
     majCredit(f);
     $("#grille").addEventListener("change", () => { f.red.image = photoChoisie(f); majCredit(f); });
     $("#r-credit").oninput = e => { const p = photoChoisie(f); if (deOrdinateur(p)) p.auteur = e.target.value.trim(); };
+    $("#b-fichier").onclick = () => $("#r-fichier").click();
     $("#r-fichier").onchange = async e => {
       const fichier = e.target.files[0]; if (!fichier) return;
       const champ = e.target;
@@ -441,7 +443,7 @@ async function demarrer() {
   try { await charger(); afficher(); }
   catch (e) { toast("Impossible de lire les fiches : " + e.message); ecranCle(); }
 }
-$("#recharger").onclick = demarrer;
+$("#recharger").onclick = () => location.reload();  // recharge aussi la page, pour en avoir la dernière version
 $("#oublier").onclick = () => { try { localStorage.removeItem("arkeosena-cle"); } catch (e) {} cle = null; $("#recharger").hidden = $("#oublier").hidden = true; $("#compte").textContent = ""; ecranCle(); };
 cle ? demarrer() : ecranCle();
 }
