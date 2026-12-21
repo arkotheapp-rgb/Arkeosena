@@ -12,6 +12,7 @@ import html
 import json
 import re
 import sys
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin
@@ -122,7 +123,7 @@ def detecter_periode(texte: str) -> str:
 
 
 def detecter_zone(texte: str, defaut: str) -> str:
-    t = texte.lower()
+    t = texte.lower().replace("seine-nord europe", "")  # nom d'un canal français
     if contient(t, PAYS_MONDE) and not contient(t, MOTS_FRANCE):
         return "Monde"
     if defaut == "France" and not contient(t, MOTS_FRANCE):
@@ -171,6 +172,30 @@ def lien_propre(lien: str) -> str:
     return m.group(1) if m else (lien or "")
 
 
+def sans_emoji(t: str) -> str:
+    """Retire emojis et mots-dièse, fréquents dans les publications Facebook."""
+    t = re.sub(r"#\w+", " ", t)
+    t = "".join(c for c in t if unicodedata.category(c) not in ("So", "Sk", "Cf", "Cs", "Co", "Cn")
+                and c not in "\ufe0f\u20e3")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def adapter_facebook(source: dict, it: dict) -> dict | None:
+    """Met au propre une publication Facebook ; None si elle n'a pas de texte (vidéo ou photo seule)."""
+    titre = re.sub(r"^(?:\[[^\]]*\]\s*)+", "", sans_emoji(it["titre"])).strip()
+    if len(re.findall(r"\w", titre)) < 15:
+        return None
+    # Si la publication renvoie vers une page du site de l'organisme, la rédaction lira cette page.
+    officiel = ""
+    if source.get("site"):
+        m = re.search(r"https?://(?:www\.)?" + re.escape(source["site"]) + r"/[^\s<>\"…]{3,}", it["contenu"])
+        officiel = m.group(0).rstrip(".,;:!?)") if m else ""
+    return {**it, "titre": titre, "chapo": sans_emoji(it["chapo"]),
+            "lien": it["lien"].replace("://m.facebook.com/", "://www.facebook.com/"),
+            "image": "",  # les adresses d'images de Facebook expirent, et ses photos sont protégées
+            "lien_officiel": officiel}
+
+
 def depuis_rss(source: dict, contenu: bytes) -> list[dict]:
     flux = feedparser.parse(contenu)
     sortie = []
@@ -197,6 +222,8 @@ def depuis_rss(source: dict, contenu: bytes) -> list[dict]:
             "image": image or premiere_image(corps),
             "contenu": texte_long(corps),
         })
+    if source.get("facebook"):
+        sortie = [f for f in (adapter_facebook(source, it) for it in sortie) if f]
     return sortie
 
 
@@ -272,6 +299,8 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
     sources = yaml.safe_load((BASE / "sources.yaml").read_text(encoding="utf-8"))["sources"]
     articles = charger()
     connus = {a["id"] for a in articles} | {identifiant(a["lien"]) for a in articles}
+    # L'adresse d'une publication Facebook peut changer d'une lecture à l'autre : on la reconnaît à sa date exacte.
+    facebook_vues = {(a["source_id"], a.get("date")) for a in articles if "facebook.com/" in a["lien"]}
     nouveaux = []
     regles = charger_regles()
     actives = {s["id"] for s in sources if s.get("actif", True)
@@ -301,8 +330,12 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
             if s.get("filtre") is True and not est_archeo(texte):
                 continue
             aid = identifiant(it["lien"])
-            if aid in connus:
-                continue
+            if aid in connus or (it.get("lien_officiel") and identifiant(it["lien_officiel"]) in connus):
+                continue  # déjà vu, sur Facebook ou sur le site de l'organisme
+            if s.get("facebook") and it["date"]:
+                if (s["id"], it["date"]) in facebook_vues:
+                    continue
+                facebook_vues.add((s["id"], it["date"]))
             connus.add(aid)
             fiche = {
                 "id": aid,

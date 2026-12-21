@@ -362,5 +362,18 @@ sources:
     filtre: strict
 
 
+  # ---- Pages Facebook, lues par un flux RSS.app ----
+  # facebook: true -> met les publications au propre et écarte celles sans texte
+  # site: domaine de l'organisme ; si la publication y renvoie, la rédaction lit cette page
+  - id: paleotime-facebook
+    nom: "Paléotime (page Facebook)"
+    type: rss
+    url: "https://rss.app/feeds/jsVc23THN1GAwb3x.xml"
+    zone: France
+    filtre: true
+    facebook: true
+    site: paleotime.fr
+    exclure: "recrute|recrutement|offre d.emploi|offre de stage|\\bposte\\b|conférence|participera|rendez-vous|représentera"
+
 # À ajouter ensuite : les pages d'actualités de chaque DRAC (la page commune
 # « actualités des régions » n'est presque plus alimentée : dernière actualité en février 2026).

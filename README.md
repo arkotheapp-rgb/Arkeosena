@@ -46,3 +46,11 @@ Sinon, à la rédaction, Arkeosena cherche sur Wikimedia Commons des photos du s
 sous licence libre (Creative Commons BY ou BY-SA, CC0, domaine public). Dans l'onglet « À relire »
 de la page de validation, vous choisissez l'une d'elles, en cherchez d'autres, ou n'en mettez
 aucune. L'auteur et la licence s'affichent sous la photo, comme ces licences l'exigent.
+
+## Pages Facebook
+
+Facebook ne fournit pas de flux RSS et interdit la lecture automatique de ses pages. Arkeosena lit donc
+un flux créé avec RSS.app. Pour ajouter une page, créez son flux sur RSS.app, puis ajoutez une source
+dans `sources.yaml` avec `facebook: true` et `site:` (le domaine de l'organisme), sur le modèle de
+`paleotime-facebook`. Les publications sans texte sont écartées, les photos ne sont pas reprises, et
+la rédaction s'appuie sur le texte du flux et sur la page du site de l'organisme quand la publication y renvoie.
