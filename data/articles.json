@@ -537,6 +537,15 @@
       "recherche_image": "Cognac",
       "images_proposees": [
         {
+          "url": "images/ab794730a54a-mxxuly04.jpg",
+          "page": "",
+          "titre": "Anneau de terre brisé, intérieur épuré",
+          "description": "",
+          "auteur": "Arkeosena",
+          "licence": "",
+          "licence_url": ""
+        },
+        {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Tumulus_Bougon7.jpg/960px-Tumulus_Bougon7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "page": "https://commons.wikimedia.org/wiki/File:Tumulus_Bougon7.jpg",
           "titre": "Tumulus Bougon7",
@@ -609,7 +618,15 @@
           "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/"
         }
       ],
-      "image": null
+      "image": {
+        "url": "images/ab794730a54a-mxxuly04.jpg",
+        "page": "",
+        "titre": "Anneau de terre brisé, intérieur épuré",
+        "description": "",
+        "auteur": "Arkeosena",
+        "licence": "",
+        "licence_url": ""
+      }
     },
     "titre_source": "COGNAC (16) – Chemin des Meuniers"
   },
