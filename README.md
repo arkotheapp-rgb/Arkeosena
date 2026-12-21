@@ -7,6 +7,7 @@ Les actualités de l'archéologie en France, en Europe et dans le monde, d'aprè
 2. **À valider** : chaque fiche devient une issue avec l'étiquette « à valider ». GitHub vous prévient (courriel ou application mobile).
 3. **Validation** : chaque issue montre le texte et l'image de la source, avec un lien vers l'original. Corrigez le texte si besoin (bouton *Edit*), puis posez l'étiquette **publier**. Pour rejeter, cochez un motif, ajoutez un commentaire, éventuellement des mots à écarter à l'avenir, puis posez l'étiquette **rejeter**.
    - « Ne plus suivre cette source » retire la source des collectes suivantes.
+   - Un article déjà en ligne se corrige ou se retire dans l'onglet « Publiés » de la page de validation (étiquettes **modifier** et **supprimer**). Pour remettre en ligne un article supprimé, posez de nouveau l'étiquette **publier** sur son issue.
    - Les mots indiqués écartent, dans toutes les sources, les titres qui les contiennent.
    - Toutes les décisions sont gardées dans `data/decisions.json`, les règles dans `data/regles.json`.
 4. **Mise en ligne** (workflow `Validation`, puis `Site`) : la fiche est enregistrée dans `data/articles.json`, le site est reconstruit par `build.py` et publié sur GitHub Pages en une à deux minutes.

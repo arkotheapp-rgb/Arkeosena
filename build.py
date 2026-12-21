@@ -186,6 +186,8 @@ def construire() -> int:
         (SORTIE / f"{slug}.html").write_text(page(slug, titre, liste), encoding="utf-8")
     (SORTIE / "rss.xml").write_text(rss(publies), encoding="utf-8")
     (SORTIE / "articles").mkdir(exist_ok=True)
+    for ancienne in (SORTIE / "articles").glob("*.html"):
+        ancienne.unlink()  # les articles supprimés ne doivent pas rester en ligne
     for a in publies:
         if a.get("redaction"):
             (SORTIE / "articles" / f"{a['id']}.html").write_text(page_article(a), encoding="utf-8")

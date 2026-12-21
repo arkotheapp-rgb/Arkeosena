@@ -1,5 +1,5 @@
 # « valide » : Arkeosena rédige l'article et la fiche passe « à relire ».
-# « publier » ou « rejeter » : la fiche est mise à jour, puis le site est reconstruit et mis en ligne.
+# « publier », « rejeter », « modifier » ou « supprimer » : la fiche est mise à jour, puis le site est reconstruit et mis en ligne.
 name: Validation
 on:
   issues:
@@ -12,12 +12,15 @@ permissions:
 concurrency:
   group: donnees
   cancel-in-progress: false
+  queue: max  # chaque demande attend son tour, aucune n'est annulée
 jobs:
   valider:
-    if: github.event.label.name == 'publier' || github.event.label.name == 'rejeter' || github.event.label.name == 'valide'
+    if: contains(fromJSON('["publier", "rejeter", "modifier", "supprimer", "valide"]'), github.event.label.name)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # données à jour, même après une attente
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -33,6 +36,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
           git diff --cached --quiet || git commit -m "Validation : issue #${{ github.event.issue.number }}"
+          git pull --rebase
           git push
   publier:
     needs: valider
