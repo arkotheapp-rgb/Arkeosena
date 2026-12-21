@@ -86,7 +86,13 @@ def texte_integral(lien: str) -> str:
 
 def rediger(fiche: dict, client: anthropic.Anthropic | None = None) -> dict | None:
     client = client or anthropic.Anthropic()
-    texte = texte_integral(fiche["lien"]) or fiche.get("contenu") or fiche.get("chapo", "")
+    if "facebook.com/" in fiche["lien"]:
+        # Facebook interdit la lecture automatique de ses pages : on part du texte du flux RSS,
+        # complété par la page du site de l'organisme si la publication y renvoie.
+        page = texte_integral(fiche["lien_officiel"]) if fiche.get("lien_officiel") else ""
+        texte = "\n\n".join(t for t in (fiche.get("contenu") or fiche.get("chapo", ""), page) if t)
+    else:
+        texte = texte_integral(fiche["lien"]) or fiche.get("contenu") or fiche.get("chapo", "")
     demande = (f"Source : {fiche['source']}\nDate de parution : {fiche.get('date', '')[:10] or 'non indiquée'}\n"
                f"Lien : {fiche['lien']}\nTitre d'origine : {fiche['titre']}\n\nTexte de la source :\n{texte}")
     try:

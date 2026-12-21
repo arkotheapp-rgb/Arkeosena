@@ -12,6 +12,7 @@ import html
 import json
 import re
 import sys
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin
@@ -122,7 +123,7 @@ def detecter_periode(texte: str) -> str:
 
 
 def detecter_zone(texte: str, defaut: str) -> str:
-    t = texte.lower()
+    t = texte.lower().replace("seine-nord europe", "")  # nom d'un canal français
     if contient(t, PAYS_MONDE) and not contient(t, MOTS_FRANCE):
         return "Monde"
     if defaut == "France" and not contient(t, MOTS_FRANCE):
@@ -171,6 +172,60 @@ def lien_propre(lien: str) -> str:
     return m.group(1) if m else (lien or "")
 
 
+def lettres_simples(t: str) -> str:
+    """Remplace les faux caractères gras de Facebook (𝗙𝗼𝘂𝗶𝗹𝗹𝗲) par des lettres normales."""
+    return re.sub("[\U0001d400-\U0001d7ff]", lambda m: unicodedata.normalize("NFKC", m.group(0)), t)
+
+
+def sans_emoji(t: str) -> str:
+    """Retire emojis et mots-dièse, fréquents dans les publications Facebook."""
+    t = re.sub(r"#\w+", " ", t)
+    t = "".join(c for c in t if unicodedata.category(c) not in ("So", "Sk", "Cf", "Cs", "Co", "Cn")
+                and c not in "\ufe0f\u20e3")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def adapter_facebook(source: dict, it: dict) -> dict | None:
+    """Met au propre une publication Facebook ; None si elle est à écarter (page inconnue, sans texte, exclue)."""
+    lien = it["lien"].replace("://m.facebook.com/", "://www.facebook.com/")
+    brut, chapo, contenu = (lettres_simples(it[c]) for c in ("titre", "chapo", "contenu"))
+    # Un flux groupé réunit plusieurs pages : chaque publication est attribuée à son organisme par son adresse.
+    m = re.search(r"facebook\.com/(?:people/[^/]+/|profile\.php\?id=)?([^/?&]+)", lien)
+    cle = m.group(1).lower() if m else ""
+    page = {str(k).lower(): v for k, v in source["pages"].items()}.get(cle)
+    if not page:
+        print(f"[{source['id']}] page non répertoriée dans sources.yaml : {lien[:80]}", file=sys.stderr)
+        return None
+    # Le motif entre crochets ou barres ([Exposition], // FORMATION //) compte pour l'exclusion, pas pour le titre.
+    if source.get("exclure") and re.search(source["exclure"], sans_emoji(brut), re.I):
+        return None
+    titre = re.sub(r"^(?:\[[^\]]*\]\s*|//[^/]*//\s*)+", "", sans_emoji(brut)).strip()
+    if len(re.findall(r"\w", titre)) < 15:
+        return None
+    # Si la publication cite une page du site de l'organisme, la rédaction lira cette page.
+    # Facebook abrège souvent ces adresses avec « … » : elles sont alors inutilisables.
+    officiel = ""
+    for adresse in re.findall(r"https?://[^\s<>\"]+", contenu):
+        if "…" not in adresse and re.match(r"https?://(?:www\.)?" + re.escape(page["site"]) + r"/\w", adresse):
+            officiel = adresse.rstrip(".,;:!?)")
+            break
+    return {**it, "titre": titre, "chapo": sans_emoji(chapo), "contenu": contenu, "lien": lien,
+            "image": "",  # les adresses d'images de Facebook expirent, et ses photos sont protégées
+            "lien_officiel": officiel,
+            "source_id": f"fb-{cle}", "source": f"{page['nom']} (page Facebook)"}
+
+
+def deja_sur_le_site(it: dict, liens: list[str]) -> bool:
+    """Vrai si la publication Facebook cite un article déjà collecté sur le site, même avec une adresse abrégée par « … »."""
+    for adresse in re.findall(r"https?://[^\s<>\"]+", it.get("contenu", "")):
+        if len(adresse.split("/", 3)[-1]) < 12:
+            continue  # page d'accueil ou adresse trop courte pour être sûre
+        motif = ".*".join(re.escape(p) for p in adresse.rstrip(".,;:!?)").split("…"))
+        if any(re.fullmatch(motif + "/?", lien) for lien in liens):
+            return True
+    return False
+
+
 def depuis_rss(source: dict, contenu: bytes) -> list[dict]:
     flux = feedparser.parse(contenu)
     sortie = []
@@ -197,6 +252,8 @@ def depuis_rss(source: dict, contenu: bytes) -> list[dict]:
             "image": image or premiere_image(corps),
             "contenu": texte_long(corps),
         })
+    if source.get("facebook"):
+        sortie = [f for f in (adapter_facebook(source, it) for it in sortie) if f]
     return sortie
 
 
@@ -272,10 +329,16 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
     sources = yaml.safe_load((BASE / "sources.yaml").read_text(encoding="utf-8"))["sources"]
     articles = charger()
     connus = {a["id"] for a in articles} | {identifiant(a["lien"]) for a in articles}
+    liens_site = [a["lien"] for a in articles if "facebook.com/" not in a["lien"]]
+    # L'adresse d'une publication Facebook peut changer d'une lecture à l'autre : on la reconnaît à sa date exacte.
+    facebook_vues = {(a["source_id"], a.get("date")) for a in articles if "facebook.com/" in a["lien"]}
     nouveaux = []
     regles = charger_regles()
     actives = {s["id"] for s in sources if s.get("actif", True)
                and s["id"] not in regles.get("sources_ignorees", [])}
+    # Dans un flux Facebook groupé, chaque page est une source à part entière.
+    actives |= {f"fb-{str(p).lower()}" for s in sources if s["id"] in actives for p in s.get("pages", {})
+                if f"fb-{str(p).lower()}" not in regles.get("sources_ignorees", [])}
     bilan: dict[str, int] = {}
     deja_suivies = {a["source_id"] for a in articles}
     for s in sources:
@@ -292,7 +355,8 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
             if not it["lien"] or not it["titre"]:
                 continue
             texte = f"{it['titre']} {it['chapo']}"
-            if exclu_par_regles(regles, s["id"], it["titre"]):
+            sid = it.get("source_id", s["id"])
+            if sid not in actives or exclu_par_regles(regles, sid, it["titre"]):
                 continue
             if EXCLURE_TITRES.search(it["titre"]) or (s.get("exclure") and re.search(s["exclure"], it["titre"], re.I)):
                 continue  # offres d'emploi, pages administratives…
@@ -301,12 +365,16 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
             if s.get("filtre") is True and not est_archeo(texte):
                 continue
             aid = identifiant(it["lien"])
-            if aid in connus:
-                continue
+            if aid in connus or (s.get("facebook") and deja_sur_le_site(it, liens_site)):
+                continue  # déjà vu, sur Facebook ou sur le site de l'organisme
+            if s.get("facebook") and it["date"]:
+                if (sid, it["date"]) in facebook_vues:
+                    continue
+                facebook_vues.add((sid, it["date"]))
             connus.add(aid)
             fiche = {
                 "id": aid,
-                "source_id": s["id"],
+                "source_id": sid,
                 "source": s["nom"],
                 **it,
                 "zone": detecter_zone(texte, s.get("zone", "France")),
@@ -320,6 +388,8 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
                 "collecte_le": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             }
             nouveaux.append(fiche)
+            if "facebook.com/" not in it["lien"]:
+                liens_site.append(it["lien"])
         print(f"[{s['id']}] {len(items)} lus")
         bilan[s["id"]] = len(items)
     # Une fiche jugée trop ancienne lors d'une collecte précédente redevient proposable
