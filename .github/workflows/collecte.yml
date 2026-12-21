@@ -1,9 +1,10 @@
-# Collecte automatique toutes les 30 minutes.
+# Collecte automatique toutes les 6 heures : 0 h 17, 6 h 17, 12 h 17 et 18 h 17 à Paris en hiver (une heure plus tard en été).
+# GitHub peut la lancer avec du retard ; la minute 17 évite les heures pleines, les plus chargées.
 # Chaque nouvelle actualité devient une issue « à valider » dans ce dépôt.
 name: Collecte
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "17 5,11,17,23 * * *"  # heures UTC
   workflow_dispatch:
 permissions:
   contents: write
