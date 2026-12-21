@@ -353,8 +353,9 @@ def rafraichir(relire_sources: bool = True) -> None:
         for issue in lot:
             aid, champs = lire_corps(issue.get("body", ""))
             if aid in par_id:
-                a = par_id[aid]  # garder les corrections déjà faites dans l'issue
-                if not a.get("redaction") and not lire_redaction(issue.get("body", "")):
+                a = par_id[aid]  # garder la rédaction et les corrections déjà faites dans l'issue
+                a["redaction"] = lire_redaction(issue.get("body", "")) or a.get("redaction")
+                if not a["redaction"]:
                     a["titre"] = champs.get("Titre") or a["titre"]
                     a["chapo"] = champs.get("Chapô", a.get("chapo", ""))
                 s.patch(f"{API}/repos/{depot}/issues/{issue['number']}", json={"body": corps(par_id[aid])})
