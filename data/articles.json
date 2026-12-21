@@ -323,8 +323,8 @@
     "id": "9b881390ac89",
     "source_id": "fb-inrapofficiel",
     "source": "Inrap (page Facebook)",
-    "titre": "À Limoges (Haute-Vienne), dans le cadre du projet de réaménagement du jardin d’Orsay porté par la ville, un suivi archéo...",
-    "chapo": "À Limoges (Haute-Vienne), dans le cadre du projet de réaménagement du jardin d’Orsay porté par la ville, un suivi archéologique des travaux de terrassement mené par l'Inrap a révélé les vestiges maçonnés de l’amphithéâtre antique de Limoges (Augustoritum). Apparues à faible profondeur, ces structures témoignent de la surprenante bonne conservation de certaines parties du monument et apportent de…",
+    "titre": "À Limoges, des vestiges de l'amphithéâtre antique refont surface sous le jardin d'Orsay",
+    "chapo": "Lors de travaux de réaménagement du jardin d'Orsay, des maçonneries de l'amphithéâtre romain de Limoges ont été mises au jour. Elles sont bien conservées par endroits et donnent de nouvelles informations sur la construction du monument.",
     "lien": "https://www.facebook.com/InrapOfficiel/posts/pfbid028zHZPh9fvVANH2FR23bPs9Qjco2wKEXn1XHMuFvcrRFhReNEJpc4c2WQxgRJ5FAHl",
     "date": "2026-12-16T16:42:52+00:00",
     "image": "",
@@ -333,7 +333,7 @@
     "zone": "France",
     "periode": "Antiquité",
     "credit_image": "",
-    "statut": "a_valider",
+    "statut": "publie",
     "collecte_le": "2026-12-21T21:00:27+00:00",
     "issue": 112,
     "redaction": {
@@ -343,18 +343,100 @@
       "lieu": "Limoges (Haute-Vienne), jardin d'Orsay",
       "zone": "France",
       "periode": "Antiquité",
-      "datation": "",
+      "datation": "Antiquité",
       "titre": "À Limoges, des vestiges de l'amphithéâtre antique refont surface sous le jardin d'Orsay",
       "chapo": "Lors de travaux de réaménagement du jardin d'Orsay, des maçonneries de l'amphithéâtre romain de Limoges ont été mises au jour. Elles sont bien conservées par endroits et donnent de nouvelles informations sur la construction du monument.",
       "decouverte": "À Limoges, dans le cadre du réaménagement du jardin d'Orsay porté par la ville, l'Inrap suit les travaux de terrassement. Ce suivi archéologique a permis de révéler des vestiges maçonnés de l'amphithéâtre antique de la ville, appelée Augustoritum à l'époque romaine.\n\nCes structures sont apparues à faible profondeur. Elles montrent que certaines parties du monument sont restées étonnamment bien conservées.\n\nElles apportent aussi de nouvelles informations sur l'architecture de l'amphithéâtre et sur son organisation.",
-      "interet": "Un amphithéâtre est un grand édifice de l'Antiquité romaine, en forme d'ovale, où la population assistait à des spectacles. Dans les villes gallo-romaines, il faisait partie des grands équipements publics qui marquaient la vie collective.\n\nRetrouver des maçonneries bien conservées permet de mieux comprendre comment ce monument était construit et organisé, dans une ville aujourd'hui recouverte par des quartiers modernes.",
+      "interet": "Dans les villes gallo-romaines, les amphithéâtres faisaient partie des grands équipements publics qui marquaient la vie collective.\n\nRetrouver des maçonneries bien conservées permet de mieux comprendre comment ce monument était construit et organisé, dans une ville aujourd'hui recouverte par des quartiers modernes.",
       "ce_que_l_on_sait": "Des vestiges maçonnés de l'amphithéâtre antique de Limoges ont été révélés. Ils sont apparus à faible profondeur. Certaines parties du monument sont bien conservées. Ces vestiges apportent de nouvelles informations sur son architecture et son organisation.",
-      "ce_que_l_on_ne_sait_pas": "La source ne précise pas les points encore à l'étude.",
+      "ce_que_l_on_ne_sait_pas": "",
       "fouilles": "Inrap (suivi archéologique des travaux de terrassement), pour le projet porté par la Ville de Limoges",
       "recherche_image": "amphithéâtre antique Limoges jardin d'Orsay",
-      "images_proposees": [],
-      "image": null
-    }
+      "images_proposees": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Anfiteatro_de_Pula%2C_Croacia%2C_2017-04-16%2C_DD_01-06_PAN.jpg/960px-Anfiteatro_de_Pula%2C_Croacia%2C_2017-04-16%2C_DD_01-06_PAN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Anfiteatro_de_Pula,_Croacia,_2017-04-16,_DD_01-06_PAN.jpg",
+          "titre": "Anfiteatro de Pula, Croacia, 2017-04-16, DD 01-06 PAN",
+          "description": "Panoramic view of the interior of the Pula Arena, an amphitheatre located in Pula, Croatia. This Roman edifice was constructed between 27 BC and 68 AD and is among the largest surviving Roman arenas i",
+          "auteur": "Diego Delso",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Anfiteatro_de_las_ruinas_romanas_de_It%C3%A1lica%2C_Santiponce%2C_Sevilla%2C_Espa%C3%B1a%2C_2015-12-06%2C_DD_34-45_PAN_HDR.JPG/960px-Anfiteatro_de_las_ruinas_romanas_de_It%C3%A1lica%2C_Santiponce%2C_Sevilla%2C_Espa%C3%B1a%2C_2015-12-06%2C_DD_34-45_PAN_HDR.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Anfiteatro_de_las_ruinas_romanas_de_It%C3%A1lica,_Santiponce,_Sevilla,_Espa%C3%B1a,_2015-12-06,_DD_34-45_PAN_HDR.JPG",
+          "titre": "Anfiteatro de las ruinas romanas de Itálica, Santiponce, Sevilla, España, 2015-12-06, DD 34-45 PAN HDR",
+          "description": "Amphitheater of the ancient roman city of Italica, today municipality of Santiponce, near Seville, Spain. The amphitheater was built during the reign of emperor Hadrian (117-138) and, with a capacity ",
+          "auteur": "Diego Delso",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Amphitheatre_Vindonissa_at_Night.jpg/960px-Amphitheatre_Vindonissa_at_Night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Amphitheatre_Vindonissa_at_Night.jpg",
+          "titre": "Amphitheatre Vindonissa at Night",
+          "description": "Amphitheatre Vindonissa (Windisch, Canton Aargau, Switzerland) at night. View from the middle of the performance area in direction NNW",
+          "auteur": "Chme82",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Amphith%C3%A9%C3%A2tre%2C_Kr%C3%B6ller-M%C3%BCller_Museum.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "page": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre,_Kr%C3%B6ller-M%C3%BCller_Museum.JPG",
+          "titre": "Amphithéâtre, Kröller-Müller Museum",
+          "description": "Werk: Amphithéâtre; Kunstenaar: Marta Pan; Jaar: 2005-2007; Straat: Beeldentuin van Kröller-Müller Museum",
+          "auteur": "Dqfn13",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Amphith%C3%A9%C3%A2tre_vue_interieur_5.jpg/960px-Amphith%C3%A9%C3%A2tre_vue_interieur_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_vue_interieur_5.jpg",
+          "titre": "Amphithéâtre vue interieur 5",
+          "description": "View inside the El Djem amphitheatre",
+          "auteur": "Skander zarrad",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/The_new_old_amphitheater_in_Pula_Istria_%2819629095974%29.jpg/960px-The_new_old_amphitheater_in_Pula_Istria_%2819629095974%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:The_new_old_amphitheater_in_Pula_Istria_(19629095974).jpg",
+          "titre": "The new old amphitheater in Pula Istria (19629095974)",
+          "description": "The new old amphitheater in Pula, Istria. Built around 0 AD/BC and one of the largest remaining in the world. https://en.wikipedia.org/wiki/Pula_Arena",
+          "auteur": "Jeroen Komen from Utrecht, Netherlands",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Amphitheatre_of_Tarragona_01.jpg/960px-Amphitheatre_of_Tarragona_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Amphitheatre_of_Tarragona_01.jpg",
+          "titre": "Amphitheatre of Tarragona 01",
+          "description": "Roman amphitheatre of Tarragona, Catalonia, Spain",
+          "auteur": "Bernard Gagnon",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Amphith%C3%A9%C3%A2tre_d%E2%80%99El_Jem_vue_aerienne_%282023%29_1.jpg/960px-Amphith%C3%A9%C3%A2tre_d%E2%80%99El_Jem_vue_aerienne_%282023%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_d%E2%80%99El_Jem_vue_aerienne_(2023)_1.jpg",
+          "titre": "Amphithéâtre d’El Jem vue aerienne (2023) 1",
+          "description": "Roman The El Jem Amphitheater, also 'Colosseum of Thysdrus', present-day El Jem, Tunisia",
+          "auteur": "Skander zarrad",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ],
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Amphith%C3%A9%C3%A2tre_d%E2%80%99El_Jem_vue_aerienne_%282023%29_1.jpg/960px-Amphith%C3%A9%C3%A2tre_d%E2%80%99El_Jem_vue_aerienne_%282023%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_d%E2%80%99El_Jem_vue_aerienne_(2023)_1.jpg",
+        "titre": "Amphithéâtre d’El Jem vue aerienne (2023) 1",
+        "description": "Roman The El Jem Amphitheater, also 'Colosseum of Thysdrus', present-day El Jem, Tunisia",
+        "auteur": "Skander zarrad",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "titre_source": "À Limoges (Haute-Vienne), dans le cadre du projet de réaménagement du jardin d’Orsay porté par la ville, un suivi archéo..."
   },
   {
     "id": "5cfc15c713a6",
