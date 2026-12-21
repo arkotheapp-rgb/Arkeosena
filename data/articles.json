@@ -150,7 +150,63 @@
     "credit_image": "",
     "statut": "a_valider",
     "collecte_le": "2026-12-21T21:00:27+00:00",
-    "issue": 109
+    "issue": 109,
+    "redaction": {
+      "avis": "a_publier",
+      "motif_avis": "Découverte archéologique à Toulouse d'un objet portant une inscription en écriture ibère, avec un contenu scientifique accessible au grand public.",
+      "pays": "France",
+      "lieu": "Toulouse, au 5bis chemin des Côtes de Pech David",
+      "zone": "France",
+      "periode": "Protohistoire",
+      "datation": "Entre les IIe et Ier siècles avant J.-C.",
+      "titre": "Un os portant une inscription en écriture ibère découvert à Toulouse",
+      "chapo": "Lors d'une fouille préventive à Toulouse, des archéologues ont mis au jour un fragment d'os gravé de sept signes. Ce texte, rédigé dans une écriture venue du nord-est de l'Espagne, pourrait désigner le propriétaire de l'objet.",
+      "decouverte": "Lors d'une fouille préventive (fouille menée avant des travaux d'aménagement) réalisée sous la direction de Nora Hounieu, l'équipe a découvert une zone artisanale préromaine. Elle est liée à une occupation datant des IIe et Ier siècles avant notre ère.\n\nDans cette zone, les archéologues ont trouvé un fragment d'os de mouton (ovin) long de 13 cm, formé de deux morceaux jointifs. Une de ses faces porte sept signes gravés, dans une écriture proche de celle utilisée à la fin de l'âge du Fer dans le nord-est de l'Espagne actuelle.\n\nL'os a été légèrement poli et percé d'un trou à chaque extrémité, ce qui permettait de le porter ou de l'attacher comme une étiquette. Une première lecture, encore préliminaire, propose « [...]nbeleśar », soit « appartient à [...] Belès ». Les deux premiers signes manquent, donc le prénom ne peut pas être reconstitué.",
+      "interet": "L'écriture ibère était utilisée dans l'est et le nord-est de la péninsule Ibérique (l'Espagne et le Portugal actuels) avant l'arrivée des Romains. Elle servait notamment à noter le nom des personnes. Le suffixe « -ar » marquait la possession.\n\nSelon la source, il s'agit de la première fois qu'un objet de ce type est retrouvé en France. Seuls trois autres os portant des inscriptions ibères, tous différents, ont été découverts jusqu'ici, tous dans le nord-est de l'Espagne. Cette découverte s'ajoute à un ensemble déjà important d'inscriptions ibères repérées dans la région toulousaine depuis cinquante ans.",
+      "ce_que_l_on_sait": "Le fragment d'os mesure 13 cm et porte sept signes gravés. Il est percé d'un trou à chaque extrémité. Il a été trouvé dans une zone artisanale préromaine, datée entre les IIe et Ier siècles avant J.-C. La première lecture de l'inscription a été proposée par Coline Ruiz Darasse, spécialiste des langues paléohispaniques (langues anciennes de la péninsule Ibérique).",
+      "ce_que_l_on_ne_sait_pas": "Selon la source, l'interprétation de l'objet reste complexe, surtout dans un contexte artisanal. Le prénom de la personne n'est pas restituable. Les archéologues estiment qu'il ne faut pas y voir une étiquette commerciale ni une marque de production, car l'écriture était surtout réservée aux élites. Deux pistes sont envisagées : la présence d'une communauté de marchands ibères à Toulouse, ou un témoignage des pratiques d'écriture courantes dans le sud-ouest de la Gaule.",
+      "fouilles": "Fouille préventive dirigée par Nora Hounieu. La publication ne précise pas l'organisme qui a réalisé la fouille. L'étude de l'inscription a été menée par Coline Ruiz Darasse (CNRS, Institut Ausonius, université Bordeaux Montaigne).",
+      "recherche_image": "Toulouse Pech David",
+      "images_proposees": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Panorama_from_pont_Saint-Pierre_in_Toulouse_-_2012-08-31.jpg/960px-Panorama_from_pont_Saint-Pierre_in_Toulouse_-_2012-08-31.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Panorama_from_pont_Saint-Pierre_in_Toulouse_-_2012-08-31.jpg",
+          "titre": "Panorama from pont Saint-Pierre in Toulouse - 2012-08-31",
+          "description": "Panorama from pont Saint-Pierre in Toulouse",
+          "auteur": "PierreSelim",
+          "licence": "CC BY 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by/3.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Toulouse_-_2012-03-26_-_Bazacle_-_2.jpg/960px-Toulouse_-_2012-03-26_-_Bazacle_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Toulouse_-_2012-03-26_-_Bazacle_-_2.jpg",
+          "titre": "Toulouse - 2012-03-26 - Bazacle - 2",
+          "description": "Le Bazacle in Toulouse",
+          "auteur": "PierreSelim",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Toulouse_-_View_on_Saint_Sernin.jpg/960px-Toulouse_-_View_on_Saint_Sernin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Toulouse_-_View_on_Saint_Sernin.jpg",
+          "titre": "Toulouse - View on Saint Sernin",
+          "description": "Toulouse ( Haute-Garonne , France), view on Saint-Sernin basilica.",
+          "auteur": "Tonio94 ( talk · contribs )",
+          "licence": "CC BY-SA 2.5",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.5"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Montage_Toulouse_2.jpg/960px-Montage_Toulouse_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Montage_Toulouse_2.jpg",
+          "titre": "Montage Toulouse 2",
+          "description": "Images, De haut en bas et de gauche à droite : Pont Saint-Pierre de Toulouse : File:Pont_Saint-Pierre2.jpg par Aleske . Place du Capitole : File:Capitole_de_Toulouse_en_jardin_3.JPG par Gloumouth1 . P",
+          "auteur": "User:En-bateau (compilation)",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+        }
+      ],
+      "image": null
+    }
   },
   {
     "id": "f4282906b949",
