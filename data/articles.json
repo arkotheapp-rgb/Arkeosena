@@ -985,14 +985,97 @@
       "lieu": "Orcet (Puy-de-Dôme), dans le secteur de la Serre d'Orcet, près de Clermont-Ferrand, sur le site du « Grand Camp de César »",
       "zone": "France",
       "periode": "Antiquité",
-      "datation": "Du Néolithique moyen / âge du Bronze (vers -4300 à -800 av. J.-C.) jusqu'à l'époque contemporaine ; les fours sont liés à la période césarienne (58-51 av. J.-C.)",
+      "datation": "Période césarienne (58-51 av. J.-C.)",
       "titre": "Sur le site du Camp de César à Orcet, des fours de légionnaires et un aqueduc romain refont surface",
       "chapo": "Une fouille préventive menée sur 4 300 m² à Orcet, dans le Puy-de-Dôme, a livré près de 150 structures couvrant plusieurs millénaires. Au cœur du site, des fours qui pourraient avoir été utilisés par les soldats de César retiennent l'attention des archéologues.",
       "decouverte": "La fouille, conduite par le bureau d'études Éveha pour un projet d'aménagement, a mis au jour près de 150 structures datant du Néolithique à l'époque moderne. Les plus anciennes sont des fosses, des trous de poteau et les traces d'un bâtiment quadrangulaire, dont la datation reste à affiner grâce au mobilier retrouvé.\n\nLe vestige le plus marquant est une structure de combustion bien conservée, mesurant 2,90 m de long pour 1,10 m de large. Identifiée dès le diagnostic comme un « four de légionnaire », elle pourrait être liée à la Guerre des Gaules. Les archéologues ont relevé de nombreux clous dans sa fosse de travail, ce qui devrait permettre de reconstituer les bois rejetés à son abandon. Des prélèvements vont permettre de préciser sa datation.\n\nDans la partie médiane du site, sept tranchées alignées correspondent très vraisemblablement à un captage d'eau de type galerie drainante, comparable à un aqueduc romain, aussi repéré par l'Inrap en 2020 dans la parcelle voisine.",
       "interet": "Le site se trouve dans l'angle sud-est du Grand Camp de César, lié à la bataille de Gergovie, qui opposa en -52 av. J.-C. les armées de Vercingétorix à celles de César. Les fours de type culinaire découverts dans la région permettent d'imaginer comment les troupes romaines s'alimentaient pendant la campagne.\n\nLe captage souterrain repose sur un principe simple : une galerie creusée à partir de puits régulièrement espacés capte l'eau des nappes phréatiques. Ces ouvrages montrent comment les occupations humaines se sont adaptées au paysage et à ses ressources au fil du temps.",
       "ce_que_l_on_sait": "Près de 150 structures ont été mises au jour, du Néolithique à l'époque moderne.\nUn bâtiment néolithique ou protohistorique à six trous de poteau a été identifié au nord-ouest de la fouille.\nUn four bien conservé, de 2,90 m de long, est identifié comme un four de légionnaire.\nSept tranchées alignées correspondent au tracé d'un système hydraulique romain.\nDes fossés et des murets de pierres sèches témoignent d'une activité agricole à la fin du Moyen Âge ou à l'époque moderne.\nLes fondations d'une tonne de vigne, petite construction paysanne d'Auvergne, datent de la fin de l'époque moderne.",
       "ce_que_l_on_ne_sait_pas": "La datation précise du four, du second four possible et des silos doit encore être établie, notamment par mesures archéomagnétiques et datations radiocarbone. Le second four culinaire, dans l'angle nord-est, reste hypothétique : la source ne sait pas s'il s'agit d'un four ou d'un simple rejet de foyer. L'habitat associée aux silos n'a pas encore été retrouvé. Les analyses des restes végétaux et animaux, ainsi que la synthèse avec les fouilles voisines, restent à mener.",
-      "fouilles": "Bureau d'études Éveha, sous la responsabilité de Hervé Delhoofs, pour le compte de SAS Michel Hostin dans le cadre d'un projet d'aménagement"
+      "fouilles": "Bureau d'études Éveha, sous la responsabilité de Hervé Delhoofs, pour le compte de SAS Michel Hostin dans le cadre d'un projet d'aménagement",
+      "images_proposees": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Monument_gergovie_fr.jpg/960px-Monument_gergovie_fr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Monument_gergovie_fr.jpg",
+          "titre": "Monument gergovie fr",
+          "description": "",
+          "auteur": "Auteur inconnu",
+          "licence": "CC BY-SA 2.0 fr",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Monument_de_Gergovie%2C_plaque_.jpg/960px-Monument_de_Gergovie%2C_plaque_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Monument_de_Gergovie,_plaque_.jpg",
+          "titre": "Monument de Gergovie, plaque ",
+          "description": "Une des trois plaques du monument de Gergovie reprenant les noms du préfet du Puy-de-Dôme de l'époque, P. Joly, des deux députés Dr Girard et Guyot-Dessaigne, du maire de La Roche Blanche (commune où ",
+          "auteur": "TCY",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Monument_de_Gergovie%2C_cot%C3%A9_ouest.jpg/960px-Monument_de_Gergovie%2C_cot%C3%A9_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Monument_de_Gergovie,_cot%C3%A9_ouest.jpg",
+          "titre": "Monument de Gergovie, coté ouest",
+          "description": "Monument de Gergovie",
+          "auteur": "TCY",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Plateau_de_Gergovie_au_soleil_couchant.jpg/960px-Plateau_de_Gergovie_au_soleil_couchant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Plateau_de_Gergovie_au_soleil_couchant.jpg",
+          "titre": "Plateau de Gergovie au soleil couchant",
+          "description": "Plateau de Gergovie au soleil couchant avec le monument commémoratif à Vercingétorix.",
+          "auteur": "TCY",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/La_Roche-Blanche_-_Plateau_de_Gergovie_-_Monument_de_Gergovie_%28Jean_Teillard%29.jpg/960px-La_Roche-Blanche_-_Plateau_de_Gergovie_-_Monument_de_Gergovie_%28Jean_Teillard%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:La_Roche-Blanche_-_Plateau_de_Gergovie_-_Monument_de_Gergovie_(Jean_Teillard).jpg",
+          "titre": "La Roche-Blanche - Plateau de Gergovie - Monument de Gergovie (Jean Teillard)",
+          "description": "Monument de Gergovie, par Jean Teillard.",
+          "auteur": "Romainbehar",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/63_Gergovie_monument_1.jpg/960px-63_Gergovie_monument_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:63_Gergovie_monument_1.jpg",
+          "titre": "63 Gergovie monument 1",
+          "description": "Haut du monument commémoratif à Vercingétorix de Jean Teillard sur le plateau de Gergovie dans le Puy-de-Dôme avec le casque \"gaulois\".",
+          "auteur": "Simon de l'Ouest",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Gergovie_monument.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "page": "https://commons.wikimedia.org/wiki/File:Gergovie_monument.jpg",
+          "titre": "Gergovie monument",
+          "description": "Memorial of the victory of the people of Gaul over the armies of Julius Caesar in 52 BC on top of the oppidum of Gergovie (South of Clermont-Ferrand, France). Built in the 19th century.",
+          "auteur": "Eric Gaba (Sting - fr:Sting)",
+          "licence": "CC BY-SA 2.5",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.5"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Monument_de_Gergovie_vue_depuis_le_mus%C3%A9e.jpg/960px-Monument_de_Gergovie_vue_depuis_le_mus%C3%A9e.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Monument_de_Gergovie_vue_depuis_le_mus%C3%A9e.jpg",
+          "titre": "Monument de Gergovie vue depuis le musée",
+          "description": "Monument de Gergovie",
+          "auteur": "TCY",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        }
+      ],
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Monument_gergovie_fr.jpg/960px-Monument_gergovie_fr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "page": "https://commons.wikimedia.org/wiki/File:Monument_gergovie_fr.jpg",
+        "titre": "Monument gergovie fr",
+        "description": "",
+        "auteur": "Auteur inconnu",
+        "licence": "CC BY-SA 2.0 fr",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en"
+      }
     },
     "titre_source": "ORCET (63) – Rue de la Mornesse, rue du Camp Romain"
   },
