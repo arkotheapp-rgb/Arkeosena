@@ -43,13 +43,25 @@ EXCLURE_TITRES = re.compile(
 # Pour les flux généraux (mairies, départements) : il faut un mot sans ambiguïté.
 MOTS_STRICTS = ["archéolog", "archeolog", "fouille", "paléolithique", "néolithique", "nécropole"]
 
+# Même liste que dans redaction.py et admin/validation.html. Le premier mot trouvé l'emporte : dans chaque
+# époque, les périodes précises passent avant le terme général, qui sert quand la source n'en dit pas plus.
 PERIODES = [
-    ("Préhistoire", ["préhistoir", "paléolithique", "néolithique", "mésolithique",
-                     "neolithic", "paleolithic", "palaeolithic", "neandert", "néandert"]),
-    ("Protohistoire", ["âge du bronze", "âge du fer", "gaulois", "celte", "bronze age", "iron age"]),
+    ("Paléolithique ancien", ["paléolithique ancien", "paléolithique inférieur", "acheuléen",
+                              "lower paleolithic", "lower palaeolithic", "acheulean"]),
+    ("Paléolithique moyen", ["paléolithique moyen", "moustérien", "middle paleolithic", "middle palaeolithic", "mousterian"]),
+    ("Paléolithique supérieur", ["paléolithique supérieur", "aurignacien", "gravettien", "solutréen", "magdalénien",
+                                 "upper paleolithic", "upper palaeolithic"]),
+    ("Mésolithique", ["mésolithique", "mesolithic"]),
+    ("Néolithique", ["néolithique", "neolithic"]),
+    ("Préhistoire", ["préhisto", "paléolithique", "paleolithic", "palaeolithic", "neandert", "néandert"]),
+    ("Âge du Bronze", ["âge du bronze", "bronze age"]),
+    ("Âge du Fer", ["âge du fer", "gaulois", "celte", "iron age"]),
+    ("Protohistoire", ["protohisto"]),
+    ("Antiquité tardive", ["antiquité tardive", "bas-empire", "late antiqu"]),
     ("Antiquité", ["antiquité", "antique", "gallo-romain", "romain", "grec", "égypt",
                    "roman", "greek", "egypt"]),
-    ("Moyen Âge", ["moyen âge", "médiéval", "mérovingien", "carolingien", "medieval", "viking"]),
+    ("Haut Moyen Âge", ["haut moyen âge", "haut moyen-âge", "mérovingien", "carolingien", "early medieval", "viking"]),
+    ("Moyen Âge", ["moyen âge", "moyen-âge", "médiéval", "medieval"]),
     ("Époque moderne et contemporaine", ["xviie", "xviiie", "moderne", "contemporain",
                                          "grande guerre", "1914"]),
 ]

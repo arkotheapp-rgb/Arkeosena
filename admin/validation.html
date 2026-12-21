@@ -75,7 +75,9 @@ const MOTIFS = [
   "Ne plus suivre cette source",
 ];
 const ZONES = ["France", "Europe", "Monde"];
-const PERIODES = ["Non précisée", "Préhistoire", "Protohistoire", "Antiquité", "Moyen Âge", "Époque moderne et contemporaine", "Plusieurs périodes"];
+const PERIODES = ["Non précisée", "Préhistoire", "Paléolithique ancien", "Paléolithique moyen", "Paléolithique supérieur",
+  "Mésolithique", "Néolithique", "Protohistoire", "Âge du Bronze", "Âge du Fer", "Antiquité", "Antiquité tardive",
+  "Haut Moyen Âge", "Moyen Âge", "Époque moderne et contemporaine", "Plusieurs périodes"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let cle = null, fiches = [], courante = null;
