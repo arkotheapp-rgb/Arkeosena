@@ -22,7 +22,9 @@ import collect
 
 MODELE = "claude-haiku-5-5"  # Haiku 5.5 : le moins cher. Pour plus de qualité : "claude-sonnet-5-5" ou "claude-opus-5-5"
 
-PERIODES = Literal["Préhistoire", "Protohistoire", "Antiquité", "Moyen Âge",
+PERIODES = Literal["Préhistoire", "Paléolithique ancien", "Paléolithique moyen", "Paléolithique supérieur",
+                   "Mésolithique", "Néolithique", "Protohistoire", "Âge du Bronze", "Âge du Fer",
+                   "Antiquité", "Antiquité tardive", "Haut Moyen Âge", "Moyen Âge",
                    "Époque moderne et contemporaine", "Plusieurs périodes", "Non précisée"]
 
 
@@ -36,7 +38,9 @@ class Article(BaseModel):
     lieu: str = Field(description="Commune ou site et sa région ou son département, tels que donnés par la source ; "
                                   "vide si la source ne le dit pas")
     zone: Literal["France", "Europe", "Monde"]
-    periode: PERIODES
+    periode: PERIODES = Field(
+        description="Période la plus précise que la source permet d'affirmer ; « Préhistoire » ou « Protohistoire » "
+                    "seulement si la source n'en dit pas plus")
     datation: str = Field(description="Datation précise donnée par la source (ex. IIe siècle apr. J.-C.) ; "
                                       "vide si la source ne la donne pas")
     titre: str = Field(description="Titre réécrit, accrocheur mais exact, 90 caractères maximum, sans le pays ni la période")
