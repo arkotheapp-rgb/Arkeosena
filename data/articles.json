@@ -371,7 +371,26 @@
     "credit_image": "",
     "statut": "a_valider",
     "collecte_le": "2026-12-21T21:00:27+00:00",
-    "issue": 112
+    "issue": 112,
+    "redaction": {
+      "avis": "a_publier",
+      "motif_avis": "Découverte de vestiges d'un amphithéâtre romain dans une ville française, présentée par l'Inrap, qui intéresse le grand public.",
+      "pays": "France",
+      "lieu": "Limoges (Haute-Vienne), jardin d'Orsay",
+      "zone": "France",
+      "periode": "Antiquité",
+      "datation": "",
+      "titre": "À Limoges, des vestiges de l'amphithéâtre antique refont surface sous le jardin d'Orsay",
+      "chapo": "Lors de travaux de réaménagement du jardin d'Orsay, des maçonneries de l'amphithéâtre romain de Limoges ont été mises au jour. Elles sont bien conservées par endroits et donnent de nouvelles informations sur la construction du monument.",
+      "decouverte": "À Limoges, dans le cadre du réaménagement du jardin d'Orsay porté par la ville, l'Inrap suit les travaux de terrassement. Ce suivi archéologique a permis de révéler des vestiges maçonnés de l'amphithéâtre antique de la ville, appelée Augustoritum à l'époque romaine.\n\nCes structures sont apparues à faible profondeur. Elles montrent que certaines parties du monument sont restées étonnamment bien conservées.\n\nElles apportent aussi de nouvelles informations sur l'architecture de l'amphithéâtre et sur son organisation.",
+      "interet": "Un amphithéâtre est un grand édifice de l'Antiquité romaine, en forme d'ovale, où la population assistait à des spectacles. Dans les villes gallo-romaines, il faisait partie des grands équipements publics qui marquaient la vie collective.\n\nRetrouver des maçonneries bien conservées permet de mieux comprendre comment ce monument était construit et organisé, dans une ville aujourd'hui recouverte par des quartiers modernes.",
+      "ce_que_l_on_sait": "Des vestiges maçonnés de l'amphithéâtre antique de Limoges ont été révélés. Ils sont apparus à faible profondeur. Certaines parties du monument sont bien conservées. Ces vestiges apportent de nouvelles informations sur son architecture et son organisation.",
+      "ce_que_l_on_ne_sait_pas": "La source ne précise pas les points encore à l'étude.",
+      "fouilles": "Inrap (suivi archéologique des travaux de terrassement), pour le projet porté par la Ville de Limoges",
+      "recherche_image": "amphithéâtre antique Limoges jardin d'Orsay",
+      "images_proposees": [],
+      "image": null
+    }
   },
   {
     "id": "5cfc15c713a6",
