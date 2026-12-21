@@ -11,6 +11,7 @@ permissions:
 concurrency:
   group: donnees
   cancel-in-progress: false
+  queue: max  # chaque demande attend son tour, aucune n'est annulée
 jobs:
   sonder:
     runs-on: ubuntu-latest

@@ -4,6 +4,8 @@
 - `python issues.py` : lancé par le workflow quand une étiquette est posée sur une issue.
   Étiquette « publier » -> la fiche (avec les corrections faites dans l'issue) est publiée.
   Étiquette « rejeter » -> la fiche est écartée. Dans les deux cas l'issue est fermée.
+  Article déjà en ligne : « modifier » -> le texte corrigé remplace l'ancien ;
+  « supprimer » -> l'article est retiré du site.
 """
 from __future__ import annotations
 
@@ -22,8 +24,13 @@ ETIQUETTES = {
     "publier": ("2f6d3a", "Poser cette étiquette pour mettre l'article en ligne"),
     "rejeter": ("b0b0b0", "Poser cette étiquette pour écarter l'article"),
     "valide": ("1f4e9c", "Sujet retenu : Arkeosena rédige une proposition d'article"),
+    "modifier": ("1f4e9c", "Article en ligne : remplacer le texte publié par celui de l'issue"),
+    "supprimer": ("b3261e", "Article en ligne : le retirer du site"),
     "à relire": ("8a4b2a", "Article rédigé par Arkeosena, à relire avant publication"),
 }
+# Étiquette posée -> décision notée dans data/decisions.json
+DECISIONS = {"publier": "publie", "modifier": "modifie", "rejeter": "rejete", "supprimer": "supprime"}
+EN_LIGNE = "<!-- arkeosena:en-ligne -->"  # nouvelle version à relire d'un article déjà publié
 CHAMPS = ["Titre", "Chapô", "Zone", "Période"]
 
 
@@ -83,8 +90,9 @@ def corps(f: dict) -> str:
     image = f"\n![]({f['image']})\n" if f.get("image") else ""
     texte = f.get("contenu") or f.get("chapo") or "_La source ne fournit pas de texte : ouvrez l'original._"
     motifs = "\n".join(f"- [ ] {m}" for m in MOTIFS)
+    en_ligne = f"{EN_LIGNE}\n" if f["statut"] == "publie" else ""
     return f"""<!-- arkeosena:id={f['id']} source={f.get('source_id', '')} -->
-**Source** : {f['source']} · **[Ouvrir l'article original]({f['lien']})** · {f.get('date', '')[:10]}
+{en_ligne}**Source** : {f['source']} · **[Ouvrir l'article original]({f['lien']})** · {f.get('date', '')[:10]}
 {bloc_redaction(f)}{image}
 <details open><summary><b>Texte de la source</b> (extrait du flux officiel)</summary>
 
@@ -141,7 +149,7 @@ def noter_decision(fiche: dict, decision: str, champs: dict, issue: int) -> None
                     "mots_exclus": champs.get("mots", []), "commentaire": champs.get("Commentaire", ""),
                     "le": collect.datetime.now(collect.timezone.utc).isoformat(timespec="seconds")})
     chemin.write_text(json.dumps(journal, ensure_ascii=False, indent=2), encoding="utf-8")
-    if decision != "rejete":
+    if decision not in ("rejete", "supprime"):
         return
     regles = collect.charger_regles()
     if "Ne plus suivre cette source" in champs.get("motifs", []):
@@ -179,10 +187,16 @@ def ouvrir(fiches: list[dict]) -> None:
 def traiter_evenement(chemin: str) -> bool:
     ev = json.load(open(chemin, encoding="utf-8"))
     etiquette = (ev.get("label") or {}).get("name")
-    if etiquette not in ("publier", "rejeter", "valide"):
+    if etiquette not in (*DECISIONS, "valide"):
         print("Étiquette sans effet :", etiquette)
         return False
     issue = ev["issue"]
+    if actif():
+        # L'issue a pu être corrigée de nouveau pendant l'attente : on relit sa version actuelle.
+        s, depot = _session()
+        r = s.get(f"{API}/repos/{depot}/issues/{issue['number']}")
+        r.raise_for_status()
+        issue = r.json()
     if etiquette == "valide":
         return rediger_issue(issue)
     return traiter(etiquette, issue)
@@ -198,7 +212,8 @@ def traiter(etiquette: str, issue: dict) -> bool:
     red = lire_redaction(issue.get("body", ""))
     if red:
         fiche["redaction"] = red
-    if etiquette == "publier":
+    en_ligne = etiquette in ("publier", "modifier")
+    if en_ligne:
         if not fiche.get("titre_source"):
             fiche["titre_source"] = fiche["titre"]
         fiche["titre"] = champs.get("Titre") or fiche["titre"]
@@ -210,20 +225,27 @@ def traiter(etiquette: str, issue: dict) -> bool:
         fiche["statut"] = "publie"
     else:
         fiche["statut"] = "rejete"
-    noter_decision(fiche, fiche["statut"], champs, issue["number"])
+    noter_decision(fiche, DECISIONS[etiquette], champs, issue["number"])
     collect.enregistrer(articles)
     if actif():
         s, depot = _session()
-        for lab in ("à valider", "à relire"):
+        # L'issue garde une seule étiquette d'état : « publier » (en ligne) ou « rejeter » (écartée).
+        etat, contraire = ("publier", "rejeter") if en_ligne else ("rejeter", "publier")
+        s.post(f"{API}/repos/{depot}/issues/{issue['number']}/labels", json={"labels": [etat]})
+        for lab in ("à valider", "à relire", "modifier", "supprimer", contraire):
             s.delete(f"{API}/repos/{depot}/issues/{issue['number']}/labels/{requests.utils.quote(lab)}")
         s.patch(f"{API}/repos/{depot}/issues/{issue['number']}",
-                json={"state": "closed", "state_reason": "completed" if etiquette == "publier" else "not_planned"})
+                json={"state": "closed", "state_reason": "completed" if en_ligne else "not_planned"})
     print(f"Fiche {aid} : {fiche['statut']}")
     return True
 
 
 def rediger_issue(issue: dict) -> bool:
-    """Sujet retenu : Arkeosena rédige l'article, puis la fiche passe « à relire »."""
+    """Sujet retenu : Arkeosena rédige l'article, puis la fiche passe « à relire ».
+
+    Si l'article est déjà en ligne, l'ancienne version y reste : la nouvelle n'est écrite que dans
+    l'issue, rouverte, et ne remplace l'ancienne qu'avec l'étiquette « publier ».
+    """
     import redaction
     aid, champs = lire_corps(issue.get("body", ""))
     articles = collect.charger()
@@ -247,10 +269,12 @@ def rediger_issue(issue: dict) -> bool:
                              "ou publiez le texte tel quel avec « publier »."})
         return False
     fiche["redaction"] = red
-    collect.enregistrer(articles)
+    if fiche["statut"] != "publie":
+        collect.enregistrer(articles)
     creer_etiquettes(s, depot)
-    s.patch(f"{API}/repos/{depot}/issues/{num}", json={"body": corps(fiche)})
-    s.delete(f"{API}/repos/{depot}/issues/{num}/labels/{requests.utils.quote('à valider')}")
+    s.patch(f"{API}/repos/{depot}/issues/{num}", json={"body": corps(fiche), "state": "open"})
+    for lab in ("à valider", "publier"):
+        s.delete(f"{API}/repos/{depot}/issues/{num}/labels/{requests.utils.quote(lab)}")
     s.post(f"{API}/repos/{depot}/issues/{num}/labels", json={"labels": ["à relire"]})
     print(f"Fiche {aid} rédigée, à relire")
     return True
