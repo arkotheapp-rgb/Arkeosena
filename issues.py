@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import base64
 import json
 import os
 import re
@@ -202,6 +203,44 @@ def traiter_evenement(chemin: str) -> bool:
     return traiter(etiquette, issue)
 
 
+def recuperer_image(fiche: dict, num: int) -> None:
+    """Recompose dans data/images une image envoyée par la page de validation.
+
+    La page la découpe en base64 dans des commentaires de l'issue. Le dépôt étant public, seuls
+    comptent les commentaires de ses responsables.
+    """
+    url = ((fiche.get("redaction") or {}).get("image") or {}).get("url", "")
+    if not url.startswith("images/"):
+        return
+    if not re.fullmatch(rf"images/{fiche['id']}-[0-9a-z]+\.jpg", url):
+        raise ValueError(f"Nom d'image inattendu : {url}")
+    chemin = collect.BASE / "data" / url
+    if chemin.exists():
+        return
+    s, depot = _session()
+    morceaux, commentaires, total, page = {}, [], 0, 1
+    while True:
+        r = s.get(f"{API}/repos/{depot}/issues/{num}/comments", params={"per_page": 100, "page": page})
+        r.raise_for_status()
+        for c in r.json():
+            m = re.match(rf"<!-- arkeosena:image {re.escape(url)} (\d+)/(\d+) -->.*<!-- ([A-Za-z0-9+/=]+) -->", c["body"], re.S)
+            if m and c.get("author_association") in ("OWNER", "MEMBER", "COLLABORATOR"):
+                morceaux[int(m[1])], total = m[3], int(m[2])
+                commentaires.append(c["id"])
+        if len(r.json()) < 100:
+            break
+        page += 1
+    if not total or set(morceaux) != set(range(1, total + 1)):
+        raise ValueError(f"Image incomplète pour l'issue {num} : {len(morceaux)}/{total} morceau(x)")
+    image = base64.b64decode("".join(morceaux[i] for i in range(1, total + 1)), validate=True)
+    if not image.startswith(b"\xff\xd8\xff"):
+        raise ValueError("L'image envoyée n'est pas un JPEG")
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    chemin.write_bytes(image)
+    for c in commentaires:
+        s.delete(f"{API}/repos/{depot}/issues/comments/{c}")
+
+
 def traiter(etiquette: str, issue: dict) -> bool:
     aid, champs = lire_corps(issue.get("body", ""))
     articles = collect.charger()
@@ -214,6 +253,7 @@ def traiter(etiquette: str, issue: dict) -> bool:
         fiche["redaction"] = red
     en_ligne = etiquette in ("publier", "modifier")
     if en_ligne:
+        recuperer_image(fiche, issue["number"])
         if not fiche.get("titre_source"):
             fiche["titre_source"] = fiche["titre"]
         fiche["titre"] = champs.get("Titre") or fiche["titre"]

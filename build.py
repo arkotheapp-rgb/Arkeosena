@@ -82,7 +82,7 @@ def page_article(a: dict) -> str:
     fiche = [("📍 Où ?", ou), ("📅 Quand ?", quand), ("⛏ Fouilles", r.get("fouilles", "")),
              ("🏛 Source", a["source"])]
     lignes = "".join(f"<li><b>{k}</b> {escape(v)}</li>" for k, v in fiche if v)
-    ill = illustration(a)
+    ill = illustration(a, "../")
     img = (f'<figure class="illus"><img class="une" src="{escape(ill[0])}" alt="">'
            f'<figcaption>{ill[1]}</figcaption></figure>') if ill else ""
     sections = [("Ce qui a été découvert", r.get("decouverte")), ("Pourquoi c'est intéressant", r.get("interet")),
@@ -117,9 +117,11 @@ def surtitre(a: dict) -> str:
                                   escape(periode), escape(date_fr(a.get("date", "")))] if x)
 
 
-def illustration(a: dict) -> tuple[str, str] | None:
+def illustration(a: dict, prefixe: str = "") -> tuple[str, str] | None:
     """(adresse de l'image, crédit HTML) seulement si la reprise est permise, sinon None."""
     choisie = (a.get("redaction") or {}).get("image")
+    if choisie and choisie.get("url", "").startswith("images/"):  # envoyée depuis la page de validation
+        return prefixe + choisie["url"], f'Photo : {escape(choisie.get("auteur", ""))}'
     if choisie and choisie.get("url"):
         lic = escape(choisie.get("licence", ""))
         if choisie.get("licence_url"):
@@ -191,6 +193,8 @@ def construire() -> int:
     for a in publies:
         if a.get("redaction"):
             (SORTIE / "articles" / f"{a['id']}.html").write_text(page_article(a), encoding="utf-8")
+    if (BASE / "data" / "images").exists():
+        shutil.copytree(BASE / "data" / "images", SORTIE / "images", dirs_exist_ok=True)
     # Page de validation (protégée par la clé GitHub de l'éditeur, non indexée)
     shutil.copy(BASE / "assets" / "sanglier.webp", SORTIE / "sanglier.webp")
     admin = BASE / "admin" / "validation.html"
