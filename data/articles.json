@@ -3878,21 +3878,58 @@
     "collecte_le": "2026-12-22T21:08:59+00:00",
     "redaction": {
       "avis": "a_publier",
-      "motif_avis": "Découverte archéologique annoncée par le ministère grec de la Culture, mais le texte de la source est vide : seul le titre est disponible, ce qui limite l'article.",
+      "motif_avis": "Découverte archéologique annoncée par le ministère grec de la Culture, susceptible d'intéresser le grand public, mais le texte de la source est absent et seul le titre peut être exploité.",
       "pays": "Grèce",
-      "lieu": "Miéza (gymnase royal)",
+      "lieu": "Miéza",
       "zone": "Europe",
       "periode": "Non précisée",
       "datation": "",
-      "titre": "Une mosaïque de 150 m² mise au jour au gymnase royal de Miéza",
-      "chapo": "Le ministère grec de la Culture annonce la découverte d'une grande mosaïque dans le gymnase royal de Miéza. Le texte détaillé de la source n'étant pas disponible, cet article se limite à l'annonce.",
-      "decouverte": "Le ministère grec de la Culture signale la mise au jour d'une mosaïque couvrant 150 m² dans le gymnase royal de Miéza, en Grèce.\n\nLa source ne donne pas d'autres détails dans le texte disponible.",
-      "interet": "Les mosaïques étaient des sols décorés de petits fragments de pierre ou de verre assemblés en motifs. Elles étaient très répandues dans les bâtiments grecs et romains, et permettent aux archéologues de mieux connaître les décors et les usages des lieux qui les abritaient.",
-      "ce_que_l_on_sait": "Une mosaïque de 150 m² a été découverte dans le gymnase royal de Miéza.",
-      "ce_que_l_on_ne_sait_pas": "La source ne précise pas les points encore à l'étude.",
+      "titre": "Une mosaïque de 150 m² mise au jour dans le gymnase royal de Miéza",
+      "chapo": "Une grande mosaïque vient d'être découverte dans le gymnase royal de Miéza, en Grèce. La source ne donne pas encore assez de détails pour en décrire le contenu ou la datation.",
+      "decouverte": "Selon le titre de la source, une mosaïque d'environ 150 m² a été découverte dans le gymnase royal de Miéza, en Grèce. Le texte de la source n'étant pas fourni, nous ne pouvons pas décrire le décor, l'état de conservation ni les conditions de la découverte.",
+      "interet": "Les mosaïques antiques sont des décors de sol composés de petits fragments colorés, appelés tesselles. Elles renseignent sur les goûts, les techniques et les usages des bâtiments où elles se trouvaient. Le contexte précis de ce gymnase ne peut toutefois pas être détaillé à partir de la source disponible.",
+      "ce_que_l_on_sait": "Une mosaïque d'environ 150 m² a été découverte dans le gymnase royal de Miéza. La source est annoncée comme émanant du ministère grec de la Culture.",
+      "ce_que_l_on_ne_sait_pas": "La source ne précise ni la date de la découverte, ni la période à laquelle la mosaïque appartient, ni les équipes qui ont mené les travaux. Elle ne dit pas non plus si des études sont en cours.",
       "fouilles": "",
-      "recherche_image": "gymnase royal de Miéza",
-      "images_proposees": [],
+      "recherche_image": "gymnase royal Miéza",
+      "images_proposees": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/20160518_092_mieza_nympheum.jpg/960px-20160518_092_mieza_nympheum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:20160518_092_mieza_nympheum.jpg",
+          "titre": "20160518 092 mieza nympheum",
+          "description": "Vue des ruines de l'école où Aristote enseigna à Alexandre, sur le site de l'ancienne Mieza, en Macédoine.",
+          "auteur": "Jean Housen",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Iglesia_Mieza_%28Las_Arribes%29.jpg/960px-Iglesia_Mieza_%28Las_Arribes%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Iglesia_Mieza_(Las_Arribes).jpg",
+          "titre": "Iglesia Mieza (Las Arribes)",
+          "description": "Iglesia parroquial de Mieza (Las Arribes, Salamanca)",
+          "auteur": "Ramajero",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Mieza.jpg/960px-Mieza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Mieza.jpg",
+          "titre": "Mieza",
+          "description": "Casa en Mieza",
+          "auteur": "peru, lili eta marije",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Iglesia_de_Mieza.jpg/960px-Iglesia_de_Mieza.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Mieza.jpg",
+          "titre": "Iglesia de Mieza",
+          "description": "Iglesia de Mieza, Salamanca",
+          "auteur": "peru, lili eta marije",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+        }
+      ],
       "image": null
     }
   }
