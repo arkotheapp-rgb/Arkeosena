@@ -87,6 +87,39 @@ def lire_redaction(texte: str) -> dict | None:
         return None
 
 
+def fiche_manuelle(issue: dict) -> dict | None:
+    """Fiche ajoutée à la main depuis la page de validation : l'issue la décrit entièrement.
+
+    Le dépôt étant public, seules comptent les issues ouvertes par ses responsables.
+    """
+    texte = issue.get("body") or ""
+    m = re.search(r"<!-- arkeosena:manuel (\{.*?\}) -->", texte, re.S)
+    if not m or issue.get("author_association") not in ("OWNER", "MEMBER", "COLLABORATOR"):
+        return None
+    d = json.loads(m.group(1))
+    aid, champs = lire_corps(texte)
+    videos = [v for v in d.get("videos", []) if re.match(r"https?://", v)]
+    if not re.match(r"https?://", d["lien"]) or aid != collect.identifiant(d["lien"]):
+        print("Fiche manuelle incohérente pour l'issue", issue["number"], file=sys.stderr)
+        return None
+    return {"id": aid, "source_id": "manuel", "source": d["source"], "titre": champs.get("Titre", ""),
+            "chapo": champs.get("Chapô", ""), "lien": d["lien"], "date": d.get("date", ""), "image": "",
+            "contenu": d.get("contenu", ""), "videos": videos, "zone": champs.get("Zone") or "Monde",
+            "periode": "" if champs.get("Période") == "Non précisée" else champs.get("Période", ""),
+            "credit_image": "", "statut": "a_valider", "issue": issue["number"],
+            "collecte_le": collect.datetime.now(collect.timezone.utc).isoformat(timespec="seconds")}
+
+
+def trouver_fiche(articles: list[dict], aid: str | None, issue: dict) -> dict | None:
+    """La fiche de l'issue ; une fiche ajoutée à la main rejoint les autres à sa première décision."""
+    fiche = next((a for a in articles if a["id"] == aid), None)
+    if not fiche:
+        fiche = fiche_manuelle(issue)
+        if fiche:
+            articles.append(fiche)
+    return fiche
+
+
 def corps(f: dict) -> str:
     image = f"\n![]({f['image']})\n" if f.get("image") else ""
     texte = f.get("contenu") or f.get("chapo") or "_La source ne fournit pas de texte : ouvrez l'original._"
@@ -244,7 +277,7 @@ def recuperer_image(fiche: dict, num: int) -> None:
 def traiter(etiquette: str, issue: dict) -> bool:
     aid, champs = lire_corps(issue.get("body", ""))
     articles = collect.charger()
-    fiche = next((a for a in articles if a["id"] == aid), None)
+    fiche = trouver_fiche(articles, aid, issue)
     if not fiche:
         print("Fiche introuvable pour l'issue", issue["number"], file=sys.stderr)
         return False
@@ -289,7 +322,7 @@ def rediger_issue(issue: dict) -> bool:
     import redaction
     aid, champs = lire_corps(issue.get("body", ""))
     articles = collect.charger()
-    fiche = next((a for a in articles if a["id"] == aid), None)
+    fiche = trouver_fiche(articles, aid, issue)
     if not fiche:
         print("Fiche introuvable pour l'issue", issue["number"], file=sys.stderr)
         return False
