@@ -169,7 +169,26 @@
     "credit_image": "",
     "statut": "a_valider",
     "issue": 126,
-    "collecte_le": "2026-12-22T20:33:22+00:00"
+    "collecte_le": "2026-12-22T20:33:22+00:00",
+    "redaction": {
+      "avis": "a_publier",
+      "motif_avis": "Découverte archéologique d'un puits funéraire et de sarcophages liés à un fils de Ramsès II, présentée par les autorités égyptiennes et intéressante pour le grand public.",
+      "pays": "Égypte",
+      "lieu": "Tabbet el-Guech Est, dans le sud de Saqqarah, gouvernorat de Gizeh",
+      "zone": "Monde",
+      "periode": "Antiquité",
+      "datation": "XIXe dynastie",
+      "titre": "Saqqarah : un puits funéraire du prince Khâemouaset, fils de Ramsès II",
+      "chapo": "Une mission égyptienne a mis au jour un puits funéraire et plusieurs sarcophages liés au prince Khâemouaset. Parmi eux, un sarcophage au nom de la reine Isis-Nofret, mère du prince, pourrait éclairer le rôle de la reine à la cour.",
+      "decouverte": "Une mission conjointe du Conseil suprême des antiquités égyptien et de l'université Misr pour la science et la technologie a découvert, à Tabbet el-Guech Est, dans le sud de Saqqarah, un puits funéraire, un ensemble de chambres et des objets funéraires. Ils sont liés au prince Khâemouaset, fils de Ramsès II. La découverte date de la XIXe dynastie et a été annoncée à la fin de la cinquième campagne de fouilles.\n\nLes fouilleurs ont trouvé un sarcophage en granite rose portant le nom et les titres royaux de la reine Isis-Nofret. Un second sarcophage en granite rose, au nom de Khâemouaset, se trouvait à l'ouest de celui de la reine. Une chambre scellée, restée dans son état d'origine, a aussi été ouverte. Elle contenait un sarcophage au nom du prince, des vases funéraires en albâtre et des amulettes en cornaline, en turquoise et en faïence.",
+      "interet": "Khâemouaset était un fils de Ramsès II et de la reine Isis-Nofret Ire. Il était grand prêtre de Ptah à Memphis, et il est connu pour avoir restauré des monuments royaux. Le lieu de sa sépulture restait incertain : des chercheurs l'avaient situé au Sérapéum ou à proximité, sans preuve décisive.\n\nLes objets trouvés renseignent sur la préparation des funérailles et sur les croyances liées à la protection et à la résurrection. Selon le ministre, le sarcophage de la reine aidera à étudier son rôle à la cour et ses liens avec Khâemouaset et avec le roi Mérenptah, successeur de Ramsès II.",
+      "ce_que_l_on_sait": "Un puits funéraire, un ensemble de chambres et des objets funéraires liés au prince Khâemouaset ont été découverts à Tabbet el-Guech Est. Le site date de la XIXe dynastie. Un sarcophage en granite rose porte le nom et les titres royaux de la reine Isis-Nofret. Un second sarcophage en granite rose porte le nom du prince. Une chambre scellée contenait un sarcophage au nom de Khâemouaset, des vases en albâtre et des amulettes.",
+      "ce_que_l_on_ne_sait_pas": "Selon une première étude, le second sarcophage pourrait dater d'une étape précoce de la vie du prince. Le ministre précise qu'il s'agit d'une hypothèse, à vérifier par l'étude technique et celle des textes. Les inscriptions, les matériaux, les traces de réemploi et les niveaux de construction doivent encore permettre de comprendre l'histoire du lieu et le rapport entre les sarcophages et leur environnement. Les résultats détaillés seront annoncés après examen scientifique.",
+      "fouilles": "Mission conjointe du Conseil suprême des antiquités égyptien et de l'université Misr pour la science et la technologie",
+      "recherche_image": "Tabbet el-Guech Saqqarah",
+      "images_proposees": [],
+      "image": null
+    }
   },
   {
     "id": "a9e80e7e2ea2",
