@@ -213,8 +213,8 @@
     "id": "673b690b32eb",
     "source_id": "manuel",
     "source": "Ministère grec de la Culture",
-    "titre": "Une impressionnante mosaïque de 150 m² découverte dans le gymnase royal de Miéza",
-    "chapo": "",
+    "titre": "Une mosaïque de 150 m² mise au jour dans le gymnase royal de Miéza",
+    "chapo": "Une mosaïque de 150 mètres carrés a été découverte dans le gymnase royal de Miéza, selon le ministère grec de la Culture. Le texte de la source n'étant pas disponible, les détails de cette découverte restent à préciser.",
     "lien": "https://www.culture.gov.gr/el/Information/SitePages/view.aspx?nID=5875",
     "date": "2026-12-21",
     "image": "",
@@ -225,7 +225,26 @@
     "credit_image": "",
     "statut": "a_valider",
     "issue": 130,
-    "collecte_le": "2026-12-22T21:08:59+00:00"
+    "collecte_le": "2026-12-22T21:08:59+00:00",
+    "redaction": {
+      "avis": "a_publier",
+      "motif_avis": "Découverte d'une grande mosaïque antique liée à un lieu célèbre de l'histoire macédonienne, et intéressante pour le grand public.",
+      "pays": "Grèce",
+      "lieu": "Miéza, commune de Naoussa, en Macédoine (Grèce)",
+      "zone": "Europe",
+      "periode": "Antiquité",
+      "datation": "Milieu du IVe siècle av. J.-C.",
+      "titre": "Une mosaïque de 150 m² ressort de terre au gymnase royal de Miéza",
+      "chapo": "Des fouilles menées à Miéza, en Grèce, ont mis au jour une mosaïque d'environ 150 m² couverte de milliers de petits galets. Son décor de fleurs et de personnages féminins pourrait venir de la même main que celui d'un palais voisin.",
+      "decouverte": "Lors de la fin de la campagne annuelle de fouilles du gymnase royal de Miéza, une mosaïque d'environ 150 m² a été découverte. Elle est composée de milliers de petits galets gris, blancs, rouges, en terre cuite et jaunâtres, qui créent des jeux d'ombre et de volume.\n\nLe décor s'organise autour d'un double motif en méandre circulaire, proche de celui du bouclier en ivoire et or de Philippe II. Au centre, une grande fleur blanche au calice jaune doré est entourée de feuilles et de fleurs : lys, roses, crocus, iris et narcisses. Dans les angles, quatre personnages féminins, mi-femmes, mi-fleurs, complètent la composition.\n\nLe même thème apparaît dans une salle de banquet du palais d'Aigai, mais la mosaïque de Miéza est trois fois plus grande. Selon le ministère, elle a probablement été dessinée par le même artiste, puis réalisée par d'autres mosaïstes.",
+      "interet": "Le gymnase de Miéza est associé au roi Philippe II de Macédoine. La pièce mosaïquée, d'environ 240 m², est identifiée comme la salle officielle des banquets (andron) fondée par ce souverain, qui comptait 24 lits de banquet. Selon le ministère, Aristote y a enseigné à Alexandre et à de jeunes Macédoniens.\n\nPour la ministre de la Culture Lina Mendoni, cette mosaïque est la plus grande de ce type connue pour l'époque classique.",
+      "ce_que_l_on_sait": "Une mosaïque d'environ 150 m² a été mise au jour à Miéza. Elle date du milieu du IVe siècle av. J.-C. Elle était recouverte de terre et d'une épaisse couche de destruction. Une fine croûte dure de cendres et de sels a été retirée sur environ la moitié de sa surface. La fouille est dirigée par Angeliki Kottaridou, éphore honoraire des antiquités.",
+      "ce_que_l_on_ne_sait_pas": "Le dégagement complet de la mosaïque n'est pas encore achevé : il est prévu lors de la prochaine campagne. L'attribution au même artiste que celui du palais d'Aigai reste une hypothèse du ministère.",
+      "fouilles": "Ministère grec de la Culture et municipalité de Naoussa, dans le cadre d'une convention signée en août 2024 ; fouille dirigée par Angeliki Kottaridou, éphore honoraire des antiquités.",
+      "recherche_image": "gymnase royal de Miéza Naoussa",
+      "images_proposees": [],
+      "image": null
+    }
   },
   {
     "id": "a9e80e7e2ea2",
