@@ -154,8 +154,8 @@
     "id": "f7c541b43407",
     "source_id": "manuel",
     "source": "Service d'information de l'État égyptien (SIS)",
-    "titre": "Saqqarah : un puits funéraire lié au prince Khâemouaset, fils de Ramsès II",
-    "chapo": "Une mission égyptienne a mis au jour un puits funéraire, des chambres et des sarcophages en granite rose aux noms du prince Khâemouaset et de la reine Isis-Nofret.",
+    "titre": "Saqqarah : un puits funéraire du prince Khâemouaset, fils de Ramsès II",
+    "chapo": "Une mission égyptienne a mis au jour un puits funéraire et plusieurs sarcophages liés au prince Khâemouaset. Parmi eux, un sarcophage au nom de la reine Isis-Nofret, mère du prince, pourrait éclairer le rôle de la reine à la cour.",
     "lien": "https://sis.gov.eg/en/media-center/news/pm-exceptional-archaeological-discovery-in-south-saqqara-highlights-egypt-s-rich-heritage/",
     "date": "2026-12-21",
     "image": "",
@@ -167,7 +167,7 @@
     "zone": "Monde",
     "periode": "Antiquité",
     "credit_image": "",
-    "statut": "a_valider",
+    "statut": "publie",
     "issue": 126,
     "collecte_le": "2026-12-22T20:33:22+00:00",
     "redaction": {
@@ -186,9 +186,28 @@
       "ce_que_l_on_ne_sait_pas": "Selon une première étude, le second sarcophage pourrait dater d'une étape précoce de la vie du prince. Le ministre précise qu'il s'agit d'une hypothèse, à vérifier par l'étude technique et celle des textes. Les inscriptions, les matériaux, les traces de réemploi et les niveaux de construction doivent encore permettre de comprendre l'histoire du lieu et le rapport entre les sarcophages et leur environnement. Les résultats détaillés seront annoncés après examen scientifique.",
       "fouilles": "Mission conjointe du Conseil suprême des antiquités égyptien et de l'université Misr pour la science et la technologie",
       "recherche_image": "Tabbet el-Guech Saqqarah",
-      "images_proposees": [],
-      "image": null
-    }
+      "images_proposees": [
+        {
+          "url": "images/f7c541b43407-mxz6izcj.jpg",
+          "page": "",
+          "titre": "2026-639334515619759602-975",
+          "description": "",
+          "auteur": "Gouvernement Egyptien",
+          "licence": "",
+          "licence_url": ""
+        }
+      ],
+      "image": {
+        "url": "images/f7c541b43407-mxz6izcj.jpg",
+        "page": "",
+        "titre": "2026-639334515619759602-975",
+        "description": "",
+        "auteur": "Gouvernement Egyptien",
+        "licence": "",
+        "licence_url": ""
+      }
+    },
+    "titre_source": "Saqqarah : un puits funéraire lié au prince Khâemouaset, fils de Ramsès II"
   },
   {
     "id": "a9e80e7e2ea2",
