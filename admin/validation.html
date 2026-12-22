@@ -162,7 +162,9 @@ async function charger() {
     for (const i of lot.filter(i => !i.pull_request && !enAttente(i))) fiches.push({ ...lire(i), etape: "publie" });
     if (lot.length < 100) break;
   }
-  fiches.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  // Vos ajouts à la main passent en tête : sans date, ils se perdraient à la fin de la liste.
+  const ajout = f => f.etape !== "publie" && f.corps.includes(" source=manuel -->") ? 1 : 0;
+  fiches.sort((a, b) => ajout(b) - ajout(a) || (b.date || "").localeCompare(a.date || ""));
 }
 
 const CHAMPS_RED = [
@@ -313,6 +315,7 @@ async function ajouter() {
   const videos = v("videos").split(/\s+/).filter(Boolean), lien = v("lien") || videos[0] || "";
   if (![lien, ...videos].every(u => /^https?:\/\/[^\s()<>]+$/.test(u))) { toast("Indiquez une page ou une vidéo, avec son adresse complète (https://…)."); return; }
   if (!v("source") || !v("titre")) { toast("Indiquez l'organisme et le titre."); return; }
+  if (!v("date")) { toast("Indiquez la date de parution : sans elle, l'article finirait en bas du site."); return; }
   if (!v("contenu") && !v("lien")) { toast("Sans page officielle, décrivez ce que dit la vidéo : Arkeosena ne peut pas la regarder."); return; }
   const b = $("#a-ok"); b.disabled = true;
   try {

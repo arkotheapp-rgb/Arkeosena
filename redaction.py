@@ -101,6 +101,9 @@ def rediger(fiche: dict, client: anthropic.Anthropic | None = None) -> dict | No
         # Une page YouTube ne contient pas ce que dit la vidéo : on ne la lit pas.
         page = "" if re.search(r"youtube\.com/|youtu\.be/", fiche["lien"]) else texte_integral(fiche["lien"])
         texte = "\n\n".join(t for t in (fiche.get("contenu", ""), page) if t)
+        if len(texte) < 200:  # page illisible et rien de saisi : un article serait inventé
+            print(f"Rédaction impossible pour {fiche['id']} : pas de texte de la source", file=sys.stderr)
+            return None
     else:
         texte = texte_integral(fiche["lien"]) or fiche.get("contenu") or fiche.get("chapo", "")
     demande = (f"Source : {fiche['source']}\nDate de parution : {fiche.get('date', '')[:10] or 'non indiquée'}\n"
