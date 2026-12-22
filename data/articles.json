@@ -213,8 +213,8 @@
     "id": "673b690b32eb",
     "source_id": "manuel",
     "source": "Ministère grec de la Culture",
-    "titre": "Une mosaïque de 150 m² mise au jour dans le gymnase royal de Miéza",
-    "chapo": "Une mosaïque de 150 mètres carrés a été découverte dans le gymnase royal de Miéza, selon le ministère grec de la Culture. Le texte de la source n'étant pas disponible, les détails de cette découverte restent à préciser.",
+    "titre": "Une mosaïque de 150 m² ressort de terre au gymnase royal de Miéza",
+    "chapo": "Des fouilles menées à Miéza, en Grèce, ont mis au jour une mosaïque d'environ 150 m² couverte de milliers de petits galets. Son décor de fleurs et de personnages féminins pourrait venir de la même main que celui d'un palais voisin.",
     "lien": "https://www.culture.gov.gr/el/Information/SitePages/view.aspx?nID=5875",
     "date": "2026-12-21",
     "image": "",
@@ -223,7 +223,7 @@
     "zone": "Europe",
     "periode": "Antiquité",
     "credit_image": "",
-    "statut": "a_valider",
+    "statut": "publie",
     "issue": 130,
     "collecte_le": "2026-12-22T21:08:59+00:00",
     "redaction": {
@@ -242,9 +242,28 @@
       "ce_que_l_on_ne_sait_pas": "Le dégagement complet de la mosaïque n'est pas encore achevé : il est prévu lors de la prochaine campagne. L'attribution au même artiste que celui du palais d'Aigai reste une hypothèse du ministère.",
       "fouilles": "Ministère grec de la Culture et municipalité de Naoussa, dans le cadre d'une convention signée en août 2024 ; fouille dirigée par Angeliki Kottaridou, éphore honoraire des antiquités.",
       "recherche_image": "gymnase royal de Miéza Naoussa",
-      "images_proposees": [],
-      "image": null
-    }
+      "images_proposees": [
+        {
+          "url": "images/673b690b32eb-mxz7tpgo.jpg",
+          "page": "",
+          "titre": "psofidoto-mieza-1",
+          "description": "",
+          "auteur": "Ministère grec de la Culture",
+          "licence": "",
+          "licence_url": ""
+        }
+      ],
+      "image": {
+        "url": "images/673b690b32eb-mxz7tpgo.jpg",
+        "page": "",
+        "titre": "psofidoto-mieza-1",
+        "description": "",
+        "auteur": "Ministère grec de la Culture",
+        "licence": "",
+        "licence_url": ""
+      }
+    },
+    "titre_source": "Une mosaïque de 150 m² mise au jour dans le gymnase royal de Miéza"
   },
   {
     "id": "a9e80e7e2ea2",
