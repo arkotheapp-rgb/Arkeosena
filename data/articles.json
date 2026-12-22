@@ -151,6 +151,27 @@
     "issue": 104
   },
   {
+    "id": "f7c541b43407",
+    "source_id": "manuel",
+    "source": "Service d'information de l'État égyptien (SIS)",
+    "titre": "Saqqarah : un puits funéraire lié au prince Khâemouaset, fils de Ramsès II",
+    "chapo": "Une mission égyptienne a mis au jour un puits funéraire, des chambres et des sarcophages en granite rose aux noms du prince Khâemouaset et de la reine Isis-Nofret.",
+    "lien": "https://sis.gov.eg/en/media-center/news/pm-exceptional-archaeological-discovery-in-south-saqqara-highlights-egypt-s-rich-heritage/",
+    "date": "2026-12-21",
+    "image": "",
+    "contenu": "[Résumé en français du communiqué du Service d'information de l'État égyptien (SIS), 21 décembre 2026. Les vidéos n'ont pas été transcrites.]\n\nUne mission conjointe du Conseil suprême des antiquités égyptien et de l'université Misr pour la science et la technologie a découvert un puits funéraire, un ensemble de chambres et des objets funéraires liés au prince Khâemouaset, à Tabbet el-Guech Est, dans le sud de Saqqarah (gouvernorat de Gizeh). La découverte date de la XIXe dynastie. Elle a été annoncée à la fin de la cinquième campagne de fouilles de la mission, en présence du Premier ministre Mostafa Madbouly et du ministre du Tourisme et des Antiquités Sherif Fathy.\n\nKhâemouaset était un fils de Ramsès II et de la reine Isis-Nofret Ire. Grand prêtre de Ptah à Memphis, il est connu pour avoir restauré des monuments royaux.\n\nLes fouilleurs ont trouvé un sarcophage en granite rose portant le nom et les titres royaux de la reine Isis-Nofret. Selon le ministre, il aidera à étudier le rôle de la reine à la cour et ses liens avec Khâemouaset et avec le roi Mérenptah, successeur de Ramsès II.\n\nUn second sarcophage en granite rose, au nom de Khâemouaset, se trouvait à l'ouest de celui de la reine. D'après une première étude, il pourrait dater d'une étape précoce de la vie du prince. Le ministre précise que c'est une hypothèse, à vérifier par l'étude technique et celle des textes.\n\nLa mission a aussi ouvert une chambre scellée, retrouvée dans son état d'origine. Elle contenait un sarcophage portant le nom et les titres de Khâemouaset, des vases funéraires en albâtre et des amulettes en cornaline, en turquoise et en faïence. Ces objets renseignent sur la préparation des funérailles et sur les croyances liées à la protection et à la résurrection.\n\nHisham El-Leithy, secrétaire général par intérim du Conseil suprême des antiquités, rappelle que le lieu de sépulture du prince est resté incertain : des chercheurs l'ont situé au Sérapéum ou à proximité, sans preuve décisive. Les inscriptions, les matériaux, les traces d'usage et de réemploi et les niveaux de construction doivent aider à comprendre l'histoire du lieu et le rapport entre les sarcophages et leur environnement.\n\nDes spécialistes étudient les inscriptions, les matériaux, les vases et les amulettes. Les résultats détaillés seront annoncés après examen scientifique.",
+    "videos": [
+      "https://youtu.be/saXr7wbRk2s",
+      "https://youtu.be/5QEAtsoL1VA"
+    ],
+    "zone": "Monde",
+    "periode": "Antiquité",
+    "credit_image": "",
+    "statut": "a_valider",
+    "issue": 126,
+    "collecte_le": "2026-12-22T20:33:22+00:00"
+  },
+  {
     "id": "a9e80e7e2ea2",
     "source_id": "fb-inrapofficiel",
     "source": "Inrap (page Facebook)",
