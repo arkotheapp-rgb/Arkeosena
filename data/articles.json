@@ -210,6 +210,24 @@
     "titre_source": "Saqqarah : un puits funéraire lié au prince Khâemouaset, fils de Ramsès II"
   },
   {
+    "id": "673b690b32eb",
+    "source_id": "manuel",
+    "source": "Ministère grec de la Culture",
+    "titre": "Une impressionnante mosaïque de 150 m² découverte dans le gymnase royal de Miéza",
+    "chapo": "",
+    "lien": "https://www.culture.gov.gr/el/Information/SitePages/view.aspx?nID=5875",
+    "date": "2026-12-21",
+    "image": "",
+    "contenu": "[Résumé en français du communiqué du ministère grec de la Culture, publié en grec le 21 décembre 2026.]\n\nUne mosaïque d'environ 150 m² a été mise au jour à la fin de la campagne annuelle de fouilles du gymnase royal de Miéza (commune de Naoussa, Macédoine, Grèce). Elle date du milieu du IVe siècle av. J.-C. et est faite de milliers de petits galets gris, blancs, rouges, terre cuite et jaunâtres, qui créent des effets d'ombre et de volume.\n\nUn double méandre circulaire délimite le décor ; il ressemble à celui du bouclier en ivoire et or de Philippe II. Au centre, une grande fleur blanche au calice jaune doré est entourée de rinceaux, de feuilles et de fleurs (lys, roses, crocus, iris, narcisses). Dans les angles figurent quatre personnages féminins, mi-femmes, mi-fleurs.\n\nLe même thème existe dans une salle de banquet du palais d'Aigai, mais la mosaïque de Miéza est trois fois plus grande. Selon le ministère, elle a probablement été dessinée par le même artiste et réalisée par d'autres mosaïstes. Pour la ministre de la Culture Lina Mendoni, c'est la plus grande mosaïque de ce type connue pour l'époque classique.\n\nLa pièce, d'environ 240 m², est identifiée comme la salle officielle des banquets (andron) fondée par Philippe II. Elle comptait 24 lits de banquet. Selon le ministère, Aristote a enseigné au gymnase de Miéza à Alexandre et à de jeunes Macédoniens.\n\nLa mosaïque était recouverte de terre et d'une épaisse couche de destruction. Une fine croûte dure de cendres et de sels a été retirée sur environ la moitié de sa surface. Le dégagement complet est prévu lors de la prochaine campagne.\n\nLa fouille est dirigée par Angeliki Kottaridou, éphore honoraire des antiquités, dans le cadre d'une convention signée en août 2024 par le ministère et la municipalité de Naoussa.",
+    "videos": [],
+    "zone": "Europe",
+    "periode": "Antiquité",
+    "credit_image": "",
+    "statut": "a_valider",
+    "issue": 130,
+    "collecte_le": "2026-12-22T21:08:59+00:00"
+  },
+  {
     "id": "a9e80e7e2ea2",
     "source_id": "fb-inrapofficiel",
     "source": "Inrap (page Facebook)",
@@ -3858,42 +3876,5 @@
     "collecte_le": "2026-12-19T19:14:53+00:00",
     "issue": 102,
     "contenu": ""
-  },
-  {
-    "id": "673b690b32eb",
-    "source_id": "manuel",
-    "source": "Ministère grec de la Culture",
-    "titre": "Une impressionnante mosaïque de 150 m² découverte dans le gymnase royal de Miéza",
-    "chapo": "",
-    "lien": "https://www.culture.gov.gr/el/Information/SitePages/view.aspx?nID=5875&utm_source=chatgpt.com",
-    "date": "",
-    "image": "",
-    "contenu": "",
-    "videos": [],
-    "zone": "Europe",
-    "periode": "Âge du Fer",
-    "credit_image": "",
-    "statut": "rejete",
-    "issue": 128,
-    "collecte_le": "2026-12-22T21:08:59+00:00",
-    "redaction": {
-      "avis": "a_publier",
-      "motif_avis": "La découverte d'une grande mosaïque antique dans un gymnase royal intéresse le grand public, mais la source ne contient que son titre.",
-      "pays": "Grèce",
-      "lieu": "Miéza",
-      "zone": "Europe",
-      "periode": "Âge du Fer",
-      "datation": "",
-      "titre": "Une mosaïque de 150 m² mise au jour dans le gymnase royal de Miéza",
-      "chapo": "Une mosaïque de 150 mètres carrés a été découverte dans le gymnase royal de Miéza, selon le ministère grec de la Culture. Le texte de la source n'étant pas disponible, les détails de cette découverte restent à préciser.",
-      "decouverte": "Selon le titre de la source, une mosaïque d'une superficie de 150 m² a été découverte dans le gymnase royal de Miéza, en Grèce.",
-      "interet": "Une mosaïque est un décor composé de petits morceaux de pierre ou de verre assemblés au sol ou sur les murs. Les grands ensembles de ce type renseignent sur les édifices qui les abritaient et sur le goût de leur époque.",
-      "ce_que_l_on_sait": "Une mosaïque de 150 m² a été découverte dans le gymnase royal de Miéza. La source est le ministère grec de la Culture.",
-      "ce_que_l_on_ne_sait_pas": "La source ne précise ni la date de la découverte, ni le contenu détaillé de la mosaïque, ni les points encore à l'étude.",
-      "fouilles": "",
-      "recherche_image": "gymnase royal de Miéza",
-      "images_proposees": [],
-      "image": null
-    }
   }
 ]

@@ -162,7 +162,9 @@ async function charger() {
     for (const i of lot.filter(i => !i.pull_request && !enAttente(i))) fiches.push({ ...lire(i), etape: "publie" });
     if (lot.length < 100) break;
   }
-  fiches.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  // Vos ajouts à la main passent en tête : sans date, ils se perdraient à la fin de la liste.
+  const ajout = f => f.etape !== "publie" && f.corps.includes(" source=manuel -->") ? 1 : 0;
+  fiches.sort((a, b) => ajout(b) - ajout(a) || (b.date || "").localeCompare(a.date || ""));
 }
 
 const CHAMPS_RED = [
@@ -304,7 +306,7 @@ function ecranAjout() {
   <div><label for="a-zone">Zone</label><select id="a-zone">${ZONES.map(z => `<option>${z}</option>`).join("")}</select></div></div>
   <label for="a-periode">Période</label><select id="a-periode">${PERIODES.map(p => `<option>${esc(p)}</option>`).join("")}</select>
   <label for="a-contenu">Ce que dit la source</label><textarea id="a-contenu" class="long" maxlength="20000"></textarea>
-  <p class="note">Arkeosena rédige l'article à partir de ce texte et de la page officielle. Il ne regarde pas les vidéos : collez ici leur description ou leur transcription.</p>
+  <p class="note">Collez ici le texte de la page officielle, dans n'importe quelle langue. Pour une vidéo, collez sa description ou sa transcription : Arkeosena ne regarde pas les vidéos.</p>
   <button id="a-ok">Ajouter à la validation</button></div>`;
   $("#a-ok").onclick = ajouter;
 }
@@ -313,7 +315,8 @@ async function ajouter() {
   const videos = v("videos").split(/\s+/).filter(Boolean), lien = v("lien") || videos[0] || "";
   if (![lien, ...videos].every(u => /^https?:\/\/[^\s()<>]+$/.test(u))) { toast("Indiquez une page ou une vidéo, avec son adresse complète (https://…)."); return; }
   if (!v("source") || !v("titre")) { toast("Indiquez l'organisme et le titre."); return; }
-  if (!v("contenu") && !v("lien")) { toast("Sans page officielle, décrivez ce que dit la vidéo : Arkeosena ne peut pas la regarder."); return; }
+  if (!v("date")) { toast("Indiquez la date de parution : sans elle, l'article finirait en bas du site."); return; }
+  if (v("contenu").length < 200) { toast("Collez le texte de la source (200 caractères au moins, toutes langues) : l'article en dépend."); return; }
   const b = $("#a-ok"); b.disabled = true;
   try {
     const h = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(lien));  // comme identifiant() dans collect.py

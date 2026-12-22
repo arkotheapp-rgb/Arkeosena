@@ -113,10 +113,14 @@ def fiche_manuelle(issue: dict) -> dict | None:
 def trouver_fiche(articles: list[dict], aid: str | None, issue: dict) -> dict | None:
     """La fiche de l'issue ; une fiche ajoutée à la main rejoint les autres à sa première décision."""
     fiche = next((a for a in articles if a["id"] == aid), None)
-    if not fiche:
-        fiche = fiche_manuelle(issue)
-        if fiche:
-            articles.append(fiche)
+    saisie = fiche_manuelle(issue)
+    if saisie and not fiche:
+        articles.append(saisie)
+        return saisie
+    if saisie and fiche["statut"] != "publie":
+        # Sujet déjà connu (par exemple rejeté) puis ajouté de nouveau : la nouvelle saisie l'emporte.
+        fiche.clear()
+        fiche.update(saisie)
     return fiche
 
 
