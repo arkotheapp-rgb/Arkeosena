@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from typing import Literal
 
@@ -95,6 +96,11 @@ def rediger(fiche: dict, client: anthropic.Anthropic | None = None) -> dict | No
         # complété par la page du site de l'organisme si la publication y renvoie.
         page = texte_integral(fiche["lien_officiel"]) if fiche.get("lien_officiel") else ""
         texte = "\n\n".join(t for t in (fiche.get("contenu") or fiche.get("chapo", ""), page) if t)
+    elif fiche.get("source_id") == "manuel":
+        # Fiche ajoutée à la main : le texte saisi par l'éditeur, complété par la page officielle.
+        # Une page YouTube ne contient pas ce que dit la vidéo : on ne la lit pas.
+        page = "" if re.search(r"youtube\.com/|youtu\.be/", fiche["lien"]) else texte_integral(fiche["lien"])
+        texte = "\n\n".join(t for t in (fiche.get("contenu", ""), page) if t)
     else:
         texte = texte_integral(fiche["lien"]) or fiche.get("contenu") or fiche.get("chapo", "")
     demande = (f"Source : {fiche['source']}\nDate de parution : {fiche.get('date', '')[:10] or 'non indiquée'}\n"

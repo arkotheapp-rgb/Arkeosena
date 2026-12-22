@@ -88,6 +88,9 @@ def page_article(a: dict) -> str:
     sections = [("Ce qui a été découvert", r.get("decouverte")), ("Pourquoi c'est intéressant", r.get("interet")),
                 ("Ce que l'on sait", r.get("ce_que_l_on_sait")), ("Ce que l'on ne sait pas encore", r.get("ce_que_l_on_ne_sait_pas"))]
     corps = "".join(f"<h2>{t}</h2>{paragraphes(v)}" for t, v in sections if v)
+    videos = "".join(f'<li><b>▶</b> <a href="{escape(v)}" target="_blank" rel="noopener">Voir la vidéo officielle'
+                     f'{f" n° {i}" if len(a["videos"]) > 1 else ""}</a></li>'
+                     for i, v in enumerate(a.get("videos", []), 1) if v != a["lien"])
     nav = "".join(f'<a href="../{s}.html">{t}</a>' for s, t, _ in RUBRIQUES)
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -100,7 +103,7 @@ def page_article(a: dict) -> str:
 <h1 class="titre">{escape(a['titre'])}</h1>
 <p class="chapo">{escape(a.get('chapo', ''))}</p>{img}
 {corps}
-<ul class="fiche">{lignes}<li><b>🔗</b> <a href="{escape(a['lien'])}" target="_blank" rel="noopener">Voir la publication originale</a></li></ul>
+<ul class="fiche">{lignes}<li><b>🔗</b> <a href="{escape(a['lien'])}" target="_blank" rel="noopener">Voir la publication originale</a></li>{videos}</ul>
 <p class="avert">Article rédigé par Arkeosena d'après la publication officielle citée, qui fait foi.</p>
 </main></body></html>"""
 

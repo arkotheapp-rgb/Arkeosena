@@ -49,6 +49,13 @@ de la page de validation, vous choisissez l'une d'elles, en cherchez d'autres, o
 aucune. Vous pouvez aussi ajouter une image depuis votre ordinateur, avec son crédit : elle est réduite
 à 1 400 pixels au plus et enregistrée dans `data/images`. L'auteur et la licence s'affichent sous la photo, comme ces licences l'exigent.
 
+## Ajouter un article à la main
+
+Dans la page de validation, le bouton **+ Ajouter un article** crée une fiche pour un sujet que la collecte n'a pas
+trouvé, par exemple une vidéo officielle. Indiquez l'organisme, la page officielle ou la vidéo, et ce que dit la source :
+la rédaction s'appuie sur ce texte et sur la page officielle, car elle ne regarde pas les vidéos. La fiche suit ensuite
+le chemin habituel (« À trier », « À relire », « Publiés »). Les vidéos sont citées en lien au bas de l'article.
+
 ## Pages Facebook
 
 Facebook ne fournit pas de flux RSS et interdit la lecture automatique de ses pages. Arkeosena lit donc

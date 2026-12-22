@@ -283,16 +283,88 @@ function lireRedaction(f) {
   return r;
 }
 
+// YouTube refuse l'affichage de ses pages dans un cadre, sauf à l'adresse « embed ».
+function adresseCadre(u) {
+  const m = u.match(/^https?:\/\/(?:youtu\.be\/|(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/))([\w-]{11})/);
+  return m ? "https://www.youtube-nocookie.com/embed/" + m[1] : u;
+}
+
+// Article ajouté à la main (ex. vidéo officielle sans communiqué) : l'issue contient toute la fiche,
+// issues.py la range dans data/articles.json à la première décision.
+function ecranAjout() {
+  onglets();
+  $("#app").style.cssText = "flex:1;overflow:auto";
+  $("#app").innerHTML = `<div class="cle"><h2>Ajouter un article</h2>
+  <p>Pour un sujet que la collecte n'a pas trouvé. La fiche rejoint « À trier ».</p>
+  <label for="a-source">Organisme officiel</label><input id="a-source" placeholder="ex. Ministère égyptien du Tourisme et des Antiquités">
+  <label for="a-lien">Page officielle (à défaut, laissez vide : la première vidéo servira de source)</label><input id="a-lien" type="url" placeholder="https://…">
+  <label for="a-videos">Vidéos officielles (une adresse par ligne)</label><textarea id="a-videos" style="min-height:60px" placeholder="https://youtu.be/…"></textarea>
+  <label for="a-titre">Titre</label><input id="a-titre">
+  <div class="deux"><div><label for="a-date">Date de parution</label><input id="a-date" type="date"></div>
+  <div><label for="a-zone">Zone</label><select id="a-zone">${ZONES.map(z => `<option>${z}</option>`).join("")}</select></div></div>
+  <label for="a-periode">Période</label><select id="a-periode">${PERIODES.map(p => `<option>${esc(p)}</option>`).join("")}</select>
+  <label for="a-contenu">Ce que dit la source</label><textarea id="a-contenu" class="long" maxlength="20000"></textarea>
+  <p class="note">Arkeosena rédige l'article à partir de ce texte et de la page officielle. Il ne regarde pas les vidéos : collez ici leur description ou leur transcription.</p>
+  <button id="a-ok">Ajouter à la validation</button></div>`;
+  $("#a-ok").onclick = ajouter;
+}
+async function ajouter() {
+  const v = k => $("#a-" + k).value.trim();
+  const videos = v("videos").split(/\s+/).filter(Boolean), lien = v("lien") || videos[0] || "";
+  if (![lien, ...videos].every(u => /^https?:\/\/[^\s()<>]+$/.test(u))) { toast("Indiquez une page ou une vidéo, avec son adresse complète (https://…)."); return; }
+  if (!v("source") || !v("titre")) { toast("Indiquez l'organisme et le titre."); return; }
+  if (!v("contenu") && !v("lien")) { toast("Sans page officielle, décrivez ce que dit la vidéo : Arkeosena ne peut pas la regarder."); return; }
+  const b = $("#a-ok"); b.disabled = true;
+  try {
+    const h = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(lien));  // comme identifiant() dans collect.py
+    const id = [...new Uint8Array(h)].map(o => o.toString(16).padStart(2, "0")).join("").slice(0, 12);
+    const connue = fiches.find(f => f.id === id);
+    if (connue) { toast("Cet article est déjà dans la liste."); file = connue.etape; courante = connue.n; afficher(); return; }
+    const j = JSON.stringify({ source: v("source"), lien, date: v("date"), videos, contenu: v("contenu") }).replace(/--/g, "-\\u002d");
+    const citation = (v("contenu") || "Voir la page officielle.").split("\n").map(l => l ? "> " + l : ">").join("\n");
+    const corps = `<!-- arkeosena:id=${id} source=manuel -->
+<!-- arkeosena:manuel ${j} -->
+**Source** : ${v("source")} · **[Ouvrir l'article original](${lien})** · ${v("date")}
+
+<details open><summary><b>Texte de la source</b> (saisi à la main)</summary>
+
+${citation}
+
+</details>
+
+---
+
+### Titre
+${v("titre")}
+
+### Chapô
+
+
+### Zone
+${v("zone")}
+
+### Période
+${v("periode")}
+`;
+    const issue = await gh("/issues", { method: "POST", body: JSON.stringify({ title: `[${v("zone")}] ${v("titre")}`.slice(0, 250), body: corps, labels: ["à valider"] }) });
+    fiches.unshift({ ...lire(issue), etape: "trier" });
+    file = "trier"; courante = issue.number; afficher();
+    toast("Fiche ajoutée. « Validé » lance la rédaction.");
+  } catch (e) { toast("Échec de l'ajout : " + e.message); b.disabled = false; }
+}
+
 let file = "trier";
 function onglets() {
   const nb = e => fiches.filter(f => f.etape === e).length;
   $("#compte").innerHTML = `<button class="onglet" data-e="trier" ${file === "trier" ? 'aria-current="true"' : ""}>À trier (${nb("trier")})</button>
     <button class="onglet" data-e="relire" ${file === "relire" ? 'aria-current="true"' : ""}>À relire (${nb("relire")})</button>
     <button class="onglet" data-e="publie" ${file === "publie" ? 'aria-current="true"' : ""}>Publiés (${nb("publie")})</button>
+    <button class="onglet" id="b-ajout">+ Ajouter un article</button>
     <button class="onglet" id="b-maj" title="Recharger les fiches">↻</button>`;
   $("#compte").onclick = async e => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.id === "b-maj") { await charger(); afficher(); return; }
+    if (b.id === "b-ajout") { ecranAjout(); return; }
     file = b.dataset.e; courante = null; afficher();
   };
 }
@@ -342,7 +414,7 @@ function afficher() {
     <div class="boutons"><button class="valide" id="b-oui">${oui}</button><button class="nonvalide" id="b-non">${non}</button></div>
   </section>
   <section id="cadre"><div class="barre">Page source<a href="${esc(f.lien)}" target="_blank" rel="noopener noreferrer">Si la page reste blanche, l'ouvrir ici</a></div>
-    <iframe src="${esc(f.lien)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" title="Page source"></iframe></section>
+    <iframe src="${esc(adresseCadre(f.lien))}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" title="Page source"></iframe></section>
   </main>`;
   $("#liste").onclick = e => { const b = e.target.closest("button"); if (b) { courante = +b.dataset.n; afficher(); } };
   if (f.red) $("#b-cherche").onclick = async () => {
