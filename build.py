@@ -32,7 +32,8 @@ CSS = """
 :root{--fond:#faf7f2;--texte:#2b2620;--doux:#6b6358;--accent:#8a4b2a;--ligne:#e4ddd2}
 *{box-sizing:border-box}body{margin:0;font:17px/1.55 Georgia,serif;background:var(--fond);color:var(--texte)}
 header{border-bottom:1px solid var(--ligne);padding:1.2rem 1rem;text-align:center}
-header h1{margin:0;font-size:1.7rem;letter-spacing:.02em}header p{margin:.2rem 0 0;color:var(--doux);font:14px system-ui,sans-serif}
+header h1{margin:0;font-size:1.7rem;letter-spacing:.02em}header h1 a{display:inline-flex;vertical-align:top;align-items:center;gap:.6rem;color:inherit;text-decoration:none}
+header .logo{display:block;height:3.4rem;width:auto}header p{margin:.2rem 0 0;color:var(--doux);font:14px system-ui,sans-serif}
 nav{display:flex;justify-content:center;gap:1.4rem;padding:.7rem;border-bottom:1px solid var(--ligne);font:15px system-ui,sans-serif}
 nav a{color:var(--texte);text-decoration:none}nav a.actif{color:var(--accent);font-weight:600}
 main{max-width:820px;margin:0 auto;padding:1rem}
@@ -57,6 +58,17 @@ CSS_ARTICLE = """
 .fiche{list-style:none;padding:1rem 1.2rem;margin:2rem 0 1rem;border:1px solid var(--ligne);border-radius:8px;background:#fff;font:15px/1.8 system-ui,sans-serif}
 .fiche b{display:inline-block;min-width:7.5rem}.avert{font:13px system-ui,sans-serif;color:var(--doux)}
 """
+
+
+def icone(prefixe: str = "") -> str:
+    """Logo dans l'onglet du navigateur."""
+    return f'<link rel="icon" type="image/svg+xml" href="{prefixe}logo.svg">'
+
+
+def marque(prefixe: str = "") -> str:
+    """Logo et nom du site, avec lien vers l'accueil."""
+    return (f'<h1><a href="{prefixe}index.html"><img class="logo" src="{prefixe}logo.svg" alt="" width="47" height="54">'
+            f'{NOM_SITE}</a></h1>')
 
 
 def date_fr(iso: str) -> str:
@@ -101,8 +113,9 @@ def page_article(a: dict) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(a['titre'])} · {NOM_SITE}</title>
 <meta name="description" content="{escape(a.get('chapo', ''))}">
+{icone('../')}
 <style>{CSS}{CSS_ARTICLE}{fond('../')}</style></head><body>
-<header><h1><a href="../index.html" style="color:inherit;text-decoration:none">{NOM_SITE}</a></h1></header>
+<header>{marque('../')}</header>
 <nav>{nav}</nav><main class="lecture">
 <div class="meta">{surtitre(a)}</div>
 <h1 class="titre">{escape(a['titre'])}</h1>
@@ -163,8 +176,9 @@ def page(slug: str, titre: str, articles: list[dict]) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(titre)} · {NOM_SITE}</title>
 <link rel="alternate" type="application/rss+xml" href="rss.xml" title="{NOM_SITE}">
+{icone()}
 <style>{CSS}{fond('')}</style></head><body>
-<header><h1>{NOM_SITE}</h1><p>Les découvertes et la recherche archéologiques, d'après les sources officielles</p></header>
+<header>{marque()}<p>Les découvertes et la recherche archéologiques, d'après les sources officielles</p></header>
 <nav>{nav}</nav><main>{corps}</main>
 <footer>Chaque article résume une publication officielle et renvoie vers elle. <a href="rss.xml">Flux RSS</a></footer>
 </body></html>"""
@@ -203,6 +217,7 @@ def construire() -> int:
             (SORTIE / "articles" / f"{a['id']}.html").write_text(page_article(a), encoding="utf-8")
     if (BASE / "data" / "images").exists():
         shutil.copytree(BASE / "data" / "images", SORTIE / "images", dirs_exist_ok=True)
+    shutil.copy(BASE / "assets" / "logo.svg", SORTIE / "logo.svg")
     # Page de validation (protégée par la clé GitHub de l'éditeur, non indexée)
     shutil.copy(BASE / "assets" / "sanglier.webp", SORTIE / "sanglier.webp")
     admin = BASE / "admin" / "validation.html"
