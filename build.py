@@ -15,9 +15,14 @@ NOM_SITE = "Arkeosena"
 URL_SITE = "https://arkotheapp-rgb.github.io/Arkeosena"  # adresse GitHub Pages, en attendant un nom de domaine
 
 def fond(prefixe: str) -> str:
-    """Sanglier gaulois en filigrane, très pâle, fixe derrière le texte."""
-    return (f"body{{background:var(--fond) url({prefixe}sanglier.webp) no-repeat center 55%/min(1200px,96vw);"
-            "background-attachment:fixed}")
+    """Sanglier gaulois en filigrane, très pâle, fixe derrière le texte.
+
+    Rattaché au menu : centré sur lui par la mise en page flex, puis descendu pour que la frise
+    de chevrons du haut (centre à 6,7 % de la hauteur de l'image) tombe sur la ligne des rubriques.
+    """
+    return ("nav::before{content:'';position:fixed;z-index:-1;align-self:center;pointer-events:none;"
+            "width:min(1200px,96vw);aspect-ratio:1400/788;transform:translateY(43.3%);"
+            f"background:url({prefixe}sanglier.webp) center/100% 100% no-repeat}}")
 
 
 RUBRIQUES = [("index", "À la une", None), ("france", "France", "France"),
