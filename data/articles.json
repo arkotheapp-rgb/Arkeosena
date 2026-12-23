@@ -150,7 +150,63 @@
     "credit_image": "",
     "statut": "a_valider",
     "collecte_le": "2026-12-22T12:46:30+00:00",
-    "issue": 122
+    "issue": 122,
+    "redaction": {
+      "avis": "a_publier",
+      "motif_avis": "Découverte d'un village néolithique inédit en Suisse occidentale, intéressant pour le grand public car il éclaire une période peu documentée dans la région.",
+      "pays": "Suisse",
+      "lieu": "Pomy (canton de Vaud), secteur de Longemale",
+      "zone": "Europe",
+      "periode": "Néolithique",
+      "datation": "Entre 4360 et 4240 av. J.-C. (Néolithique moyen I), selon des analyses radiocarbone encore à préciser",
+      "titre": "Un village vieux de plus de 6000 ans mis au jour à Pomy, dans le canton de Vaud",
+      "chapo": "Lors d'un chantier préventif avant la construction d'un quartier d'habitations, des archéologues ont dégagé les restes d'un village du 5e millénaire avant J.-C. Ce site terrestre, très différent des habitats sur pilotis bien connus de la région, ouvre une fenêtre rare sur la vie de nos lointains ancêtres.",
+      "decouverte": "De juin à décembre 2026, les archéologues d'Archeodunum ont fouillé à Pomy, dans le canton de Vaud, sur une surface d'environ 18 000 m². Cette fouille préventive, ordonnée et suivie par la Direction de l'archéologie cantonale, précède la construction d'un nouveau quartier d'habitations. Elle fait suite à des sondages menés en 2022 qui avaient révélé des vestiges préhistoriques.\n\nLes archéologues ont mis au jour les restes d'un village du Néolithique moyen I. Le site est organisé en deux zones : au sud-est, de nombreux trous de poteau dessinent le plan de plusieurs habitations ; au nord-ouest, une concentration d'aménagements, notamment des foyers à pierres chauffées, des fosses et des fossés, correspond à une aire d'activités variées, comme la cuisson ou le stockage.\n\nLes fragments de céramiques et d'objets en pierre retrouvés dans ces structures ont permis une datation par radiocarbone (méthode qui mesure la désintégration du carbone 14 contenu dans les matières organiques).",
+      "interet": "Dans la région, les habitats préhistoriques connus sont surtout des villages sur pilotis, construits au bord du lac de Neuchâtel. Le site de Pomy Longemale, lui, était installé sur la terre ferme, sur le versant d'un coteau, à la limite entre un plateau et d'anciennes zones humides. Il permet donc de comparer des modes de vie différents au sein d'une même période.\n\nLe début du Néolithique moyen est peu documenté en Suisse occidentale. Selon le communiqué, ce chantier apporte donc un élément important pour mieux comprendre les communautés qui vivaient dans la région il y a plus de 6000 ans.",
+      "ce_que_l_on_sait": "Le village date du 5e millénaire avant J.-C. et appartient au Néolithique moyen I.\nIl s'agit d'un site terrestre, distinct des habitats sur pilotis de la région.\nLa fouille a concerné une surface d'environ 18 000 m².\nLes structures comprennent des trous de poteau formant des habitations et une aire d'activités.\nLa datation par radiocarbone donne une fourchette entre 4360 et 4240 av. J.-C.",
+      "ce_que_l_on_ne_sait_pas": "Selon la source, les premiers résultats doivent être précisés par une étude plus détaillée des vestiges.",
+      "fouilles": "Archeodunum, sous le contrôle de la Direction de l'archéologie cantonale de Vaud",
+      "recherche_image": "Pomy Longemale Vaud",
+      "images_proposees": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Tunnel_de_Pomy_%28A1%29.jpg/960px-Tunnel_de_Pomy_%28A1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Tunnel_de_Pomy_(A1).jpg",
+          "titre": "Tunnel de Pomy (A1)",
+          "description": "Tunnel de Pomy, l'autoroute A1, portail ouest. Yverdon-les-Bains, canton de Vaud, Suisse",
+          "auteur": "Arkelin",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Pomy_-_Swisstopo_infrared_aerial_photograph_133177.tif/lossy-page1-960px-Pomy_-_Swisstopo_infrared_aerial_photograph_133177.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Pomy_-_Swisstopo_infrared_aerial_photograph_133177.tif",
+          "titre": "Pomy - Swisstopo infrared aerial photograph 133177",
+          "description": "Infrared (false-colour) aerial photograph (vertical) by swisstopo. Area shown: Pomy, canton of Vaud.",
+          "auteur": "Federal Office of Topography",
+          "licence": "Attribution-Swisstopo",
+          "licence_url": ""
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Pomy_-_Swisstopo_infrared_aerial_photograph_133180.tif/lossy-page1-960px-Pomy_-_Swisstopo_infrared_aerial_photograph_133180.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Pomy_-_Swisstopo_infrared_aerial_photograph_133180.tif",
+          "titre": "Pomy - Swisstopo infrared aerial photograph 133180",
+          "description": "Infrared (false-colour) aerial photograph (vertical) by swisstopo. Area shown: Pomy, canton of Vaud.",
+          "auteur": "Federal Office of Topography",
+          "licence": "Attribution-Swisstopo",
+          "licence_url": ""
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Pomy_-_Swisstopo_colour_aerial_photograph_118906.tif/lossy-page1-960px-Pomy_-_Swisstopo_colour_aerial_photograph_118906.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Pomy_-_Swisstopo_colour_aerial_photograph_118906.tif",
+          "titre": "Pomy - Swisstopo colour aerial photograph 118906",
+          "description": "Colour aerial photograph (vertical) by swisstopo. Area shown: Pomy, canton of Vaud.",
+          "auteur": "Federal Office of Topography",
+          "licence": "Attribution-Swisstopo",
+          "licence_url": ""
+        }
+      ],
+      "image": null
+    }
   },
   {
     "id": "bba58c7912bb",
