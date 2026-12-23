@@ -203,6 +203,10 @@ def construire() -> int:
     admin = BASE / "admin" / "validation.html"
     if admin.exists():
         (SORTIE / "validation.html").write_text(admin.read_text(encoding="utf-8"), encoding="utf-8")
+        # Installation sur l'écran d'accueil du téléphone
+        shutil.copy(admin.with_name("validation.webmanifest"), SORTIE)
+        for icone in (BASE / "assets").glob("icone-*.png"):
+            shutil.copy(icone, SORTIE)
     print(f"Site généré : {len(publies)} article(s) publié(s) dans {SORTIE}")
     return len(publies)
 

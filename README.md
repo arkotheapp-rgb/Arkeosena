@@ -56,6 +56,13 @@ trouvé, par exemple une vidéo officielle. Indiquez l'organisme, la page offici
 la rédaction s'appuie sur ce texte et sur la page officielle, car elle ne regarde pas les vidéos. La fiche suit ensuite
 le chemin habituel (« À trier », « À relire », « Publiés »). Les vidéos sont citées en lien au bas de l'article.
 
+## Valider depuis un téléphone
+
+La page de validation s'adapte au téléphone : la liste, puis la fiche en plein écran, avec les boutons de décision toujours
+visibles. Les photos se prennent avec l'appareil ou se choisissent dans la galerie. Pour l'utiliser comme une app, ajoutez-la
+à l'écran d'accueil (iPhone : *Partager → Sur l'écran d'accueil* ; Android : *⋮ → Ajouter à l'écran d'accueil*), puis
+connectez-vous depuis l'icône : sur iPhone, la clé saisie dans Safari n'est pas reprise par l'app.
+
 ## Pages Facebook
 
 Facebook ne fournit pas de flux RSS et interdit la lecture automatique de ses pages. Arkeosena lit donc

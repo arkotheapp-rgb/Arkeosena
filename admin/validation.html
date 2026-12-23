@@ -1,19 +1,22 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5b3a22">
+<meta name="apple-mobile-web-app-title" content="Arkeosena">
+<link rel="manifest" href="validation.webmanifest">
+<link rel="icon" type="image/png" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
 <meta name="robots" content="noindex,nofollow">
 <title>Validation · Arkeosena</title>
 <style>
 :root{--fond:#f5f3ef;--carte:#fff;--texte:#1f1b16;--doux:#6b6358;--ligne:#e2dcd2;--terre:#5b3a22;--ok:#22693a;--non:#b3261e;--bleu:#1f4e9c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fond);color:var(--texte);height:100vh;display:flex;flex-direction:column}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fond);color:var(--texte);height:100vh;height:100dvh;display:flex;flex-direction:column}
 header{background:var(--terre);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 header h1{font-size:18px;margin:0;font-weight:600}
 header .compte{margin-left:auto;font-size:13px;opacity:.9}
 header button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}
 main{flex:1;display:grid;grid-template-columns:260px minmax(0,440px) minmax(0,1fr);min-height:0}
-@media(max-width:1100px){main{grid-template-columns:220px minmax(0,1fr)}#cadre{display:none}}
-@media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}#liste{max-height:30vh}}
 #liste{overflow:auto;border-right:1px solid var(--ligne);background:#faf8f5}
 #liste button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--ligne);background:none;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
 #liste button[aria-current]{background:#fff;box-shadow:inset 4px 0 0 var(--terre)}
@@ -60,6 +63,56 @@ header .onglet[aria-current]{background:#1f4e9c;color:#fff;border-color:#1f4e9c}
 .photo img{width:100%;height:100px;object-fit:cover;border-radius:4px}.photo:has(input:checked){outline:3px solid #1f4e9c}
 .photo.aucune{justify-content:center;align-items:center;min-height:100px;font-size:13px}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px}
+.tel{display:none}
+@media(max-width:1100px){main{grid-template-columns:220px minmax(0,1fr)}#cadre{display:none}}
+/* Téléphone : la liste ou la fiche en plein écran. Même condition que TELEPHONE dans le script. */
+@media(max-width:700px),(max-height:500px){
+.tel{display:revert}.pc{display:none}
+header{padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left));gap:8px}
+header h1{font-size:17px;flex:1}header button{min-height:40px}#recharger{display:none}
+header .compte{order:1;width:100%;margin:0;opacity:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+header .compte:empty{display:none}
+header .onglet{margin:0;min-height:44px;padding:4px;font-size:14px}
+#b-ajout{grid-column:span 2}
+main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#liste,#fiche{grid-area:1/1;border-right:0;overscroll-behavior:contain}
+/* visibility plutôt que display : la liste garde sa position de défilement */
+#cadre{display:none}body.en-fiche header{display:none}body.en-fiche #liste,body:not(.en-fiche) #fiche{visibility:hidden}
+#liste{padding-bottom:env(safe-area-inset-bottom)}
+#liste button{padding:14px 16px;min-height:64px}#liste button[aria-current]{background:none;box-shadow:none}
+#liste .s{font-size:13px}#liste .t{font-size:16px;line-height:1.35}
+#fiche{display:flex;flex-direction:column;padding:0 calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left))}
+#fiche>*{flex-shrink:0}
+.retour{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;order:-3;
+margin:0 calc(-16px - env(safe-area-inset-right)) 12px calc(-16px - env(safe-area-inset-left));background:var(--terre);color:#fff;font-size:14px;
+padding:calc(4px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 4px calc(6px + env(safe-area-inset-left))}
+.retour button{min-height:44px;padding:0 12px;border:0;background:none;color:#fff;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.entete{order:-2}.entete a{display:inline-block;padding:10px 0 2px;font-size:16px}
+/* Avant de trier, on lit la source : elle passe au-dessus du formulaire. */
+.trier .source-texte{order:-1}.trier .source-texte .extrait{margin-top:0}
+.extrait{font-size:16px;max-height:45vh}
+label{font-size:14px}legend,.note,.photo{font-size:13px}
+/* En dessous de 16px, l'iPhone zoome à chaque champ touché. */
+input,textarea,select{font-size:16px;min-height:46px}textarea{min-height:120px}textarea.long{min-height:170px}
+#fiche>.deux{grid-template-columns:minmax(0,1fr);gap:0}
+fieldset label:not(.photo){font-size:16px;align-items:center;min-height:44px;margin:0}
+#bloc-credit label{margin:10px 0 6px}
+fieldset input[type=checkbox],.photo input{width:22px;height:22px;min-height:0;margin:0;flex:none}
+.secondaire,#b-cherche{min-height:48px;font-size:16px;font-weight:600}
+#photos .secondaire{width:100%;margin:6px 0 4px}
+#grille{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(44%,200px);max-height:none;overflow:auto hidden;scroll-snap-type:x proximity;margin:10px 0}
+.photo{scroll-snap-align:start;margin:0;gap:4px}.photo a{display:inline-block;padding:6px 0}
+.boutons{z-index:2;margin:18px calc(-16px - env(safe-area-inset-right)) 0 calc(-16px - env(safe-area-inset-left));border-top:1px solid var(--ligne);
+padding:10px calc(16px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+.boutons button{min-height:52px;font-size:16px;font-weight:600;line-height:1.2}
+.cle{margin:12px;padding:16px}.cle button{width:100%;min-height:50px;font-size:16px;font-weight:600}.cle li{margin-bottom:8px}
+.toast{bottom:calc(90px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 32px);z-index:3;font-size:15px}
+}
+@media(max-height:500px) and (min-width:560px){
+header .compte{order:0;width:auto;flex:none;display:flex}header .onglet{padding:4px 10px}header{flex-wrap:nowrap}header h1,#oublier{display:none}
+.boutons button{min-height:44px}
+}
+@media(display-mode:standalone){.navigateur{display:none}}
 </style></head><body>
 <header><h1>Arkeosena · validation</h1><span id="compte" class="compte"></span><button id="recharger" hidden>Actualiser</button><button id="oublier" hidden>Se déconnecter</button></header>
 <div id="app"></div>
@@ -81,6 +134,28 @@ const PERIODES = ["Non précisée", "Préhistoire", "Paléolithique ancien", "Pa
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let cle = null, fiches = [], courante = null;
+// Téléphone : liste et fiche se partagent l'écran. La fiche ouverte est une étape de l'historique,
+// pour que le geste ou le bouton « retour » du téléphone ramène à la liste.
+const TELEPHONE = matchMedia("(max-width:700px),(max-height:500px)");
+// La page source n'est affichée, et donc chargée, que sur grand écran.
+const GRAND = matchMedia("(min-width:1101px)");
+GRAND.addEventListener("change", () => { const c = $("#cadre iframe[data-src]"); if (c && GRAND.matches) { c.src = c.dataset.src; c.removeAttribute("data-src"); } });
+const enFiche = oui => document.body.classList.toggle("en-fiche", oui);
+function ouvrirFiche() {
+  if (!TELEPHONE.matches || document.body.classList.contains("en-fiche")) return;
+  history.pushState({ fiche: true }, ""); enFiche(true);
+}
+function fermerFiche() { if (history.state?.fiche) history.back(); enFiche(false); }
+history.replaceState(null, "");
+addEventListener("popstate", e => enFiche(!!e.state?.fiche && !!$("#fiche")));
+// L'app de l'écran d'accueil reste en mémoire : au retour après 30 minutes, on recharge la liste
+// (jamais une fiche ou un ajout en cours de saisie).
+let quittee = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { quittee = Date.now(); return; }
+  if (cle && TELEPHONE.matches && quittee && Date.now() - quittee > 30 * 60000
+      && !document.body.classList.contains("en-fiche") && $("#liste")) location.reload();
+});
 try { cle = localStorage.getItem("arkeosena-cle"); } catch (e) {}
 
 function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 3500); }
@@ -125,6 +200,7 @@ const domaine = u => { try { return new URL(u).hostname.replace(/^www\./, ""); }
 
 function ecranCle() {
   $("#app").innerHTML = `<div class="cle"><h2>Connexion</h2>
+  <p class="tel"><span class="navigateur avis oui" style="display:block"><b>Pour l'utiliser comme une app :</b> ajoutez d'abord cette page à l'écran d'accueil (iPhone : Partager, puis « Sur l'écran d'accueil » ; Android : menu ⋮, puis « Ajouter à l'écran d'accueil »). Ouvrez-la depuis son icône, puis connectez-vous.</span></p>
   <p>Cette page agit sur les fiches du dépôt GitHub. Elle a besoin d'une clé d'accès personnelle, créée une seule fois :</p>
   <ol><li>Ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la création de clé sur GitHub</a>.</li>
   <li>Nom : « Arkeosena validation ». Expiration : 1 an.</li>
@@ -184,8 +260,10 @@ function formRedaction(f) {
   return `${avis}
     <div class="apercu"><span>Titre publié (pays et période s'affichent en petit au-dessus)</span><strong id="apercu">${esc(titreComplet(r))}</strong></div>
     <fieldset id="photos"><legend>Photo</legend>
-      <button type="button" class="secondaire" id="b-fichier">Ajouter une image depuis mon PC</button>
+      <button type="button" class="secondaire" id="b-fichier"><span class="pc">Ajouter une image depuis mon PC</span><span class="tel">Choisir une photo du téléphone</span></button>
+      <button type="button" class="secondaire tel" id="b-camera">Prendre une photo</button>
       <input id="r-fichier" type="file" accept="image/*" hidden>
+      <input id="r-camera" type="file" accept="image/*" capture="environment" hidden>
       <div id="bloc-credit"><label for="r-credit">Crédit affiché sous l'image (auteur ou organisme)</label>
       <input id="r-credit" placeholder="ex. Marie Dupont, Inrap">
       <p class="note">N'envoyez que vos propres images ou celles dont vous avez l'autorisation.</p></div>
@@ -322,7 +400,7 @@ async function ajouter() {
     const h = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(lien));  // comme identifiant() dans collect.py
     const id = [...new Uint8Array(h)].map(o => o.toString(16).padStart(2, "0")).join("").slice(0, 12);
     const connue = fiches.find(f => f.id === id);
-    if (connue) { toast("Cet article est déjà dans la liste."); file = connue.etape; courante = connue.n; afficher(); return; }
+    if (connue) { toast("Cet article est déjà dans la liste."); file = connue.etape; courante = connue.n; afficher(); ouvrirFiche(); return; }
     const j = JSON.stringify({ source: v("source"), lien, date: v("date"), videos, contenu: v("contenu") }).replace(/--/g, "-\\u002d");
     const citation = (v("contenu") || "Voir la page officielle.").split("\n").map(l => l ? "> " + l : ">").join("\n");
     const corps = `<!-- arkeosena:id=${id} source=manuel -->
@@ -363,7 +441,7 @@ function onglets() {
     <button class="onglet" data-e="relire" ${file === "relire" ? 'aria-current="true"' : ""}>À relire (${nb("relire")})</button>
     <button class="onglet" data-e="publie" ${file === "publie" ? 'aria-current="true"' : ""}>Publiés (${nb("publie")})</button>
     <button class="onglet" id="b-ajout">+ Ajouter un article</button>
-    <button class="onglet" id="b-maj" title="Recharger les fiches">↻</button>`;
+    <button class="onglet" id="b-maj" aria-label="Recharger les fiches" title="Recharger les fiches">↻</button>`;
   $("#compte").onclick = async e => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.id === "b-maj") { await charger(); afficher(); return; }
@@ -384,17 +462,19 @@ const BOUTONS = {
 function afficher() {
   onglets();
   const liste = fiches.filter(x => x.etape === file);
-  if (!liste.length) { $("#app").innerHTML = `<p id="message">${VIDE[file]}</p>`; return; }
+  if (!liste.length) { if (document.body.classList.contains("en-fiche")) fermerFiche(); $("#app").innerHTML = `<p id="message">${VIDE[file]}</p>`; return; }
   if (!courante || !liste.find(f => f.n === courante)) courante = liste[0].n;
   const f = liste.find(x => x.n === courante);
   const dl = dateLisible(f.date);
   const publie = f.etape === "publie", retire = publie || f.enLigne;  // « non » retire un article du site
   const [oui, non] = f.enLigne && !publie ? ["Publier la nouvelle version", "Supprimer du site"] : BOUTONS[f.etape];
+  const avant = $("#liste"), defile = avant?.dataset.file === file ? avant.scrollTop : 0;
   $("#app").style.cssText = "flex:1;display:flex;min-height:0";
   $("#app").innerHTML = `<main style="flex:1">
-  <nav id="liste" aria-label="Fiches">${liste.map(x => `<button data-n="${x.n}" ${x.n === f.n ? 'aria-current="true"' : ""}>
+  <nav id="liste" data-file="${file}" aria-label="Fiches">${liste.map(x => `<button data-n="${x.n}" ${x.n === f.n ? 'aria-current="true"' : ""}>
     <span class="s">${esc(x.source)} · ${esc(x.date ? x.date.slice(0, 10) : "sans date")}</span><span class="t">${esc(x.titre)}</span></button>`).join("")}</nav>
-  <section id="fiche">
+  <section id="fiche" class="${f.etape}">
+    <div class="retour tel"><button type="button" id="b-retour">‹ Liste</button><span>${liste.indexOf(f) + 1} sur ${liste.length}</span></div>
     <div class="entete">
       <div class="site">${esc(f.source)}</div>
       <div class="domaine">${esc(domaine(f.lien))}</div>
@@ -413,13 +493,20 @@ function afficher() {
     <fieldset><legend>${retire ? "Si suppression" : "Si non validé"} : motifs</legend>${MOTIFS.map((m, i) => `<label><input type="checkbox" id="m${i}" value="${esc(m)}"> ${esc(m)}</label>`).join("")}</fieldset>
     <label for="f-mots">À l'avenir, écarter les titres contenant (un par ligne)</label><textarea id="f-mots" style="min-height:50px"></textarea>
     <label for="f-com">Commentaire</label><textarea id="f-com" style="min-height:60px" placeholder="Pourquoi ce choix, que faire à l'avenir…"></textarea>
-    ${f.extrait ? `<label>Texte fourni par la source</label><div class="extrait">${esc(f.extrait)}</div>` : ""}
+    ${f.extrait ? `<div class="source-texte"><label>Texte fourni par la source</label><div class="extrait">${esc(f.extrait)}</div></div>` : ""}
     <div class="boutons"><button class="valide" id="b-oui">${oui}</button><button class="nonvalide" id="b-non">${non}</button></div>
   </section>
   <section id="cadre"><div class="barre">Page source<a href="${esc(f.lien)}" target="_blank" rel="noopener noreferrer">Si la page reste blanche, l'ouvrir ici</a></div>
-    <iframe src="${esc(adresseCadre(f.lien))}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" title="Page source"></iframe></section>
+    <iframe ${GRAND.matches ? "src" : "data-src"}="${esc(adresseCadre(f.lien))}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" title="Page source"></iframe></section>
   </main>`;
-  $("#liste").onclick = e => { const b = e.target.closest("button"); if (b) { courante = +b.dataset.n; afficher(); } };
+  $("#liste").scrollTop = defile;
+  $("#liste").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    // Au téléphone, rouvrir la même fiche garde les corrections en cours.
+    if (!TELEPHONE.matches || +b.dataset.n !== courante) { courante = +b.dataset.n; afficher(); }
+    ouvrirFiche();
+  };
+  $("#b-retour").onclick = fermerFiche;
   if (f.red) $("#b-cherche").onclick = async () => {
     const b = $("#b-cherche"); b.disabled = true; b.textContent = "Recherche…";
     try {
@@ -438,7 +525,8 @@ function afficher() {
     $("#grille").addEventListener("change", () => { f.red.image = photoChoisie(f); majCredit(f); });
     $("#r-credit").oninput = e => { const p = photoChoisie(f); if (deOrdinateur(p)) p.auteur = e.target.value.trim(); };
     $("#b-fichier").onclick = () => $("#r-fichier").click();
-    $("#r-fichier").onchange = async e => {
+    $("#b-camera").onclick = () => $("#r-camera").click();
+    $("#r-fichier").onchange = $("#r-camera").onchange = async e => {
       const fichier = e.target.files[0]; if (!fichier) return;
       const champ = e.target;
       try {
@@ -503,8 +591,10 @@ async function decider(f, etiquette) {
     if (etiquette === "modifier") {
       fiches[i] = { ...lire({ number: f.n, body: corps }), etape: "publie" };
     } else {
+      // On enchaîne sur la fiche suivante du même onglet, à défaut la précédente.
+      const memes = fiches.filter(x => x.etape === f.etape), k = memes.findIndex(x => x.n === f.n);
+      courante = (memes[k + 1] || memes[k - 1])?.n ?? null;
       fiches.splice(i, 1);
-      courante = fiches[Math.min(i, fiches.length - 1)]?.n ?? null;
     }
     toast({ publier: "Publié : en ligne d'ici une à deux minutes.", valide: "Validé : rédaction en cours, l'article arrivera dans « À relire » d'ici une à deux minutes.", rejeter: "Non validé : fiche écartée.",
       modifier: "Modifications enregistrées : en ligne d'ici une à deux minutes.", supprimer: "Supprimé : l'article disparaît du site d'ici une à deux minutes." }[etiquette]);
