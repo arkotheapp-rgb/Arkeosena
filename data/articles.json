@@ -189,7 +189,15 @@
         }
       ],
       "image": null
-    }
+    },
+    "complements": [
+      {
+        "nom": "Etat de Vaud",
+        "lien": "https://www.vd.ch/actualites/communiques-de-presse-de-letat-de-vaud/detail/communique/la-fouille-dun-site-prehistorique-rarissime-sacheve-a-pomy",
+        "texte": "",
+        "etat": "illisible"
+      }
+    ]
   },
   {
     "id": "2f44e2c3df6a",
