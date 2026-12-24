@@ -22,7 +22,7 @@ RESUME_MAX = 560  # environ cinq lignes sur le site ; même valeur dans admin/va
 # Mêmes champs dans admin/validation.html
 CHAMPS = ["titre", "source", "lien", "lieu", "ville", "pays", "adresse", "debut", "fin", "periode",
           "commissariat", "horaires", "tarifs", "acces", "telephone", "public", "reservation", "programmation", "resume",
-          "image", "credit"]
+          "image", "cadre", "credit"]
 OBLIGATOIRES = ["titre", "source", "lien", "lieu", "ville", "debut", "resume"]
 
 

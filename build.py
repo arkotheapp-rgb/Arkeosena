@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime
@@ -58,6 +59,9 @@ article h2{font-size:1.2rem;margin:.1rem 0 .4rem}article h2 a{color:inherit;text
 article p{margin:0}.source{font:13px system-ui,sans-serif;margin-top:.5rem}.source a{color:var(--accent)}
 footer{max-width:820px;margin:2rem auto;padding:1rem;color:var(--doux);font:13px system-ui,sans-serif}
 .partie{font-size:1.35rem;color:var(--accent);margin:1.6rem 0 0}
+/* Image recadrée dans la page de validation : voir balise_image(). */
+.recadre{display:block;position:relative;overflow:hidden;border-radius:4px}.illus .recadre{border-radius:6px}
+.recadre img{position:absolute;max-width:none!important;max-height:none!important;object-fit:fill!important;border-radius:0!important}
 article h3{font-size:1.2rem;margin:.1rem 0 .4rem}article h3 a{color:inherit;text-decoration:none}
 .pratique{list-style:none;padding:0;margin:.7rem 0 0;font:14px/1.6 system-ui,sans-serif}.pratique b{font-weight:600;color:var(--doux)}
 @media(max-width:600px){nav{gap:.3rem .75rem;padding:.7rem .4rem;flex-wrap:wrap}article{grid-template-columns:1fr}article img{width:100%;height:180px}.vignette figcaption{width:auto}}
@@ -116,7 +120,7 @@ def page_article(a: dict) -> str:
              ("🏛 Source", a["source"])]
     lignes = "".join(f"<li><b>{k}</b> {escape(v)}</li>" for k, v in fiche if v)
     ill = illustration(a, "../")
-    img = (f'<figure class="illus"><img class="une" src="{escape(ill[0])}" alt="">'
+    img = (f'<figure class="illus">{balise_image(ill[0], cadre_article(a), 'class="une" ', haut_max=600)}'
            f'<figcaption>{ill[1]}</figcaption></figure>') if ill else ""
     sections = [("Ce qui a été découvert", r.get("decouverte")), ("Pourquoi c'est intéressant", r.get("interet")),
                 ("Ce que l'on sait", r.get("ce_que_l_on_sait")), ("Ce que l'on ne sait pas encore", r.get("ce_que_l_on_ne_sait_pas"))]
@@ -161,6 +165,45 @@ def surtitre(a: dict) -> str:
                                         escape(periode), escape(date_fr(a.get("date", "")))] if x)
 
 
+def lire_cadre(cadre: str | None) -> tuple[float, ...] | None:
+    """Recadrage choisi dans la page de validation : « x y largeur hauteur ratio ».
+
+    Les quatre premiers sont des fractions de l'image d'origine, qui reste entière dans le dépôt ;
+    ratio est sa largeur divisée par sa hauteur. None si l'image n'est pas recadrée.
+    """
+    if not re.fullmatch(r"\d+\.\d+( \d+\.\d+){4}", cadre or ""):
+        return None
+    x, y, l, h, ratio = (float(v) for v in cadre.split())
+    if not (l > 0 and h > 0 and ratio > 0 and x + l <= 1.001 and y + h <= 1.001):
+        return None
+    return x, y, l, h, ratio
+
+
+def balise_image(src: str, cadre: str | None, attributs: str = "", forme: float = 0, haut_max: int = 0) -> str:
+    """Balise <img>, dans un cadre qui n'en montre qu'une partie si l'image est recadrée.
+
+    forme : proportions imposées (largeur / hauteur), prises au centre du recadrage ; 0 pour le montrer entier.
+    haut_max : hauteur à ne pas dépasser, en pixels. Même calcul dans admin/validation.html.
+    """
+    zone = lire_cadre(cadre)
+    if not zone:
+        return f'<img {attributs}src="{escape(src)}" alt="">'
+    x, y, l, h, ratio = zone
+    if forme and l * ratio / h > forme:
+        x, l = x + (l - h * forme / ratio) / 2, h * forme / ratio
+    elif forme:
+        y, h = y + (h - l * ratio / forme) / 2, l * ratio / forme
+    proportions = l * ratio / h
+    largeur = f"min(100%,{haut_max * proportions:.0f}px)" if haut_max else "100%"
+    return (f'<span class="recadre" style="width:{largeur};aspect-ratio:{proportions:.4f}">'
+            f'<img src="{escape(src)}" alt="" style="width:{100 / l:.2f}%;height:{100 / h:.2f}%;'
+            f'left:{-100 * x / l:.2f}%;top:{-100 * y / h:.2f}%"></span>')
+
+
+def cadre_article(a: dict) -> str:
+    return ((a.get("redaction") or {}).get("image") or {}).get("cadre", "")
+
+
 def illustration(a: dict, prefixe: str = "") -> tuple[str, str] | None:
     """(adresse de l'image, crédit HTML) seulement si la reprise est permise, sinon None."""
     choisie = (a.get("redaction") or {}).get("image")
@@ -171,7 +214,9 @@ def illustration(a: dict, prefixe: str = "") -> tuple[str, str] | None:
         if choisie.get("licence_url"):
             lic = f'<a href="{escape(choisie["licence_url"])}" target="_blank" rel="license noopener">{lic}</a>'
         credit = (f'Photo : {escape(choisie.get("auteur", ""))}, {lic}, '
-                  f'via <a href="{escape(choisie.get("page", ""))}" target="_blank" rel="noopener">Wikimedia Commons</a>')
+                  f'via <a href="{escape(choisie.get("page", ""))}" target="_blank" rel="noopener">Wikimedia Commons</a>'
+                  # Les licences Creative Commons demandent de signaler toute modification.
+                  f'{", image recadrée" if lire_cadre(choisie.get("cadre")) else ""}')
         return choisie["url"], credit
     if a.get("image") and a.get("credit_image"):
         return a["image"], f'Photo : {escape(a["credit_image"])}'
@@ -180,7 +225,7 @@ def illustration(a: dict, prefixe: str = "") -> tuple[str, str] | None:
 
 def carte(a: dict) -> str:
     ill = illustration(a)
-    img = (f'<figure class="vignette"><img src="{escape(ill[0])}" alt="" loading="lazy">'
+    img = (f'<figure class="vignette">{balise_image(ill[0], cadre_article(a), 'loading="lazy" ', forme=16 / 11)}'
            f'<figcaption>{ill[1]}</figcaption></figure>') if ill else ""
     meta = surtitre(a)
     return f"""<article class="{'' if img else 'sans-image'}"><div>
@@ -202,10 +247,10 @@ def surtitre_expo(e: dict, a_venir: bool = False) -> str:
     return " · ".join(x for x in [f"<b>{escape(dates)}</b>", escape(ville), escape(periode)] if x)
 
 
-def image_expo(e: dict, classe: str, prefixe: str = "") -> str:
+def image_expo(e: dict, classe: str, prefixe: str = "", haut_max: int = 240) -> str:
     if not (e.get("image") and e.get("credit")):
         return ""
-    return (f'<figure class="{classe}"><img src="{prefixe}{escape(e["image"])}" alt="">'
+    return (f'<figure class="{classe}">{balise_image(prefixe + e["image"], e.get("cadre"), haut_max=haut_max)}'
             f'<figcaption>{escape(e["credit"])}</figcaption></figure>')
 
 
@@ -242,7 +287,7 @@ def page_expo(e: dict, a_venir: bool = False) -> str:
 <nav>{nav}</nav><main class="lecture">
 <div class="meta">{surtitre_expo(e, a_venir)}</div>
 <h1 class="titre">{escape(e['titre'])}</h1>
-{image_expo(e, "illus affiche", "../")}
+{image_expo(e, "illus affiche", "../", haut_max=600)}
 <p>{escape(e['resume'])}</p>
 <ul class="fiche infos">{lignes}<li><b>🔗 Source</b> <a href="{escape(e['lien'])}" target="_blank" rel="noopener">{escape(e['source'])}</a></li></ul>
 <p class="avert">Vérifiez les dates et les horaires auprès du lieu avant votre visite.</p>
