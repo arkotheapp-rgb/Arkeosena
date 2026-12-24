@@ -258,8 +258,13 @@ def dates_expo(e: dict) -> str:
     return f"Du {date_fr(e['debut'])} au {date_fr(e['fin'])}" if e.get("fin") else f"Depuis le {date_fr(e['debut'])}"
 
 
-def surtitre_expo(e: dict, a_venir: bool = False) -> str:
-    dates = f"À partir du {date_fr(e['debut'])}" if a_venir and not e.get("fin") else dates_expo(e)
+EN_COURS, A_VENIR, TERMINEE = "en cours", "à venir", "terminée"
+
+
+def surtitre_expo(e: dict, etat: str = EN_COURS) -> str:
+    dates = f"À partir du {date_fr(e['debut'])}" if etat == A_VENIR and not e.get("fin") else dates_expo(e)
+    if etat == TERMINEE:
+        dates = "Terminée · " + dates
     periode = "" if e.get("periode") == "Non précisée" else e.get("periode", "")
     ville = e["ville"] + (f" ({e['pays']})" if e.get("pays") not in ("", None, "France") else "")
     return " · ".join(x for x in [f"<b>{escape(dates)}</b>", escape(ville), escape(periode)] if x)
@@ -272,20 +277,26 @@ def image_expo(e: dict, classe: str, prefixe: str = "", haut_max: int = 240) -> 
             f'<figcaption>{escape(e["credit"])}</figcaption></figure>')
 
 
-def carte_expo(e: dict, a_venir: bool = False) -> str:
+def carte_expo(e: dict, etat: str = EN_COURS) -> str:
     img = image_expo(e, "vignette affiche")
     fiche = f"expositions/{e['id']}.html"
     return f"""<article class="{'' if img else 'sans-image'}"><div>
-<div class="meta">{surtitre_expo(e, a_venir)}</div>
+<div class="meta">{surtitre_expo(e, etat)}</div>
 <h3><a href="{fiche}">{escape(e['titre'])}</a></h3>
 <p>{escape(e['resume'])}</p>
 <ul class="pratique"><li><b>Lieu :</b> {escape(e['lieu'])}, {escape(e['ville'])}</li></ul>
-<div class="source"><a href="{fiche}">Horaires, tarifs et accès</a> · Source officielle : <a href="{escape(e['lien'])}" target="_blank" rel="noopener">{escape(e['source'])}</a></div>
+<div class="source"><a href="{fiche}">{"Voir la présentation" if etat == TERMINEE else "Horaires, tarifs et accès"}</a> · Source officielle : <a href="{escape(e['lien'])}" target="_blank" rel="noopener">{escape(e['source'])}</a></div>
 </div>{img}</article>"""
 
 
-def page_expo(e: dict, a_venir: bool = False) -> str:
+def page_expo(e: dict, etat: str = EN_COURS) -> str:
     """Présentation d'une exposition : illustration en grand, résumé et informations pratiques."""
+    avert = "Vérifiez les dates et les horaires auprès du lieu avant votre visite."
+    if etat == TERMINEE:  # la page reste en ligne pour les archives, sans les informations de visite
+        e = {**e, **dict.fromkeys(["horaires", "tarifs", "acces", "telephone", "public",
+                                   "programmation", "reservation"], "")}
+        avert = (f'Cette exposition s\'est terminée le {date_fr(e["fin"])}. '
+                 '<a href="../expositions.html">Voir les expositions du moment</a>')
     pratique = [("📍 Lieu", ", ".join(x for x in [e["lieu"], e.get("adresse"), e["ville"]] if x)),
                 ("🕘 Horaires", e.get("horaires")), ("🎟 Tarifs", e.get("tarifs")), ("🚇 Accès", e.get("acces")),
                 ("📞 Téléphone", e.get("telephone")), ("👥 Public", e.get("public")),
@@ -304,28 +315,47 @@ def page_expo(e: dict, a_venir: bool = False) -> str:
 <style>{CSS}{CSS_ARTICLE}{fond('../')}</style></head><body>
 <div class="bandeau"><header>{marque('../')}</header>
 <nav>{nav}</nav></div><main class="lecture{" duo" if img else ""}">
-<div class="meta">{surtitre_expo(e, a_venir)}</div>
+<div class="meta">{surtitre_expo(e, etat)}</div>
 <h1 class="titre large">{escape(e['titre'])}</h1>
 <div class="cote">{img}<div class="texte">
 <p>{escape(e['resume'])}</p>
 <ul class="fiche infos">{lignes}<li><b>🔗 Source</b> <a href="{escape(e['lien'])}" target="_blank" rel="noopener">{escape(e['source'])}</a></li></ul>
-<p class="avert">Vérifiez les dates et les horaires auprès du lieu avant votre visite.</p>
+<p class="avert">{avert}</p>
 </div></div>
 </main></body></html>"""
 
 
-def repartir_expos(expos: list[dict], jour: date | None = None) -> tuple[list[dict], list[dict]]:
-    """Expositions en cours (la première à fermer d'abord) et à venir. Les expositions terminées disparaissent."""
+def repartir_expos(expos: list[dict], jour: date | None = None) -> tuple[list[dict], list[dict], list[dict]]:
+    """Expositions en cours (la première à fermer d'abord), à venir, et terminées (la dernière fermée d'abord)."""
     j = (jour or datetime.now(timezone.utc).date()).isoformat()
     en_cours = sorted((e for e in expos if e["debut"] <= j and (not e.get("fin") or e["fin"] >= j)),
                       key=lambda e: e.get("fin") or "9999")
-    return en_cours, sorted((e for e in expos if e["debut"] > j), key=lambda e: e["debut"])
+    a_venir = sorted((e for e in expos if e["debut"] > j), key=lambda e: e["debut"])
+    terminees = sorted((e for e in expos if e.get("fin") and e["fin"] < j), key=lambda e: e["fin"], reverse=True)
+    return en_cours, a_venir, terminees
 
 
-def corps_expos(en_cours: list[dict], a_venir: list[dict]) -> str:
-    parties = [("En ce moment", en_cours, False), ("À venir", a_venir, True)]
-    return "\n".join(f'<h2 class="partie">{t}</h2>' + "\n".join(carte_expo(e, futur) for e in liste)
-                     for t, liste, futur in parties if liste) or "<p>Aucune exposition annoncée pour le moment.</p>"
+def corps_expos(en_cours: list[dict], a_venir: list[dict], terminees: list[dict]) -> str:
+    parties = [("En ce moment", en_cours, EN_COURS), ("À venir", a_venir, A_VENIR)]
+    corps = "\n".join(f'<h2 class="partie">{t}</h2>' + "\n".join(carte_expo(e, etat) for e in liste)
+                      for t, liste, etat in parties if liste) or "<p>Aucune exposition annoncée pour le moment.</p>"
+    # Seul lien vers les archives : hors du menu, mais à portée des moteurs de recherche.
+    return corps + ('<p class="source"><a href="archives-expositions.html">Archives des expositions</a></p>' if terminees else "")
+
+
+def corps_archives(terminees: list[dict]) -> str:
+    """Expositions terminées, par année de fermeture."""
+    annees = sorted({e["fin"][:4] for e in terminees}, reverse=True)
+    return ('<p class="source"><a href="expositions.html">Voir les expositions du moment</a></p>'
+            + "\n".join(f'<h2 class="partie">Expositions terminées en {an}</h2>'
+                        + "\n".join(carte_expo(e, TERMINEE) for e in terminees if e["fin"][:4] == an) for an in annees))
+
+
+def plan_du_site(chemins: list[str]) -> str:
+    """sitemap.xml : les pages à faire connaître aux moteurs de recherche."""
+    urls = "".join(f"<url><loc>{URL_SITE}/{c}</loc></url>" for c in chemins)
+    return ('<?xml version="1.0" encoding="utf-8"?>'
+            f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
 
 
 def page(slug: str, titre: str, corps: str) -> str:
@@ -382,14 +412,19 @@ def construire() -> int:
         corps = "\n".join(carte(a) for a in liste) or "<p>Aucune actualité pour le moment.</p>"
         (SORTIE / f"{slug}.html").write_text(page(slug, titre, corps), encoding="utf-8")
     expos = json.loads(EXPOS.read_text(encoding="utf-8")) if EXPOS.exists() else []
-    en_cours, a_venir = repartir_expos(expos)
+    en_cours, a_venir, terminees = repartir_expos(expos)
     (SORTIE / "expositions.html").write_text(
-        page("expositions", "Expositions", corps_expos(en_cours, a_venir)), encoding="utf-8")
+        page("expositions", "Expositions", corps_expos(en_cours, a_venir, terminees)), encoding="utf-8")
+    archives = SORTIE / "archives-expositions.html"
+    archives.unlink(missing_ok=True)
+    if terminees:
+        archives.write_text(page("archives-expositions", "Archives des expositions", corps_archives(terminees)), encoding="utf-8")
     (SORTIE / "expositions").mkdir(exist_ok=True)
     for ancienne in (SORTIE / "expositions").glob("*.html"):
-        ancienne.unlink()  # les expositions terminées ou supprimées ne doivent pas rester en ligne
-    for e in en_cours + a_venir:
-        (SORTIE / "expositions" / f"{e['id']}.html").write_text(page_expo(e, e in a_venir), encoding="utf-8")
+        ancienne.unlink()  # les expositions supprimées ne doivent pas rester en ligne
+    for liste, etat in [(en_cours, EN_COURS), (a_venir, A_VENIR), (terminees, TERMINEE)]:
+        for e in liste:
+            (SORTIE / "expositions" / f"{e['id']}.html").write_text(page_expo(e, etat), encoding="utf-8")
     (SORTIE / "rss.xml").write_text(rss(publies), encoding="utf-8")
     (SORTIE / "articles").mkdir(exist_ok=True)
     for ancienne in (SORTIE / "articles").glob("*.html"):
@@ -397,6 +432,10 @@ def construire() -> int:
     for a in publies:
         if a.get("redaction"):
             (SORTIE / "articles" / f"{a['id']}.html").write_text(page_article(a), encoding="utf-8")
+    chemins = [f"{s}.html" for s, _ in MENU] + (["archives-expositions.html"] if terminees else [])
+    chemins += [f"expositions/{e['id']}.html" for e in en_cours + a_venir + terminees]
+    chemins += [f"articles/{a['id']}.html" for a in publies if a.get("redaction")]
+    (SORTIE / "sitemap.xml").write_text(plan_du_site(chemins), encoding="utf-8")
     if (BASE / "data" / "images").exists():
         shutil.copytree(BASE / "data" / "images", SORTIE / "images", dirs_exist_ok=True)
     shutil.copy(BASE / "assets" / "logo.svg", SORTIE / "logo.svg")

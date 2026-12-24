@@ -2,7 +2,7 @@
 name: Site
 on:
   schedule:
-    - cron: "20 0 * * *"  # chaque nuit : un article « À la Une » depuis 15 jours reprend sa place, une exposition terminée disparaît
+    - cron: "20 0 * * *"  # chaque nuit : un article « À la Une » depuis 15 jours reprend sa place, une exposition terminée passe en archives
   workflow_dispatch:
   workflow_call:
   push:

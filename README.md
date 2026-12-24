@@ -87,8 +87,10 @@ Dans la page de validation, l'onglet **Expositions** liste les expositions et pe
 presse (ou indiquez la page officielle) puis cliquez sur **Préremplir d'après la source** : Arkeosena remplit les champs
 vides et propose un résumé de cinq lignes, à relire avant de publier. Vous pouvez aussi tout saisir à la main.
 Une illustration peut être ajoutée avec son crédit : elle s'affiche en vignette dans la liste et en grand sur la page de l'exposition.
-Sur le site, l'onglet « Expositions » montre celles en cours, puis celles à venir ; une exposition terminée disparaît
-la nuit suivante. Les fiches publiées sont dans `data/expositions.json`.
+Sur le site, l'onglet « Expositions » montre celles en cours, puis celles à venir ; une exposition terminée quitte
+l'onglet la nuit suivante. Sa page reste en ligne à la même adresse, sans les informations de visite, et rejoint la page
+« Archives des expositions », accessible en bas de l'onglet. Toutes les pages sont listées pour les moteurs de recherche
+dans `sitemap.xml`. Les fiches publiées sont dans `data/expositions.json`.
 
 ## Valider depuis un téléphone
 

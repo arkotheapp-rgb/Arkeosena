@@ -731,7 +731,7 @@ function etatExpo(e) {
   if (e.enCours) return "Préparation en cours";
   if (e.etape === "brouillon") return "À compléter";
   const jour = maintenant().slice(0, 10);
-  return e.fin && e.fin < jour ? "Terminée, retirée du site" : e.debut > jour ? "En ligne · à venir" : "En ligne · en cours";
+  return e.fin && e.fin < jour ? "Terminée · en archives" : e.debut > jour ? "En ligne · à venir" : "En ligne · en cours";
 }
 function afficherExpos() {
   onglets();
