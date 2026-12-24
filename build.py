@@ -44,7 +44,8 @@ CSS = """
 :root{--fond:#faf7f2;--texte:#2b2620;--doux:#6b6358;--accent:#8a4b2a;--ligne:#e4ddd2}
 *{box-sizing:border-box}body{margin:0;font:17px/1.55 Georgia,serif;background:var(--fond);color:var(--texte)}
 /* Logo et rubriques restent en haut pendant le défilement ; clip-path retient le filigrane dans le bandeau. */
-html{scroll-padding-top:11rem}.bandeau{position:sticky;top:0;z-index:1;background:var(--fond);clip-path:inset(0)}
+/* La barre de défilement est toujours là : sans elle, les pages courtes se décaleraient vers la droite. */
+html{overflow-y:scroll;scroll-padding-top:11rem}.bandeau{position:sticky;top:0;z-index:1;background:var(--fond);clip-path:inset(0)}
 /* Logo, nom et rubriques partent du bord gauche de la colonne des articles (820 px, marge de 1rem). */
 header,nav{--bord:max(1rem,calc(50% - 410px + 1rem))}
 header{border-bottom:1px solid var(--ligne);padding:1.2rem var(--bord)}
@@ -52,6 +53,8 @@ header h1{margin:0;font-size:1.7rem;letter-spacing:.02em}header h1 a{display:inl
 header .logo{display:block;height:3.4rem;width:auto}header p{margin:.2rem 0 0;color:var(--doux);font:14px system-ui,sans-serif}
 nav{display:flex;gap:1.4rem;padding:.7rem var(--bord);border-bottom:1px solid var(--ligne);font:15px system-ui,sans-serif}
 nav a{color:var(--texte);text-decoration:none}nav a.actif{color:var(--accent);font-weight:600}
+/* Copie invisible en gras : chaque rubrique garde la même largeur, active ou non. */
+nav a{display:inline-flex;flex-direction:column}nav a::after{content:attr(data-titre);height:0;overflow:hidden;visibility:hidden;font-weight:600}
 main{max-width:820px;margin:0 auto;padding:1rem}
 article{display:grid;grid-template-columns:1fr 160px;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--ligne)}
 article.sans-image{grid-template-columns:1fr}
@@ -152,7 +155,7 @@ def page_article(a: dict) -> str:
         f'<a href="{escape(c["lien"])}" target="_blank" rel="noopener">{escape(c.get("nom") or urlparse(c["lien"]).netloc.removeprefix("www."))}</a>'
         if c.get("lien") else escape(c["nom"])) + "</li>" for c in autres)
     avert = ("les publications citées, qui font foi" if citees else "la publication officielle citée, qui fait foi")
-    nav = "".join(f'<a href="../{s}.html">{t}</a>' for s, t in MENU)
+    nav = "".join(f'<a href="../{s}.html" data-titre="{t}">{t}</a>' for s, t in MENU)
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(a['titre'])} · {NOM_SITE}</title>
@@ -327,7 +330,7 @@ def page_expo(e: dict, etat: str = EN_COURS) -> str:
         lignes += (f'<li><b>🎫</b> <a href="{escape(e["reservation"])}" target="_blank" rel="noopener">'
                    "Réserver</a></li>")
     img = image_expo(e, "illus affiche", "../", haut_max=600)
-    nav = "".join(f'<a href="../{s}.html">{t}</a>' for s, t in MENU)
+    nav = "".join(f'<a href="../{s}.html" data-titre="{t}">{t}</a>' for s, t in MENU)
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(e['titre'])} · {NOM_SITE}</title>
@@ -380,7 +383,7 @@ def plan_du_site(chemins: list[str]) -> str:
 
 
 def page(slug: str, titre: str, corps: str) -> str:
-    nav = "".join(f'<a href="{s}.html" class="{"actif" if s == slug else ""}">{t}</a>'
+    nav = "".join(f'<a href="{s}.html" class="{"actif" if s == slug else ""}" data-titre="{t}">{t}</a>'
                   for s, t in MENU)
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
