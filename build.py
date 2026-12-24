@@ -26,12 +26,14 @@ UNE_JOURS = 15
 def fond(prefixe: str) -> str:
     """Sanglier gaulois en filigrane, très pâle, fixe derrière le texte.
 
-    Rattaché au menu : centré sur lui par la mise en page flex, puis descendu pour que la frise
-    de chevrons du haut (centre à 6,7 % de la hauteur de l'image) tombe sur la ligne des rubriques.
+    Dessiné deux fois au même endroit : dans le bandeau, dont le fond opaque masque les articles qui
+    défilent, et derrière la page. Les deux partent du bas du bandeau, puis remontent pour que la frise de
+    chevrons du haut (centre à 6,7 % de la hauteur de l'image) tombe sur la ligne des rubriques.
     """
-    return ("nav::before{content:'';position:fixed;z-index:-1;align-self:center;pointer-events:none;"
-            "width:min(1200px,96vw);aspect-ratio:1400/788;transform:translateY(43.3%);"
-            f"background:url({prefixe}sanglier.webp) center/100% 100% no-repeat}}")
+    return (".bandeau::after,main::before{content:'';position:fixed;z-index:-1;left:50%;pointer-events:none;"
+            "width:min(1200px,96vw);aspect-ratio:1400/788;transform:translate(-50%,calc(-6.7% - 21.7px));"
+            f"background:url({prefixe}sanglier.webp) center/100% 100% no-repeat}}"
+            "main::before{margin-top:-1rem}")  # annule la marge intérieure de main
 
 
 RUBRIQUES = [("index", "À la une", None), ("france", "France", "France"),
@@ -41,6 +43,8 @@ MENU = [(s, t) for s, t, _ in RUBRIQUES] + [("expositions", "Expositions")]
 CSS = """
 :root{--fond:#faf7f2;--texte:#2b2620;--doux:#6b6358;--accent:#8a4b2a;--ligne:#e4ddd2}
 *{box-sizing:border-box}body{margin:0;font:17px/1.55 Georgia,serif;background:var(--fond);color:var(--texte)}
+/* Logo et rubriques restent en haut pendant le défilement ; clip-path retient le filigrane dans le bandeau. */
+html{scroll-padding-top:11rem}.bandeau{position:sticky;top:0;z-index:1;background:var(--fond);clip-path:inset(0)}
 header{border-bottom:1px solid var(--ligne);padding:1.2rem 1rem;text-align:center}
 header h1{margin:0;font-size:1.7rem;letter-spacing:.02em}header h1 a{display:inline-flex;vertical-align:top;align-items:center;gap:.6rem;color:inherit;text-decoration:none}
 header .logo{display:block;height:3.4rem;width:auto}header p{margin:.2rem 0 0;color:var(--doux);font:14px system-ui,sans-serif}
@@ -64,7 +68,10 @@ footer{max-width:820px;margin:2rem auto;padding:1rem;color:var(--doux);font:13px
 .recadre img{position:absolute;max-width:none!important;max-height:none!important;object-fit:fill!important;border-radius:0!important}
 article h3{font-size:1.2rem;margin:.1rem 0 .4rem}article h3 a{color:inherit;text-decoration:none}
 .pratique{list-style:none;padding:0;margin:.7rem 0 0;font:14px/1.6 system-ui,sans-serif}.pratique b{font-weight:600;color:var(--doux)}
-@media(max-width:600px){nav{gap:.3rem .75rem;padding:.7rem .4rem;flex-wrap:wrap}article{grid-template-columns:1fr}article img{width:100%;height:180px}.vignette figcaption{width:auto}}
+@media(max-width:600px){nav{gap:.3rem .75rem;padding:.7rem .4rem;flex-wrap:wrap}article{grid-template-columns:1fr}article img{width:100%;height:180px}.vignette figcaption{width:auto}
+header{padding:.5rem 1rem}header h1{font-size:1.4rem}header .logo{height:2.4rem}header p{font-size:12px;line-height:1.3}}
+/* Téléphone tenu à l'horizontale : le bandeau prendrait trop de place, il défile avec la page. */
+@media(max-height:480px){html{scroll-padding-top:0}.bandeau{position:static}}
 /* Une affiche d'exposition, souvent verticale, se montre en entier. */
 article .affiche img{height:auto;max-height:240px;object-fit:contain;object-position:left top}
 .illus.affiche img{display:block;max-width:100%;max-height:600px;border-radius:6px}
@@ -141,8 +148,8 @@ def page_article(a: dict) -> str:
 <meta name="description" content="{escape(a.get('chapo', ''))}">
 {icone('../')}
 <style>{CSS}{CSS_ARTICLE}{fond('../')}</style></head><body>
-<header>{marque('../')}</header>
-<nav>{nav}</nav><main class="lecture">
+<div class="bandeau"><header>{marque('../')}</header>
+<nav>{nav}</nav></div><main class="lecture">
 <div class="meta">{surtitre(a)}</div>
 <h1 class="titre">{escape(a['titre'])}</h1>
 <p class="chapo">{escape(a.get('chapo', ''))}</p>{img}
@@ -283,8 +290,8 @@ def page_expo(e: dict, a_venir: bool = False) -> str:
 <meta name="description" content="{escape(e['resume'])}">
 {icone('../')}
 <style>{CSS}{CSS_ARTICLE}{fond('../')}</style></head><body>
-<header>{marque('../')}</header>
-<nav>{nav}</nav><main class="lecture">
+<div class="bandeau"><header>{marque('../')}</header>
+<nav>{nav}</nav></div><main class="lecture">
 <div class="meta">{surtitre_expo(e, a_venir)}</div>
 <h1 class="titre">{escape(e['titre'])}</h1>
 {image_expo(e, "illus affiche", "../", haut_max=600)}
@@ -317,8 +324,8 @@ def page(slug: str, titre: str, corps: str) -> str:
 <link rel="alternate" type="application/rss+xml" href="rss.xml" title="{NOM_SITE}">
 {icone()}
 <style>{CSS}{fond('')}</style></head><body>
-<header>{marque()}<p>Les découvertes et la recherche archéologiques, d'après les sources officielles</p></header>
-<nav>{nav}</nav><main>{corps}</main>
+<div class="bandeau"><header>{marque()}<p>Les découvertes et la recherche archéologiques, d'après les sources officielles</p></header>
+<nav>{nav}</nav></div><main>{corps}</main>
 <footer>{"Vérifiez les dates et les horaires auprès du lieu avant votre visite." if slug == "expositions" else "Chaque article résume une publication officielle et renvoie vers elle."} <a href="rss.xml">Flux RSS</a></footer>
 </body></html>"""
 
