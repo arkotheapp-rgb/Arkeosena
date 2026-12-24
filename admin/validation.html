@@ -7,14 +7,17 @@
 <link rel="icon" type="image/png" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-180.png">
 <meta name="robots" content="noindex,nofollow">
-<title>Validation · Arkeosena</title>
+<title>Administration · Arkeosena</title>
 <style>
 :root{--fond:#f5f3ef;--carte:#fff;--texte:#1f1b16;--doux:#6b6358;--ligne:#e2dcd2;--terre:#5b3a22;--ok:#22693a;--non:#b3261e;--bleu:#1f4e9c}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fond);color:var(--texte);height:100vh;height:100dvh;display:flex;flex-direction:column}
 header{background:var(--terre);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 header h1{font-size:18px;margin:0;font-weight:600}
-header .compte{margin-left:auto;font-size:13px;opacity:.9}
+header #recharger{margin-left:auto}
+#rubriques{display:flex;gap:4px}#rubriques button{border-color:transparent;font-size:15px;min-height:36px;padding:4px 14px}
+#rubriques button:hover{border-color:rgba(255,255,255,.5)}#rubriques button[aria-current]{background:#fff;color:var(--terre);font-weight:600}
+header .compte{order:1;width:100%;font-size:13px}header .compte:empty{display:none}
 header button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}
 main{flex:1;display:grid;grid-template-columns:260px minmax(0,440px) minmax(0,1fr);min-height:0}
 #liste{overflow:auto;border-right:1px solid var(--ligne);background:#faf8f5}
@@ -55,7 +58,7 @@ fieldset input{width:auto;margin-top:3px}
 .avis{border-radius:8px;padding:8px 12px;font-size:14px;margin-bottom:10px}.avis.oui{background:#e6f2e9;color:#1d4d2b}.avis.non{background:#fbe4e2;color:#7a1d17}
 .apercu{border:1px dashed var(--ligne);border-radius:8px;padding:8px 12px;margin-bottom:4px}.apercu span{display:block;font-size:12px;color:var(--doux)}.apercu strong{font-size:17px}
 textarea.long{min-height:130px}.note{font-size:13px;color:var(--doux)}
-header .onglet{font:inherit;font-size:13px;padding:4px 10px;margin-left:4px;border:1px solid #e8dccb;border-radius:6px;background:#f3ebe0;color:#4a2e14;cursor:pointer}
+header .onglet{font:inherit;font-size:13px;padding:4px 10px;margin-right:4px;border:1px solid #e8dccb;border-radius:6px;background:#f3ebe0;color:#4a2e14;cursor:pointer}
 header .onglet:hover{background:#fff}
 header .onglet[aria-current]{background:#1f4e9c;color:#fff;border-color:#1f4e9c}
 #photos input:not([type=radio]){width:100%;margin-top:0}#photos .secondaire{margin:6px 0 10px}#grille{max-height:330px;overflow:auto;padding:4px}#photos .deux{grid-template-columns:1fr auto}#b-cherche{min-height:40px;padding:0 12px;font:inherit}
@@ -86,6 +89,13 @@ header .onglet[aria-current]{background:#1f4e9c;color:#fff;border-color:#1f4e9c}
 #zone b{position:absolute;width:36px;height:36px;margin:-18px;display:grid;place-items:center}#zone b::after{content:"";width:14px;height:14px;background:#fff;border:2px solid var(--bleu);border-radius:3px}
 #zone.fixe b.cote{display:none}
 #recadrage .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#recadrage .actions .valide{min-height:44px;padding:0 20px;border:0;border-radius:8px;color:#fff;font:600 15px inherit;font-family:inherit;cursor:pointer;margin-left:auto}
+/* Musées */
+.filtres{position:sticky;top:0;z-index:1;background:#faf8f5;padding:10px 12px;border-bottom:1px solid var(--ligne)}
+.filtres select,.filtres input{font-size:14px;padding:6px 8px;margin-bottom:6px}.filtres .note{margin:0}
+#liste .etat{color:var(--non)}
+.lien{display:flex;gap:8px;align-items:center}.lien a{flex:none;color:var(--bleu);font-size:14px}
+fieldset.champs>label:not(.coche){display:block;margin:12px 0 4px;font-size:12px;font-weight:600;color:var(--doux)}
+fieldset.champs input:not([type=checkbox]){width:100%;margin:0}
 .tel{display:none}
 @media(max-width:1100px){main{grid-template-columns:220px minmax(0,1fr)}#cadre{display:none}}
 /* Téléphone : la liste ou la fiche en plein écran. Même condition que TELEPHONE dans le script. */
@@ -93,9 +103,11 @@ header .onglet[aria-current]{background:#1f4e9c;color:#fff;border-color:#1f4e9c}
 .tel{display:revert}.pc{display:none}
 header{padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 8px calc(12px + env(safe-area-inset-left));gap:8px}
 header h1{font-size:17px;flex:1}header button{min-height:40px}#recharger{display:none}
-header .compte{order:1;width:100%;margin:0;opacity:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-header .compte:empty{display:none}
+header .compte{display:grid;grid-template-columns:repeat(4,auto);gap:6px}
+#rubriques{order:1;width:100%}#rubriques button{flex:auto;min-height:44px;padding:4px 6px}
 header .onglet{margin:0;min-height:44px;padding:4px;font-size:14px}
+.filtres{position:static}.filtres select,.filtres input{font-size:16px}.lien a{padding:12px 0;font-size:16px}
+fieldset.champs>label:not(.coche){min-height:0;font-size:14px;margin:12px 0 4px}
 main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 #liste,#fiche{grid-area:1/1;border-right:0;overscroll-behavior:contain}
 /* visibility plutôt que display : la liste garde sa position de défilement */
@@ -133,12 +145,12 @@ padding:10px calc(16px + env(safe-area-inset-right)) calc(10px + env(safe-area-i
 .toast{bottom:calc(90px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 32px);z-index:3;font-size:15px}
 }
 @media(max-height:500px) and (min-width:560px){
-header .compte{order:0;width:auto;flex:none;display:flex}header .onglet{padding:4px 10px}header{flex-wrap:nowrap}header h1,#oublier{display:none}
+#rubriques,header .compte{order:0;width:auto;flex:none;display:flex}header .onglet{padding:4px 8px}header{flex-wrap:nowrap;overflow-x:auto}header h1,#oublier{display:none}
 .boutons button{min-height:44px}
 }
 @media(display-mode:standalone){.navigateur{display:none}}
 </style></head><body>
-<header><h1>Arkeosena · validation</h1><span id="compte" class="compte"></span><button id="recharger" hidden>Actualiser</button><button id="oublier" hidden>Se déconnecter</button></header>
+<header><h1>Arkeosena<span class="pc"> · administration</span></h1><nav id="rubriques" aria-label="Rubriques"></nav><button id="recharger" hidden>Actualiser</button><button id="oublier" hidden>Se déconnecter</button><div id="compte" class="compte"></div></header>
 <div id="app"></div>
 <script>
 {
@@ -296,7 +308,7 @@ function ecranCle() {
   <p class="tel"><span class="navigateur avis oui" style="display:block"><b>Pour l'utiliser comme une app :</b> ajoutez d'abord cette page à l'écran d'accueil (iPhone : Partager, puis « Sur l'écran d'accueil » ; Android : menu ⋮, puis « Ajouter à l'écran d'accueil »). Ouvrez-la depuis son icône, puis connectez-vous.</span></p>
   <p>Cette page agit sur les fiches du dépôt GitHub. Elle a besoin d'une clé d'accès personnelle, créée une seule fois :</p>
   <ol><li>Ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la création de clé sur GitHub</a>.</li>
-  <li>Nom : « Arkeosena validation ». Expiration : 1 an.</li>
+  <li>Nom : « Arkeosena administration ». Expiration : 1 an.</li>
   <li><b>Repository access</b> : « Only select repositories », puis choisissez <b>Arkeosena</b>.</li>
   <li><b>Permissions → Issues</b> : « Read and write ». Rien d'autre.</li>
   <li>Cliquez sur « Generate token », copiez la clé et collez-la ici.</li></ol>
@@ -331,7 +343,7 @@ async function charger() {
     for (const i of lot.filter(i => !i.pull_request && !enAttente(i) && !RE_EXPO.test(i.body))) fiches.push({ ...lire(i), etape: "publie" });
     if (lot.length < 100) break;
   }
-  await chargerExpos();
+  await Promise.all([chargerExpos(), chargerMusees()]);
   // Vos ajouts à la main passent en tête : sans date, ils se perdraient à la fin de la liste.
   const ajout = f => f.etape !== "publie" && f.corps.includes(" source=manuel -->") ? 1 : 0;
   fiches.sort((a, b) => ajout(b) - ajout(a) || (b.date || "").localeCompare(a.date || ""));
@@ -661,7 +673,7 @@ async function ajouter() {
     const h = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(lien));  // comme identifiant() dans collect.py
     const id = [...new Uint8Array(h)].map(o => o.toString(16).padStart(2, "0")).join("").slice(0, 12);
     const connue = fiches.find(f => f.id === id);
-    if (connue) { toast("Cet article est déjà dans la liste."); file = connue.etape; courante = connue.n; afficher(); ouvrirFiche(); return; }
+    if (connue) { toast("Cet article est déjà dans la liste."); file = dernierOnglet = connue.etape; courante = connue.n; afficher(); ouvrirFiche(); return; }
     const j = JSON.stringify({ source: v("source"), lien, date: v("date"), videos, contenu: v("contenu") }).replace(/--/g, "-\\u002d");
     const citation = (v("contenu") || "Voir la page officielle.").split("\n").map(l => l ? "> " + l : ">").join("\n");
     const corps = `<!-- arkeosena:id=${id} source=manuel -->
@@ -690,7 +702,7 @@ ${lirePeriode("a")}
 `;
     const issue = await gh("/issues", { method: "POST", body: JSON.stringify({ title: `[${v("zone")}] ${v("titre")}`.slice(0, 250), body: corps, labels: ["à valider"] }) });
     fiches.unshift({ ...lire(issue), etape: "trier" });
-    file = "trier"; courante = issue.number; afficher();
+    file = dernierOnglet = "trier"; courante = issue.number; afficher();
     toast("Fiche ajoutée. « Validé » lance la rédaction.");
   } catch (e) { toast("Échec de l'ajout : " + e.message); b.disabled = false; }
 }
@@ -879,21 +891,249 @@ async function deciderExpo(e, etiquette) {
   }
 }
 
-let file = "trier";
-function onglets() {
-  const nb = e => fiches.filter(f => f.etape === e).length;
-  $("#compte").innerHTML = `<button class="onglet" data-e="trier" ${file === "trier" ? 'aria-current="true"' : ""}>À trier (${nb("trier")})</button>
-    <button class="onglet" data-e="relire" ${file === "relire" ? 'aria-current="true"' : ""}>À relire (${nb("relire")})</button>
-    <button class="onglet" data-e="publie" ${file === "publie" ? 'aria-current="true"' : ""}>Publiés (${nb("publie")})</button>
-    <button class="onglet" data-e="expo" ${file === "expo" ? 'aria-current="true"' : ""}>Expositions (${expos.filter(e => e.n !== NOUVELLE).length})</button>
-    <button class="onglet" id="b-ajout">+ Ajouter un article</button>
-    <button class="onglet" id="b-maj" aria-label="Recharger les fiches" title="Recharger les fiches">↻</button>`;
-  $("#compte").onclick = async e => {
-    const b = e.target.closest("button"); if (!b) return;
-    if (b.id === "b-maj") { await charger(); afficher(); return; }
-    if (b.id === "b-ajout") { ecranAjout(); return; }
-    file = b.dataset.e; courante = null; afficher();
+// Musées : data/musees.json (le relevé) et data/musees_corrections.json (vos corrections, qui l'emportent).
+// Chaque enregistrement crée une issue « musée » avec les champs modifiés ; musees.py les range, puis la ferme.
+const RE_MUSEE = /<!-- arkeosena:musee (\{[\s\S]*?\}) -->/;
+// Mêmes listes dans musees.py.
+const TYPES_MUSEE = ["Musée d'archéologie", "Site archéologique ou centre d'interprétation", "Musée généraliste avec fonds archéologique"];
+const LIENS_MUSEE = [["site", "Site internet"], ["actualites", "Page Actualités"], ["expositions", "Page Expositions"], ["agenda", "Page Agenda et conférences"],
+  ["infos_pratiques", "Page Horaires et infos pratiques"], ["rss", "Flux RSS"], ["reference", "Autre page de référence"]];
+const COMPTES = [["facebook", "Facebook"], ["instagram", "Instagram"]];
+const VERIFIE = "Vérifié par l'éditeur";
+const TITULAIRES = ["Propre au musée", "Commune ou réseau"];
+const CHAMPS_MUSEE = ["nom", "ville", "departement", "region", "type", "adresse", "telephone", ...LIENS_MUSEE.map(l => l[0]), "facebook", "instagram",
+  "horaires", "note", "facebook_titulaire", "facebook_source", "instagram_titulaire", "instagram_source"];
+const aConfirmer = (m, k) => !!m[k] && (m[k + "_source"] || "").includes("à confirmer");
+const ETATS_MUSEE = [
+  ["Tous les musées", m => !m.retire],
+  ["Comptes à confirmer", m => !m.retire && COMPTES.some(([k]) => aConfirmer(m, k))],
+  ["Relevé à faire", m => !m.retire && etatMusee(m) === "Relevé à faire"],
+  ["Site à ouvrir à la main", m => !m.retire && etatMusee(m) === "Site à ouvrir à la main"],
+  ["Sans site internet", m => !m.retire && !m.site],
+  ["Corrigés ou ajoutés par vous", m => !m.retire && m.corrige],
+  ["Retirés de la base", m => m.retire],
+];
+let musees = [], erreurMusees = "";
+const filtres = { texte: "", region: "", type: "", etat: 0 };
+const brouillons = new Map();  // identifiant -> champs modifiés, pas encore enregistrés
+const nouvelId = () => "E" + [...crypto.getRandomValues(new Uint8Array(5))].map(o => o.toString(16).padStart(2, "0")).join("");
+const sansAccent = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, " ").toLowerCase();
+function etatMusee(m) {
+  if (!m.site) return "Pas de site connu";
+  return !m.releve_statut || m.releve_statut === "Pas de site connu" ? "Relevé à faire" : m.releve_statut;
+}
+async function lireDonnees(nom) {
+  const r = await fetch(`${API}/contents/data/${nom}?ref=main`, { cache: "no-store", headers: { Authorization: "Bearer " + cle, Accept: "application/vnd.github.raw+json" } });
+  if (r.ok) return r.json();
+  // Le dépôt est public : si la clé ne permet pas de lire ses fichiers, on les lit sans elle.
+  const public_ = await fetch(`https://raw.githubusercontent.com/${DEPOT}/main/data/${nom}`, { cache: "no-store" });
+  if (!public_.ok) throw new Error(`${nom} illisible (${r.status})`);
+  return public_.json();
+}
+// Un échec ici ne doit pas empêcher de travailler sur les articles.
+async function chargerMusees() {
+  erreurMusees = "";
+  const enAjout = musees.find(m => m.nouveau);
+  try {
+    const [releve, corrections, demandes] = await Promise.all([lireDonnees("musees.json"), lireDonnees("musees_corrections.json"),
+      gh(`/issues?state=open&labels=${encodeURIComponent("musée")}&per_page=100&direction=asc`)]);
+    const parId = new Map(releve.map(m => [m.id, { ...m }]));
+    const appliquer = (id, champs, etat) => {
+      if (!parId.has(id)) { if (!id.startsWith("E")) return; parId.set(id, { id }); }
+      Object.assign(parId.get(id), champs, { corrige: true }, etat);
+    };
+    for (const [id, champs] of Object.entries(corrections)) appliquer(id, champs);
+    // Pas encore traitées : « modifier » est posée tant que l'enregistrement est en cours ou en file.
+    for (const i of demandes) {
+      if (i.pull_request || !["OWNER", "MEMBER", "COLLABORATOR"].includes(i.author_association)) continue;
+      try {
+        const d = JSON.parse(i.body.match(RE_MUSEE)[1]);
+        appliquer(d.id, d.champs, { n: i.number, refuses: d.champs, attente: i.labels.some(l => l.name === "modifier") ? "cours" : "echec" });
+      } catch (e) {}
+    }
+    musees = [...parId.values()];
+    if (enAjout && !parId.has(enAjout.id)) musees.push(enAjout);
+  } catch (e) { erreurMusees = e.message; }
+}
+const mots = m => sansAccent([m.nom, m.ville, m.departement, m.region, m.id].join(" "));
+function museesFiltres() {
+  const cherches = sansAccent(filtres.texte).split(/\s+/).filter(Boolean);
+  return musees.filter(m => m.nouveau || (ETATS_MUSEE[filtres.etat][1](m) && (!filtres.region || m.region === filtres.region)
+    && (!filtres.type || m.type === filtres.type) && cherches.every(c => mots(m).includes(c))))
+    .sort((a, b) => !!b.nouveau - !!a.nouveau || (a.ville || "").localeCompare(b.ville || "", "fr") || (a.nom || "").localeCompare(b.nom || "", "fr"));
+}
+function etiquetteMusee(m) {
+  return m.nouveau ? "Nouvelle fiche" : m.attente === "echec" ? "Non enregistré" : brouillons.has(m.id) ? "Modifications non enregistrées"
+    : COMPTES.some(([k]) => aConfirmer(m, k)) ? "Compte à confirmer" : "";
+}
+function listeMusees() {
+  const liste = museesFiltres();
+  $("#nb-musees").textContent = `${liste.filter(m => !m.nouveau).length} résultat(s)`;
+  $("#resultats").innerHTML = liste.map(m => `<button data-id="${esc(m.id)}" ${m.id === courante ? 'aria-current="true"' : ""}><span class="s">${esc(m.ville || "Ville à préciser")}${m.departement ? " · " + esc(m.departement) : ""}${
+    etiquetteMusee(m) ? ` · <span class="etat">${etiquetteMusee(m)}</span>` : ""}</span><span class="t">${esc(m.nom || "Musée sans nom")}</span></button>`).join("") || `<p class="note" style="padding:0 12px">Aucun musée ne correspond à ces critères.</p>`;
+  return liste;
+}
+function afficherMusees() {
+  onglets();
+  if (erreurMusees && !musees.length) { enFiche(false); $("#app").innerHTML = `<p id="message">La base des musées n'a pas pu être lue : ${esc(erreurMusees)}. Cliquez sur ↻ pour réessayer.</p>`; return; }
+  const options = (liste, choix) => liste.map(([v, nom]) => `<option value="${esc(v)}" ${String(v) === String(choix) ? "selected" : ""}>${esc(nom)}</option>`).join("");
+  const regions = [...new Set(musees.map(m => m.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr")).map(r => [r, r]);
+  $("#app").style.cssText = "flex:1;display:flex;min-height:0";
+  $("#app").innerHTML = `<main style="flex:1">
+  <nav id="liste" aria-label="Musées"><button id="b-musee"><span class="t"><b>+ Ajouter un musée</b></span></button>
+    <div class="filtres"><input id="q-texte" type="search" aria-label="Chercher un musée" placeholder="Nom, ville, département…" value="${esc(filtres.texte)}">
+      <select id="q-region" aria-label="Région">${options([["", "Toutes les régions"], ...regions], filtres.region)}</select>
+      <select id="q-type" aria-label="Type">${options([["", "Tous les types"], ...TYPES_MUSEE.map(t => [t, t])], filtres.type)}</select>
+      <select id="q-etat" aria-label="État">${options(ETATS_MUSEE.map(([nom], i) => [i, nom]), filtres.etat)}</select>
+      <p class="note" id="nb-musees" role="status"></p></div>
+    <div id="resultats"></div></nav>
+  <section id="fiche" class="musee"></section>
+  <section id="cadre"></section></main>`;
+  const liste = museesFiltres();
+  if (!musees.some(m => m.id === courante)) courante = liste[0]?.id ?? null;
+  listeMusees(); ficheMusee(regions);
+  $("#resultats [aria-current]")?.scrollIntoView({ block: "nearest" });
+  for (const k of ["texte", "region", "type", "etat"]) $("#q-" + k).oninput = e => { filtres[k] = e.target.value; listeMusees(); };
+  $("#liste").onclick = ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    if (b.id || b.dataset.id !== courante) {
+      garderMusee();
+      if (b.id && !musees.some(m => m.nouveau)) musees.push({ id: nouvelId(), nouveau: true, type: TYPES_MUSEE[0] });
+      courante = b.id ? musees.find(m => m.nouveau).id : b.dataset.id;
+      listeMusees(); ficheMusee(regions); $("#fiche").scrollTop = 0;
+    }
+    ouvrirFiche();
   };
+}
+function ficheMusee(regions) {
+  const origine = musees.find(m => m.id === courante);
+  if (!origine) { if (document.body.classList.contains("en-fiche")) fermerFiche(); $("#fiche").innerHTML = `<p class="note">Choisissez un musée dans la liste.</p>`; $("#cadre").innerHTML = ""; return; }
+  const m = { ...origine, ...brouillons.get(origine.id) }, etat = origine.retire ? "Retiré de la base" : origine.nouveau ? "Nouvelle fiche" : etatMusee(m);
+  const champ = (k, nom, attr = "") => `<label for="u-${k}">${nom}</label><input id="u-${k}" value="${esc(m[k])}" ${attr}>`;
+  const lien = (k, nom) => `<label for="u-${k}">${nom}</label><div class="lien"><input id="u-${k}" type="url" value="${esc(m[k])}" placeholder="https://…">${
+    /^https?:\/\//.test(m[k] || "") ? `<a href="${esc(m[k])}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir : ${nom}">Ouvrir</a>` : ""}</div>`;
+  const choix = (k, liste, vide) => `<select id="u-${k}">${m[k] ? "" : `<option value="">${vide}</option>`}${liste.map(v => `<option ${v === m[k] ? "selected" : ""}>${esc(v)}</option>`).join("")}</select>`;
+  const departements = [...new Set(musees.map(x => x.departement).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+  $("#fiche").innerHTML = `
+    <div class="retour tel"><button type="button" id="b-retour">‹ Liste</button><span>${esc(m.ville)}</span></div>
+    <div class="entete"><div class="site">${origine.nouveau ? "Ajouter un musée" : esc(m.nom)}</div>
+      <div class="domaine">${esc([etat, m.releve_date && "relevé du " + new Date(m.releve_date + "T12:00:00").toLocaleDateString("fr-FR"), m.id.startsWith("M") && "musée de France " + m.id].filter(Boolean).join(" · "))}</div></div>
+    ${origine.attente === "cours" ? `<div class="avis oui">Modification en cours d'enregistrement, une à deux minutes.</div>`
+      : origine.attente === "echec" ? `<div class="avis non">La dernière modification n'a pas pu être enregistrée. Vérifiez la fiche, puis enregistrez de nouveau.</div>` : ""}
+    ${champ("nom", "Nom *")}
+    <div class="deux"><div>${champ("ville", "Ville *")}</div><div>${champ("departement", "Département", 'list="departements"')}</div></div>
+    <datalist id="departements">${departements.map(d => `<option value="${esc(d)}">`).join("")}</datalist>
+    <label for="u-region">Région *</label>${choix("region", regions.map(r => r[0]), "Choisir une région")}
+    <label for="u-type">Type *</label>${choix("type", TYPES_MUSEE, "Choisir un type")}
+    <fieldset class="champs"><legend>Pages internet</legend>${LIENS_MUSEE.map(([k, nom]) => lien(k, nom)).join("")}</fieldset>
+    <fieldset class="champs"><legend>Réseaux sociaux</legend>${COMPTES.map(([k, nom]) => `${lien(k, nom)}
+      <label for="u-${k}_titulaire">Compte ${nom} de</label>${choix(k + "_titulaire", TITULAIRES, "Non précisé")}
+      ${m[k] && m[k + "_source"] ? `<p class="note" style="margin:6px 0 0">Origine : ${esc(m[k + "_source"])}.</p>` : ""}
+      ${aConfirmer(m, k) ? `<label class="coche"><input type="checkbox" id="u-${k}_verifie"> J'ai vérifié ce compte ${nom}</label>` : ""}`).join("")}</fieldset>
+    <label for="u-horaires">Horaires relevés (à revérifier avant publication)</label><textarea id="u-horaires">${esc(m.horaires)}</textarea>
+    ${champ("adresse", "Adresse complète")}
+    ${champ("telephone", "Téléphone", 'type="tel"')}
+    <label for="u-note">À savoir</label><textarea id="u-note">${esc(m.note)}</textarea>
+    <p class="note">Cette base n'est pas affichée sur le site. Elle est enregistrée dans le dépôt GitHub, qui est public : n'y mettez rien de confidentiel.</p>
+    <div class="boutons">${origine.retire ? `<button class="valide" id="b-oui">Remettre dans la base</button>`
+      : `<button class="valide" id="b-oui">${origine.nouveau ? "Ajouter à la base" : "Enregistrer"}</button><button class="nonvalide" id="b-non">${origine.nouveau ? "Abandonner" : "Retirer de la base"}</button>`}</div>`;
+  const page = [m.site, m.reference].find(u => /^https?:\/\//.test(u || ""));
+  $("#cadre").innerHTML = `<div class="barre">Site du musée${page ? `<a href="${esc(page)}" target="_blank" rel="noopener noreferrer">Si la page reste blanche, l'ouvrir ici</a>` : " : adresse inconnue"}</div>
+    ${page ? `<iframe ${GRAND.matches ? "src" : "data-src"}="${esc(page)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" title="Site du musée"></iframe>` : ""}`;
+  $("#b-retour").onclick = () => { garderMusee(); listeMusees(); fermerFiche(); };
+  $("#b-oui").onclick = () => enregistrerMusee(origine, origine.retire ? { retire: false } : saisirMusee(origine));
+  if ($("#b-non")) $("#b-non").onclick = ev => {
+    const b = ev.currentTarget;
+    if (!b.dataset.sur) { b.dataset.sur = "1"; b.textContent = origine.nouveau ? "Confirmer l'abandon" : "Confirmer le retrait"; return; }
+    if (!origine.nouveau) { enregistrerMusee(origine, { retire: true }); return; }
+    musees = musees.filter(x => x !== origine); brouillons.delete(origine.id); courante = null;
+    if (document.body.classList.contains("en-fiche")) fermerFiche();
+    afficherMusees();
+  };
+}
+// Les champs qui diffèrent de la fiche enregistrée.
+function saisirMusee(m) {
+  const v = {};
+  for (const k of CHAMPS_MUSEE) { const e = document.getElementById("u-" + k); if (e) v[k] = e.value.trim(); }
+  for (const [k] of COMPTES) {
+    if (!v[k]) v[k + "_titulaire"] = v[k + "_source"] = "";
+    else if (v[k] !== (m[k] || "")) v[k + "_source"] = "Saisi par l'éditeur";
+    else if ($(`#u-${k}_verifie`) ? $(`#u-${k}_verifie`).checked : brouillons.get(m.id)?.[k + "_source"] === VERIFIE) v[k + "_source"] = VERIFIE;
+  }
+  return Object.fromEntries(Object.entries(v).filter(([k, x]) => x !== (m[k] || "").trim()));
+}
+// Une saisie en cours survit au passage à une autre fiche ou à une autre rubrique.
+function garderMusee() {
+  const m = file === "musee" && $("#u-nom") && musees.find(x => x.id === courante);
+  if (!m || m.retire) return;
+  const champs = saisirMusee(m);
+  if (Object.keys(champs).length) brouillons.set(m.id, champs); else brouillons.delete(m.id);
+}
+function erreurMusee(m) {
+  for (const [k, nom] of [["nom", "le nom du musée"], ["ville", "la ville"], ["region", "la région"], ["type", "le type"]]) if (!m[k]) return [k, `Indiquez ${nom}.`];
+  for (const [k, nom] of [...LIENS_MUSEE, ...COMPTES]) if (m[k] && !/^https?:\/\/[^\s<>"]+$/.test(m[k])) return [k, `${nom} : indiquez l'adresse complète (https://…).`];
+  return null;
+}
+async function enregistrerMusee(m, champs) {
+  const retrait = "retire" in champs;
+  // Une demande refusée est reprise avec les nouvelles valeurs, dans la même issue.
+  if (!retrait && !Object.keys(champs).length && m.attente !== "echec") { toast("Aucune modification à enregistrer."); return; }
+  const complet = { ...m, ...champs }, erreur = retrait ? null : erreurMusee(complet);
+  if (erreur) { toast(erreur[1]); $("#u-" + erreur[0]).focus(); return; }
+  const boutons = [...document.querySelectorAll(".boutons button")];
+  for (const b of boutons) b.disabled = true;
+  try {
+    if (m.nouveau) champs = Object.fromEntries(CHAMPS_MUSEE.filter(k => complet[k]).map(k => [k, complet[k]]));
+    const reprise = m.attente === "echec" && m.n;
+    if (reprise) champs = { ...m.refuses, ...champs };
+    const contenu = { title: `[Musée] ${complet.nom}, ${complet.ville}`.slice(0, 250),
+      body: `<!-- arkeosena:musee ${JSON.stringify({ id: m.id, champs }).replace(/--/g, "-\\u002d")} -->\n**Musée** : ${complet.nom}, ${complet.ville}\n\n${
+        retrait ? (champs.retire ? "Retiré de la base." : "Remis dans la base.") : "Champs modifiés : " + Object.keys(champs).join(", ")}\n` };
+    const issue = await gh(reprise ? `/issues/${m.n}` : "/issues", { method: reprise ? "PATCH" : "POST", body: JSON.stringify(reprise ? contenu : { ...contenu, labels: ["musée"] }) });
+    Object.assign(m, { n: issue.number, attente: "echec", refuses: champs });  // si l'étiquette n'est pas posée, un nouvel essai reprend la même issue
+    await gh(`/issues/${issue.number}/labels`, { method: "POST", body: JSON.stringify({ labels: ["modifier"] }) });
+    Object.assign(m, champs, { corrige: true, attente: "cours", refuses: null }); delete m.nouveau;
+    brouillons.delete(m.id);
+    toast(retrait ? (champs.retire ? "Musée retiré. Vous le retrouvez avec le filtre « Retirés de la base »." : "Musée remis dans la base.") : "Fiche enregistrée.");
+    if (champs.retire) { if (courante === m.id) courante = null; if (document.body.classList.contains("en-fiche")) fermerFiche(); }
+    if (file === "musee") afficherMusees();
+  } catch (e) {
+    toast("Échec de l'enregistrement : " + e.message);
+    for (const b of boutons) b.disabled = false;
+  }
+}
+
+
+// Rubriques de l'administration. Pour en ajouter une : une ligne ici et sa fonction d'affichage.
+// Sans « afficher », la rubrique est celle des articles, avec ses onglets.
+let file = "trier", dernierOnglet = "trier";
+const nbFiches = e => fiches.filter(f => f.etape === e).length;
+const RUBRIQUES = [
+  { cle: "articles", nom: "Articles", nb: () => nbFiches("trier") + nbFiches("relire"), onglets: [["trier", "À trier"], ["relire", "À relire"], ["publie", "Publiés"]] },
+  { cle: "expo", nom: "Expositions", nb: () => expos.filter(e => e.n !== NOUVELLE).length, afficher: () => afficherExpos() },
+  { cle: "musee", nom: "Musées", nb: () => musees.filter(m => !m.retire && !m.nouveau).length, afficher: () => afficherMusees() },
+];
+const rubrique = () => RUBRIQUES.find(r => r.cle === file) || RUBRIQUES[0];
+function onglets() {
+  const active = rubrique();
+  $("#rubriques").innerHTML = RUBRIQUES.map(r => `<button data-r="${r.cle}" ${r === active ? 'aria-current="page"' : ""}>${r.nom} (${r.nb()})</button>`).join("")
+    + `<button id="b-maj" aria-label="Recharger les fiches" title="Recharger les fiches">↻</button>`;
+  $("#compte").innerHTML = !active.onglets ? "" : active.onglets.map(([e, nom]) => `<button class="onglet" data-e="${e}" ${file === e ? 'aria-current="true"' : ""}>${nom} (${nbFiches(e)})</button>`).join("")
+    + `<button class="onglet" id="b-ajout">+ Ajouter<span class="pc"> un article</span></button>`;
+  $("#rubriques").onclick = async e => {
+    const b = e.target.closest("button"); if (!b) return;
+    garderMusee();
+    if (b.id === "b-maj") { await recharger(); return; }
+    file = b.dataset.r === "articles" ? dernierOnglet : b.dataset.r; courante = null; afficher();
+  };
+  $("#compte").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "b-ajout") { ecranAjout(); return; }
+    file = dernierOnglet = b.dataset.e; courante = null; afficher();
+  };
+}
+async function recharger() {
+  try { await charger(); afficher(); } catch (e) { toast("Impossible de lire les fiches : " + e.message); afficher(); }
 }
 const VIDE = {
   trier: "Plus aucune fiche à trier. La prochaine collecte en apportera d'autres.",
@@ -906,7 +1146,7 @@ const BOUTONS = {
   publie: ["Enregistrer les modifications", "Supprimer du site"],
 };
 function afficher() {
-  if (file === "expo") { afficherExpos(); return; }
+  if (rubrique().afficher) { rubrique().afficher(); return; }
   onglets();
   const liste = fiches.filter(x => x.etape === file);
   if (!liste.length) { if (document.body.classList.contains("en-fiche")) fermerFiche(); $("#app").innerHTML = `<p id="message">${VIDE[file]}</p>`; return; }
@@ -1089,7 +1329,7 @@ async function demarrer() {
   catch (e) { toast("Impossible de lire les fiches : " + e.message); ecranCle(); }
 }
 $("#recharger").onclick = () => location.reload();  // recharge aussi la page, pour en avoir la dernière version
-$("#oublier").onclick = () => { try { localStorage.removeItem("arkeosena-cle"); } catch (e) {} cle = null; $("#recharger").hidden = $("#oublier").hidden = true; $("#compte").textContent = ""; ecranCle(); };
+$("#oublier").onclick = () => { try { localStorage.removeItem("arkeosena-cle"); } catch (e) {} cle = null; $("#recharger").hidden = $("#oublier").hidden = true; $("#compte").textContent = $("#rubriques").textContent = ""; ecranCle(); };
 cle ? demarrer() : ecranCle();
 }
 </script>

@@ -19,6 +19,7 @@ import requests
 
 import collect
 import expositions
+import musees
 
 API = "https://api.github.com"
 ETIQUETTES = {
@@ -30,6 +31,7 @@ ETIQUETTES = {
     "supprimer": ("b3261e", "Article en ligne : le retirer du site"),
     "à relire": ("8a4b2a", "Article rédigé par Arkeosena, à relire avant publication"),
     "exposition": ("6b4e9c", "Exposition saisie dans la page de validation"),
+    "musée": ("2b6f77", "Correction de la base des musées, saisie dans la page d'administration"),
 }
 # Étiquette posée -> décision notée dans data/decisions.json
 DECISIONS = {"publier": "publie", "modifier": "modifie", "rejeter": "rejete", "supprimer": "supprime"}
@@ -273,6 +275,8 @@ def traiter_evenement(chemin: str) -> bool:
         issue = r.json()
     if expositions.est_expo(issue):
         return expositions.traiter(etiquette, issue)
+    if musees.est_musee(issue):
+        return musees.traiter(etiquette, issue)
     if etiquette == "valide":
         return rediger_issue(issue)
     return traiter(etiquette, issue)
