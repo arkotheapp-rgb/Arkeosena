@@ -14,12 +14,14 @@ import json
 import os
 import re
 import sys
+import time
 
 import requests
 
 import collect
 import expositions
 import musees
+import sources
 
 API = "https://api.github.com"
 ETIQUETTES = {
@@ -32,6 +34,7 @@ ETIQUETTES = {
     "à relire": ("8a4b2a", "Article rédigé par Arkeosena, à relire avant publication"),
     "exposition": ("6b4e9c", "Exposition saisie dans la page de validation"),
     "musée": ("2b6f77", "Correction de la base des musées, saisie dans la page d'administration"),
+    "source": ("7a6a1f", "Source activée, suspendue ou ajoutée dans la page d'administration"),
 }
 # Étiquette posée -> décision notée dans data/decisions.json
 DECISIONS = {"publier": "publie", "modifier": "modifie", "rejeter": "rejete", "supprimer": "supprime"}
@@ -260,6 +263,41 @@ def ouvrir(fiches: list[dict]) -> None:
             print(f"Issue non créée pour {f['id']} : {r.status_code} {r.text[:200]}", file=sys.stderr)
 
 
+def fiches_expositions() -> list[dict]:
+    """Toutes les fiches d'exposition des issues, ouvertes ou fermées."""
+    if not actif():
+        return []
+    s, depot = _session()
+    fiches, page = [], 1
+    while True:
+        r = s.get(f"{API}/repos/{depot}/issues", params={"state": "all", "labels": "exposition", "per_page": 100, "page": page})
+        r.raise_for_status()
+        lot = r.json()
+        fiches += [json.loads(m.group(1)) for i in lot if (m := expositions.RE_EXPO.search(i.get("body") or ""))]
+        if len(lot) < 100:
+            return fiches
+        page += 1
+
+
+def ouvrir_expositions(fiches: list[dict]) -> list[dict]:
+    """Une issue « exposition » par exposition trouvée : elle attend dans l'onglet Expositions, à compléter.
+
+    Rend les fiches que GitHub a refusées, pour que la collecte suivante les propose de nouveau.
+    """
+    if not actif() or not fiches:
+        return []
+    refusees = []
+    s, depot = _session()
+    for e in fiches:
+        r = s.post(f"{API}/repos/{depot}/issues", json={
+            "title": f"[Exposition] {e['titre']}"[:250], "body": expositions.corps(e), "labels": ["exposition"]})
+        if not r.ok:
+            print(f"Issue non créée pour l'exposition {e['id']} : {r.status_code} {r.text[:200]}", file=sys.stderr)
+            refusees.append(e)
+        time.sleep(1)  # GitHub limite les créations rapprochées
+    return refusees
+
+
 def traiter_evenement(chemin: str) -> bool:
     ev = json.load(open(chemin, encoding="utf-8"))
     etiquette = (ev.get("label") or {}).get("name")
@@ -277,6 +315,8 @@ def traiter_evenement(chemin: str) -> bool:
         return expositions.traiter(etiquette, issue)
     if musees.est_musee(issue):
         return musees.traiter(etiquette, issue)
+    if sources.est_source(issue):
+        return sources.traiter(etiquette, issue)
     if etiquette == "valide":
         return rediger_issue(issue)
     return traiter(etiquette, issue)
