@@ -11,7 +11,7 @@ import re
 from datetime import date
 from urllib.parse import unquote, urldefrag, urljoin, urlparse
 
-from bs4 import BeautifulSoup, NavigableString, Tag
+from bs4 import BeautifulSoup, Tag
 
 CARTES_MAX = 60  # au-delà, la page est un plan du site ou des archives
 TEXTE_CARTE_MAX = 2500
@@ -99,7 +99,7 @@ _GENERIQUE = re.compile(
     r"^(?:lire|voir|agenda\b|guide des|accès\b|en cours$|à venir$|les expositions$|derniers articles|expositions? itinérantes$|pour aller plus loin|en savoir|plus d.info|plus de|découvrir|decouvrir|consulter|cliquez|réserver|reserver|accéder|télécharger|"
     r"toutes? (?:les|nos|l.)|tous (?:les|nos)|retour|suivant|précédent|page \d|accueil|contact|agenda$|actualités?$|"
     r"expositions?$|(?:les |nos )?expositions? (?:temporaires?|en cours|à venir|passées?|permanentes?|actuelles?)s?$|"
-    r"événements?$|horaires|tarifs|infos? pratiques|billetterie|boutique|newsletter|archives?\b|mentions|plan d)", re.I)
+    r"événements?$|horaires|tarifs|infos? pratiques|billetterie|boutique|newsletter|archives?\b|mentions|plan d|filtrer|trier|rechercher|entrée libre|recevoir)", re.I)
 
 
 def _propre(t: str) -> str:
@@ -163,25 +163,6 @@ def _corps(soup: BeautifulSoup) -> Tag:
                          and len(e.get_text()) < .5 * len(corps.get_text())):
             e.decompose()
     return corps
-
-
-def extraire_blocs(contenu: bytes, page: str) -> list[dict]:
-    """Pour une page qui décrit ses expositions sans lien : chaque intertitre suivi d'une période devient un contenu."""
-    corps = _corps(BeautifulSoup(contenu, "html.parser"))
-    titres = [h for h in corps.find_all(re.compile(r"^h[1-5]$")) if _propre(h.get_text(" "))]
-    sortie = []
-    for i, h in enumerate(titres):
-        suivant, morceaux = titres[i + 1] if i + 1 < len(titres) else None, []
-        for e in h.next_elements:
-            if e is suivant:
-                break
-            if isinstance(e, NavigableString) and h not in e.parents:
-                morceaux.append(str(e))
-        titre, texte = _propre(h.get_text(" ")), _propre(" ".join(morceaux))
-        if 5 <= len(titre) <= 200 and not _GENERIQUE.match(titre) and (dates_exposition(titre)[1] or dates_exposition(texte[:300])[1]):
-            sortie.append({"titre": titre, "lien": page, "ancre": titre, "chapo": texte[:400], "texte": f"{titre} {texte}"[:TEXTE_CARTE_MAX],
-                           "image": "", "date": ""})
-    return sortie
 
 
 def extraire(contenu: bytes, page: str) -> list[dict]:

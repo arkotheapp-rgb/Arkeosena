@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python veille.py 2>&1 | tee tools/essai_journal.txt
+      - run: python collect.py --essai tools/essai_collecte.csv 2>&1 | tee tools/essai_journal.txt
       - name: Enregistrer le rapport
         run: |
           git config user.name "arkeosena-bot"

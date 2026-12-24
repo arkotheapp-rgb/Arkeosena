@@ -93,20 +93,7 @@ class Lecteur:
         r.raise_for_status()
         if "pdf" in r.headers.get("Content-Type", "").lower():
             raise ValueError("cette adresse mène à un PDF")
-        self.dernier = r.content  # DIAG
         return r.content
-
-
-def diag(c, s):  # DIAG
-    from bs4 import BeautifulSoup  # DIAG
-    from urllib.parse import urljoin  # DIAG
-    b = BeautifulSoup(c, "html.parser")  # DIAG
-    A = [a for a in b.find_all("a", href=True) if pages._site(urljoin(s["url"], a["href"])) == pages._site(s["url"])]  # DIAG
-    o = [f"DIAG {s['id']} {s['url']} octets={len(c)} liens={len(A)} texte={len((b.body or b).get_text())}"]  # DIAG
-    M = [a for a in A if not a.find_parent(["nav", "footer", "header"])]  # DIAG
-    for a in (M if s["id"] in ("M5001-actualites", "M0116-expositions", "M0560-actualites", "M0131-agenda", "M0382-agenda") else []):  # DIAG
-        o.append("DIAG   " + a["href"][-70:] + " | " + pages._propre(a.get_text(" "))[:50] + " | " + "<".join(p.name + "." + ".".join(p.get("class") or [])[:40] + ("#" + p["id"] if p.get("id") else "") for p in list(a.parents)[:7]))  # DIAG
-    print("\n".join(o))  # DIAG
 
 
 def message(exc: Exception) -> str:
@@ -143,8 +130,6 @@ def _items(s: dict, lecteur: Lecteur) -> tuple[list[dict], str]:
         items = collect.depuis_rss({**s, "facebook": False}, contenu)
         return [{**i, "date": i["date"][:10], "texte": i["contenu"]} for i in items if i["titre"] and i["lien"]], flux or s["url"]
     items = pages.extraire(contenu, s["url"])
-    if s["usage"] == "expositions" and not any(pages.dates_exposition(i["texte"])[1] for i in items):
-        items += pages.extraire_blocs(contenu, s["url"])
     if not items and len(contenu) < 1000:  # page réduite à un message du pare-feu du site
         raise PermissionError("le site refuse la lecture automatique")
     return items, ""
@@ -212,8 +197,7 @@ def classer(s: dict, it: dict, premiere: bool, ouvrir) -> tuple[str, str]:
 
 
 def cle(it: dict) -> str:
-    # Plusieurs expositions décrites sur une même page n'ont pas d'adresse propre : leur titre les distingue.
-    return collect.identifiant(pages.cle_lien(it["lien"]) + ("#" + it["ancre"] if it.get("ancre") else ""))
+    return collect.identifiant(pages.cle_lien(it["lien"]))
 
 
 def lire_source(s: dict, vues: set[str], premiere: bool, lecteur: Lecteur) -> dict:
@@ -229,12 +213,11 @@ def lire_source(s: dict, vues: set[str], premiere: bool, lecteur: Lecteur) -> di
     res["etat"]["nb"] = len(items)
     if not items:
         res["etat"]["erreur"] = "aucun contenu reconnu sur cette page"
-        diag(lecteur.dernier, s)  # DIAG
     ouvertes = 0
 
     def ouvrir(it: dict) -> None:
         nonlocal ouvertes
-        if ouvertes < DETAILS_MAX and "detail" not in it and "ancre" not in it:
+        if ouvertes < DETAILS_MAX and "detail" not in it:
             ouvertes += 1
             _completer(it, lecteur)
 
@@ -314,14 +297,13 @@ def collecter(regles: dict, connus: set[str], expos_connues: list[dict], essai: 
                 genre, raison = "", "mot écarté par l'éditeur"
             if genre == "expo":
                 double = (_simplifier(it["titre"]), sources._simple(s["ville"]))
-                if "ancre" not in it and pages.cle_lien(it["lien"]) in liens_expos or double in titres_expos:
+                if pages.cle_lien(it["lien"]) in liens_expos or double in titres_expos:
                     genre, raison = "", "exposition déjà connue"
                 elif len(expos) >= EXPOS_MAX and not essai:
                     etat["reste"] = True
                     continue
                 else:
-                    if "ancre" not in it:
-                        liens_expos.add(pages.cle_lien(it["lien"]))
+                    liens_expos.add(pages.cle_lien(it["lien"]))
                     titres_expos.add(double)
                     expos.append(fiche_expo(s, it))
                     proposes += 1
@@ -360,12 +342,3 @@ def oublier(lecture: dict, expo: dict) -> None:
             vus.remove(vu)
             if sid in lecture["etats"]:
                 lecture["etats"][sid]["reste"] = True
-
-
-if __name__ == "__main__":  # DIAG
-    import csv  # DIAG
-    r = collecter(collect.charger_regles(), set(), expositions.charger(), True)["rapport"]  # DIAG
-    with open("tools/essai_pages.csv", "w", newline="", encoding="utf-8") as f:  # DIAG
-        w = csv.DictWriter(f, ["source", "nom", "filtre", "genre", "raison", "titre", "date", "debut", "fin", "lien"])  # DIAG
-        w.writeheader()  # DIAG
-        w.writerows(r)  # DIAG
