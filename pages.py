@@ -85,7 +85,8 @@ def date_seule(texte: str) -> str:
         if d:
             return d.isoformat()
     m = re.search(r"\b(20\d\d)-(\d\d)-(\d\d)", t)
-    return m.group(0) if m else ""
+    d = m and _jour(m.group(3), m.group(2), m.group(1))
+    return d.isoformat() if d else ""
 
 
 # Parties d'une page communes à tout le site.
@@ -95,7 +96,7 @@ _LIEN_IGNORE = re.compile(r"\.(?:pdf|jpe?g|png|gif|webp|svg|zip|docx?|xlsx?|ics|
                           r"panier|cart|login|connexion|contact|contacts|mentions-legales|plan-du-site|billetterie|newsletter)(?:/|$|\.)|"
                           r"/page/\d+/?$", re.I)
 _GENERIQUE = re.compile(
-    r"^(?:lire|voir|en savoir|plus d.info|plus de|découvrir|decouvrir|consulter|cliquez|réserver|reserver|accéder|télécharger|"
+    r"^(?:lire|voir|agenda\b|guide des|accès\b|en cours$|à venir$|les expositions$|derniers articles|expositions? itinérantes$|pour aller plus loin|en savoir|plus d.info|plus de|découvrir|decouvrir|consulter|cliquez|réserver|reserver|accéder|télécharger|"
     r"toutes? (?:les|nos|l.)|tous (?:les|nos)|retour|suivant|précédent|page \d|accueil|contact|agenda$|actualités?$|"
     r"expositions?$|(?:les |nos )?expositions? (?:temporaires?|en cours|à venir|passées?|permanentes?|actuelles?)s?$|"
     r"événements?$|horaires|tarifs|infos? pratiques|billetterie|boutique|newsletter|archives?\b|mentions|plan d)", re.I)
@@ -149,9 +150,12 @@ def extraire(contenu: bytes, page: str) -> list[dict]:
     soup = BeautifulSoup(contenu, "html.parser")
     base = soup.find("base", href=True)
     racine = urljoin(page, base["href"]) if base else page
-    for e in soup(["script", "style", "noscript", "template", "form", "iframe", "svg", "nav", "footer"]):
+    for e in soup(["script", "style", "noscript", "template", "iframe", "svg", "nav", "footer"]):
         e.decompose()
     corps = soup.body or soup
+    for e in corps.find_all("form"):  # certains sites mettent toute la page dans un formulaire
+        if not e.decomposed and len(e.get_text()) < .3 * len(corps.get_text()):
+            e.decompose()
     for e in corps.find_all(True):
         if e.decomposed or e.name in ("body", "main", "article"):
             continue

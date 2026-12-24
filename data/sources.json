@@ -832,7 +832,7 @@
   "actif": true,
   "musee": "M0131",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0138-actualites",
@@ -843,7 +843,7 @@
   "actif": true,
   "musee": "M0138",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0138-expositions",
@@ -854,7 +854,7 @@
   "actif": true,
   "musee": "M0138",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0138-agenda",
@@ -865,7 +865,7 @@
   "actif": true,
   "musee": "M0138",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0346-expositions",
@@ -898,7 +898,7 @@
   "actif": true,
   "musee": "M1199",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0180-expositions",
@@ -931,7 +931,7 @@
   "actif": true,
   "musee": "M1200",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M1200-agenda",
@@ -942,7 +942,7 @@
   "actif": true,
   "musee": "M1200",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0221-actualites",
@@ -1052,7 +1052,7 @@
   "actif": true,
   "musee": "M0327",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "strict"
  },
  {
   "id": "M0327-expositions",
@@ -1063,7 +1063,7 @@
   "actif": true,
   "musee": "M0327",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "strict"
  },
  {
   "id": "M0327-agenda",
@@ -1074,7 +1074,7 @@
   "actif": true,
   "musee": "M0327",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "strict"
  },
  {
   "id": "M0015-actualites",
@@ -1085,7 +1085,7 @@
   "actif": true,
   "musee": "M0015",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0015-agenda",
@@ -1096,7 +1096,7 @@
   "actif": true,
   "musee": "M0015",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0025-actualites",
@@ -1162,7 +1162,7 @@
   "actif": true,
   "musee": "A025",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0612-agenda",
@@ -1217,7 +1217,7 @@
   "actif": true,
   "musee": "M0733",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0733-expositions",
@@ -1228,7 +1228,7 @@
   "actif": true,
   "musee": "M0733",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0733-agenda",
@@ -1239,7 +1239,7 @@
   "actif": true,
   "musee": "M0733",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0839-expositions",
@@ -1250,7 +1250,7 @@
   "actif": true,
   "musee": "M0839",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0839-agenda",
@@ -1261,7 +1261,7 @@
   "actif": true,
   "musee": "M0839",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0074-actualites",
@@ -1272,7 +1272,7 @@
   "actif": true,
   "musee": "M0074",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "strict"
  },
  {
   "id": "M0074-agenda",
@@ -1283,7 +1283,7 @@
   "actif": true,
   "musee": "M0074",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "strict"
  },
  {
   "id": "M0504-agenda",
@@ -1294,7 +1294,7 @@
   "actif": true,
   "musee": "M0504",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "A036-actualites",
@@ -1327,7 +1327,7 @@
   "actif": true,
   "musee": "M0848",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "strict"
  },
  {
   "id": "M1097-actualites",
@@ -1360,7 +1360,7 @@
   "actif": true,
   "musee": "M0544",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "strict"
  },
  {
   "id": "M0544-agenda",
@@ -1437,7 +1437,7 @@
   "actif": true,
   "musee": "M1214",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M1214-agenda",
@@ -1448,7 +1448,7 @@
   "actif": true,
   "musee": "M1214",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0455-actualites",
@@ -1459,7 +1459,7 @@
   "actif": true,
   "musee": "M0455",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0455-expositions",
@@ -1470,7 +1470,7 @@
   "actif": true,
   "musee": "M0455",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0455-agenda",
@@ -1481,7 +1481,7 @@
   "actif": true,
   "musee": "M0455",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0556-actualites",
@@ -1547,7 +1547,7 @@
   "actif": true,
   "musee": "M0465",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0465-agenda",
@@ -1558,7 +1558,7 @@
   "actif": true,
   "musee": "M0465",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0472-expositions",
@@ -1723,7 +1723,7 @@
   "actif": true,
   "musee": "M0765",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "strict"
  },
  {
   "id": "M0765-agenda",
@@ -1734,7 +1734,7 @@
   "actif": true,
   "musee": "M0765",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "strict"
  },
  {
   "id": "A045-actualites",
@@ -1822,7 +1822,7 @@
   "actif": true,
   "musee": "M0885",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0885-expositions",
@@ -1833,7 +1833,7 @@
   "actif": true,
   "musee": "M0885",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0891-expositions",
@@ -1844,7 +1844,7 @@
   "actif": true,
   "musee": "M0891",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0891-agenda",
@@ -1855,7 +1855,7 @@
   "actif": true,
   "musee": "M0891",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0919-expositions",
@@ -1866,7 +1866,7 @@
   "actif": true,
   "musee": "M0919",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0919-agenda",
@@ -1877,7 +1877,7 @@
   "actif": true,
   "musee": "M0919",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0918-actualites",
@@ -1888,7 +1888,7 @@
   "actif": true,
   "musee": "M0918",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0918-expositions",
@@ -1899,7 +1899,7 @@
   "actif": true,
   "musee": "M0918",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0918-agenda",
@@ -1910,7 +1910,7 @@
   "actif": true,
   "musee": "M0918",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0936-actualites",
@@ -1954,7 +1954,7 @@
   "actif": true,
   "musee": "M5003",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M5003-expositions",
@@ -1965,7 +1965,7 @@
   "actif": true,
   "musee": "M5003",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M5003-agenda",
@@ -1976,7 +1976,7 @@
   "actif": true,
   "musee": "M5003",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "oui"
  },
  {
   "id": "M0382-actualites",

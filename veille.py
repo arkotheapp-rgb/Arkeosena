@@ -6,7 +6,7 @@ seuls les nouveaux sont examinés, puis :
 - une exposition en cours ou à venir devient une fiche « à compléter » de l'onglet Expositions, avec ses dates ;
 - le reste (visites, ateliers, informations pratiques, expositions terminées…) est écarté.
 
-À la première lecture d'une page, seules sont proposées les expositions datées et les actualités de moins d'un mois.
+À la première lecture d'une page, seuls sont proposés les contenus datés : le reste est sans doute ancien.
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ RELIRE_APRES = timedelta(hours=20)
 # Par collecte ; le surplus attend la suivante. Marc doit pouvoir relire ce qui arrive.
 ARTICLES_MAX, EXPOS_MAX = 20, 40
 DETAILS_MAX = 12  # pages de contenu ouvertes par source et par lecture
-PREMIERE_LECTURE_JOURS = 31
+AGE_MAX = timedelta(days=90)  # comme pour les flux RSS
 
 # Sujets d'archéologie sans ambiguïté : « art roman », « romantique » ou « paléontologie » n'en sont pas.
 RE_ARCHEO = re.compile(
@@ -54,7 +54,7 @@ RE_EVENEMENT = re.compile(
     r"boutique|newsletter|lettre\b|gazette|inscri|bénévol|mécén|dons?\b|appel\b|concours|v(?:œ|oe)ux|vernissage|anniversaire|ouvrage|"
     r"livre|parution|dédicace|podcast|vidéo|escape|jeux?\b|canicule|travaux|réserv|mentions|accessibilité|partenaire|label|prix\b|"
     r"week-end|dimanche|samedi|mercredi|été\b|estival|printemps|automne|hiver|pâques|halloween|carnaval|cinéma|film|lecture|dégustation|"
-    r"marché|brocante|balade|randonnée|reconstitution|démonstration|chasse|enquête|assemblée générale|conseil municipal)", re.I)
+    r"marché|temps forts?|calendrier|brocante|balade|randonnée|reconstitution|démonstration|chasse|enquête|assemblée générale|conseil municipal)", re.I)
 
 
 def aujourdhui() -> str:
@@ -93,7 +93,20 @@ class Lecteur:
         r.raise_for_status()
         if "pdf" in r.headers.get("Content-Type", "").lower():
             raise ValueError("cette adresse mène à un PDF")
+        self.dernier = r.content  # DIAG
         return r.content
+
+
+def diag(c, s):  # DIAG
+    from bs4 import BeautifulSoup  # DIAG
+    from urllib.parse import urljoin  # DIAG
+    b = BeautifulSoup(c, "html.parser")  # DIAG
+    A = [a for a in b.find_all("a", href=True) if pages._site(urljoin(s["url"], a["href"])) == pages._site(s["url"])]  # DIAG
+    o = [f"DIAG {s['id']} {s['url']} octets={len(c)} liens={len(A)} texte={len((b.body or b).get_text())}"]  # DIAG
+    M = [a for a in A if not a.find_parent(["nav", "footer", "header"])]  # DIAG
+    for a in M[:3] + M[len(M)//2-3:len(M)//2+4]:  # DIAG
+        o.append("DIAG   " + a["href"][-70:] + " | " + pages._propre(a.get_text(" "))[:50] + " | " + "<".join(p.name + "." + ".".join(p.get("class") or [])[:40] + ("#" + p["id"] if p.get("id") else "") for p in list(a.parents)[:7]))  # DIAG
+    print("\n".join(o))  # DIAG
 
 
 def message(exc: Exception) -> str:
@@ -167,7 +180,7 @@ def classer(s: dict, it: dict, premiere: bool, ouvrir) -> tuple[str, str]:
         if filtre and not _archeo(titre, it["chapo"], it["texte"]):
             return "", "hors archéologie"
         if it["fin"]:
-            if it["debut"] and date.fromisoformat(it["fin"]) - date.fromisoformat(it["debut"]) < timedelta(days=12):
+            if it["debut"] and date.fromisoformat(it["fin"]) - date.fromisoformat(it["debut"]) < timedelta(days=7):
                 return "", "événement court"
             return "expo", "en cours ou à venir"
         if it["debut"] and it["debut"] > (date.today() - timedelta(days=120)).isoformat():
@@ -188,7 +201,7 @@ def classer(s: dict, it: dict, premiere: bool, ouvrir) -> tuple[str, str]:
     if not it["date"]:
         return ("", "sans date, vu à la première lecture") if premiere else ("article", "nouveau, sans date")
     age = date.today() - date.fromisoformat(it["date"])
-    if age > timedelta(days=PREMIERE_LECTURE_JOURS if premiere else 90):
+    if age > AGE_MAX:
         return "", "trop ancien"
     return "article", "récent"
 
@@ -210,6 +223,7 @@ def lire_source(s: dict, vues: set[str], premiere: bool, lecteur: Lecteur) -> di
     res["etat"]["nb"] = len(items)
     if not items:
         res["etat"]["erreur"] = "aucun contenu reconnu sur cette page"
+        diag(lecteur.dernier, s)  # DIAG
     ouvertes = 0
 
     def ouvrir(it: dict) -> None:
@@ -233,10 +247,18 @@ def _simplifier(t: str) -> str:
     return re.sub(r"\W+", " ", sources._simple(re.sub(r"\[[^\]]*\]|\bexpositions?\b(?: temporaire)?", " ", t, flags=re.I))).strip()
 
 
+def titre_expo(t: str) -> str:
+    """« Du 12 juin au 17 janvier 2027 Exposition temporaire "Mémoires" » -> « Mémoires »."""
+    court = re.sub(r"^\W*(?:du |jusqu.au )?(?:\d[^\"«“]{0,60}\d{4}\W+)?(?:nouvelle )?(?:grande )?exposition(?: temporaire| itinérante)?\s*(?:[\]:–—|-]\s*|(?=[\"«“]))",
+                   "", t, flags=re.I).strip()
+    m = re.fullmatch(r"[\"«“]\s*([^\"»”]+?)\s*[\"»”]", court)
+    return (m.group(1) if m else court) if len(court) > 3 else t
+
+
 def fiche_expo(s: dict, it: dict) -> dict:
     """Fiche à compléter dans la page d'administration, au format de expositions.py."""
     e = {c: "" for c in (*expositions.CHAMPS, "communique")}
-    return e | {"id": collect.identifiant(it["lien"]), "titre": re.sub(r"^\W*expositions?(?: temporaire)?\s*[:–—|-]\s*", "", it["titre"], flags=re.I),
+    return e | {"id": collect.identifiant(it["lien"]), "titre": titre_expo(it["titre"]),
                 "source": s["nom"], "lien": it["lien"], "lieu": s["lieu"], "ville": s["ville"], "pays": "France" if s.get("zone") == "France" else "",
                 "debut": it["debut"], "fin": it["fin"], "periode": collect.detecter_periode(f"{it['titre']} {it['chapo']}") or "Non précisée",
                 "origine": "collecte"}
@@ -299,6 +321,8 @@ def collecter(regles: dict, connus: set[str], expos_connues: list[dict], essai: 
             elif genre == "article":
                 if collect.identifiant(it["lien"]) in connus:
                     genre, raison = "", "article déjà connu"
+                elif (_simplifier(it["titre"]), sources._simple(s["ville"])) in titres_expos:
+                    genre, raison = "", "exposition déjà connue"
                 elif len(articles) >= ARTICLES_MAX and not essai:
                     etat["reste"] = True
                     continue

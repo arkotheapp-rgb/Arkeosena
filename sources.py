@@ -44,7 +44,7 @@ def _ecrire(chemin, contenu) -> None:
 
 # --- Musées ---
 
-_MOTS_MUSEE = re.compile(r"mus(?:ee|eum|eo|al|at)|archeo|prehist|grotte|neandert|tumulus|megalith|menhir|crypte|patrimoine|histoire")
+_MOTS_MUSEE = re.compile(r"mus(?:ee|eum|eo|al|at)|archeo|prehist|grotte|neandert|tumulus|megalith|menhir|crypte")
 _MOTS_VAGUES = set("musee musees archeologique archeologiques archeologie site departemental departementale municipal municipale "
                    "gallo romain romaine histoire prehistoire parc centre interpretation regional national antique nationale "
                    "collection collections maison beaux jardin".split())
@@ -55,7 +55,7 @@ def _simple(t: str) -> str:
 
 
 def page_propre(m: dict, url: str) -> bool:
-    """Vrai si la page est celle du musée, faux si c'est celle d'une commune ou d'un office de tourisme."""
+    """Vrai si la page est celle d'un musée, faux si c'est celle d'une commune ou d'un office de tourisme."""
     u = urlparse(url)
     adresse = _simple(u.netloc + u.path)
     if _MOTS_MUSEE.search(adresse):
@@ -71,6 +71,7 @@ def nom_musee(m: dict) -> str:
 
 
 def des_musees() -> list[dict]:
+    import veille
     from pages import cle_lien
     sortie, vues = [], set()
     for m in musees.charger():
@@ -81,7 +82,9 @@ def des_musees() -> list[dict]:
                 continue
             vues.add(cle_lien(url))
             propre = page_propre(m, url)
-            archeo = m["type"] != musees.TYPES[2]
+            # Une ville qui réunit ses musées sur un même site y mêle beaux-arts et archéologie ; un musée d'histoire aussi.
+            archeo = (m["type"] == musees.TYPES[1] or m["type"] == musees.TYPES[0] and bool(veille.RE_ARCHEO.search(m["nom"]))) \
+                and not re.search(r"(?:^|[./])musees[./-]", _simple(url).split("//")[-1])
             sortie.append({"id": f"{m['id']}-{usage}", "nom": nom_musee(m), "type": "page", "url": url, "usage": usage,
                            "zone": "France", "origine": "musee", "musee": m["id"], "lieu": m["nom"], "ville": m["ville"],
                            "filtre": False if propre and archeo else True if propre else "strict", "actif": True})
