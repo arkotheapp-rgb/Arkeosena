@@ -1,5 +1,5 @@
 [inrap] échec : 403 Client Error: Forbidden for url: https://www.inrap.fr/rss.xml?modele=kml2.xml&output=stdout
-[ccj] échec : HTTPSConnectionPool(host='ccj.cnrs.fr', port=443): Read timed out. (read timeout=30)
+[ccj] échec : 429 Client Error: Too Many Requests for url: https://ccj.cnrs.fr/spip.php?page=backend
 /home/runner/work/Arkeosena/Arkeosena/collect.py:92: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a URL than HTML or XML.
 
 If you meant to use Beautiful Soup to parse the web page found at a certain URL, then something has gone wrong. You should use an Python package like 'requests' to fetch the content behind the URL. Once you have the content as a string, you can feed that string into Beautiful Soup.
@@ -12,7 +12,6 @@ However, if you want to parse some data that happens to look like a URL, then no
     warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
     
   s = BeautifulSoup(s, "html.parser").get_text(" ")
-[ifpo] échec : HTTPSConnectionPool(host='www.ifporient.org', port=443): Read timed out. (read timeout=30)
 [romanite] échec : 403 Client Error: Forbidden for url: https://museedelaromanite.fr/feed
 [M1174-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M1156-expositions] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
@@ -23,6 +22,8 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M0790-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0800-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0455-expositions] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0919-expositions] 0 lus, 0 proposé(s) : le site ne répond pas
+[M0918-expositions] 0 lus, 0 proposé(s) : le site ne répond pas
 [M0936-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M5003-expositions] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
 [M5001-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
@@ -57,6 +58,9 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M1210-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
 [M0874-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0883-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0919-agenda] 0 lus, 0 proposé(s) : le site ne répond pas
+[M0918-actualites] 0 lus, 0 proposé(s) : le site ne répond pas
+[M0918-agenda] 0 lus, 0 proposé(s) : le site ne répond pas
 [M5003-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
 [M5003-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
 [M0382-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
@@ -96,6 +100,7 @@ However, if you want to parse some data that happens to look like a URL, then no
 [arar] 10 lus
 [aoroc] 13 lus
 [ifao] 13 lus
+[ifpo] 10 lus
 [efa] 10 lus
 [efeo] 12 lus
 [gisacum] 5 lus
@@ -134,8 +139,6 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M0874-expositions] 14 lus, 0 proposé(s)
 [M0885-expositions] 14 lus, 0 proposé(s)
 [M0891-expositions] 1 lus, 0 proposé(s)
-[M0919-expositions] 1 lus, 0 proposé(s)
-[M0918-expositions] 16 lus, 0 proposé(s)
 [M0382-expositions] 14 lus, 0 proposé(s)
 [M0436-expositions] 1 lus, 0 proposé(s)
 [M0110-expositions] 7 lus, 0 proposé(s)
@@ -218,9 +221,6 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M0883-actualites] 1 lus, 0 proposé(s)
 [M0885-actualites] 9 lus, 0 proposé(s)
 [M0891-agenda] 4 lus, 0 proposé(s)
-[M0919-agenda] 4 lus, 0 proposé(s)
-[M0918-actualites] 8 lus, 0 proposé(s)
-[M0918-agenda] 19 lus, 0 proposé(s)
 [M0936-actualites] 10 lus, 0 proposé(s)
 [M0936-agenda] 2 lus, 0 proposé(s)
 [M0382-actualites] 30 lus, 1 proposé(s)
