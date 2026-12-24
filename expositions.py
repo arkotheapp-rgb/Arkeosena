@@ -21,7 +21,7 @@ RE_EXPO = re.compile(r"<!-- arkeosena:expo (\{.*?\}) -->", re.S)
 RESUME_MAX = 560  # environ cinq lignes sur le site ; même valeur dans admin/validation.html
 # Mêmes champs dans admin/validation.html
 CHAMPS = ["titre", "source", "lien", "lieu", "ville", "pays", "adresse", "debut", "fin", "periode",
-          "commissariat", "horaires", "tarifs", "public", "reservation", "programmation", "resume"]
+          "commissariat", "horaires", "tarifs", "acces", "telephone", "public", "reservation", "programmation", "resume"]
 OBLIGATOIRES = ["titre", "source", "lien", "lieu", "ville", "debut", "resume"]
 
 
@@ -106,6 +106,8 @@ def completer(e: dict) -> bool:
         commissariat: str = Field(description="Commissaires de l'exposition et leur fonction")
         horaires: str = Field(description="Jours et heures d'ouverture, en une ligne")
         tarifs: str = Field(description="Tarifs et gratuités, en une ligne")
+        acces: str = Field(description="Transports et arrêts pour venir (ex. Funiculaires F1 ou F2, arrêt Minimes)")
+        telephone: str = Field(description="Téléphone du lieu pour les visiteurs, jamais celui d'un contact presse")
         public: str = Field(description="Public visé ou âge conseillé (ex. Tout public, dès 6 ans)")
         programmation: str = Field(description="Visites, ateliers, conférences, livrets prévus autour de l'exposition, "
                                                "en une phrase courte")

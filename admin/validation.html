@@ -554,7 +554,7 @@ ${lirePeriode("a")}
 // expositions.py la complète d'après la source (« valide ») ou l'enregistre dans data/expositions.json.
 const RE_EXPO = /<!-- arkeosena:expo (\{[\s\S]*?\}) -->/;
 const RESUME_MAX = 560;  // environ cinq lignes sur le site ; même valeur dans expositions.py
-const CHAMPS_EXPO = ["titre", "source", "lien", "lieu", "ville", "pays", "adresse", "debut", "fin", "commissariat", "horaires", "tarifs", "public", "reservation", "programmation", "resume", "communique"];
+const CHAMPS_EXPO = ["titre", "source", "lien", "lieu", "ville", "pays", "adresse", "debut", "fin", "commissariat", "horaires", "tarifs", "acces", "telephone", "public", "reservation", "programmation", "resume", "communique"];
 const NOUVELLE = -1;  // numéro provisoire de la fiche en cours d'ajout
 let expos = [];
 const expoVide = () => ({ n: NOUVELLE, id: [...crypto.getRandomValues(new Uint8Array(6))].map(o => o.toString(16).padStart(2, "0")).join(""), pays: "France", etape: "brouillon" });
@@ -622,6 +622,8 @@ function afficherExpos() {
     ${champ("commissariat", "Commissariat")}
     ${champ("horaires", "Horaires")}
     ${champ("tarifs", "Tarifs")}
+    ${champ("acces", "Accès (transports)")}
+    ${champ("telephone", "Téléphone du lieu", 'type="tel"')}
     ${champ("public", "Public", 'placeholder="ex. Tout public, dès 6 ans"')}
     ${champ("reservation", "Lien de réservation", 'type="url" placeholder="https://…"')}
     ${champ("programmation", "Autour de l'exposition", 'placeholder="ex. Visites commentées, ateliers, conférences"')}

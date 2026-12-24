@@ -198,7 +198,8 @@ def carte_expo(e: dict, a_venir: bool = False) -> str:
     ville = e["ville"] + (f" ({e['pays']})" if e.get("pays") not in ("", None, "France") else "")
     meta = " · ".join(x for x in [f"<b>{escape(dates)}</b>", escape(ville), escape(periode)] if x)
     pratique = [("Lieu", ", ".join(x for x in [e["lieu"], e.get("adresse"), e["ville"]] if x)),
-                ("Horaires", e.get("horaires")), ("Tarifs", e.get("tarifs")), ("Public", e.get("public")),
+                ("Horaires", e.get("horaires")), ("Tarifs", e.get("tarifs")), ("Accès", e.get("acces")),
+                ("Téléphone", e.get("telephone")), ("Public", e.get("public")),
                 ("Autour de l'exposition", e.get("programmation")), ("Commissariat", e.get("commissariat"))]
     lignes = "".join(f"<li><b>{k} :</b> {escape(v)}</li>" for k, v in pratique if v)
     billets = (f' · <a href="{escape(e["reservation"])}" target="_blank" rel="noopener">Réserver</a>'
