@@ -18,6 +18,7 @@ import sys
 import requests
 
 import collect
+import expositions
 
 API = "https://api.github.com"
 ETIQUETTES = {
@@ -28,6 +29,7 @@ ETIQUETTES = {
     "modifier": ("1f4e9c", "Article en ligne : remplacer le texte publié par celui de l'issue"),
     "supprimer": ("b3261e", "Article en ligne : le retirer du site"),
     "à relire": ("8a4b2a", "Article rédigé par Arkeosena, à relire avant publication"),
+    "exposition": ("6b4e9c", "Exposition saisie dans la page de validation"),
 }
 # Étiquette posée -> décision notée dans data/decisions.json
 DECISIONS = {"publier": "publie", "modifier": "modifie", "rejeter": "rejete", "supprimer": "supprime"}
@@ -269,6 +271,8 @@ def traiter_evenement(chemin: str) -> bool:
         r = s.get(f"{API}/repos/{depot}/issues/{issue['number']}")
         r.raise_for_status()
         issue = r.json()
+    if expositions.est_expo(issue):
+        return expositions.traiter(etiquette, issue)
     if etiquette == "valide":
         return rediger_issue(issue)
     return traiter(etiquette, issue)
