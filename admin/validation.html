@@ -70,6 +70,22 @@ header .onglet[aria-current]{background:#1f4e9c;color:#fff;border-color:#1f4e9c}
 #sources .secondaire{margin:10px 8px 4px 0}#sources .secondaire.plein{background:var(--bleu);color:#fff}
 #liste .une{display:inline-block;background:var(--terre);color:#fff;border-radius:3px;padding:2px 6px 0;margin-right:6px}#liste .une.passee{background:none;color:var(--terre);box-shadow:inset 0 0 0 1px}
 #bloc-une{margin:0 0 14px}
+/* Recadrage */
+.recadre{display:block;position:relative;overflow:hidden;border-radius:4px}.recadre img{position:absolute;max-width:none}
+.rendus{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin:8px 0}.rendus figure{margin:0}.rendus figcaption{font-size:12px;color:var(--doux);margin-top:3px}
+#recadrage{border:0;border-radius:10px;padding:14px 16px;width:min(860px,96vw);max-width:none;max-height:none;color:inherit}
+#recadrage::backdrop{background:rgba(0,0,0,.6)}
+#recadrage h2{font-size:18px;margin:0 0 8px}
+.formes{display:flex;gap:6px;flex-wrap:wrap}.formes button{min-height:40px;padding:0 12px;border:1px solid var(--ligne);border-radius:8px;background:#fff;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.formes button[aria-pressed=true]{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.scene{display:flex;justify-content:center;padding:16px;margin:10px 0;background:#e9e4db;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.scene>div{position:relative;line-height:0}.scene img{display:block;max-width:100%;max-height:calc(100vh - 290px);max-height:calc(100dvh - 290px);pointer-events:none}
+.voile{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#zone{position:absolute;cursor:move;outline:2px solid #fff;box-shadow:0 0 0 1px #000 inset}.voile i{position:absolute;box-shadow:0 0 0 3000px rgba(0,0,0,.55)}
+#zone:focus-visible{outline:3px solid var(--bleu)}
+#zone b{position:absolute;width:36px;height:36px;margin:-18px;display:grid;place-items:center}#zone b::after{content:"";width:14px;height:14px;background:#fff;border:2px solid var(--bleu);border-radius:3px}
+#zone.fixe b.cote{display:none}
+#recadrage .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#recadrage .actions .valide{min-height:44px;padding:0 20px;border:0;border-radius:8px;color:#fff;font:600 15px inherit;font-family:inherit;cursor:pointer;margin-left:auto}
 .tel{display:none}
 @media(max-width:1100px){main{grid-template-columns:220px minmax(0,1fr)}#cadre{display:none}}
 /* Téléphone : la liste ou la fiche en plein écran. Même condition que TELEPHONE dans le script. */
@@ -113,6 +129,7 @@ fieldset input[type=checkbox],.photo input{width:22px;height:22px;min-height:0;m
 padding:10px calc(16px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
 .boutons button{min-height:52px;font-size:16px;font-weight:600;line-height:1.2}
 .cle{margin:12px;padding:16px}.cle button{width:100%;min-height:50px;font-size:16px;font-weight:600}.cle li{margin-bottom:8px}
+#recadrage{padding:12px}#recadrage h2{display:none}#recadrage .actions{flex-wrap:nowrap}#recadrage .actions button{padding:0 12px;min-height:48px}
 .toast{bottom:calc(90px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 32px);z-index:3;font-size:15px}
 }
 @media(max-height:500px) and (min-width:560px){
@@ -383,6 +400,7 @@ function formRedaction(f) {
       <input id="r-credit" placeholder="ex. Marie Dupont, Inrap">
       <p class="note">N'envoyez que vos propres images ou celles dont vous avez l'autorisation.</p></div>
       <div id="grille">${grillePhotos(r)}</div>
+      <div id="bloc-cadre"></div>
       <div class="deux" style="align-items:end"><div><label for="r-cherche">Chercher d'autres photos libres (Wikimedia Commons)</label>
       <input id="r-cherche" value="${esc(r.recherche_image || "")}"></div><div><button type="button" id="b-cherche">Chercher</button></div></div>
       <p class="note">Les photos de la source ne sont pas reprises : elles sont protégées par le droit d'auteur.</p>
@@ -458,6 +476,122 @@ async function envoyerImage(f, url) {
       body: `<!-- arkeosena:image ${url} ${i + 1}/${total} -->\nImage en cours d'envoi.\n<!-- ${donnees.slice(i * MORCEAU, (i + 1) * MORCEAU)} -->` }) });
   e.envoyee = true;
 }
+// Recadrage : « x y largeur hauteur ratio » (fractions de l'image, puis largeur / hauteur de l'original).
+// L'image n'est pas modifiée ; build.py n'en affiche que cette partie, avec le même calcul que htmlImage().
+const VIGNETTE = 16 / 11;
+function lireCadre(cadre) {
+  if (!/^\d+\.\d+( \d+\.\d+){4}$/.test(cadre || "")) return null;
+  const [x, y, l, h, ratio] = cadre.split(" ").map(Number);
+  return { x, y, l, h, ratio };
+}
+// L'image telle que le site la montrera, dans une largeur donnée ; hautMax et entiere comme sur le site.
+function htmlImage(src, cadre, { largeur, hautMax, forme = 0, entiere = false }) {
+  const z = lireCadre(cadre);
+  if (!z) {
+    const taille = forme ? `width:${largeur}px;height:${largeur / forme}px;object-fit:cover` : entiere
+      ? `max-width:${largeur}px;max-height:${hautMax}px` : `width:${largeur}px;max-height:${hautMax}px;object-fit:cover`;
+    return `<img src="${esc(src)}" alt="" style="display:block;border-radius:4px;${taille}">`;
+  }
+  let { x, y, l, h, ratio } = z;
+  if (forme && l * ratio / h > forme) { const n = h * forme / ratio; x += (l - n) / 2; l = n; }
+  else if (forme) { const n = l * ratio / forme; y += (h - n) / 2; h = n; }
+  const p = l * ratio / h;
+  return `<span class="recadre" style="width:${Math.min(largeur, (hautMax || Infinity) * p)}px;aspect-ratio:${p}"><img src="${esc(src)}" alt="" style="width:${100 / l}%;height:${100 / h}%;left:${-100 * x / l}%;top:${-100 * y / h}%"></span>`;
+}
+// Aperçus et boutons sous l'image choisie. Les tailles sont celles du site, réduites au tiers pour la page.
+function montrerCadre(bloc, url, cadre, expo, changer) {
+  bloc.hidden = !url;
+  if (!url) { bloc.innerHTML = ""; return; }
+  const src = envois.get(url)?.apercu || url;
+  const rendus = [["En grand, sur la page", { largeur: 200, hautMax: lireCadre(cadre) || expo ? 167 : 117, entiere: expo }],
+    ["En vignette, dans la liste", expo ? { largeur: 160, hautMax: 240, entiere: true } : { largeur: 160, forme: VIGNETTE }]];
+  bloc.innerHTML = `<div class="rendus">${rendus.map(([nom, o]) => `<figure>${htmlImage(src, cadre, o)}<figcaption>${nom}</figcaption></figure>`).join("")}</div>
+    <button type="button" class="secondaire" data-a="recadrer">${cadre ? "Modifier le recadrage" : "Recadrer l'image"}</button>
+    ${cadre ? `<button type="button" class="secondaire" data-a="entiere">Revenir à l'image entière</button>` : ""}`;
+  for (const i of bloc.querySelectorAll("img")) i.onerror = () => {
+    // Envoyée, mais pas encore sur le site : l'image n'a pas d'adresse tant que la fiche n'est pas publiée.
+    bloc.innerHTML = `<p class="note">${url.startsWith("images/") ? "Image enregistrée : l'aperçu et le recadrage reviendront une fois la fiche en ligne." : "Cette image ne s'affiche pas : elle ne peut pas être recadrée."}</p>`;
+  };
+  bloc.onclick = ev => {
+    const a = ev.target.closest("button")?.dataset.a;
+    if (a === "entiere") changer("");
+    if (a === "recadrer") recadrer(src, cadre, expo, changer);
+  };
+}
+async function recadrer(src, cadre, expo, changer) {
+  const image = new Image(); image.src = src; image.alt = ""; image.draggable = false;
+  try { await image.decode(); } catch (e) { toast("Cette image ne s'affiche pas : elle ne peut pas être recadrée."); return; }
+  if ($("#recadrage")) return;
+  const ratio = image.naturalWidth / image.naturalHeight, MINI = .1;
+  const FORMES = [["Libre", 0], ["Paysage", VIGNETTE], ["Carré", 1], ["Portrait", 3 / 4]];
+  let { x, y, l, h } = lireCadre(cadre) || { x: 0, y: 0, l: 1, h: 1 }, forme = 0;
+  const d = document.createElement("dialog"); d.id = "recadrage"; d.setAttribute("aria-label", "Recadrer l'image");
+  d.innerHTML = `<h2>Recadrer l'image</h2>
+    <div class="formes">${FORMES.map(([nom, v], i) => `<button type="button" data-i="${i}" aria-pressed="${!v}">${nom}</button>`).join("")}</div>
+    <div class="scene"><div><div class="voile"><i></i></div><div id="zone" tabindex="0" role="group" aria-label="Cadre : flèches pour déplacer, Maj et flèches pour redimensionner">
+      ${[[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1], [0, 1], [-1, 0], [1, 0]].map(([a, b]) => `<b data-a="${a}" data-b="${b}" class="${a && b ? "" : "cote"}" style="left:${50 + 50 * a}%;top:${50 + 50 * b}%;cursor:${!a ? "ns" : !b ? "ew" : a === b ? "nwse" : "nesw"}-resize"></b>`).join("")}</div></div></div>
+    <p class="note" style="margin:0" id="cadre-note"></p>
+    <div class="actions"><button type="button" class="secondaire" data-r="annuler">Annuler</button><button type="button" class="secondaire" data-r="tout">Tout cadrer</button><button type="button" class="valide" data-r="ok">Appliquer</button></div>`;
+  const scene = d.querySelector(".scene>div"), zone = d.querySelector("#zone"), trou = d.querySelector(".voile i");
+  scene.prepend(image);
+  const borner = (v, a, b) => Math.max(a, Math.min(b, v));
+  const placer = () => {
+    for (const e of [zone, trou]) Object.assign(e.style, { left: x * 100 + "%", top: y * 100 + "%", width: l * 100 + "%", height: h * 100 + "%" });
+    d.querySelector("#cadre-note").textContent = l < .99 && l * image.naturalWidth < 500 ? "Partie très petite : l'image risque d'être floue en grand."
+      : expo ? "Tout le cadre s'affiche, en grand comme en vignette." : "La page de l'article montre tout le cadre ; la vignette en montre le centre. Le format « Paysage » donne la même image partout.";
+  };
+  // Le plus grand cadre aux proportions voulues, centré sur l'actuel.
+  const appliquerForme = () => {
+    zone.classList.toggle("fixe", !!forme); if (!forme) return;
+    const cx = x + l / 2, cy = y + h / 2;
+    l = Math.min(1, forme / ratio); h = l * ratio / forme;
+    x = borner(cx - l / 2, 0, 1 - l); y = borner(cy - h / 2, 0, 1 - h);
+  };
+  // Le coin ou le bord (a, b) va au point (px, py) ; le côté opposé ne bouge pas.
+  const etirer = (a, b, px, py, z) => {
+    const ax = a < 0 ? z.x + z.l : z.x, ay = b < 0 ? z.y + z.h : z.y;
+    const maxL = a < 0 ? ax : 1 - ax, maxH = b < 0 ? ay : 1 - ay;
+    let nl = a ? borner((px - ax) * a, Math.min(MINI, maxL), maxL) : z.l, nh = b ? borner((py - ay) * b, Math.min(MINI, maxH), maxH) : z.h;
+    if (forme) { nl = Math.min(Math.max(nl, nh * forme / ratio), maxL, maxH * forme / ratio); nh = nl * ratio / forme; }
+    l = nl; h = nh; x = a < 0 ? ax - l : ax; y = b < 0 ? ay - h : ay;
+  };
+  zone.onpointerdown = ev => {
+    if (ev.button || !ev.isPrimary) return;
+    ev.preventDefault(); zone.focus({ preventScroll: true }); zone.setPointerCapture(ev.pointerId);
+    const r = scene.getBoundingClientRect(), z = { x, y, l, h }, p = ev.target.dataset, a = +(p.a || 0), b = +(p.b || 0);
+    zone.onpointermove = m => {
+      const dx = (m.clientX - ev.clientX) / r.width, dy = (m.clientY - ev.clientY) / r.height;
+      if (a || b) etirer(a, b, z.x + (a > 0 ? z.l : 0) + dx, z.y + (b > 0 ? z.h : 0) + dy, z);
+      else { x = borner(z.x + dx, 0, 1 - l); y = borner(z.y + dy, 0, 1 - h); }
+      placer();
+    };
+    zone.onpointerup = zone.onpointercancel = () => { zone.onpointermove = null; };
+  };
+  zone.onkeydown = ev => {
+    const [dx, dy] = { ArrowLeft: [-.01, 0], ArrowRight: [.01, 0], ArrowUp: [0, -.01], ArrowDown: [0, .01] }[ev.key] || [];
+    if (dx === undefined) return;
+    ev.preventDefault();
+    if (!ev.shiftKey) { x = borner(x + dx, 0, 1 - l); y = borner(y + dy, 0, 1 - h); }
+    else if (forme) { const pas = dx + dy; etirer(1, 1, x + l + pas, y + (l + pas) * ratio / forme, { x, y, l, h }); }
+    else etirer(1, 1, x + l + dx, y + h + dy, { x, y, l, h });
+    placer();
+  };
+  d.onclick = ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    if (b.dataset.i) {
+      forme = FORMES[b.dataset.i][1];
+      for (const o of d.querySelectorAll(".formes button")) o.setAttribute("aria-pressed", o === b);
+      appliquerForme(); placer(); return;
+    }
+    if (b.dataset.r === "tout") { x = y = 0; l = h = 1; appliquerForme(); placer(); return; }
+    if (b.dataset.r === "ok") changer(l > .995 && h > .995 ? "" : [x, y, l, h, ratio].map(v => v.toFixed(4)).join(" "));
+    d.close();
+  };
+  const retour = () => d.close();  // geste « retour » du téléphone
+  addEventListener("popstate", retour);
+  d.onclose = () => { removeEventListener("popstate", retour); d.remove(); };
+  document.body.append(d); placer(); d.showModal();
+}
 function photoChoisie(f) {
   const c = document.querySelector('input[name="photo"]:checked');
   return c && c.value !== "" ? (f.red.images_proposees || [])[+c.value] || null : null;
@@ -466,6 +600,7 @@ function majCredit(f) {
   const p = photoChoisie(f);
   $("#bloc-credit").hidden = !deOrdinateur(p);
   $("#r-credit").value = deOrdinateur(p) ? p.auteur : "";
+  montrerCadre($("#bloc-cadre"), p?.url, p?.cadre, false, cadre => { p.cadre = cadre; majCredit(f); });
 }
 function lireRedaction(f) {
   const r = { ...f.red };
@@ -554,7 +689,7 @@ ${lirePeriode("a")}
 // expositions.py la complète d'après la source (« valide ») ou l'enregistre dans data/expositions.json.
 const RE_EXPO = /<!-- arkeosena:expo (\{[\s\S]*?\}) -->/;
 const RESUME_MAX = 560;  // environ cinq lignes sur le site ; même valeur dans expositions.py
-const CHAMPS_EXPO = ["titre", "source", "lien", "lieu", "ville", "pays", "adresse", "debut", "fin", "commissariat", "horaires", "tarifs", "acces", "telephone", "public", "reservation", "programmation", "resume", "image", "credit", "communique"];
+const CHAMPS_EXPO = ["titre", "source", "lien", "lieu", "ville", "pays", "adresse", "debut", "fin", "commissariat", "horaires", "tarifs", "acces", "telephone", "public", "reservation", "programmation", "resume", "image", "cadre", "credit", "communique"];
 const NOUVELLE = -1;  // numéro provisoire de la fiche en cours d'ajout
 let expos = [];
 const expoVide = () => ({ n: NOUVELLE, id: [...crypto.getRandomValues(new Uint8Array(6))].map(o => o.toString(16).padStart(2, "0")).join(""), pays: "France", etape: "brouillon" });
@@ -620,7 +755,7 @@ function afficherExpos() {
     ${champsPeriode("e", e.periode)}
     <label for="e-resume">Résumé en 5 lignes * <span id="e-compte"></span></label><textarea id="e-resume" class="long" style="min-height:210px">${esc(e.resume)}</textarea>
     <fieldset id="photos"><legend>Illustration (vignette et présentation)</legend>
-      <input type="hidden" id="e-image" value="${esc(e.image)}"><div id="e-apercu"></div>
+      <input type="hidden" id="e-image" value="${esc(e.image)}"><input type="hidden" id="e-cadre" value="${esc(e.cadre)}"><div id="e-apercu"></div>
       <button type="button" class="secondaire" id="b-fichier"><span class="pc">Choisir une image sur mon PC</span><span class="tel">Choisir une image du téléphone</span></button>
       <button type="button" class="secondaire" id="b-sans">Retirer l'image</button>
       <input id="r-fichier" type="file" accept="image/*" hidden>
@@ -645,14 +780,12 @@ function afficherExpos() {
   compter(); $("#e-resume").oninput = compter;
   const montrerImage = () => {
     const url = $("#e-image").value;
-    $("#e-apercu").innerHTML = url ? `<img src="${esc(envois.get(url)?.apercu || url)}" alt="Aperçu de l'illustration" style="display:block;max-width:100%;max-height:220px;border-radius:6px;margin:6px 0">` : "";
-    // Envoyée, mais pas encore sur le site : l'image n'a pas d'adresse tant que la fiche n'est pas publiée.
-    if (url) $("#e-apercu img").onerror = () => { $("#e-apercu").innerHTML = `<p class="note">Image enregistrée : l'aperçu reviendra une fois la fiche en ligne.</p>`; };
+    montrerCadre($("#e-apercu"), url, $("#e-cadre").value, true, cadre => { $("#e-cadre").value = cadre; montrerImage(); });
     $("#b-sans").hidden = $("#bloc-credit").hidden = !url;
   };
   montrerImage();
   $("#b-fichier").onclick = () => $("#r-fichier").click();
-  $("#b-sans").onclick = () => { $("#e-image").value = $("#e-credit").value = ""; montrerImage(); };
+  $("#b-sans").onclick = () => { $("#e-image").value = $("#e-cadre").value = $("#e-credit").value = ""; montrerImage(); };
   $("#r-fichier").onchange = async ev => {
     const champFichier = ev.target, fichier = champFichier.files[0]; if (!fichier) return;
     try {
@@ -660,7 +793,7 @@ function afficherExpos() {
       if (!champFichier.isConnected) return;  // une autre fiche a été ouverte entre-temps
       const url = `images/${e.id}-${Date.now().toString(36)}.jpg`;
       envois.set(url, { apercu, envoyee: false });
-      $("#e-image").value = url; $("#e-credit").value = "";
+      $("#e-image").value = url; $("#e-cadre").value = $("#e-credit").value = "";
       montrerImage(); $("#e-credit").focus();
     } catch (err) { toast("Image refusée : " + err.message + "."); }
     champFichier.value = "";
@@ -822,6 +955,7 @@ function afficher() {
       f.red.images_proposees = [...gardees, ...trouvees.filter(t => t.url !== actuelle?.url)];
       f.red.image = actuelle;
       $("#grille").innerHTML = grillePhotos(f.red);
+      majCredit(f);
       if (!trouvees.length) toast("Aucune photo sous licence libre pour cette recherche.");
     } catch (e) { toast("Recherche impossible : " + e.message); }
     b.disabled = false; b.textContent = "Chercher";

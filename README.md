@@ -50,6 +50,14 @@ de la page de validation, vous choisissez l'une d'elles, en cherchez d'autres, o
 aucune. Vous pouvez aussi ajouter une image depuis votre ordinateur, avec son crédit : elle est réduite
 à 1 400 pixels au plus et enregistrée dans `data/images`. L'auteur et la licence s'affichent sous la photo, comme ces licences l'exigent.
 
+### Recadrer une image
+
+Dans la fiche d'un article ou d'une exposition, sous l'image choisie, **Recadrer l'image** ouvre un outil où l'on déplace
+et redimensionne le cadre. La page montre tout le cadre ; la vignette d'un article en montre le centre, au format paysage
+(le format « Paysage » donne donc la même image partout). L'image d'origine n'est pas modifiée : le recadrage peut être changé
+ou retiré à tout moment, y compris sur une fiche déjà en ligne. Pour une photo de Wikimedia Commons, le crédit
+indique « image recadrée », comme la licence le demande.
+
 ## Ajouter un article à la main
 
 Dans la page de validation, le bouton **+ Ajouter un article** crée une fiche pour un sujet que la collecte n'a pas
