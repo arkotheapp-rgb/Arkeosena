@@ -63,6 +63,15 @@ l'article avec ces sources** lance une nouvelle rédaction, qui part de la versi
 la photo choisie. Si une page ne peut pas être lue, la fiche le signale : collez alors son texte. Les PDF, les vidéos et
 les pages Facebook ne sont pas lus. Les sources utilisées sont citées au bas de l'article, sauf un texte collé sans nom ni lien.
 
+## Mettre un article « À la Une »
+
+Dans les onglets « À relire » et « Publiés », cochez **Tag « À la Une »**, puis publiez ou enregistrez. L'article passe en
+tête de l'accueil et de sa rubrique pendant 15 jours, le dernier tagué en premier. Trois articles au plus sont en tête : au
+quatrième, le plus anciennement tagué reprend sa place par date. Un article qui n'est plus en tête garde son tag, visible sur
+le site, tant que vous ne le décochez pas ; la case **Remettre en tête** le relance pour 15 jours. Si vous retirez un article
+de la tête, le tagué précédent y revient s'il a encore des jours devant lui. Le site est reconstruit chaque nuit pour
+appliquer la limite de 15 jours. Le flux RSS reste chronologique.
+
 ## Valider depuis un téléphone
 
 La page de validation s'adapte au téléphone : la liste, puis la fiche en plein écran, avec les boutons de décision toujours

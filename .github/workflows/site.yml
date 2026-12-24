@@ -1,6 +1,8 @@
 # Construit le site à partir des fiches publiées et le met en ligne sur GitHub Pages.
 name: Site
 on:
+  schedule:
+    - cron: "20 0 * * *"  # chaque nuit : un article « À la Une » depuis 15 jours reprend sa place
   workflow_dispatch:
   workflow_call:
   push:

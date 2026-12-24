@@ -68,6 +68,8 @@ header .onglet[aria-current]{background:#1f4e9c;color:#fff;border-color:#1f4e9c}
 .complement div{flex:1}.complement small{display:block;color:var(--doux)}.complement small.non{color:var(--non)}
 .complement button{border:0;background:none;color:var(--non);font:inherit;font-size:13px;cursor:pointer;padding:4px}
 #sources .secondaire{margin:10px 8px 4px 0}#sources .secondaire.plein{background:var(--bleu);color:#fff}
+#liste .une{display:inline-block;background:var(--terre);color:#fff;border-radius:3px;padding:2px 6px 0;margin-right:6px}#liste .une.passee{background:none;color:var(--terre);box-shadow:inset 0 0 0 1px}
+#bloc-une{margin:0 0 14px}
 .tel{display:none}
 @media(max-width:1100px){main{grid-template-columns:220px minmax(0,1fr)}#cadre{display:none}}
 /* Téléphone : la liste ou la fiche en plein écran. Même condition que TELEPHONE dans le script. */
@@ -191,6 +193,41 @@ function ecrireComplements(corps, liste) {
     .replace(/<!-- arkeosena:redaction \{[\s\S]*?\} -->\n?/, m => m.trimEnd() + `\n<!-- arkeosena:complements ${j} -->\n`);
 }
 
+// Tag « À la Une » : le moment où il a été posé (UTC), caché dans l'issue. Mêmes limites dans build.py.
+const UNE_MAX = 3, UNE_JOURS = 15;
+const RE_UNE = /<!-- arkeosena:une (\S+) -->\n?/;
+function ecrireUne(corps, une) {
+  const sans = corps.replace(RE_UNE, "");
+  return une ? sans.replace("\n", `\n<!-- arkeosena:une ${une} -->\n`) : sans;
+}
+const maintenant = () => new Date().toISOString().slice(0, 19) + "Z";
+const enLigneActuel = f => f.etape === "publie" || f.enLigne;
+function finUne(une) { const d = new Date(une.slice(0, 10) + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + UNE_JOURS - 1); return d.toISOString().slice(0, 10); }
+// Articles affichés en tête du site, le dernier tagué d'abord.
+function enTete() {
+  const jour = maintenant().slice(0, 10);
+  return fiches.filter(f => f.une && enLigneActuel(f) && finUne(f.une) >= jour).sort((a, b) => b.une.localeCompare(a.une)).slice(0, UNE_MAX);
+}
+function blocUne(f) {
+  if (f.etape === "trier") return "";
+  const tete = enTete(), devant = tete.includes(f), sortie = f.une && enLigneActuel(f) && !devant;
+  const jour = d => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+  const cede = tete.length === UNE_MAX && !devant ? ` ${UNE_MAX} articles y sont déjà : « ${tete[UNE_MAX - 1].titre} » reprendra sa place par date, en gardant son tag.` : "";
+  const note = devant ? `En tête du site jusqu'au ${jour(finUne(f.une))} inclus.`
+    : sortie ? `Cet article garde son tag mais n'est plus en tête : ${finUne(f.une) < maintenant().slice(0, 10) ? `ses ${UNE_JOURS} jours sont passés` : `${UNE_MAX} articles ont été tagués après lui`}.`
+    : `L'article passe en tête du site pendant ${UNE_JOURS} jours, puis reprend sa place par date.${cede}`;
+  return `<fieldset id="bloc-une"><legend>À la Une</legend>
+    <label><input type="checkbox" id="f-une" ${f.une ? "checked" : ""}> Tag « À la Une »</label>
+    ${sortie ? `<label><input type="checkbox" id="f-relance"> Remettre en tête pour ${UNE_JOURS} jours</label>` : ""}
+    <p class="note" style="margin:4px 0">${esc(note)}${sortie && cede ? esc(" Si vous le remettez en tête :" + cede) : ""}</p></fieldset>`;
+}
+// Moment du tag à enregistrer. Pour un nouvel article, les 15 jours partent de la publication.
+function lireUne(f, etiquette) {
+  const c = $("#f-une");
+  if (c ? !c.checked : !f.une) return "";
+  return f.une && !$("#f-relance")?.checked && (enLigneActuel(f) || etiquette !== "publier") ? f.une : maintenant();
+}
+
 function lire(issue) {
   const entier = (issue.body || "").replace(/\r\n/g, "\n"), b = entier.replace(RE_COMPLEMENTS, "");
   let complements = [];
@@ -205,7 +242,7 @@ function lire(issue) {
   // La photo publiée doit toujours figurer parmi les choix, sinon elle serait perdue à l'enregistrement.
   if (red?.image?.url && !(red.images_proposees || []).some(p => p.url === red.image.url))
     red.images_proposees = [red.image, ...(red.images_proposees || [])];
-  return { n: issue.number, id: (b.match(/arkeosena:id=([0-9a-f]+)/) || [])[1] || "", enLigne: b.includes("<!-- arkeosena:en-ligne -->"), corps: entier, complements,
+  return { n: issue.number, id: (b.match(/arkeosena:id=([0-9a-f]+)/) || [])[1] || "", enLigne: b.includes("<!-- arkeosena:en-ligne -->"), corps: entier, complements, une: (b.match(RE_UNE) || [])[1] || "",
            enCours: (issue.labels || []).some(l => l.name === "valide"), echec: entier.includes(ECHEC), source: src[1] || "Source inconnue", lien: src[2] || "", date: (src[3] || "").trim(),
            titre: red?.titre || section(b, "Titre"), chapo: section(b, "Chapô"), zone: section(b, "Zone"), periode: section(b, "Période"),
            extrait, img, red };
@@ -525,11 +562,12 @@ function afficher() {
   const dl = dateLisible(f.date);
   const publie = f.etape === "publie", retire = publie || f.enLigne;  // « non » retire un article du site
   const [oui, non] = f.enLigne && !publie ? ["Publier la nouvelle version", "Supprimer du site"] : BOUTONS[f.etape];
+  const tete = enTete();
   const avant = $("#liste"), defile = avant?.dataset.file === file ? avant.scrollTop : 0;
   $("#app").style.cssText = "flex:1;display:flex;min-height:0";
   $("#app").innerHTML = `<main style="flex:1">
   <nav id="liste" data-file="${file}" aria-label="Fiches">${liste.map(x => `<button data-n="${x.n}" ${x.n === f.n ? 'aria-current="true"' : ""}>
-    <span class="s">${esc(x.source)} · ${esc(x.date ? x.date.slice(0, 10) : "sans date")}</span><span class="t">${esc(x.titre)}</span></button>`).join("")}</nav>
+    <span class="s">${x.une ? `<span class="une ${tete.includes(x) ? "" : "passee"}">À la Une</span>` : ""}${esc(x.source)} · ${esc(x.date ? x.date.slice(0, 10) : "sans date")}</span><span class="t">${esc(x.titre)}</span></button>`).join("")}</nav>
   <section id="fiche" class="${f.etape}">
     <div class="retour tel"><button type="button" id="b-retour">‹ Liste</button><span>${liste.indexOf(f) + 1} sur ${liste.length}</span></div>
     <div class="entete">
@@ -539,6 +577,7 @@ function afficher() {
       <a href="${esc(f.lien)}" target="_blank" rel="noopener noreferrer">Ouvrir l'article dans un nouvel onglet</a>
     </div>
     ${f.enLigne && !publie ? `<div class="avis oui">Cet article est déjà en ligne. L'ancienne version y reste tant que vous ne publiez pas celle-ci.</div>` : ""}
+    ${blocUne(f)}
     ${f.red ? formRedaction(f) : `
     <label for="f-titre">Titre</label><input id="f-titre" value="${esc(f.titre)}">
     <label for="f-chapo">Chapô (texte affiché sur Arkeosena)</label><textarea id="f-chapo">${esc(f.chapo)}</textarea>
@@ -634,7 +673,7 @@ async function decider(f, etiquette) {
   const reecrire = f.etape === "relire" && etiquette === "valide";
   const boutons = [...document.querySelectorAll(".boutons button, #b-rediger, #sources button")].filter(b => !b.disabled);
   for (const b of boutons) b.disabled = true;
-  let corps = f.corps;
+  let corps = ecrireUne(f.corps, lireUne(f, etiquette));
   if (f.red) {
     const r = lireRedaction(f);
     if (!enLigne && !reecrire && envois.has(r.image?.url) && !envois.get(r.image.url).envoyee) {
@@ -677,7 +716,9 @@ async function decider(f, etiquette) {
       // On enchaîne sur la fiche suivante du même onglet, à défaut la précédente.
       const memes = fiches.filter(x => x.etape === f.etape), k = memes.findIndex(x => x.n === f.n);
       courante = (memes[k + 1] || memes[k - 1])?.n ?? null;
-      fiches.splice(i, 1);
+      // Publié : il compte aussitôt parmi les articles « À la Une ».
+      if (etiquette === "publier") fiches[i] = { ...lire({ number: f.n, body: corps }), etape: "publie" };
+      else fiches.splice(i, 1);
     }
     toast(reecrire ? "Nouvelle rédaction en cours : cliquez sur ↻ d'ici une à deux minutes." : { publier: "Publié : en ligne d'ici une à deux minutes.", valide: "Validé : rédaction en cours, l'article arrivera dans « À relire » d'ici une à deux minutes.", rejeter: "Non validé : fiche écartée.",
       modifier: "Modifications enregistrées : en ligne d'ici une à deux minutes.", supprimer: "Supprimé : l'article disparaît du site d'ici une à deux minutes." }[etiquette]);
