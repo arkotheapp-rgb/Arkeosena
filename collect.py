@@ -134,6 +134,23 @@ def detecter_periode(texte: str) -> str:
     return ""
 
 
+# Un site à cheval sur deux périodes les porte dans un seul champ : « Âge du Fer / Antiquité ».
+# Même séparateur dans admin/validation.html.
+ENTRE_PERIODES = " / "
+
+
+def joindre_periodes(premiere: str, seconde: str) -> str:
+    """Réunit deux périodes. Seule une vraie période peut en compléter une autre."""
+    if seconde in ("", "Aucune", "Non précisée", "Plusieurs périodes", premiere) or premiere == "Plusieurs périodes":
+        return premiere
+    return seconde if premiere in ("", "Non précisée") else premiere + ENTRE_PERIODES + seconde
+
+
+def separer_periodes(periode: str) -> tuple[str, str]:
+    premiere, _, seconde = (periode or "").partition(ENTRE_PERIODES)
+    return premiere, seconde
+
+
 def detecter_zone(texte: str, defaut: str) -> str:
     t = texte.lower().replace("seine-nord europe", "")  # nom d'un canal français
     if contient(t, PAYS_MONDE) and not contient(t, MOTS_FRANCE):

@@ -139,8 +139,29 @@ const ZONES = ["France", "Europe", "Monde"];
 const PERIODES = ["Non précisée", "Préhistoire", "Paléolithique ancien", "Paléolithique moyen", "Paléolithique supérieur",
   "Mésolithique", "Néolithique", "Protohistoire", "Âge du Bronze", "Âge du Fer", "Antiquité", "Antiquité tardive",
   "Haut Moyen Âge", "Moyen Âge", "Époque moderne et contemporaine", "Plusieurs périodes"];
+// Un site à cheval sur deux périodes les porte dans un seul champ : « Âge du Fer / Antiquité ».
+// Même séparateur dans collect.py.
+const ENTRE_PERIODES = " / ", SANS_SECONDE = "Plusieurs périodes";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function champsPeriode(prefixe, valeur) {
+  const [une, deux] = (valeur || PERIODES[0]).split(ENTRE_PERIODES);
+  const options = (liste, choix) => liste.map(p => `<option${p === choix ? " selected" : ""}>${esc(p)}</option>`).join("");
+  return `<div class="deux"><div><label for="${prefixe}-periode">Période</label><select id="${prefixe}-periode" data-seconde="${prefixe}-periode2">${options(PERIODES, une)}</select></div>
+    <div><label for="${prefixe}-periode2">Deuxième période (facultatif)</label><select id="${prefixe}-periode2" ${une === SANS_SECONDE ? "disabled" : ""}>${options(["Aucune", ...PERIODES.filter(p => p !== PERIODES[0] && p !== SANS_SECONDE)], deux)}</select></div></div>`;
+}
+// Les deux périodes choisies, de la plus ancienne à la plus récente (l'ordre de PERIODES).
+function lirePeriode(prefixe) {
+  const une = $(`#${prefixe}-periode`).value, deux = $(`#${prefixe}-periode2`).value;
+  if (une === SANS_SECONDE || deux === "Aucune" || deux === une) return une;
+  return une === PERIODES[0] ? deux : [une, deux].sort((a, b) => PERIODES.indexOf(a) - PERIODES.indexOf(b)).join(ENTRE_PERIODES);
+}
+// « Plusieurs périodes » (trois et plus) ne se complète pas.
+document.addEventListener("change", e => {
+  const seconde = e.target.dataset?.seconde && document.getElementById(e.target.dataset.seconde); if (!seconde) return;
+  seconde.disabled = e.target.value === SANS_SECONDE;
+  if (seconde.disabled) seconde.value = "Aucune";
+});
 let cle = null, fiches = [], courante = null;
 // Téléphone : liste et fiche se partagent l'écran. La fiche ouverte est une étape de l'historique,
 // pour que le geste ou le bouton « retour » du téléphone ramène à la liste.
@@ -366,8 +387,8 @@ function formRedaction(f) {
       <input id="r-cherche" value="${esc(r.recherche_image || "")}"></div><div><button type="button" id="b-cherche">Chercher</button></div></div>
       <p class="note">Les photos de la source ne sont pas reprises : elles sont protégées par le droit d'auteur.</p>
     </fieldset>
-    <div class="deux"><div><label for="r-pays">Pays</label><input id="r-pays" value="${esc(r.pays)}"></div>
-    <div><label for="r-periode">Période</label><select id="r-periode">${PERIODES.map(p => `<option${p === r.periode ? " selected" : ""}>${esc(p)}</option>`).join("")}</select></div></div>
+    <label for="r-pays">Pays</label><input id="r-pays" value="${esc(r.pays)}">
+    ${champsPeriode("r", r.periode)}
     ${CHAMPS_RED.map(([k, l, t]) => `<label for="r-${k}">${l}</label>` + (t === "input"
       ? `<input id="r-${k}" value="${esc(r[k])}">` : `<textarea id="r-${k}" class="${k === "chapo" ? "" : "long"}">${esc(r[k])}</textarea>`)).join("")}
     <div class="deux"><div><label for="r-lieu">Où ? (lieu)</label><input id="r-lieu" value="${esc(r.lieu)}"></div>
@@ -448,9 +469,10 @@ function majCredit(f) {
 }
 function lireRedaction(f) {
   const r = { ...f.red };
-  for (const k of ["pays", "periode", "lieu", "datation", "fouilles", "zone", ...CHAMPS_RED.map(c => c[0])]) {
+  for (const k of ["pays", "lieu", "datation", "fouilles", "zone", ...CHAMPS_RED.map(c => c[0])]) {
     const e = document.getElementById("r-" + k); if (e) r[k] = e.value.trim();
   }
+  r.periode = lirePeriode("r");
   r.image = photoChoisie(f);
   // Une image de l'ordinateur ni choisie ni envoyée n'existera pas sur le site.
   r.images_proposees = (r.images_proposees || []).filter(p => p.url === r.image?.url || !envois.has(p.url) || envois.get(p.url).envoyee);
@@ -476,7 +498,7 @@ function ecranAjout() {
   <label for="a-titre">Titre</label><input id="a-titre">
   <div class="deux"><div><label for="a-date">Date de parution</label><input id="a-date" type="date"></div>
   <div><label for="a-zone">Zone</label><select id="a-zone">${ZONES.map(z => `<option>${z}</option>`).join("")}</select></div></div>
-  <label for="a-periode">Période</label><select id="a-periode">${PERIODES.map(p => `<option>${esc(p)}</option>`).join("")}</select>
+  ${champsPeriode("a", "")}
   <label for="a-contenu">Ce que dit la source</label><textarea id="a-contenu" class="long" maxlength="20000"></textarea>
   <p class="note">Collez ici le texte de la page officielle, dans n'importe quelle langue. Pour une vidéo, collez sa description ou sa transcription : Arkeosena ne regarde pas les vidéos.</p>
   <button id="a-ok">Ajouter à la validation</button></div>`;
@@ -519,7 +541,7 @@ ${v("titre")}
 ${v("zone")}
 
 ### Période
-${v("periode")}
+${lirePeriode("a")}
 `;
     const issue = await gh("/issues", { method: "POST", body: JSON.stringify({ title: `[${v("zone")}] ${v("titre")}`.slice(0, 250), body: corps, labels: ["à valider"] }) });
     fiches.unshift({ ...lire(issue), etape: "trier" });
@@ -581,8 +603,8 @@ function afficher() {
     ${f.red ? formRedaction(f) : `
     <label for="f-titre">Titre</label><input id="f-titre" value="${esc(f.titre)}">
     <label for="f-chapo">Chapô (texte affiché sur Arkeosena)</label><textarea id="f-chapo">${esc(f.chapo)}</textarea>
-    <div class="deux"><div><label for="f-zone">Zone</label><select id="f-zone">${ZONES.map(z => `<option${z === f.zone ? " selected" : ""}>${z}</option>`).join("")}</select></div>
-    <div><label for="f-periode">Période</label><select id="f-periode">${PERIODES.map(p => `<option${p === (f.periode || "Non précisée") ? " selected" : ""}>${esc(p)}</option>`).join("")}</select></div></div>
+    <label for="f-zone">Zone</label><select id="f-zone">${ZONES.map(z => `<option${z === f.zone ? " selected" : ""}>${z}</option>`).join("")}</select>
+    ${champsPeriode("f", f.periode)}
     ${publie ? `<p class="note">Cet article reprend le texte de la source. Arkeosena peut en rédiger une version complète : elle arrivera dans « À relire », et l'article actuel reste en ligne en attendant.</p>
     <button type="button" class="secondaire" id="b-rediger">Faire rédiger par Arkeosena</button>`
     : `<p class="note">« Validé » demande à Arkeosena de rédiger l'article. Il arrive ensuite dans « À relire », où vous le corrigez puis le publiez.</p>`}`}
@@ -690,7 +712,7 @@ async function decider(f, etiquette) {
     corps = remplacer(corps, "Titre", $("#f-titre").value.trim());
     corps = remplacer(corps, "Chapô", $("#f-chapo").value.trim());
     corps = remplacer(corps, "Zone", $("#f-zone").value);
-    corps = remplacer(corps, "Période", $("#f-periode").value);
+    corps = remplacer(corps, "Période", lirePeriode("f"));
   }
   const coches = MOTIFS.filter((m, i) => $("#m" + i).checked);
   corps = remplacer(corps, "Motifs de rejet", MOTIFS.map(m => `- [${coches.includes(m) ? "x" : " "}] ${m}`).join("\n"));
