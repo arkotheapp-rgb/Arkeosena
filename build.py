@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 import shutil
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from html import escape
 from pathlib import Path
@@ -14,6 +14,12 @@ DATA = BASE / "data" / "articles.json"
 SORTIE = BASE / "public"
 NOM_SITE = "Arkeosena"
 URL_SITE = "https://arkotheapp-rgb.github.io/Arkeosena"  # adresse GitHub Pages, en attendant un nom de domaine
+
+# Tag « À la Une » : l'article passe en tête, dans la limite de UNE_MAX articles et de UNE_JOURS jours
+# (jour du tag compris, en heure UTC). Mêmes valeurs dans admin/validation.html.
+UNE_MAX = 3
+UNE_JOURS = 15
+
 
 def fond(prefixe: str) -> str:
     """Sanglier gaulois en filigrane, très pâle, fixe derrière le texte.
@@ -45,6 +51,7 @@ figure{margin:0}figcaption{font-size:.7rem;color:#7a7063;line-height:1.3;margin-
 .vignette figcaption{width:160px}.illus{margin:0 0 1.2rem}
 .meta{font:13px system-ui,sans-serif;color:var(--doux);margin-bottom:.3rem}
 .meta b{color:var(--accent);font-weight:600}
+.meta .tag{display:inline-block;background:var(--accent);color:#fff;border-radius:3px;padding:.12rem .45rem 0;margin-right:.5rem;font-weight:600}
 article h2{font-size:1.2rem;margin:.1rem 0 .4rem}article h2 a{color:inherit;text-decoration:none}
 article p{margin:0}.source{font:13px system-ui,sans-serif;margin-top:.5rem}.source a{color:var(--accent)}
 footer{max-width:820px;margin:2rem auto;padding:1rem;color:var(--doux);font:13px system-ui,sans-serif}
@@ -140,9 +147,10 @@ def surtitre(a: dict) -> str:
     periode = r.get("periode") or a.get("periode", "")
     if periode == "Non précisée":
         periode = ""
-    return " · ".join(x for x in [f"<b>{escape(a['zone'])}</b>",
-                                  escape(pays) if pays and pays != a["zone"] else "",
-                                  escape(periode), escape(date_fr(a.get("date", "")))] if x)
+    tag = '<span class="tag">À la Une</span>' if a.get("une") else ""
+    return tag + " · ".join(x for x in [f"<b>{escape(a['zone'])}</b>",
+                                        escape(pays) if pays and pays != a["zone"] else "",
+                                        escape(periode), escape(date_fr(a.get("date", "")))] if x)
 
 
 def illustration(a: dict, prefixe: str = "") -> tuple[str, str] | None:
@@ -207,13 +215,26 @@ def rss(articles: list[dict]) -> str:
             f"<language>fr</language><lastBuildDate>{now}</lastBuildDate>{''.join(items)}</channel></rss>")
 
 
+def en_tete(publies: list[dict], maintenant: datetime | None = None) -> list[dict]:
+    """Articles « À la Une » à placer en tête, le dernier tagué d'abord.
+
+    Au-delà de UNE_MAX articles ou de UNE_JOURS jours, un article garde son tag mais reprend sa place
+    dans l'ordre chronologique.
+    """
+    premier_jour = (maintenant or datetime.now(timezone.utc)).date() - timedelta(days=UNE_JOURS - 1)
+    recents = [a for a in publies if a.get("une", "")[:10] >= premier_jour.isoformat()]
+    return sorted(recents, key=lambda a: a["une"], reverse=True)[:UNE_MAX]
+
+
 def construire() -> int:
     articles = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else []
     publies = sorted((a for a in articles if a["statut"] == "publie"),
                      key=lambda a: a.get("date") or "", reverse=True)
+    tete = en_tete(publies)
+    ordre = tete + [a for a in publies if a not in tete]  # le flux RSS, lui, reste chronologique
     SORTIE.mkdir(exist_ok=True)
     for slug, titre, zone in RUBRIQUES:
-        liste = [a for a in publies if zone is None or a["zone"] == zone]
+        liste = [a for a in ordre if zone is None or a["zone"] == zone]
         (SORTIE / f"{slug}.html").write_text(page(slug, titre, liste), encoding="utf-8")
     (SORTIE / "rss.xml").write_text(rss(publies), encoding="utf-8")
     (SORTIE / "articles").mkdir(exist_ok=True)

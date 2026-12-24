@@ -109,6 +109,17 @@ def lire_complements(texte: str) -> list[dict] | None:
     return [c for c in propres if (c["lien"] or c["texte"]) and (not c["lien"] or re.match(r"https?://", c["lien"]))]
 
 
+def reprendre_une(fiche: dict, texte: str) -> None:
+    """Tag « À la Une » : la page de validation note dans l'issue le moment où il a été posé (UTC)."""
+    m = re.search(r"<!-- arkeosena:une (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) -->", texte or "")
+    if m:
+        # Une horloge en avance ne doit pas garder l'article en tête plus longtemps que prévu.
+        maintenant = collect.datetime.now(collect.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        fiche["une"] = min(m.group(1), maintenant)
+    else:
+        fiche.pop("une", None)
+
+
 def fiche_manuelle(issue: dict) -> dict | None:
     """Fiche ajoutée à la main depuis la page de validation : l'issue la décrit entièrement.
 
@@ -151,8 +162,9 @@ def corps(f: dict) -> str:
     texte = f.get("contenu") or f.get("chapo") or "_La source ne fournit pas de texte : ouvrez l'original._"
     motifs = "\n".join(f"- [ ] {m}" for m in MOTIFS)
     en_ligne = f"{EN_LIGNE}\n" if f["statut"] == "publie" else ""
+    une = f"<!-- arkeosena:une {f['une']} -->\n" if f.get("une") else ""
     return f"""<!-- arkeosena:id={f['id']} source={f.get('source_id', '')} -->
-{en_ligne}**Source** : {f['source']} · **[Ouvrir l'article original]({f['lien']})** · {f.get('date', '')[:10]}
+{une}{en_ligne}**Source** : {f['source']} · **[Ouvrir l'article original]({f['lien']})** · {f.get('date', '')[:10]}
 {bloc_redaction(f)}{bloc_complements(f)}{image}
 <details open><summary><b>Texte de la source</b> (extrait du flux officiel)</summary>
 
@@ -307,6 +319,7 @@ def traiter(etiquette: str, issue: dict) -> bool:
     if not fiche:
         print("Fiche introuvable pour l'issue", issue["number"], file=sys.stderr)
         return False
+    reprendre_une(fiche, issue.get("body", ""))
     red = lire_redaction(issue.get("body", ""))
     if red:
         fiche["redaction"] = red
@@ -364,6 +377,7 @@ def rediger_issue(issue: dict) -> bool:
         # Pas de clé API : on publie directement le texte tel que corrigé.
         print("Pas de clé API Claude : publication directe")
         return traiter("publier", issue)
+    reprendre_une(fiche, issue.get("body", ""))
     complements = lire_complements(issue.get("body", ""))
     if complements is not None:
         fiche["complements"] = complements
@@ -438,6 +452,7 @@ def rafraichir(relire_sources: bool = True) -> None:
             aid, champs = lire_corps(issue.get("body", ""))
             if aid in par_id:
                 a = par_id[aid]  # garder la rédaction et les corrections déjà faites dans l'issue
+                reprendre_une(a, issue.get("body", ""))
                 a["redaction"] = lire_redaction(issue.get("body", "")) or a.get("redaction")
                 complements = lire_complements(issue.get("body", ""))
                 if complements is not None:
