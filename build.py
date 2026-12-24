@@ -120,7 +120,9 @@ def date_fr(iso: str) -> str:
 
 
 def lien_article(a: dict, prefixe: str = "") -> str:
-    """Page Arkeosena si l'article a été rédigé, sinon la source."""
+    """Page Arkeosena si l'article a été rédigé (ou page de l'exposition), sinon la source."""
+    if a.get("expo"):
+        return f"{prefixe}expositions/{a['expo']['id']}.html"
     return f"{prefixe}articles/{a['id']}.html" if a.get("redaction") else escape(a["lien"])
 
 
@@ -242,27 +244,46 @@ def illustration(a: dict, prefixe: str = "", vignette: bool = False) -> tuple[st
 
 
 def carte(a: dict) -> str:
-    ill = illustration(a, vignette=True)
-    img = (f'<figure class="vignette">{balise_image(ill[0], cadre_article(a, vignette=True), 'loading="lazy" ', forme=16 / 11)}'
+    e = a.get("expo")
+    ill = None if e else illustration(a, vignette=True)
+    img = image_expo(e, "vignette affiche") if e else (f'<figure class="vignette">{balise_image(ill[0], cadre_article(a, vignette=True), 'loading="lazy" ', forme=16 / 11)}'
            f'<figcaption>{ill[1]}</figcaption></figure>') if ill else ""
-    meta = surtitre(a)
+    meta = ('<span class="tag">Exposition</span>' if e else "") + surtitre(a)
+    visite = f'<ul class="pratique"><li>{escape(dates_expo(e, a["etat"]))}, {escape(e["lieu"])}, {escape(e["ville"])}</li></ul>' if e else ""
     return f"""<article class="{'' if img else 'sans-image'}"><div>
 <div class="meta">{meta}</div>
-<h2><a href="{lien_article(a)}"{'' if a.get('redaction') else ' target="_blank" rel="noopener"'}>{escape(a['titre'])}</a></h2>
-<p>{escape(a.get('chapo', ''))}</p>
+<h2><a href="{lien_article(a)}"{'' if e or a.get('redaction') else ' target="_blank" rel="noopener"'}>{escape(a['titre'])}</a></h2>
+<p>{escape(a.get('chapo', ''))}</p>{visite}
 <div class="source">Source officielle : <a href="{escape(a['lien'])}" target="_blank" rel="noopener">{escape(a['source'])}</a></div>
 </div>{img}</article>"""
 
 
-def dates_expo(e: dict) -> str:
+def dates_expo(e: dict, etat: str = "") -> str:
+    if etat == A_VENIR and not e.get("fin"):
+        return f"À partir du {date_fr(e['debut'])}"
     return f"Du {date_fr(e['debut'])} au {date_fr(e['fin'])}" if e.get("fin") else f"Depuis le {date_fr(e['debut'])}"
+
+
+# Pays rangés dans la rubrique « Europe » ; un pays absent de la liste va dans « Monde ».
+PAYS_EUROPE = set("""albanie allemagne andorre angleterre autriche belgique bosnie-herzégovine bulgarie chypre croatie danemark
+écosse espagne estonie finlande grèce hongrie irlande islande italie kosovo lettonie liechtenstein lituanie luxembourg
+malte moldavie monaco monténégro norvège pays-bas pologne portugal roumanie royaume-uni serbie slovaquie slovénie suède
+suisse tchéquie ukraine vatican""".split()) | {"macédoine du nord", "pays de galles", "république tchèque", "irlande du nord", "saint-marin"}
+
+
+def actu_expo(e: dict, etat: str) -> dict:
+    """L'actualité qui annonce une exposition : même forme qu'un article, avec un lien vers la page de l'exposition."""
+    pays = (e.get("pays") or "France").strip().lower()
+    zone = "France" if pays == "france" else "Europe" if pays in PAYS_EUROPE else "Monde"
+    return {"expo": e, "etat": etat, "id": f"expo-{e['id']}", "titre": e["titre"], "chapo": e["resume"], "zone": zone,
+            "periode": e.get("periode", ""), "date": e.get("publiee_le", ""), "source": e["source"], "lien": e["lien"]}
 
 
 EN_COURS, A_VENIR, TERMINEE = "en cours", "à venir", "terminée"
 
 
 def surtitre_expo(e: dict, etat: str = EN_COURS) -> str:
-    dates = f"À partir du {date_fr(e['debut'])}" if etat == A_VENIR and not e.get("fin") else dates_expo(e)
+    dates = dates_expo(e, etat)
     if etat == TERMINEE:
         dates = "Terminée · " + dates
     periode = "" if e.get("periode") == "Non précisée" else e.get("periode", "")
@@ -380,7 +401,10 @@ def rss(articles: list[dict]) -> str:
             d = format_datetime(datetime.fromisoformat(a["date"].replace("Z", "+00:00")))
         except Exception:
             d = ""
-        items.append(f"<item><title>{escape(a['titre'])}</title><link>{escape(a['lien'])}</link>"
+        titre, lien = a["titre"], a["lien"]
+        if a.get("expo"):
+            titre, lien = f"Exposition : {titre}", f"{URL_SITE}/{lien_article(a)}"
+        items.append(f"<item><title>{escape(titre)}</title><link>{escape(lien)}</link>"
                      f"<guid isPermaLink=\"false\">{a['id']}</guid><description>{escape(a.get('chapo', ''))}</description>"
                      f"{f'<pubDate>{d}</pubDate>' if d else ''}<source url=\"{escape(a['lien'])}\">{escape(a['source'])}</source></item>")
     now = format_datetime(datetime.now(timezone.utc))
@@ -404,15 +428,18 @@ def construire() -> int:
     articles = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else []
     publies = sorted((a for a in articles if a["statut"] == "publie"),
                      key=lambda a: a.get("date") or "", reverse=True)
+    expos = json.loads(EXPOS.read_text(encoding="utf-8")) if EXPOS.exists() else []
+    en_cours, a_venir, terminees = repartir_expos(expos)
+    # Une exposition est aussi annoncée parmi les actualités, à sa date de publication, jusqu'à sa fermeture.
+    actus = sorted(publies + [actu_expo(e, EN_COURS) for e in en_cours] + [actu_expo(e, A_VENIR) for e in a_venir],
+                   key=lambda a: a.get("date") or "", reverse=True)
     tete = en_tete(publies)
-    ordre = tete + [a for a in publies if a not in tete]  # le flux RSS, lui, reste chronologique
+    ordre = tete + [a for a in actus if a not in tete]  # le flux RSS, lui, reste chronologique
     SORTIE.mkdir(exist_ok=True)
     for slug, titre, zone in RUBRIQUES:
         liste = [a for a in ordre if zone is None or a["zone"] == zone]
         corps = "\n".join(carte(a) for a in liste) or "<p>Aucune actualité pour le moment.</p>"
         (SORTIE / f"{slug}.html").write_text(page(slug, titre, corps), encoding="utf-8")
-    expos = json.loads(EXPOS.read_text(encoding="utf-8")) if EXPOS.exists() else []
-    en_cours, a_venir, terminees = repartir_expos(expos)
     (SORTIE / "expositions.html").write_text(
         page("expositions", "Expositions", corps_expos(en_cours, a_venir, terminees)), encoding="utf-8")
     archives = SORTIE / "archives-expositions.html"
@@ -425,7 +452,7 @@ def construire() -> int:
     for liste, etat in [(en_cours, EN_COURS), (a_venir, A_VENIR), (terminees, TERMINEE)]:
         for e in liste:
             (SORTIE / "expositions" / f"{e['id']}.html").write_text(page_expo(e, etat), encoding="utf-8")
-    (SORTIE / "rss.xml").write_text(rss(publies), encoding="utf-8")
+    (SORTIE / "rss.xml").write_text(rss(actus), encoding="utf-8")
     (SORTIE / "articles").mkdir(exist_ok=True)
     for ancienne in (SORTIE / "articles").glob("*.html"):
         ancienne.unlink()  # les articles supprimés ne doivent pas rester en ligne
