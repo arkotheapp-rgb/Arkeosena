@@ -21,7 +21,8 @@ Les actualités de l'archéologie en France, en Europe et dans le monde, d'aprè
 - `sources.yaml` : les sources suivies et leurs réglages.
 - `collect.py` : la collecte et la préparation des fiches.
 - `issues.py` : la validation par issues GitHub.
-- `build.py` : la génération du site (accueil, France, Europe, Monde, flux RSS).
+- `expositions.py` : les fiches d'exposition.
+- `build.py` : la génération du site (accueil, France, Europe, Monde, Expositions, flux RSS).
 - `admin.py` : une page de validation locale, utile pour essayer sans GitHub.
 
 ## Essai local (sans réseau)
@@ -71,6 +72,14 @@ quatrième, le plus anciennement tagué reprend sa place par date. Un article qu
 le site, tant que vous ne le décochez pas ; la case **Remettre en tête** le relance pour 15 jours. Si vous retirez un article
 de la tête, le tagué précédent y revient s'il a encore des jours devant lui. Le site est reconstruit chaque nuit pour
 appliquer la limite de 15 jours. Le flux RSS reste chronologique.
+
+## Ajouter une exposition
+
+Dans la page de validation, l'onglet **Expositions** liste les expositions et permet d'en ajouter. Collez le communiqué de
+presse (ou indiquez la page officielle) puis cliquez sur **Préremplir d'après la source** : Arkeosena remplit les champs
+vides et propose un résumé de cinq lignes, à relire avant de publier. Vous pouvez aussi tout saisir à la main.
+Sur le site, l'onglet « Expositions » montre celles en cours, puis celles à venir ; une exposition terminée disparaît
+la nuit suivante. Les fiches publiées sont dans `data/expositions.json`.
 
 ## Valider depuis un téléphone
 

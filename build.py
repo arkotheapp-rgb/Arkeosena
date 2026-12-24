@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 import shutil
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime
 from html import escape
 from pathlib import Path
@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "data" / "articles.json"
+EXPOS = BASE / "data" / "expositions.json"
 SORTIE = BASE / "public"
 NOM_SITE = "Arkeosena"
 URL_SITE = "https://arkotheapp-rgb.github.io/Arkeosena"  # adresse GitHub Pages, en attendant un nom de domaine
@@ -34,6 +35,7 @@ def fond(prefixe: str) -> str:
 
 RUBRIQUES = [("index", "À la une", None), ("france", "France", "France"),
              ("europe", "Europe", "Europe"), ("monde", "Monde", "Monde")]
+MENU = [(s, t) for s, t, _ in RUBRIQUES] + [("expositions", "Expositions")]
 
 CSS = """
 :root{--fond:#faf7f2;--texte:#2b2620;--doux:#6b6358;--accent:#8a4b2a;--ligne:#e4ddd2}
@@ -55,7 +57,10 @@ figure{margin:0}figcaption{font-size:.7rem;color:#7a7063;line-height:1.3;margin-
 article h2{font-size:1.2rem;margin:.1rem 0 .4rem}article h2 a{color:inherit;text-decoration:none}
 article p{margin:0}.source{font:13px system-ui,sans-serif;margin-top:.5rem}.source a{color:var(--accent)}
 footer{max-width:820px;margin:2rem auto;padding:1rem;color:var(--doux);font:13px system-ui,sans-serif}
-@media(max-width:600px){article{grid-template-columns:1fr}article img{width:100%;height:180px}.vignette figcaption{width:auto}}
+.partie{font-size:1.35rem;color:var(--accent);margin:1.6rem 0 0}
+article h3{font-size:1.2rem;margin:.1rem 0 .4rem}
+.pratique{list-style:none;padding:0;margin:.7rem 0 0;font:14px/1.6 system-ui,sans-serif}.pratique b{font-weight:600;color:var(--doux)}
+@media(max-width:600px){nav{gap:.3rem .75rem;padding:.7rem .4rem;flex-wrap:wrap}article{grid-template-columns:1fr}article img{width:100%;height:180px}.vignette figcaption{width:auto}}
 """
 
 
@@ -122,7 +127,7 @@ def page_article(a: dict) -> str:
         f'<a href="{escape(c["lien"])}" target="_blank" rel="noopener">{escape(c.get("nom") or urlparse(c["lien"]).netloc.removeprefix("www."))}</a>'
         if c.get("lien") else escape(c["nom"])) + "</li>" for c in autres)
     avert = ("les publications citées, qui font foi" if citees else "la publication officielle citée, qui fait foi")
-    nav = "".join(f'<a href="../{s}.html">{t}</a>' for s, t, _ in RUBRIQUES)
+    nav = "".join(f'<a href="../{s}.html">{t}</a>' for s, t in MENU)
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(a['titre'])} · {NOM_SITE}</title>
@@ -183,10 +188,44 @@ def carte(a: dict) -> str:
 </div>{img}</article>"""
 
 
-def page(slug: str, titre: str, articles: list[dict]) -> str:
+def dates_expo(e: dict) -> str:
+    return f"Du {date_fr(e['debut'])} au {date_fr(e['fin'])}" if e.get("fin") else f"Depuis le {date_fr(e['debut'])}"
+
+
+def carte_expo(e: dict, a_venir: bool = False) -> str:
+    dates = f"À partir du {date_fr(e['debut'])}" if a_venir and not e.get("fin") else dates_expo(e)
+    periode = "" if e.get("periode") == "Non précisée" else e.get("periode", "")
+    ville = e["ville"] + (f" ({e['pays']})" if e.get("pays") not in ("", None, "France") else "")
+    meta = " · ".join(x for x in [f"<b>{escape(dates)}</b>", escape(ville), escape(periode)] if x)
+    pratique = [("Lieu", ", ".join(x for x in [e["lieu"], e.get("adresse"), e["ville"]] if x)),
+                ("Horaires", e.get("horaires")), ("Tarifs", e.get("tarifs")), ("Public", e.get("public")),
+                ("Autour de l'exposition", e.get("programmation")), ("Commissariat", e.get("commissariat"))]
+    lignes = "".join(f"<li><b>{k} :</b> {escape(v)}</li>" for k, v in pratique if v)
+    billets = (f' · <a href="{escape(e["reservation"])}" target="_blank" rel="noopener">Réserver</a>'
+               if e.get("reservation") else "")
+    return f"""<article class="sans-image"><div>
+<div class="meta">{meta}</div>
+<h3>{escape(e['titre'])}</h3>
+<p>{escape(e['resume'])}</p>
+<ul class="pratique">{lignes}</ul>
+<div class="source">Source officielle : <a href="{escape(e['lien'])}" target="_blank" rel="noopener">{escape(e['source'])}</a>{billets}</div>
+</div></article>"""
+
+
+def corps_expos(expos: list[dict], jour: date | None = None) -> str:
+    """Expositions en cours (la première à fermer d'abord), puis à venir. Les expositions terminées disparaissent."""
+    j = (jour or datetime.now(timezone.utc).date()).isoformat()
+    en_cours = sorted((e for e in expos if e["debut"] <= j and (not e.get("fin") or e["fin"] >= j)),
+                      key=lambda e: e.get("fin") or "9999")
+    a_venir = sorted((e for e in expos if e["debut"] > j), key=lambda e: e["debut"])
+    parties = [("En ce moment", en_cours, False), ("À venir", a_venir, True)]
+    return "\n".join(f'<h2 class="partie">{t}</h2>' + "\n".join(carte_expo(e, futur) for e in liste)
+                     for t, liste, futur in parties if liste) or "<p>Aucune exposition annoncée pour le moment.</p>"
+
+
+def page(slug: str, titre: str, corps: str) -> str:
     nav = "".join(f'<a href="{s}.html" class="{"actif" if s == slug else ""}">{t}</a>'
-                  for s, t, _ in RUBRIQUES)
-    corps = "\n".join(carte(a) for a in articles) or "<p>Aucune actualité pour le moment.</p>"
+                  for s, t in MENU)
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(titre)} · {NOM_SITE}</title>
@@ -195,7 +234,7 @@ def page(slug: str, titre: str, articles: list[dict]) -> str:
 <style>{CSS}{fond('')}</style></head><body>
 <header>{marque()}<p>Les découvertes et la recherche archéologiques, d'après les sources officielles</p></header>
 <nav>{nav}</nav><main>{corps}</main>
-<footer>Chaque article résume une publication officielle et renvoie vers elle. <a href="rss.xml">Flux RSS</a></footer>
+<footer>{"Vérifiez les dates et les horaires auprès du lieu avant votre visite." if slug == "expositions" else "Chaque article résume une publication officielle et renvoie vers elle."} <a href="rss.xml">Flux RSS</a></footer>
 </body></html>"""
 
 
@@ -235,7 +274,11 @@ def construire() -> int:
     SORTIE.mkdir(exist_ok=True)
     for slug, titre, zone in RUBRIQUES:
         liste = [a for a in ordre if zone is None or a["zone"] == zone]
-        (SORTIE / f"{slug}.html").write_text(page(slug, titre, liste), encoding="utf-8")
+        corps = "\n".join(carte(a) for a in liste) or "<p>Aucune actualité pour le moment.</p>"
+        (SORTIE / f"{slug}.html").write_text(page(slug, titre, corps), encoding="utf-8")
+    expos = json.loads(EXPOS.read_text(encoding="utf-8")) if EXPOS.exists() else []
+    (SORTIE / "expositions.html").write_text(
+        page("expositions", "Expositions", corps_expos(expos)), encoding="utf-8")
     (SORTIE / "rss.xml").write_text(rss(publies), encoding="utf-8")
     (SORTIE / "articles").mkdir(exist_ok=True)
     for ancienne in (SORTIE / "articles").glob("*.html"):
