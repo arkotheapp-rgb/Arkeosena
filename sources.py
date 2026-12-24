@@ -84,7 +84,7 @@ def des_musees() -> list[dict]:
             propre = page_propre(m, url)
             # Une ville qui réunit ses musées sur un même site y mêle beaux-arts et archéologie ; un musée d'histoire aussi.
             archeo = (m["type"] == musees.TYPES[1] or m["type"] == musees.TYPES[0] and bool(veille.RE_ARCHEO.search(m["nom"]))) \
-                and not re.search(r"(?:^|[./])musees[./-]", _simple(url).split("//")[-1])
+                and not re.search(r"(?:^|[./-])musees[./-]", _simple(url).split("//")[-1])
             sortie.append({"id": f"{m['id']}-{usage}", "nom": nom_musee(m), "type": "page", "url": url, "usage": usage,
                            "zone": "France", "origine": "musee", "musee": m["id"], "lieu": m["nom"], "ville": m["ville"],
                            "filtre": False if propre and archeo else True if propre else "strict", "actif": True})

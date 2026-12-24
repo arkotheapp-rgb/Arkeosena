@@ -11,7 +11,7 @@ import re
 from datetime import date
 from urllib.parse import unquote, urldefrag, urljoin, urlparse
 
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup, NavigableString, Tag
 
 CARTES_MAX = 60  # au-delà, la page est un plan du site ou des archives
 TEXTE_CARTE_MAX = 2500
@@ -145,11 +145,8 @@ def flux_declare(contenu: bytes, page: str) -> str:
     return ""
 
 
-def extraire(contenu: bytes, page: str) -> list[dict]:
-    """Les contenus annoncés par une page de liste : titre, lien, chapo, texte de la carte, image, date."""
-    soup = BeautifulSoup(contenu, "html.parser")
-    base = soup.find("base", href=True)
-    racine = urljoin(page, base["href"]) if base else page
+def _corps(soup: BeautifulSoup) -> Tag:
+    """La page sans menus, pied de page ni autres parties communes à tout le site."""
     for e in soup(["script", "style", "noscript", "template", "iframe", "svg", "nav", "footer"]):
         e.decompose()
     corps = soup.body or soup
@@ -165,6 +162,34 @@ def extraire(contenu: bytes, page: str) -> list[dict]:
         if habillage or (noms and _HABILLAGE.search(noms) and not e.find(["main", "article"])
                          and len(e.get_text()) < .5 * len(corps.get_text())):
             e.decompose()
+    return corps
+
+
+def extraire_blocs(contenu: bytes, page: str) -> list[dict]:
+    """Pour une page qui décrit ses expositions sans lien : chaque intertitre suivi d'une période devient un contenu."""
+    corps = _corps(BeautifulSoup(contenu, "html.parser"))
+    titres = [h for h in corps.find_all(re.compile(r"^h[1-5]$")) if _propre(h.get_text(" "))]
+    sortie = []
+    for i, h in enumerate(titres):
+        suivant, morceaux = titres[i + 1] if i + 1 < len(titres) else None, []
+        for e in h.next_elements:
+            if e is suivant:
+                break
+            if isinstance(e, NavigableString) and h not in e.parents:
+                morceaux.append(str(e))
+        titre, texte = _propre(h.get_text(" ")), _propre(" ".join(morceaux))
+        if 5 <= len(titre) <= 200 and not _GENERIQUE.match(titre) and (dates_exposition(titre)[1] or dates_exposition(texte[:300])[1]):
+            sortie.append({"titre": titre, "lien": page, "ancre": titre, "chapo": texte[:400], "texte": f"{titre} {texte}"[:TEXTE_CARTE_MAX],
+                           "image": "", "date": ""})
+    return sortie
+
+
+def extraire(contenu: bytes, page: str) -> list[dict]:
+    """Les contenus annoncés par une page de liste : titre, lien, chapo, texte de la carte, image, date."""
+    soup = BeautifulSoup(contenu, "html.parser")
+    base = soup.find("base", href=True)
+    racine = urljoin(page, base["href"]) if base else page
+    corps = _corps(soup)
     ici, chemin = cle_lien(page), unquote(urlparse(page).path).rstrip("/")
     liens: dict[str, list[Tag]] = {}
     for a in corps.find_all("a", href=True):
