@@ -27,6 +27,7 @@ PERIODES = Literal["Préhistoire", "Paléolithique ancien", "Paléolithique moye
                    "Mésolithique", "Néolithique", "Protohistoire", "Âge du Bronze", "Âge du Fer",
                    "Antiquité", "Antiquité tardive", "Haut Moyen Âge", "Moyen Âge",
                    "Époque moderne et contemporaine", "Plusieurs périodes", "Non précisée"]
+SECONDES = Literal[PERIODES, "Aucune"]
 
 
 class Article(BaseModel):
@@ -41,7 +42,11 @@ class Article(BaseModel):
     zone: Literal["France", "Europe", "Monde"]
     periode: PERIODES = Field(
         description="Période la plus précise que la source permet d'affirmer ; « Préhistoire » ou « Protohistoire » "
-                    "seulement si la source n'en dit pas plus")
+                    "seulement si la source n'en dit pas plus. Si le site est à cheval sur deux périodes, la plus "
+                    "ancienne des deux ; « Plusieurs périodes » seulement à partir de trois")
+    seconde_periode: SECONDES = Field(
+        description="La plus récente des deux périodes si, d'après la source, le site ou la découverte est à cheval sur "
+                    "deux périodes (ex. « Antiquité » pour un site occupé de l'Âge du Fer à l'Antiquité) ; sinon « Aucune »")
     datation: str = Field(description="Datation précise donnée par la source (ex. IIe siècle apr. J.-C.) ; "
                                       "vide si la source ne la donne pas")
     titre: str = Field(description="Titre réécrit, accrocheur mais exact, 90 caractères maximum, sans le pays ni la période")
@@ -136,6 +141,8 @@ def rediger(fiche: dict, client: anthropic.Anthropic | None = None, precedente: 
             f"qu'ils contiendraient.\n\n{complements}")
     if precedente:
         version = {k: precedente[k] for k in Article.model_fields if precedente.get(k)}
+        premiere, seconde = collect.separer_periodes(precedente.get("periode", ""))
+        version |= {"periode": premiere or "Non précisée", "seconde_periode": seconde or "Aucune"}
         demande += (
             "\n\nVersion actuelle de l'article, relue par l'éditeur. Améliore-la avec les sources supplémentaires et "
             "conserve ses corrections, sauf si une source les contredit :\n" + json.dumps(version, ensure_ascii=False, indent=1))
@@ -158,6 +165,7 @@ def rediger(fiche: dict, client: anthropic.Anthropic | None = None, precedente: 
         print(f"Rédaction refusée ou vide pour {fiche['id']} ({r.stop_reason})", file=sys.stderr)
         return None
     red = r.parsed_output.model_dump()
+    red["periode"] = collect.joindre_periodes(red["periode"], red.pop("seconde_periode"))
     if precedente:  # la photo déjà choisie et les autres propositions restent
         red["image"] = precedente.get("image")
         red["images_proposees"] = precedente.get("images_proposees") or []

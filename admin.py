@@ -41,7 +41,8 @@ def rendu() -> str:
 <label>Titre</label><input name="titre" value="{escape(a['titre'])}">
 <label>Chapô</label><textarea name="chapo">{escape(a.get('chapo', ''))}</textarea>
 <div class="rangee"><div><label>Zone</label><select name="zone">{options(ZONES, a['zone'])}</select></div>
-<div><label>Période</label><select name="periode">{options(PERIODES, a.get('periode', ''))}</select></div></div>
+<div><label>Période</label><select name="periode">{options(PERIODES, collect.separer_periodes(a.get('periode', ''))[0])}</select></div>
+<div><label>Deuxième période (facultatif)</label><select name="periode2">{options(PERIODES, collect.separer_periodes(a.get('periode', ''))[1])}</select></div></div>
 <div class="boutons"><button class="publier" name="action" value="publier">Publier</button>
 <button class="rejeter" name="action" value="rejeter">Rejeter</button></div></form>""")
     corps = "".join(fiches) or '<p class="vide">Rien à valider pour le moment.</p>'
@@ -62,6 +63,7 @@ class Gestion(BaseHTTPRequestHandler):
                 for cle in ("titre", "chapo", "zone", "periode"):
                     if cle in champs:
                         a[cle] = champs[cle].strip()
+                a["periode"] = collect.joindre_periodes(a.get("periode", ""), champs.get("periode2", ""))
                 a["statut"] = "publie" if champs.get("action") == "publier" else "rejete"
         collect.enregistrer(articles)
         build.construire()
