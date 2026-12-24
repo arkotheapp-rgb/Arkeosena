@@ -45,10 +45,12 @@ CSS = """
 *{box-sizing:border-box}body{margin:0;font:17px/1.55 Georgia,serif;background:var(--fond);color:var(--texte)}
 /* Logo et rubriques restent en haut pendant le défilement ; clip-path retient le filigrane dans le bandeau. */
 html{scroll-padding-top:11rem}.bandeau{position:sticky;top:0;z-index:1;background:var(--fond);clip-path:inset(0)}
-header{border-bottom:1px solid var(--ligne);padding:1.2rem 1rem;text-align:center}
+/* Logo, nom et rubriques partent du bord gauche de la colonne des articles (820 px, marge de 1rem). */
+header,nav{--bord:max(1rem,calc(50% - 410px + 1rem))}
+header{border-bottom:1px solid var(--ligne);padding:1.2rem var(--bord)}
 header h1{margin:0;font-size:1.7rem;letter-spacing:.02em}header h1 a{display:inline-flex;vertical-align:top;align-items:center;gap:.6rem;color:inherit;text-decoration:none}
 header .logo{display:block;height:3.4rem;width:auto}header p{margin:.2rem 0 0;color:var(--doux);font:14px system-ui,sans-serif}
-nav{display:flex;justify-content:center;gap:1.4rem;padding:.7rem;border-bottom:1px solid var(--ligne);font:15px system-ui,sans-serif}
+nav{display:flex;gap:1.4rem;padding:.7rem var(--bord);border-bottom:1px solid var(--ligne);font:15px system-ui,sans-serif}
 nav a{color:var(--texte);text-decoration:none}nav a.actif{color:var(--accent);font-weight:600}
 main{max-width:820px;margin:0 auto;padding:1rem}
 article{display:grid;grid-template-columns:1fr 160px;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--ligne)}
@@ -68,8 +70,8 @@ footer{max-width:820px;margin:2rem auto;padding:1rem;color:var(--doux);font:13px
 .recadre img{position:absolute;max-width:none!important;max-height:none!important;object-fit:fill!important;border-radius:0!important}
 article h3{font-size:1.2rem;margin:.1rem 0 .4rem}article h3 a{color:inherit;text-decoration:none}
 .pratique{list-style:none;padding:0;margin:.7rem 0 0;font:14px/1.6 system-ui,sans-serif}.pratique b{font-weight:600;color:var(--doux)}
-@media(max-width:600px){nav{gap:.3rem .75rem;padding:.7rem .4rem;flex-wrap:wrap}article{grid-template-columns:1fr}article img{width:100%;height:180px}.vignette figcaption{width:auto}
-header{padding:.5rem 1rem}header h1{font-size:1.4rem}header .logo{height:2.4rem}header p{font-size:12px;line-height:1.3}}
+@media(max-width:600px){nav{gap:.3rem .5rem;flex-wrap:wrap}article{grid-template-columns:1fr}article img{width:100%;height:180px}.vignette figcaption{width:auto}
+header{padding-block:.5rem}header h1{font-size:1.4rem}header .logo{height:2.4rem}header p{font-size:12px;line-height:1.3}}
 /* Téléphone tenu à l'horizontale : le bandeau prendrait trop de place, il défile avec la page. */
 @media(max-height:480px){html{scroll-padding-top:0}.bandeau{position:static}}
 /* Une affiche d'exposition, souvent verticale, se montre en entier. */
@@ -79,7 +81,7 @@ article .affiche img{height:auto;max-height:240px;object-fit:contain;object-posi
 
 
 CSS_ARTICLE = """
-.lecture{max-width:720px}.titre{font-size:2rem;line-height:1.15;margin:.3rem 0 .8rem}
+.lecture{max-width:720px;margin-left:max(0px,calc(50% - 410px))}.titre{font-size:2rem;line-height:1.15;margin:.3rem 0 .8rem}
 .chapo{font-size:1.2rem;color:#3d362e;margin:0 0 1.2rem}.une{width:100%;max-height:420px;object-fit:cover;border-radius:6px}
 .lecture h2{font-size:1.25rem;margin:1.8rem 0 .5rem;color:var(--accent)}.lecture p{margin:0 0 .9rem}
 .fiche{list-style:none;padding:1rem 1.2rem;margin:2rem 0 1rem;border:1px solid var(--ligne);border-radius:8px;background:#fff;font:15px/1.8 system-ui,sans-serif}
