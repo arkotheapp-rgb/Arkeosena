@@ -53,8 +53,8 @@ aucune. Vous pouvez aussi ajouter une image depuis votre ordinateur, avec son cr
 ### Recadrer une image
 
 Dans la fiche d'un article ou d'une exposition, sous l'image choisie, **Recadrer l'image** ouvre un outil où l'on déplace
-et redimensionne le cadre. La page montre tout le cadre ; la vignette d'un article en montre le centre, au format paysage
-(le format « Paysage » donne donc la même image partout). L'image d'origine n'est pas modifiée : le recadrage peut être changé
+et redimensionne le cadre. La page montre tout le cadre. La vignette d'un article en montre le centre, au format paysage ;
+**Recadrer la vignette** lui donne son propre cadre, sans toucher à la grande image. L'image d'origine n'est pas modifiée : le recadrage peut être changé
 ou retiré à tout moment, y compris sur une fiche déjà en ligne. Pour une photo de Wikimedia Commons, le crédit
 indique « image recadrée », comme la licence le demande.
 

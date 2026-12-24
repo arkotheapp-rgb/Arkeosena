@@ -207,11 +207,13 @@ def balise_image(src: str, cadre: str | None, attributs: str = "", forme: float 
             f'left:{-100 * x / l:.2f}%;top:{-100 * y / h:.2f}%"></span>')
 
 
-def cadre_article(a: dict) -> str:
-    return ((a.get("redaction") or {}).get("image") or {}).get("cadre", "")
+def cadre_article(a: dict, vignette: bool = False) -> str:
+    """Recadrage de l'image ; la vignette suit celui de la page si elle n'a pas le sien."""
+    image = (a.get("redaction") or {}).get("image") or {}
+    return (vignette and image.get("cadre_vignette")) or image.get("cadre", "")
 
 
-def illustration(a: dict, prefixe: str = "") -> tuple[str, str] | None:
+def illustration(a: dict, prefixe: str = "", vignette: bool = False) -> tuple[str, str] | None:
     """(adresse de l'image, crédit HTML) seulement si la reprise est permise, sinon None."""
     choisie = (a.get("redaction") or {}).get("image")
     if choisie and choisie.get("url", "").startswith("images/"):  # envoyée depuis la page de validation
@@ -223,7 +225,7 @@ def illustration(a: dict, prefixe: str = "") -> tuple[str, str] | None:
         credit = (f'Photo : {escape(choisie.get("auteur", ""))}, {lic}, '
                   f'via <a href="{escape(choisie.get("page", ""))}" target="_blank" rel="noopener">Wikimedia Commons</a>'
                   # Les licences Creative Commons demandent de signaler toute modification.
-                  f'{", image recadrée" if lire_cadre(choisie.get("cadre")) else ""}')
+                  f'{", image recadrée" if lire_cadre(cadre_article(a, vignette)) else ""}')
         return choisie["url"], credit
     if a.get("image") and a.get("credit_image"):
         return a["image"], f'Photo : {escape(a["credit_image"])}'
@@ -231,8 +233,8 @@ def illustration(a: dict, prefixe: str = "") -> tuple[str, str] | None:
 
 
 def carte(a: dict) -> str:
-    ill = illustration(a)
-    img = (f'<figure class="vignette">{balise_image(ill[0], cadre_article(a), 'loading="lazy" ', forme=16 / 11)}'
+    ill = illustration(a, vignette=True)
+    img = (f'<figure class="vignette">{balise_image(ill[0], cadre_article(a, vignette=True), 'loading="lazy" ', forme=16 / 11)}'
            f'<figcaption>{ill[1]}</figcaption></figure>') if ill else ""
     meta = surtitre(a)
     return f"""<article class="{'' if img else 'sans-image'}"><div>
