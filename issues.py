@@ -32,6 +32,7 @@ ETIQUETTES = {
 # Étiquette posée -> décision notée dans data/decisions.json
 DECISIONS = {"publier": "publie", "modifier": "modifie", "rejeter": "rejete", "supprimer": "supprime"}
 EN_LIGNE = "<!-- arkeosena:en-ligne -->"  # nouvelle version à relire d'un article déjà publié
+ECHEC = "<!-- arkeosena:echec -->"  # la dernière rédaction avec des sources supplémentaires n'a pas abouti
 CHAMPS = ["Titre", "Chapô", "Zone", "Période"]
 
 
@@ -87,6 +88,27 @@ def lire_redaction(texte: str) -> dict | None:
         return None
 
 
+def bloc_complements(f: dict) -> str:
+    """Sources ajoutées par l'éditeur dans « À relire », cachées dans l'issue comme la rédaction."""
+    if not f.get("complements"):
+        return ""
+    j = json.dumps(f["complements"], ensure_ascii=False).replace("--", "-\\u002d")
+    return f"<!-- arkeosena:complements {j} -->\n"
+
+
+def lire_complements(texte: str) -> list[dict] | None:
+    """Sources ajoutées par l'éditeur ; None si l'issue n'en dit rien."""
+    m = re.search(r"<!-- arkeosena:complements (\[.*?\]) -->", texte or "", re.S)
+    if not m:
+        return None
+    try:
+        liste = json.loads(m.group(1))
+    except ValueError:
+        return None
+    propres = [{k: str(c.get(k) or "").strip() for k in ("nom", "lien", "texte", "etat")} for c in liste]
+    return [c for c in propres if (c["lien"] or c["texte"]) and (not c["lien"] or re.match(r"https?://", c["lien"]))]
+
+
 def fiche_manuelle(issue: dict) -> dict | None:
     """Fiche ajoutée à la main depuis la page de validation : l'issue la décrit entièrement.
 
@@ -131,7 +153,7 @@ def corps(f: dict) -> str:
     en_ligne = f"{EN_LIGNE}\n" if f["statut"] == "publie" else ""
     return f"""<!-- arkeosena:id={f['id']} source={f.get('source_id', '')} -->
 {en_ligne}**Source** : {f['source']} · **[Ouvrir l'article original]({f['lien']})** · {f.get('date', '')[:10]}
-{bloc_redaction(f)}{image}
+{bloc_redaction(f)}{bloc_complements(f)}{image}
 <details open><summary><b>Texte de la source</b> (extrait du flux officiel)</summary>
 
 {_citation(texte)}
@@ -288,6 +310,9 @@ def traiter(etiquette: str, issue: dict) -> bool:
     red = lire_redaction(issue.get("body", ""))
     if red:
         fiche["redaction"] = red
+    complements = lire_complements(issue.get("body", ""))
+    if complements is not None:
+        fiche["complements"] = complements
     en_ligne = etiquette in ("publier", "modifier")
     if en_ligne:
         recuperer_image(fiche, issue["number"])
@@ -320,6 +345,9 @@ def traiter(etiquette: str, issue: dict) -> bool:
 def rediger_issue(issue: dict) -> bool:
     """Sujet retenu : Arkeosena rédige l'article, puis la fiche passe « à relire ».
 
+    Depuis « À relire », l'éditeur peut ajouter des sources et redemander une rédaction : elle part
+    alors de la version relue. Si elle échoue, cette version reste en place.
+
     Si l'article est déjà en ligne, l'ancienne version y reste : la nouvelle n'est écrite que dans
     l'issue, rouverte, et ne remplace l'ancienne qu'avec l'étiquette « publier ».
     """
@@ -336,11 +364,29 @@ def rediger_issue(issue: dict) -> bool:
         # Pas de clé API : on publie directement le texte tel que corrigé.
         print("Pas de clé API Claude : publication directe")
         return traiter("publier", issue)
-    fiche["titre"] = champs.get("Titre") or fiche["titre"]
-    fiche["chapo"] = champs.get("Chapô", fiche.get("chapo", ""))
-    red = redaction.rediger(fiche)
-    s.delete(f"{API}/repos/{depot}/issues/{num}/labels/{requests.utils.quote('valide')}")
+    complements = lire_complements(issue.get("body", ""))
+    if complements is not None:
+        fiche["complements"] = complements
+    precedente = lire_redaction(issue.get("body", "")) if complements else None
+    if not precedente:
+        fiche["titre"] = champs.get("Titre") or fiche["titre"]
+        fiche["chapo"] = champs.get("Chapô", fiche.get("chapo", ""))
+    avant = [c["etat"] for c in fiche.get("complements", [])]
+    red = redaction.rediger(fiche, precedente=precedente)
+    fin = f"{API}/repos/{depot}/issues/{num}/labels/{requests.utils.quote('valide')}"
+    if not red and precedente:
+        # La page de validation affiche l'échec et les sources illisibles ; l'article relu ne change pas.
+        fiche["redaction"] = precedente
+        for c, etat in zip(fiche["complements"], avant):
+            if c["etat"] == "lue":  # lue, mais l'article n'en a rien repris : elle ne doit pas être citée
+                c["etat"] = etat
+        if fiche["statut"] != "publie":
+            collect.enregistrer(articles)
+        s.patch(f"{API}/repos/{depot}/issues/{num}", json={"body": corps(fiche).replace("\n", f"\n{ECHEC}\n", 1)})
+        s.delete(fin)
+        return True
     if not red:
+        s.delete(fin)
         s.post(f"{API}/repos/{depot}/issues/{num}/comments",
                json={"body": "La rédaction automatique a échoué. Reposez l'étiquette « valide » pour réessayer, "
                              "ou publiez le texte tel quel avec « publier »."})
@@ -350,9 +396,10 @@ def rediger_issue(issue: dict) -> bool:
         collect.enregistrer(articles)
     creer_etiquettes(s, depot)
     s.patch(f"{API}/repos/{depot}/issues/{num}", json={"body": corps(fiche), "state": "open"})
-    for lab in ("à valider", "publier"):
-        s.delete(f"{API}/repos/{depot}/issues/{num}/labels/{requests.utils.quote(lab)}")
     s.post(f"{API}/repos/{depot}/issues/{num}/labels", json={"labels": ["à relire"]})
+    # « valide » part en dernier : tant qu'elle est là, la page de validation empêche de publier.
+    for lab in ("à valider", "publier", "valide"):
+        s.delete(f"{API}/repos/{depot}/issues/{num}/labels/{requests.utils.quote(lab)}")
     print(f"Fiche {aid} rédigée, à relire")
     return True
 
@@ -392,6 +439,9 @@ def rafraichir(relire_sources: bool = True) -> None:
             if aid in par_id:
                 a = par_id[aid]  # garder la rédaction et les corrections déjà faites dans l'issue
                 a["redaction"] = lire_redaction(issue.get("body", "")) or a.get("redaction")
+                complements = lire_complements(issue.get("body", ""))
+                if complements is not None:
+                    a["complements"] = complements
                 if not a["redaction"]:
                     a["titre"] = champs.get("Titre") or a["titre"]
                     a["chapo"] = champs.get("Chapô", a.get("chapo", ""))

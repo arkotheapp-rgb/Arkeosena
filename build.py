@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from html import escape
 from pathlib import Path
+from urllib.parse import urlparse
 
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "data" / "articles.json"
@@ -108,6 +109,12 @@ def page_article(a: dict) -> str:
     videos = "".join(f'<li><b>▶</b> <a href="{escape(v)}" target="_blank" rel="noopener">Voir la vidéo officielle'
                      f'{f" n° {i}" if len(a["videos"]) > 1 else ""}</a></li>'
                      for i, v in enumerate(a.get("videos", []), 1) if v != a["lien"])
+    # Sources ajoutées à la relecture : seules celles qui ont servi à la rédaction sont citées.
+    autres = [c for c in a.get("complements", []) if c.get("etat") == "lue" and (c.get("lien") or c.get("nom"))]
+    citees = "".join(f'<li><b>➕ Autre source</b> ' + (
+        f'<a href="{escape(c["lien"])}" target="_blank" rel="noopener">{escape(c.get("nom") or urlparse(c["lien"]).netloc.removeprefix("www."))}</a>'
+        if c.get("lien") else escape(c["nom"])) + "</li>" for c in autres)
+    avert = ("les publications citées, qui font foi" if citees else "la publication officielle citée, qui fait foi")
     nav = "".join(f'<a href="../{s}.html">{t}</a>' for s, t, _ in RUBRIQUES)
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -121,8 +128,8 @@ def page_article(a: dict) -> str:
 <h1 class="titre">{escape(a['titre'])}</h1>
 <p class="chapo">{escape(a.get('chapo', ''))}</p>{img}
 {corps}
-<ul class="fiche">{lignes}<li><b>🔗</b> <a href="{escape(a['lien'])}" target="_blank" rel="noopener">Voir la publication originale</a></li>{videos}</ul>
-<p class="avert">Article rédigé par Arkeosena d'après la publication officielle citée, qui fait foi.</p>
+<ul class="fiche">{lignes}<li><b>🔗</b> <a href="{escape(a['lien'])}" target="_blank" rel="noopener">Voir la publication originale</a></li>{videos}{citees}</ul>
+<p class="avert">Article rédigé par Arkeosena d'après {avert}.</p>
 </main></body></html>"""
 
 
