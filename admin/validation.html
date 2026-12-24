@@ -76,7 +76,7 @@ header .onglet[aria-current]{background:#1f4e9c;color:#fff;border-color:#1f4e9c}
 #recadrage{border:0;border-radius:10px;padding:14px 16px;width:min(860px,96vw);max-width:none;max-height:none;color:inherit}
 #recadrage::backdrop{background:rgba(0,0,0,.6)}
 #recadrage h2{font-size:18px;margin:0 0 8px}
-.formes{display:flex;gap:6px;flex-wrap:wrap}.formes button{min-height:40px;padding:0 12px;border:1px solid var(--ligne);border-radius:8px;background:#fff;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.formes[hidden]{display:none!important}.formes{display:flex;gap:6px;flex-wrap:wrap}.formes button{min-height:40px;padding:0 12px;border:1px solid var(--ligne);border-radius:8px;background:#fff;color:inherit;font:inherit;font-size:14px;cursor:pointer}
 .formes button[aria-pressed=true]{background:var(--bleu);border-color:var(--bleu);color:#fff}
 .scene{display:flex;justify-content:center;padding:16px;margin:10px 0;background:#e9e4db;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .scene>div{position:relative;line-height:0}.scene img{display:block;max-width:100%;max-height:calc(100vh - 290px);max-height:calc(100dvh - 290px);pointer-events:none}
@@ -484,6 +484,11 @@ function lireCadre(cadre) {
   const [x, y, l, h, ratio] = cadre.split(" ").map(Number);
   return { x, y, l, h, ratio };
 }
+// La partie du cadre z aux proportions voulues, prise en son centre.
+function centrer({ x, y, l, h, ratio }, forme) {
+  if (l * ratio / h > forme) { const n = h * forme / ratio; return { x: x + (l - n) / 2, y, l: n, h, ratio }; }
+  const n = l * ratio / forme; return { x, y: y + (h - n) / 2, l, h: n, ratio };
+}
 // L'image telle que le site la montrera, dans une largeur donnée ; hautMax et entiere comme sur le site.
 function htmlImage(src, cadre, { largeur, hautMax, forme = 0, entiere = false }) {
   const z = lireCadre(cadre);
@@ -492,22 +497,22 @@ function htmlImage(src, cadre, { largeur, hautMax, forme = 0, entiere = false })
       ? `max-width:${largeur}px;max-height:${hautMax}px` : `width:${largeur}px;max-height:${hautMax}px;object-fit:cover`;
     return `<img src="${esc(src)}" alt="" style="display:block;border-radius:4px;${taille}">`;
   }
-  let { x, y, l, h, ratio } = z;
-  if (forme && l * ratio / h > forme) { const n = h * forme / ratio; x += (l - n) / 2; l = n; }
-  else if (forme) { const n = l * ratio / forme; y += (h - n) / 2; h = n; }
+  const { x, y, l, h, ratio } = forme ? centrer(z, forme) : z;
   const p = l * ratio / h;
   return `<span class="recadre" style="width:${Math.min(largeur, (hautMax || Infinity) * p)}px;aspect-ratio:${p}"><img src="${esc(src)}" alt="" style="width:${100 / l}%;height:${100 / h}%;left:${-100 * x / l}%;top:${-100 * y / h}%"></span>`;
 }
 // Aperçus et boutons sous l'image choisie. Les tailles sont celles du site, réduites au tiers pour la page.
-function montrerCadre(bloc, url, cadre, expo, changer) {
+// vignette (articles) : { cadre, changer }, son propre recadrage ; sans lui, elle suit celui de la page.
+function montrerCadre(bloc, url, cadre, expo, changer, vignette) {
   bloc.hidden = !url;
   if (!url) { bloc.innerHTML = ""; return; }
   const src = envois.get(url)?.apercu || url;
   const rendus = [["En grand, sur la page", { largeur: 200, hautMax: lireCadre(cadre) || expo ? 167 : 117, entiere: expo }],
     ["En vignette, dans la liste", expo ? { largeur: 160, hautMax: 240, entiere: true } : { largeur: 160, forme: VIGNETTE }]];
-  bloc.innerHTML = `<div class="rendus">${rendus.map(([nom, o]) => `<figure>${htmlImage(src, cadre, o)}<figcaption>${nom}</figcaption></figure>`).join("")}</div>
-    <button type="button" class="secondaire" data-a="recadrer">${cadre ? "Modifier le recadrage" : "Recadrer l'image"}</button>
-    ${cadre ? `<button type="button" class="secondaire" data-a="entiere">Revenir à l'image entière</button>` : ""}`;
+  const bouton = (a, nom) => `<button type="button" class="secondaire" data-a="${a}">${nom}</button>`;
+  bloc.innerHTML = `<div class="rendus">${rendus.map(([nom, o], i) => `<figure>${htmlImage(src, i && vignette?.cadre || cadre, o)}<figcaption>${nom}</figcaption></figure>`).join("")}</div>
+    ${bouton("recadrer", cadre ? "Modifier le recadrage" : "Recadrer l'image")} ${cadre ? bouton("entiere", "Revenir à l'image entière") : ""}
+    ${vignette ? `<div>${bouton("vignette", vignette.cadre ? "Modifier la vignette" : "Recadrer la vignette")} ${vignette.cadre ? bouton("auto", "Vignette automatique") : ""}</div>` : ""}`;
   for (const i of bloc.querySelectorAll("img")) i.onerror = () => {
     // Envoyée, mais pas encore sur le site : l'image n'a pas d'adresse tant que la fiche n'est pas publiée.
     bloc.innerHTML = `<p class="note">${url.startsWith("images/") ? "Image enregistrée : l'aperçu et le recadrage reviendront une fois la fiche en ligne." : "Cette image ne s'affiche pas : elle ne peut pas être recadrée."}</p>`;
@@ -516,19 +521,22 @@ function montrerCadre(bloc, url, cadre, expo, changer) {
     const a = ev.target.closest("button")?.dataset.a;
     if (a === "entiere") changer("");
     if (a === "recadrer") recadrer(src, cadre, expo, changer);
+    if (a === "auto") vignette.changer("");
+    if (a === "vignette") recadrer(src, vignette.cadre || cadre, expo, vignette.changer, true);
   };
 }
-async function recadrer(src, cadre, expo, changer) {
+async function recadrer(src, cadre, expo, changer, vignette = false) {
   const image = new Image(); image.src = src; image.alt = ""; image.draggable = false;
   try { await image.decode(); } catch (e) { toast("Cette image ne s'affiche pas : elle ne peut pas être recadrée."); return; }
   if ($("#recadrage")) return;
   const ratio = image.naturalWidth / image.naturalHeight, MINI = .1;
   const FORMES = [["Libre", 0], ["Paysage", VIGNETTE], ["Carré", 1], ["Portrait", 3 / 4]];
-  let { x, y, l, h } = lireCadre(cadre) || { x: 0, y: 0, l: 1, h: 1 }, forme = 0;
-  const d = document.createElement("dialog"); d.id = "recadrage"; d.setAttribute("aria-label", "Recadrer l'image");
-  d.innerHTML = `<h2>Recadrer l'image</h2>
-    <div class="formes">${FORMES.map(([nom, v], i) => `<button type="button" data-i="${i}" aria-pressed="${!v}">${nom}</button>`).join("")}</div>
-    <div class="scene"><div><div class="voile"><i></i></div><div id="zone" tabindex="0" role="group" aria-label="Cadre : flèches pour déplacer, Maj et flèches pour redimensionner">
+  const depart = lireCadre(cadre) || { x: 0, y: 0, l: 1, h: 1, ratio }, titre = vignette ? "Recadrer la vignette" : "Recadrer l'image";
+  let { x, y, l, h } = vignette ? centrer(depart, VIGNETTE) : depart, forme = vignette ? VIGNETTE : 0;
+  const d = document.createElement("dialog"); d.id = "recadrage"; d.setAttribute("aria-label", titre);
+  d.innerHTML = `<h2>${titre}</h2>
+    <div class="formes" ${vignette ? "hidden" : ""}>${FORMES.map(([nom, v], i) => `<button type="button" data-i="${i}" aria-pressed="${!v}">${nom}</button>`).join("")}</div>
+    <div class="scene"><div><div class="voile"><i></i></div><div id="zone" class="${forme ? "fixe" : ""}" tabindex="0" role="group" aria-label="Cadre : flèches pour déplacer, Maj et flèches pour redimensionner">
       ${[[-1, -1], [1, -1], [-1, 1], [1, 1], [0, -1], [0, 1], [-1, 0], [1, 0]].map(([a, b]) => `<b data-a="${a}" data-b="${b}" class="${a && b ? "" : "cote"}" style="left:${50 + 50 * a}%;top:${50 + 50 * b}%;cursor:${!a ? "ns" : !b ? "ew" : a === b ? "nwse" : "nesw"}-resize"></b>`).join("")}</div></div></div>
     <p class="note" style="margin:0" id="cadre-note"></p>
     <div class="actions"><button type="button" class="secondaire" data-r="annuler">Annuler</button><button type="button" class="secondaire" data-r="tout">Tout cadrer</button><button type="button" class="valide" data-r="ok">Appliquer</button></div>`;
@@ -537,8 +545,9 @@ async function recadrer(src, cadre, expo, changer) {
   const borner = (v, a, b) => Math.max(a, Math.min(b, v));
   const placer = () => {
     for (const e of [zone, trou]) Object.assign(e.style, { left: x * 100 + "%", top: y * 100 + "%", width: l * 100 + "%", height: h * 100 + "%" });
-    d.querySelector("#cadre-note").textContent = l < .99 && l * image.naturalWidth < 500 ? "Partie très petite : l'image risque d'être floue en grand."
-      : expo ? "Tout le cadre s'affiche, en grand comme en vignette." : "La page de l'article montre tout le cadre ; la vignette en montre le centre. Le format « Paysage » donne la même image partout.";
+    d.querySelector("#cadre-note").textContent = l < .99 && l * image.naturalWidth < (vignette ? 320 : 500) ? `Partie très petite : ${vignette ? "la vignette risque d'être floue" : "l'image risque d'être floue en grand"}.`
+      : vignette ? "La vignette montre tout ce cadre. La grande image de l'article ne change pas."
+      : expo ? "Tout le cadre s'affiche, en grand comme en vignette." : "La page de l'article montre tout le cadre ; la vignette en montre le centre, sauf si vous la recadrez à part.";
   };
   // Le plus grand cadre aux proportions voulues, centré sur l'actuel.
   const appliquerForme = () => {
@@ -584,7 +593,7 @@ async function recadrer(src, cadre, expo, changer) {
       appliquerForme(); placer(); return;
     }
     if (b.dataset.r === "tout") { x = y = 0; l = h = 1; appliquerForme(); placer(); return; }
-    if (b.dataset.r === "ok") changer(l > .995 && h > .995 ? "" : [x, y, l, h, ratio].map(v => v.toFixed(4)).join(" "));
+    if (b.dataset.r === "ok") changer(!vignette && l > .995 && h > .995 ? "" : [x, y, l, h, ratio].map(v => v.toFixed(4)).join(" "));
     d.close();
   };
   const retour = () => d.close();  // geste « retour » du téléphone
@@ -600,7 +609,8 @@ function majCredit(f) {
   const p = photoChoisie(f);
   $("#bloc-credit").hidden = !deOrdinateur(p);
   $("#r-credit").value = deOrdinateur(p) ? p.auteur : "";
-  montrerCadre($("#bloc-cadre"), p?.url, p?.cadre, false, cadre => { p.cadre = cadre; majCredit(f); });
+  montrerCadre($("#bloc-cadre"), p?.url, p?.cadre, false, cadre => { p.cadre = cadre; majCredit(f); },
+    { cadre: p?.cadre_vignette, changer: cadre => { p.cadre_vignette = cadre; majCredit(f); } });
 }
 function lireRedaction(f) {
   const r = { ...f.red };
