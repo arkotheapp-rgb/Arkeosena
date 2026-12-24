@@ -1,337 +1,57 @@
-[inrap] échec : 403 Client Error: Forbidden for url: https://www.inrap.fr/rss.xml?modele=kml2.xml&output=stdout
-[ccj] échec : HTTPSConnectionPool(host='ccj.cnrs.fr', port=443): Read timed out. (read timeout=30)
-/home/runner/work/Arkeosena/Arkeosena/collect.py:92: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a URL than HTML or XML.
-
-If you meant to use Beautiful Soup to parse the web page found at a certain URL, then something has gone wrong. You should use an Python package like 'requests' to fetch the content behind the URL. Once you have the content as a string, you can feed that string into Beautiful Soup.
-
-However, if you want to parse some data that happens to look like a URL, then nothing has gone wrong: you are using Beautiful Soup correctly, and this warning is spurious and can be filtered. To make this warning go away, run this code before calling the BeautifulSoup constructor:
-
-    from bs4 import MarkupResemblesLocatorWarning
-    import warnings
-
-    warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
-    
-  s = BeautifulSoup(s, "html.parser").get_text(" ")
-[ifpo] échec : HTTPSConnectionPool(host='www.ifporient.org', port=443): Read timed out. (read timeout=30)
-[romanite] échec : 403 Client Error: Forbidden for url: https://museedelaromanite.fr/feed
-[eveha] 10 lus
-[archeodunum] 5 lus
-[autun] 12 lus
-[cnrs-journal] 10 lus
-[cnrs-journal-tout] 10 lus
-[cnrs-inshs] 10 lus
-[culture-archeo] 3 lus
-[pacea] 10 lus
-[archeorient] 5 lus
-[antea] 10 lus
-[loiret] 10 lus
-[traces] 10 lus
-[sda04] 15 lus
-[paleotime] 5 lus
-[hades] 10 lus
-[arkemine] 10 lus
-[pasdecalais] 10 lus
-[adlfi] 10 lus
-[baefe] 10 lus
-[mom] 10 lus
-[arar] 10 lus
-[aoroc] 13 lus
-[ifao] 13 lus
-[efa] 10 lus
-[efeo] 12 lus
-[gisacum] 5 lus
-[atemporelle] 8 lus
-[autun-ville] 10 lus
-[aix] 10 lus
-[besancon] 25 lus
-[bethune] 10 lus
-[seine-et-marne] 10 lus
-[sete] 10 lus
-[frejus] 10 lus
-[haute-savoie] 15 lus
-[saint-denis] 10 lus
-[bordeaux-metropole] 10 lus
-[pyrenees-orientales] 12 lus
-[nice] 24 lus
-[laval] 10 lus
-[aisne] 10 lus
-[lot] 10 lus
-[facebook] 12 lus
-DIAG M0980-agenda https://www.grottes-musee-soyons.fr/agenda octets=483621 liens=17 texte=1442
-DIAG M1156-actualites https://musee-site.rhone.fr/actualites-du-musee/ octets=242 liens=0 texte=44
+DIAG M0980-agenda https://www.grottes-musee-soyons.fr/agenda octets=480587 liens=17 texte=1442
 DIAG M1174-actualites https://museal.ardeche.fr/565-page-1.htm octets=37479 liens=72 texte=5981
-DIAG   https://museal.ardeche.fr/ |  | p.logoLateral<div.#lateralContainer<div.withCookie#documentOutter<body.<html.<[document].
-DIAG   #menu | Menu | div.accessibilite<div.siteContainer#barreHaut<div.navigationHaut<div.#navigationHautContainer<div.avecColonneDroite#document<div.withCookie#documentOutter<body.
-DIAG   #contenu | Contenu | div.accessibilite<div.siteContainer#barreHaut<div.navigationHaut<div.#navigationHautContainer<div.avecColonneDroite#document<div.withCookie#documentOutter<body.
-DIAG   https://museal.ardeche.fr/ |  | p.logoLateral<div.#lateralContainer<div.withCookie#documentOutter<body.<html.<[document].
-DIAG   #menu | Menu | div.accessibilite<div.siteContainer#barreHaut<div.navigationHaut<div.#navigationHautContainer<div.avecColonneDroite#document<div.withCookie#documentOutter<body.
-DIAG   #contenu | Contenu | div.accessibilite<div.siteContainer#barreHaut<div.navigationHaut<div.#navigationHautContainer<div.avecColonneDroite#document<div.withCookie#documentOutter<body.
-DIAG   https://museal.ardeche.fr/ | Accueil | div.<div.#ariane<div.#arianeUserTools<div.#contenu<div.contenuCorps.clearfix<div.clearfix#corps<div.avecColonneDroite#document
-DIAG   https://museal.ardeche.fr/565-page-1.htm?UTB_FS=1 |  | div.#userTools<div.#arianeUserTools<div.#contenu<div.contenuCorps.clearfix<div.clearfix#corps<div.avecColonneDroite#document<div.withCookie#documentOutter
-DIAG   https://museal.ardeche.fr/565-page-1.htm?UTB_FS=3 |  | div.#userTools<div.#arianeUserTools<div.#contenu<div.contenuCorps.clearfix<div.clearfix#corps<div.avecColonneDroite#document<div.withCookie#documentOutter
-DIAG   https://museal.ardeche.fr/565-page-1.htm?UTB_RESET=1 |  | div.#userTools<div.#arianeUserTools<div.#contenu<div.contenuCorps.clearfix<div.clearfix#corps<div.avecColonneDroite#document<div.withCookie#documentOutter
-DIAG M1156-expositions https://musee-site.rhone.fr/expositions-temporaires/ octets=246 liens=0 texte=44
-DIAG M1174-expositions https://museal.ardeche.fr/566-page-1.htm octets=41282 liens=82 texte=6727
-DIAG   https://museal.ardeche.fr/ |  | p.logoLateral<div.#lateralContainer<div.withCookie#documentOutter<body.<html.<[document].
-DIAG   #menu | Menu | div.accessibilite<div.siteContainer#barreHaut<div.navigationHaut<div.#navigationHautContainer<div.avecColonneDroite#document<div.withCookie#documentOutter<body.
-DIAG   #contenu | Contenu | div.accessibilite<div.siteContainer#barreHaut<div.navigationHaut<div.#navigationHautContainer<div.avecColonneDroite#document<div.withCookie#documentOutter<body.
-DIAG   https://museal.ardeche.fr/ |  | p.logoLateral<div.#lateralContainer<div.withCookie#documentOutter<body.<html.<[document].
-DIAG   #menu | Menu | div.accessibilite<div.siteContainer#barreHaut<div.navigationHaut<div.#navigationHautContainer<div.avecColonneDroite#document<div.withCookie#documentOutter<body.
-DIAG   #contenu | Contenu | div.accessibilite<div.siteContainer#barreHaut<div.navigationHaut<div.#navigationHautContainer<div.avecColonneDroite#document<div.withCookie#documentOutter<body.
-DIAG   https://museal.ardeche.fr/ | Accueil | div.<div.#ariane<div.#arianeUserTools<div.#contenu<div.contenuCorps.clearfix<div.clearfix#corps<div.avecColonneDroite#document
-DIAG   https://museal.ardeche.fr/566-page-1.htm?UTB_FS=1 |  | div.#userTools<div.#arianeUserTools<div.#contenu<div.contenuCorps.clearfix<div.clearfix#corps<div.avecColonneDroite#document<div.withCookie#documentOutter
-DIAG   https://museal.ardeche.fr/566-page-1.htm?UTB_FS=3 |  | div.#userTools<div.#arianeUserTools<div.#contenu<div.contenuCorps.clearfix<div.clearfix#corps<div.avecColonneDroite#document<div.withCookie#documentOutter
-DIAG   https://museal.ardeche.fr/566-page-1.htm?UTB_RESET=1 |  | div.#userTools<div.#arianeUserTools<div.#contenu<div.contenuCorps.clearfix<div.clearfix#corps<div.avecColonneDroite#document<div.withCookie#documentOutter
 DIAG M0131-agenda https://alesia.com/agenda/ octets=76195 liens=57 texte=1997
 DIAG   https://alesia.com/agenda/ | fr | li.<ul.language-switcher__list<div.language-switcher__container.anchored-po#language-switcher-1034655184-popover<div.language-switcher.language-switcher--inl<dialog.menu<div.page-container<body.wp-singular.page-template.page-template-
 DIAG   https://alesia.com/en/agenda/ | en | li.<ul.language-switcher__list<div.language-switcher__container.anchored-po#language-switcher-1034655184-popover<div.language-switcher.language-switcher--inl<dialog.menu<div.page-container<body.wp-singular.page-template.page-template-
 DIAG   https://alesia.com/de/terminkalender/ | de | li.<ul.language-switcher__list<div.language-switcher__container.anchored-po#language-switcher-1034655184-popover<div.language-switcher.language-switcher--inl<dialog.menu<div.page-container<body.wp-singular.page-template.page-template-
 DIAG   https://alesia.com/nl/agenda/ | nl | li.<ul.language-switcher__list<div.language-switcher__container.anchored-po#language-switcher-1034655184-popover<div.language-switcher.language-switcher--inl<dialog.menu<div.page-container<body.wp-singular.page-template.page-template-
-DIAG M1156-agenda https://musee-site.rhone.fr/les-evenements-2/ octets=239 liens=0 texte=44
+DIAG M1174-expositions https://museal.ardeche.fr/566-page-1.htm octets=41282 liens=82 texte=6727
 DIAG M1174-agenda https://museal.ardeche.fr/1176-temps-forts-et-evenementiel.htm octets=34679 liens=64 texte=5218
-DIAG   https://museal.ardeche.fr/ |  | p.logoLateral<div.#lateralContainer<div.withCookie#documentOutter<body.<html.<[document].
-DIAG   #menu | Menu | div.accessibilite<div.siteContainer#barreHaut<div.navigationHaut<div.#navigationHautContainer<div.avecColonneDroite#document<div.withCookie#documentOutter<body.
-DIAG   #contenu | Contenu | div.accessibilite<div.siteContainer#barreHaut<div.navigationHaut<div.#navigationHautContainer<div.avecColonneDroite#document<div.withCookie#documentOutter<body.
-DIAG   https://museal.ardeche.fr/ |  | p.logoLateral<div.#lateralContainer<div.withCookie#documentOutter<body.<html.<[document].
-DIAG   #menu | Menu | div.accessibilite<div.siteContainer#barreHaut<div.navigationHaut<div.#navigationHautContainer<div.avecColonneDroite#document<div.withCookie#documentOutter<body.
-DIAG   #contenu | Contenu | div.accessibilite<div.siteContainer#barreHaut<div.navigationHaut<div.#navigationHautContainer<div.avecColonneDroite#document<div.withCookie#documentOutter<body.
-DIAG   https://museal.ardeche.fr/ | Accueil | div.<div.#ariane<div.#arianeUserTools<div.#contenu<div.contenuCorps.clearfix<div.clearfix#corps<div.avecColonneDroite#document
-DIAG   ttps://museal.ardeche.fr/1176-temps-forts-et-evenementiel.htm?UTB_FS=1 |  | div.#userTools<div.#arianeUserTools<div.#contenu<div.contenuCorps.clearfix<div.clearfix#corps<div.avecColonneDroite#document<div.withCookie#documentOutter
-DIAG   ttps://museal.ardeche.fr/1176-temps-forts-et-evenementiel.htm?UTB_FS=3 |  | div.#userTools<div.#arianeUserTools<div.#contenu<div.contenuCorps.clearfix<div.clearfix#corps<div.avecColonneDroite#document<div.withCookie#documentOutter
-DIAG   s://museal.ardeche.fr/1176-temps-forts-et-evenementiel.htm?UTB_RESET=1 |  | div.#userTools<div.#arianeUserTools<div.#contenu<div.contenuCorps.clearfix<div.clearfix#corps<div.avecColonneDroite#document<div.withCookie#documentOutter
 DIAG M0346-expositions https://lonslesaunier.fr/les-musees/exposition-temporaire/ octets=108616 liens=44 texte=11698
-DIAG   https://lonslesaunier.fr |  | div.navbar-inner<div.navbar<body.wp-singular.page-template-default.page.p<html.no-js<[document].
-DIAG   #navsecondaire | Navigation secondaire | main.#main<body.wp-singular.page-template-default.page.p<html.no-js<[document].
-DIAG   esaunier.fr/wp-content/uploads/2026/02/EXPO-CHATEAU-DOSSIER-PRESSE.pdf | ICI | strong.<li.<ul.wp-block-list<div.page-content.content<div.page-body-inner.container.sidelogos<div.page-body<main.#main
-DIAG   ier.fr/wp-content/uploads/2026/05/EXPO-CHATEAU-DOSSIER-PEDAGOGIQUE.pdf | Télécharger le dossier pédagogique | strong.<p.has-text-align-left.wp-block-paragraph<div.page-content.content<div.page-body-inner.container.sidelogos<div.page-body<main.#main<body.wp-singular.page-template-default.page.p
 DIAG M1199-actualites https://www.bibracte.fr/la-gazette octets=180471 liens=0 texte=3
-DIAG M0252-expositions https://www.argentomagus.fr/en-cours.html octets=21786 liens=63 texte=1983
-DIAG   en-cours.html | En cours | li.<ul.arrows_list<div.widget.widget_categories<div.sidebar<div.col-lg-4.col-md-4.col-sm-4<div.row<div.container
-DIAG   manifestations.html | Les manifestations précédentes | li.<ul.arrows_list<div.widget.widget_categories<div.sidebar<div.col-lg-4.col-md-4.col-sm-4<div.row<div.container
-DIAG   Visites%20virtuelles/index.html | Visites virtuelles | li.<ul.arrows_list<div.widget.widget_categories<div.sidebar<div.col-lg-4.col-md-4.col-sm-4<div.row<div.container
-DIAG   manifestations.html | Les manifestations précédentes | li.<ul.arrows_list<div.widget.widget_categories<div.sidebar<div.col-lg-4.col-md-4.col-sm-4<div.row<div.container
-DIAG   Visites%20virtuelles/index.html | Visites virtuelles | li.<ul.arrows_list<div.widget.widget_categories<div.sidebar<div.col-lg-4.col-md-4.col-sm-4<div.row<div.container
 DIAG M0287-agenda https://sortir.orleans-metropole.fr/ octets=3012 liens=0 texte=16
+DIAG M0252-expositions https://www.argentomagus.fr/en-cours.html octets=21786 liens=63 texte=1983
 DIAG M1200-agenda https://www.musee-abbaye-landevennec.fr/en-ce-moment/agenda octets=41695 liens=41 texte=1395
-DIAG   #main-content | Aller au contenu principal | div.#skip-link<body.html.not-front.not-logged-in.two-sidebar<html.<[document].
-DIAG   /site-musée-jardin/site-musée |  | div.#insideThemesPictos<div.#insideThemes<div.#mainContentHeader<div.clearfix#content<div.#page<div.#page-wrapper<body.html.not-front.not-logged-in.two-sidebar
-DIAG   /site-musée-jardin/le-jardin |  | div.#insideThemesPictos<div.#insideThemes<div.#mainContentHeader<div.clearfix#content<div.#page<div.#page-wrapper<body.html.not-front.not-logged-in.two-sidebar
-DIAG   /site-musée-jardin/le-jardin |  | div.#insideThemesPictos<div.#insideThemes<div.#mainContentHeader<div.clearfix#content<div.#page<div.#page-wrapper<body.html.not-front.not-logged-in.two-sidebar
-DIAG   /site-musée-jardin/lexposition |  | div.#insideThemesPictos<div.#insideThemes<div.#mainContentHeader<div.clearfix#content<div.#page<div.#page-wrapper<body.html.not-front.not-logged-in.two-sidebar
-DIAG   /site-musée-jardin/en-famille |  | div.#insideThemesPictos<div.#insideThemes<div.#mainContentHeader<div.clearfix#content<div.#page<div.#page-wrapper<body.html.not-front.not-logged-in.two-sidebar
-DIAG   /site-musée-jardin/concerts-évènements |  | div.#insideThemesPictos<div.#insideThemes<div.#mainContentHeader<div.clearfix#content<div.#page<div.#page-wrapper<body.html.not-front.not-logged-in.two-sidebar
-DIAG   /en-ce-moment/agenda | Agenda | li.first.leaf.has-children.active-trail.act<ul.menu<div.menu-block-wrapper.menu-block-1.menu-nam<div.content<div.block.block-menu-block#block-menu-block-1<div.region.region-sidebar-first<div.one-fourth
-DIAG   /en-ce-moment/les-visiteurs-en-parlent | Les visiteurs en parlent... | li.last.leaf.menu-mlid-1243<ul.menu<div.menu-block-wrapper.menu-block-1.menu-nam<div.content<div.block.block-menu-block#block-menu-block-1<div.region.region-sidebar-first<div.one-fourth
-DIAG   tps://www.musee-abbaye-landevennec.fr/en-ce-moment/agenda?mini=2026-11 | « | li.date-prev<ul.pager<div.date-nav.item-list<div.date-nav-wrapper.clearfix<div.view-header<div.view.view-calendrier.view-id-calendrier.<div.content
 DIAG M0252-agenda https://www.argentomagus.fr/manifestations.html octets=31447 liens=69 texte=5453
-DIAG   # | Les manifestations précédentes | h2.<div.post_meta<div.post_content<article.post<div.blog_large<div.col-xs-12.col-sm-8.col-md-8.col-lg-8<div.row
-DIAG   # |  | figure.post_img<article.post<p.<div.post_content<article.post<div.blog_large<div.col-xs-12.col-sm-8.col-md-8.col-lg-8
-DIAG   # |  | figure.post_img<article.post<p.<div.post_content<article.post<div.blog_large<div.col-xs-12.col-sm-8.col-md-8.col-lg-8
-DIAG   # |  | figure.post_img<article.post<p.<div.post_content<article.post<div.blog_large<div.col-xs-12.col-sm-8.col-md-8.col-lg-8
-DIAG   # |  | figure.post_img<article.post<p.<div.post_content<article.post<div.blog_large<div.col-xs-12.col-sm-8.col-md-8.col-lg-8
-DIAG   # |  | figure.post_img<article.post<p.<div.post_content<article.post<div.blog_large<div.col-xs-12.col-sm-8.col-md-8.col-lg-8
-DIAG   # |  | figure.post_img<article.post<p.<div.post_content<article.post<div.blog_large<div.col-xs-12.col-sm-8.col-md-8.col-lg-8
-DIAG   # |  | figure.post_img<article.post<p.<div.post_content<article.post<div.blog_large<div.col-xs-12.col-sm-8.col-md-8.col-lg-8
-DIAG   en-cours.html | En cours | li.<ul.arrows_list<div.widget.widget_categories<div.sidebar<div.col-lg-4.col-md-4.col-sm-4<div.row<div.container
-DIAG   manifestations.html | Les manifestations précédentes | li.<ul.arrows_list<div.widget.widget_categories<div.sidebar<div.col-lg-4.col-md-4.col-sm-4<div.row<div.container
 DIAG M0015-actualites https://www.musees.strasbourg.eu/web/musees/actualite octets=179214 liens=54 texte=4838
-DIAG   /visites-scolaires | Enseignants | li.<ul.access-by-public.container<div.journal-content-article<div.<div.portlet-body<div.portlet-content-container<div.portlet-content
-DIAG   /venir-en-groupe | Groupes | li.<ul.access-by-public.container<div.journal-content-article<div.<div.portlet-body<div.portlet-content-container<div.portlet-content
-DIAG   /professionnels | Professionnels | li.<ul.access-by-public.container<div.journal-content-article<div.<div.portlet-body<div.portlet-content-container<div.portlet-content
-DIAG   https://www.musees.strasbourg.eu/editions-musees-strasbourg | Éditions | div.list<div.portlet-body<div.portlet-content-container<div.portlet-content<section.portlet#portlet_com_liferay_site_navigation_menu_web_portlet_SiteNavigationMenuPortlet_INSTANCE_navigation<div.portlet-boundary.portlet-boundary_com_li#p_p_id_com_liferay_site_navigation_menu_web_portlet_SiteNavigationMenuPortlet_INSTANCE_navigation_<div.nav-thumbnails
-DIAG   https://www.musees.strasbourg.eu/podcasts | Podcasts | div.list<div.portlet-body<div.portlet-content-container<div.portlet-content<section.portlet#portlet_com_liferay_site_navigation_menu_web_portlet_SiteNavigationMenuPortlet_INSTANCE_navigation<div.portlet-boundary.portlet-boundary_com_li#p_p_id_com_liferay_site_navigation_menu_web_portlet_SiteNavigationMenuPortlet_INSTANCE_navigation_<div.nav-thumbnails
-DIAG   https://www.musees.strasbourg.eu/devenir-ami-des-musees | Devenir ami des Musées | div.list<div.portlet-body<div.portlet-content-container<div.portlet-content<section.portlet#portlet_com_liferay_site_navigation_menu_web_portlet_SiteNavigationMenuPortlet_INSTANCE_navigation<div.portlet-boundary.portlet-boundary_com_li#p_p_id_com_liferay_site_navigation_menu_web_portlet_SiteNavigationMenuPortlet_INSTANCE_navigation_<div.nav-thumbnails
-DIAG   https://www.musees.strasbourg.eu/ | FR | li.FR<ul.<div.journal-content-article<div.<div.portlet-body<div.portlet-content-container<div.portlet-content
-DIAG   https://www.musees.strasbourg.eu/programmation | Programmation | li.<ul.access-by-public.container<div.portlet-body<div.portlet-content-container<div.portlet-content<section.portlet#portlet_com_liferay_site_navigation_menu_web_portlet_SiteNavigationMenuPortlet_INSTANCE_navigationmobile<div.portlet-boundary.portlet-boundary_com_li#p_p_id_com_liferay_site_navigation_menu_web_portlet_SiteNavigationMenuPortlet_INSTANCE_navigationmobile_
-DIAG   ps://www.musees.strasbourg.eu/informations-pratiques-musees-strasbourg | Informations pratiques | li.<ul.access-by-public.container<div.portlet-body<div.portlet-content-container<div.portlet-content<section.portlet#portlet_com_liferay_site_navigation_menu_web_portlet_SiteNavigationMenuPortlet_INSTANCE_navigationmobile<div.portlet-boundary.portlet-boundary_com_li#p_p_id_com_liferay_site_navigation_menu_web_portlet_SiteNavigationMenuPortlet_INSTANCE_navigationmobile_
-DIAG   https://www.musees.strasbourg.eu/foire-aux-questions | Foire aux questions | li.<ul.access-by-public.container<div.portlet-body<div.portlet-content-container<div.portlet-content<section.portlet#portlet_com_liferay_site_navigation_menu_web_portlet_SiteNavigationMenuPortlet_INSTANCE_navigationmobile<div.portlet-boundary.portlet-boundary_com_li#p_p_id_com_liferay_site_navigation_menu_web_portlet_SiteNavigationMenuPortlet_INSTANCE_navigationmobile_
 DIAG M0800-expositions https://m-a-o.org/fr/rb/2049504/expositions octets=125367 liens=40 texte=9037
 DIAG M0123-agenda https://musee-ceramique.puy-de-dome.fr/agenda.html octets=23743 liens=29 texte=791
-DIAG   /accueil.html |  | div.inner<div.#mobile--logo<div.#mobile--header<body.default<html.<[document].
-DIAG   # | Imprimer le contenu de la page (Nouvelle fenêtre) | li.<ul.<div.#tools<div.block--title-tools.clearfix<div.block--title<div.padding--main-content.clearfix<section.col--main.bg-white.block--12of12.col--on
-DIAG   # |  | li.<ul.#share<div.block--share<div.block--author<div.container--text-summary.clearfix<div.padding--main-content.clearfix<section.col--main.bg-white.block--12of12.col--on
-DIAG   # | Imprimer le contenu de la page (Nouvelle fenêtre) | li.<ul.<div.#tools<div.block--title-tools.clearfix<div.block--title<div.padding--main-content.clearfix<section.col--main.bg-white.block--12of12.col--on
-DIAG   # |  | li.<ul.#share<div.block--share<div.block--author<div.container--text-summary.clearfix<div.padding--main-content.clearfix<section.col--main.bg-white.block--12of12.col--on
 DIAG M0848-agenda https://www.chauvigny-patrimoine.fr/Participer/participer.php octets=24404 liens=34 texte=5681
-DIAG   ../index.php |  | div.#menu_home<div.#menu_top<div.#header<div.#page<body.<html.<[document].
-DIAG   #openModal |  | div.#menu_home<div.#menu_top<div.#header<div.#page<body.<html.<[document].
-DIAG   ../Accueil/Videos/presentation_videos.html |  | div.#menu_home<div.#menu_top<div.#header<div.#page<body.<html.<[document].
-DIAG   ../Musees/expositions_anterieures.php | Retour sur ... | li.<ul.MenuBarVertical#MenuBar1<div.#left_frame1<div.#menu<div.#container<div.#page<body.
-DIAG   #openModal | Newsletter | li.<ul.MenuBarVertical#MenuBar1<div.#left_frame1<div.#menu<div.#container<div.#page<body.
-DIAG   # | Retour au site | div.<div.modalDialog#openModal<ul.MenuBarVertical#MenuBar1<div.#left_frame1<div.#menu<div.#container<div.#page
-DIAG   ../SRAC/qui_sommes_nous.php | Qui sommes-nous ? | li.<ul.MenuBarVerticalB#MenuBar2<div.#left_frame2<div.#menu<div.#container<div.#page<body.
-DIAG   ../SRAC/nos_rendez_vous.php | Nos Rendez-vous | li.<ul.MenuBarVerticalB#MenuBar2<div.#left_frame2<div.#menu<div.#container<div.#page<body.
-DIAG   ../SRAC/nos_recherches.php | Nos Recherches | li.<ul.MenuBarVerticalB#MenuBar2<div.#left_frame2<div.#menu<div.#container<div.#page<body.
-DIAG   ../SRAC/adherer.php | Adhérer | li.<ul.MenuBarVerticalB#MenuBar2<div.#left_frame2<div.#menu<div.#container<div.#page<body.
 DIAG M0790-expositions http://www.ca-paysdelaon.fr/decouvrir/culture/expositions/ octets=65465 liens=52 texte=2410
-DIAG   https://www.ca-paysdelaon.fr | Accueil | li.<ol.breadcrumb<div.col-xs-12#entry-breadcrumb<div.row<div.container<section.#wrap-main<main.
-DIAG   https://www.ca-paysdelaon.fr/decouvrir/ | Découvrir | li.<ol.breadcrumb<div.col-xs-12#entry-breadcrumb<div.row<div.container<section.#wrap-main<main.
-DIAG   https://www.ca-paysdelaon.fr/decouvrir/culture/ | Culture | li.<ol.breadcrumb<div.col-xs-12#entry-breadcrumb<div.row<div.container<section.#wrap-main<main.
-DIAG   https://www.ca-paysdelaon.fr | Accueil | li.<ol.breadcrumb<div.col-xs-12#entry-breadcrumb<div.row<div.container<section.#wrap-main<main.
-DIAG   https://www.ca-paysdelaon.fr/decouvrir/ | Découvrir | li.<ol.breadcrumb<div.col-xs-12#entry-breadcrumb<div.row<div.container<section.#wrap-main<main.
-DIAG   https://www.ca-paysdelaon.fr/decouvrir/culture/ | Culture | li.<ol.breadcrumb<div.col-xs-12#entry-breadcrumb<div.row<div.container<section.#wrap-main<main.
-DIAG    | En cours et à venir | li.<ul.<form.search-form<div.col-xs-12#primary<div.row<div.container<section.#wrap-main
-DIAG   ://www.ca-paysdelaon.fr/decouvrir/culture/expositions/chat-chat-chats/ |  | div.post-thumbnail<article.post-7117.expositions.type-expositions.s#post-7117<form.search-form<div.col-xs-12#primary<div.row<div.container<section.#wrap-main
-DIAG   ://www.ca-paysdelaon.fr/decouvrir/culture/expositions/chat-chat-chats/ | Chat Chat Chats | h2.<div.post-title<div.post-body<article.post-7117.expositions.type-expositions.s#post-7117<form.search-form<div.col-xs-12#primary<div.row
-DIAG   ://www.ca-paysdelaon.fr/decouvrir/culture/expositions/chat-chat-chats/ |  | div.post-permalink<div.post-body<article.post-7117.expositions.type-expositions.s#post-7117<form.search-form<div.col-xs-12#primary<div.row<div.container
 DIAG M0790-agenda https://www.ca-paysdelaon.fr/mon-compte/agenda/ octets=60377 liens=45 texte=1346
 DIAG M0545-actualites https://www.montsegur.fr/vie-communale/informations/ octets=196662 liens=66 texte=18466
-DIAG   #content | Aller au contenu | div.hfeed.site.SubPage#page<body.wp-singular.page-template-default.page.p<html.<[document].
-DIAG   http://www.montsegur.fr/chateau-et-musee/acces/ | Château et musée | li.firstmenu.parentmenuli.menu-item.menu-it<ul.menu#menu-main-menu<div.menu-main-menu-container<div.ast-container<div.hfeed.site.SubPage#page<body.wp-singular.page-template-default.page.p<html.
-DIAG   https://www.montsegur.fr/le-chateau-en-chantier/ | Le Château en chantier | li.menu-item.menu-item-type-post_type.menu-<ul.sub-menu<li.firstmenu.parentmenuli.menu-item.menu-it<ul.menu#menu-main-menu<div.menu-main-menu-container<div.ast-container<div.hfeed.site.SubPage#page
-DIAG   https://www.montsegur.fr/services/commerces/ | Commerces | li.menu-item.menu-item-type-post_type.menu-<ul.sub-menu<li.secondmenu.parentmenuli.menu-item.menu-i<ul.menu#menu-main-menu<div.menu-main-menu-container<div.ast-container<div.hfeed.site.SubPage#page
-DIAG   https://www.montsegur.fr/sentiers/ | Sentiers | li.thirdmenu.parentmenuli.menu-item.menu-it<ul.menu#menu-main-menu<div.menu-main-menu-container<div.ast-container<div.hfeed.site.SubPage#page<body.wp-singular.page-template-default.page.p<html.
-DIAG   https://www.montsegur.fr/animations/ | Animations | li.fourthmenu.parentmenuli.menu-item.menu-i<ul.menu#menu-main-menu<div.menu-main-menu-container<div.ast-container<div.hfeed.site.SubPage#page<body.wp-singular.page-template-default.page.p<html.
-DIAG   https://www.montsegur.fr/vie-communale/informations/ | Vie communale | li.fifthmenu.parentmenuli.menu-item.menu-it<ul.menu#menu-main-menu<div.menu-main-menu-container<div.ast-container<div.hfeed.site.SubPage#page<body.wp-singular.page-template-default.page.p<html.
-DIAG   https://www.montsegur.fr/vie-communale/informations/ | Informations | li.menu-item.menu-item-type-post_type.menu-<ul.sub-menu<li.fifthmenu.parentmenuli.menu-item.menu-it<ul.menu#menu-main-menu<div.menu-main-menu-container<div.ast-container<div.hfeed.site.SubPage#page
-DIAG   https://www.montsegur.fr/vie-communale/conseils-municipaux-arretes/ | Conseils municipaux, arrêtés | li.menu-item.menu-item-type-post_type.menu-<ul.sub-menu<li.fifthmenu.parentmenuli.menu-item.menu-it<ul.menu#menu-main-menu<div.menu-main-menu-container<div.ast-container<div.hfeed.site.SubPage#page
-DIAG   -content/uploads/2026/11/Discours-du-11-novembre-2026-a-Montsegur_.pdf | Discours du maire pour la commémoration du 11 nove | p.<div.wp-block-uagb-column.uagb-column__wrap.u<div.uagb-columns__inner-wrap.uagb-columns__c<section.wp-block-uagb-columns.uagb-columns__wrap<div.wp-block-uagb-column.uagb-column__wrap.u<div.uagb-columns__inner-wrap.uagb-columns__c<section.wp-block-uagb-columns.uagb-columns__wrap
 DIAG M0545-agenda https://www.montsegur.fr/animations/ octets=261857 liens=59 texte=32205
-DIAG   #content | Aller au contenu | div.hfeed.site.SubPage#page<body.wp-singular.page-template-default.page.p<html.<[document].
-DIAG   http://www.montsegur.fr/chateau-et-musee/acces/ | Château et musée | li.firstmenu.parentmenuli.menu-item.menu-it<ul.menu#menu-main-menu<div.menu-main-menu-container<div.ast-container<div.hfeed.site.SubPage#page<body.wp-singular.page-template-default.page.p<html.
-DIAG   https://www.montsegur.fr/le-chateau-en-chantier/ | Le Château en chantier | li.menu-item.menu-item-type-post_type.menu-<ul.sub-menu<li.firstmenu.parentmenuli.menu-item.menu-it<ul.menu#menu-main-menu<div.menu-main-menu-container<div.ast-container<div.hfeed.site.SubPage#page
-DIAG   fr/chateau-et-musee/billetterie-officielle-chateau-musee-de-montsegur/ | Billetterie en ligne | li.menu-item.menu-item-type-post_type.menu-<ul.sub-menu<li.firstmenu.parentmenuli.menu-item.menu-it<ul.menu#menu-main-menu<div.menu-main-menu-container<div.ast-container<div.hfeed.site.SubPage#page
-DIAG   https://www.montsegur.fr/un-village-classe/ | Village | li.secondmenu.parentmenuli.menu-item.menu-i<ul.menu#menu-main-menu<div.menu-main-menu-container<div.ast-container<div.hfeed.site.SubPage#page<body.wp-singular.page-template-default.page.p<html.
-DIAG   https://www.montsegur.fr/services/hebergements-camping/ | Hébergements Camping | li.menu-item.menu-item-type-post_type.menu-<ul.sub-menu<li.secondmenu.parentmenuli.menu-item.menu-i<ul.menu#menu-main-menu<div.menu-main-menu-container<div.ast-container<div.hfeed.site.SubPage#page
-DIAG   https://www.montsegur.fr/services/commerces/ | Commerces | li.menu-item.menu-item-type-post_type.menu-<ul.sub-menu<li.secondmenu.parentmenuli.menu-item.menu-i<ul.menu#menu-main-menu<div.menu-main-menu-container<div.ast-container<div.hfeed.site.SubPage#page
-DIAG   https://www.montsegur.fr/sentiers/ | Sentiers | li.thirdmenu.parentmenuli.menu-item.menu-it<ul.menu#menu-main-menu<div.menu-main-menu-container<div.ast-container<div.hfeed.site.SubPage#page<body.wp-singular.page-template-default.page.p<html.
-DIAG   https://www.montsegur.fr/animations/ | Animations | li.fourthmenu.parentmenuli.menu-item.menu-i<ul.menu#menu-main-menu<div.menu-main-menu-container<div.ast-container<div.hfeed.site.SubPage#page<body.wp-singular.page-template-default.page.p<html.
-DIAG   https://www.montsegur.fr/vie-communale/informations/ | Vie communale | li.fifthmenu.parentmenuli.menu-item.menu-it<ul.menu#menu-main-menu<div.menu-main-menu-container<div.ast-container<div.hfeed.site.SubPage#page<body.wp-singular.page-template-default.page.p<html.
 DIAG M0560-actualites https://www.st-bertrand.com/actu-1/ octets=59789 liens=76 texte=1769
 DIAG   https://www.st-bertrand.com/ | Saint-Bertrand-de-Comminges Valcabrère | div.j-module.n.j-header#cc-m-12975608788<div.cc-single-module-element#cc-website-title<div.jtpl-title<div.jtpl-breadcrumb__title-navigation-gutter<div.jtpl-breadcrumb__inner.flex-background-o<div.jtpl-breadcrumb.alignment-options<div.jtpl-section-main.content-options-box.cc
 DIAG   /actu-1/ | Actu | li.cc-nav-current.j-nav-current<ol.<div.j-nav-variant-breadcrumb<div.<div.jtpl-breadcrumb__navigation.breadcrumb-o<div.jtpl-breadcrumb__title-navigation-gutter<div.jtpl-breadcrumb__inner.flex-background-o
 DIAG   /agenda/ | L'agenda culturel | p.<div.cc-m-textwithimage-inline-rte#cc-m-textwithimage-14591946388<div.<div.j-module.n.j-textWithImage#cc-m-14591946388<div.#cc-matrix-4065828388<div.#content_area<div.jtpl-content.alignment-options.content-o
+DIAG   /les-news-du-village/ | Les news du village | p.<div.cc-m-textwithimage-inline-rte#cc-m-textwithimage-14591946388<div.<div.j-module.n.j-textWithImage#cc-m-14591946388<div.#cc-matrix-4065828388<div.#content_area<div.jtpl-content.alignment-options.content-o
 DIAG   /actu-1/revue-de-presse/ | Revue de presse | p.<div.cc-m-textwithimage-inline-rte#cc-m-textwithimage-14591946388<div.<div.j-module.n.j-textWithImage#cc-m-14591946388<div.#cc-matrix-4065828388<div.#content_area<div.jtpl-content.alignment-options.content-o
 DIAG M0560-agenda https://www.st-bertrand.com/agenda/ octets=170699 liens=81 texte=2551
-DIAG   https://www.st-bertrand.com/ | Saint-Bertrand-de-Comminges Valcabrère | div.j-module.n.j-header#cc-m-12975608788<div.cc-single-module-element#cc-website-title<div.jtpl-title<div.jtpl-breadcrumb__title-navigation-gutter<div.jtpl-breadcrumb__inner.flex-background-o<div.jtpl-breadcrumb.alignment-options<div.jtpl-section-main.content-options-box.cc
-DIAG   /actu-1/ | Actu | li.<ol.<div.j-nav-variant-breadcrumb<div.<div.jtpl-breadcrumb__navigation.breadcrumb-o<div.jtpl-breadcrumb__title-navigation-gutter<div.jtpl-breadcrumb__inner.flex-background-o
-DIAG   /agenda/ | L'agenda culturel | li.cc-nav-current.j-nav-current<ol.<div.j-nav-variant-breadcrumb<div.<div.jtpl-breadcrumb__navigation.breadcrumb-o<div.jtpl-breadcrumb__title-navigation-gutter<div.jtpl-breadcrumb__inner.flex-background-o
-DIAG   /agenda/ | L'agenda culturel | li.cc-nav-current.j-nav-current<ol.<div.j-nav-variant-breadcrumb<div.<div.jtpl-breadcrumb__navigation.breadcrumb-o<div.jtpl-breadcrumb__title-navigation-gutter<div.jtpl-breadcrumb__inner.flex-background-o
-DIAG   / | Toute l'année | div.j-calltoaction-wrapper.j-calltoaction-al<div.j-module.n.j-callToAction#cc-m-14592481288<div.#cc-matrix-4059716088<div.#content_area<div.jtpl-content.alignment-options.content-o<div.jtpl-section-main.content-options-box.cc<div.jtpl-main.cc-content-parent
-DIAG   / | Janvier - Février - Mars | div.j-calltoaction-wrapper.j-calltoaction-al<div.j-module.n.j-callToAction#cc-m-14557220688<div.#cc-matrix-4059716088<div.#content_area<div.jtpl-content.alignment-options.content-o<div.jtpl-section-main.content-options-box.cc<div.jtpl-main.cc-content-parent
-DIAG   / | Avril - Mai -Juin | div.j-calltoaction-wrapper.j-calltoaction-al<div.j-module.n.j-callToAction#cc-m-14557220888<div.#cc-matrix-4059716088<div.#content_area<div.jtpl-content.alignment-options.content-o<div.jtpl-section-main.content-options-box.cc<div.jtpl-main.cc-content-parent
-DIAG   / | Juillet - août | div.j-calltoaction-wrapper.j-calltoaction-al<div.j-module.n.j-callToAction#cc-m-14592482188<div.#cc-matrix-4059716088<div.#content_area<div.jtpl-content.alignment-options.content-o<div.jtpl-section-main.content-options-box.cc<div.jtpl-main.cc-content-parent
-DIAG   / |  | figure.cc-imagewrapper.cc-m-image-align-1<div.j-module.n.j-imageSubtitle#cc-m-14599712288<div.#cc-matrix-4065929388<div.cc-m-hgrid-column<div.j-module.n.j-hgrid#cc-m-14592497188<div.#cc-matrix-4059716088<div.#content_area
-DIAG   / | Septembre - octobre | div.j-calltoaction-wrapper.j-calltoaction-al<div.j-module.n.j-callToAction#cc-m-14592498888<div.#cc-matrix-4059716088<div.#content_area<div.jtpl-content.alignment-options.content-o<div.jtpl-section-main.content-options-box.cc<div.jtpl-main.cc-content-parent
 DIAG M0074-agenda https://www.saint-emilion-histoire.fr/conferences/#programmes octets=176375 liens=93 texte=6332
-DIAG   #content | Passer au contenu | body.wp-singular.page-template.page-template-<html.avada-html-layout-wide.avada-html-header<[document].
-DIAG   https://www.saint-emilion-histoire.fr/author/shase-admin/ | Shase-Admin | span.fn<span.vcard.rich-snippet-hidden<div.post-3033.page.type-page.status-publish.#post-3033<section.full-width#content<div.fusion-row<main.clearfix.width-100#main<div.fusion-wrapper#wrapper
-DIAG   #f18e6e3bd99b10ee6 | Programme 2026 - 2027 | h4.panel-title.toggle#toggle_f18e6e3bd99b10ee6<div.panel-heading<div.fusion-panel.panel-default.panel-f18e6e3<div.panel-group.fusion-toggle-icon-boxed#accordion-3033-1<div.accordian.fusion-accordian<div.fusion-column-wrapper.fusion-column-has-<div.fusion-layout-column.fusion_builder_colu
-DIAG   #d48a056fe871cbb0d | Programme 2020 - 2021 | h4.panel-title.toggle#toggle_d48a056fe871cbb0d<div.panel-heading<div.fusion-panel.panel-default.panel-d48a056<div.panel-group.fusion-toggle-icon-boxed#accordion-3033-1<div.accordian.fusion-accordian<div.fusion-column-wrapper.fusion-column-has-<div.fusion-layout-column.fusion_builder_colu
-DIAG   n-histoire.fr/wp-content/uploads/2022/09/SHASE-Programme-2020-2021.pdf | Télécharger en cliquant ICI ! | strong.<span.<p.<div.panel-body.toggle-content.fusion-clearfi<div.panel-collapse.collapse#d48a056fe871cbb0d<div.fusion-panel.panel-default.panel-d48a056<div.panel-group.fusion-toggle-icon-boxed#accordion-3033-1
-DIAG   #8bcaf6ecbe7c29ad3 | Programme 2019 - 2020 | h4.panel-title.toggle#toggle_8bcaf6ecbe7c29ad3<div.panel-heading<div.fusion-panel.panel-default.panel-8bcaf6e<div.panel-group.fusion-toggle-icon-boxed#accordion-3033-1<div.accordian.fusion-accordian<div.fusion-column-wrapper.fusion-column-has-<div.fusion-layout-column.fusion_builder_colu
-DIAG   n-histoire.fr/wp-content/uploads/2022/09/SHASE-Programme-2019-2020.pdf | Télécharger en cliquant ICI ! | strong.<span.<p.<div.panel-body.toggle-content.fusion-clearfi<div.panel-collapse.collapse#8bcaf6ecbe7c29ad3<div.fusion-panel.panel-default.panel-8bcaf6e<div.panel-group.fusion-toggle-icon-boxed#accordion-3033-1
-DIAG   #65dad59ded4190d2e | Programme 2018 - 2019 | h4.panel-title.toggle#toggle_65dad59ded4190d2e<div.panel-heading<div.fusion-panel.panel-default.panel-65dad59<div.panel-group.fusion-toggle-icon-boxed#accordion-3033-1<div.accordian.fusion-accordian<div.fusion-column-wrapper.fusion-column-has-<div.fusion-layout-column.fusion_builder_colu
-DIAG   n-histoire.fr/wp-content/uploads/2022/09/SHASE-Programme-2018-2019.pdf | Télécharger en cliquant ICI ! | strong.<span.<div.panel-body.toggle-content.fusion-clearfi<div.panel-collapse.collapse#65dad59ded4190d2e<div.fusion-panel.panel-default.panel-65dad59<div.panel-group.fusion-toggle-icon-boxed#accordion-3033-1<div.accordian.fusion-accordian
-DIAG   n-histoire.fr/wp-content/uploads/2022/10/Programme-SHASE-2022-2023.pdf | Programme des conférences 2022-2023 . | p.<div.fusion-text.fusion-text-6.md-text-align-<div.fusion-column-wrapper.fusion-column-has-<div.fusion-layout-column.fusion_builder_colu<div.fusion-builder-row.fusion-row.fusion-fle<div.fusion-fullwidth.fullwidth-box.fusion-bu<div.fusion-container-anchor#sorties
 DIAG A036-agenda https://musee.beruges.fr/agenda/ octets=113652 liens=22 texte=1808
-DIAG   #primary | Aller au contenu | body.wp-singular.page-template-default.page.p<html.<[document].
-DIAG   #primary | Aller au contenu | body.wp-singular.page-template-default.page.p<html.<[document].
 DIAG M0221-expositions https://www.museedecarnac.com/expositions-temporaires/ octets=47638 liens=68 texte=4334
-DIAG   https://www.museedecarnac.com | Musée de Carnac | span.<div.breadcrumb<div.container<div.lazyload.container-fluid.no-padding.page<body.page-template-default.page.page-id-750.s<html.no-js<[document].
-DIAG   https://www.museedecarnac.com/un-peu-d-histoire/ | Un peu d’histoire | li.menu-item.menu-item-type-post_type.menu-#menu-item-757<ul.menu#menu-musee-et-collections<div.menu-musee-et-collections-container<aside.widget.widget_nav_menu#nav_menu-5<div.widget-area.col-md-4.col-sm-4.col-xs-12.<div.container.no-padding<main.site-main.page_spacing#main
-DIAG   https://www.museedecarnac.com/collections/ | Collections | li.menu-item.menu-item-type-post_type.menu-#menu-item-706<ul.menu#menu-musee-et-collections<div.menu-musee-et-collections-container<aside.widget.widget_nav_menu#nav_menu-5<div.widget-area.col-md-4.col-sm-4.col-xs-12.<div.container.no-padding<main.site-main.page_spacing#main
-DIAG   https://www.museedecarnac.com/le-mesolithique/ | Le Mésolithique | li.menu-item.menu-item-type-post_type.menu-#menu-item-1188<ul.sub-menu<li.menu-item.menu-item-type-post_type.menu-#menu-item-706<ul.menu#menu-musee-et-collections<div.menu-musee-et-collections-container<aside.widget.widget_nav_menu#nav_menu-5<div.widget-area.col-md-4.col-sm-4.col-xs-12.
-DIAG   https://www.museedecarnac.com/le-neolithique/ | Le Néolithique | li.menu-item.menu-item-type-post_type.menu-#menu-item-1189<ul.sub-menu<li.menu-item.menu-item-type-post_type.menu-#menu-item-706<ul.menu#menu-musee-et-collections<div.menu-musee-et-collections-container<aside.widget.widget_nav_menu#nav_menu-5<div.widget-area.col-md-4.col-sm-4.col-xs-12.
-DIAG   https://www.museedecarnac.com/la-callais/ | La callaïs | li.menu-item.menu-item-type-post_type.menu-#menu-item-1186<ul.sub-menu<li.menu-item.menu-item-type-post_type.menu-#menu-item-706<ul.menu#menu-musee-et-collections<div.menu-musee-et-collections-container<aside.widget.widget_nav_menu#nav_menu-5<div.widget-area.col-md-4.col-sm-4.col-xs-12.
-DIAG   https://www.museedecarnac.com/lage-du-bronze/ | L’Âge du Bronze | li.menu-item.menu-item-type-post_type.menu-#menu-item-1184<ul.sub-menu<li.menu-item.menu-item-type-post_type.menu-#menu-item-706<ul.menu#menu-musee-et-collections<div.menu-musee-et-collections-container<aside.widget.widget_nav_menu#nav_menu-5<div.widget-area.col-md-4.col-sm-4.col-xs-12.
-DIAG   https://www.museedecarnac.com/lage-du-fer/ | L’Âge du Fer | li.menu-item.menu-item-type-post_type.menu-#menu-item-1185<ul.sub-menu<li.menu-item.menu-item-type-post_type.menu-#menu-item-706<ul.menu#menu-musee-et-collections<div.menu-musee-et-collections-container<aside.widget.widget_nav_menu#nav_menu-5<div.widget-area.col-md-4.col-sm-4.col-xs-12.
-DIAG   https://www.museedecarnac.com/la-periode-romaine/ | La période romaine | li.menu-item.menu-item-type-post_type.menu-#menu-item-1199<ul.sub-menu<li.menu-item.menu-item-type-post_type.menu-#menu-item-706<ul.menu#menu-musee-et-collections<div.menu-musee-et-collections-container<aside.widget.widget_nav_menu#nav_menu-5<div.widget-area.col-md-4.col-sm-4.col-xs-12.
-DIAG   https://www.museedecarnac.com/expositions-temporaires/ | Expositions temporaires | li.menu-item.menu-item-type-post_type.menu-#menu-item-1190<ul.sub-menu<li.menu-item.menu-item-type-post_type.menu-#menu-item-706<ul.menu#menu-musee-et-collections<div.menu-musee-et-collections-container<aside.widget.widget_nav_menu#nav_menu-5<div.widget-area.col-md-4.col-sm-4.col-xs-12.
 DIAG M0883-agenda https://www.nice.fr/agenda/ octets=288095 liens=241 texte=19863
-DIAG   https://www.nice.fr/noel-a-nice/ | Noël à Nice | li.guide--item<ul.guide--list.d-flex.justify-content-md-en<div.guide--border<section.guide--section.py-5<main.agenda-main#main<div.container#content<div.wrapper#agenda-wrapper
-DIAG   https://www.nice.fr/que-faire-ce-week-end/ | Que faire ce week-end ? | li.guide--item<ul.guide--list.d-flex.justify-content-md-en<div.guide--border<section.guide--section.py-5<main.agenda-main#main<div.container#content<div.wrapper#agenda-wrapper
-DIAG   https://www.nice.fr/que-faire-pendant-les-vacances/ | Que faire pendant les vacances ? | li.guide--item<ul.guide--list.d-flex.justify-content-md-en<div.guide--border<section.guide--section.py-5<main.agenda-main#main<div.container#content<div.wrapper#agenda-wrapper
-DIAG   https://www.nice.fr/culture/ | Culture Nice | li.meta--item.event--event-theme<ul.meta--list<div.entry-meta<div.container--infos<article.event--block.post-60310.event-date.type-#event-60310<li.col-12.event--item.event--full-width<ul.row.event--list.listing--event-by-date.l#event-list
-DIAG   https://www.nice.fr/agenda/type/visite-guidee/ | Visite guidée | li.meta--item.event--event-type<ul.meta--list<div.entry-meta<div.container--infos<article.event--block.post-60310.event-date.type-#event-60310<li.col-12.event--item.event--full-width<ul.row.event--list.listing--event-by-date.l#event-list
-DIAG   https://www.nice.fr/vos-rendez-vous-patrimoine/ | Vos rendez-vous Patrimoine | li.meta--item<ul.meta--list<div.entry-meta<div.container--infos<article.event--block.post-60310.event-date.type-#event-60310<li.col-12.event--item.event--full-width<ul.row.event--list.listing--event-by-date.l#event-list
-DIAG   https://www.nice.fr/lieux/centre-du-patrimoine-le-senat/ | Centre du Patrimoine – Le Sénat | li.meta--item.event--place<ul.meta--list<div.entry-meta<div.container--infos<article.event--block.post-60310.event-date.type-#event-60310<li.col-12.event--item.event--full-width<ul.row.event--list.listing--event-by-date.l#event-list
-DIAG   https://www.nice.fr/culture/ | Culture Nice | li.meta--item.event--event-theme<ul.meta--list<div.entry-meta<div.container--infos<article.event--block.post-59942.event-date.type-#event-59942<li.col-12.event--item.event--full-width<ul.row.event--list.listing--event-by-date.l#event-list
-DIAG   https://www.nice.fr/agenda/type/visite-guidee/ | Visite guidée | li.meta--item.event--event-type<ul.meta--list<div.entry-meta<div.container--infos<article.event--block.post-59942.event-date.type-#event-59942<li.col-12.event--item.event--full-width<ul.row.event--list.listing--event-by-date.l#event-list
-DIAG   https://www.nice.fr/lieux/la-crypte/ | La Crypte | li.meta--item.event--place<ul.meta--list<div.entry-meta<div.container--infos<article.event--block.post-59942.event-date.type-#event-59942<li.col-12.event--item.event--full-width<ul.row.event--list.listing--event-by-date.l#event-list
-DIAG M5003-actualites https://www.musee-moyenage.fr/le-musee/linstitution/les-actualites-du-musee octets=267 liens=0 texte=44
-DIAG M5003-expositions https://www.musee-moyenage.fr/ressources/expositions octets=244 liens=0 texte=44
 DIAG M5001-actualites https://musee-archeologienationale.fr/actualites octets=89943 liens=127 texte=6550
 DIAG   #main-content | Aller au contenu principal | body.path-actualites<html.<[document].
 DIAG   /en/actualites | en | li.en<ul.links<div.content<div.language-switcher-language-url.block.blo#block-scn-mobile-language-selector<div.region.region-header-menu-burger-top<div.sidebar-menu.flex.flex-column.flex-spaci#sidebar-menu<div.page--content
 DIAG   /actualites | fr | li.fr.is-active<ul.links<div.content<div.language-switcher-language-url.block.blo#block-scn-mobile-language-selector<div.region.region-header-menu-burger-top<div.sidebar-menu.flex.flex-column.flex-spaci#sidebar-menu<div.page--content
-DIAG   /en/actualites | en | li.en<ul.links<div.content<div.language-switcher-language-url.block.blo#block-scn-mobile-language-selector<div.region.region-header-menu-burger-top<div.sidebar-menu.flex.flex-column.flex-spaci#sidebar-menu<div.page--content
-DIAG   /actualites | fr | li.fr.is-active<ul.links<div.content<div.language-switcher-language-url.block.blo#block-scn-mobile-language-selector<div.region.region-header-menu-burger-top<div.sidebar-menu.flex.flex-column.flex-spaci#sidebar-menu<div.page--content
 DIAG   /ouverture-des-salles-du-musee | Horaires | li.<ul.block__wrapper<div.block-quick-access#block-scn-quick-access-links<div.region.region-pre-content<div.main-content#main-content<main.main-wrapper<div.page--content
 DIAG   /acces-et-plans | Accès | li.<ul.block__wrapper<div.block-quick-access#block-scn-quick-access-links<div.region.region-pre-content<div.main-content#main-content<main.main-wrapper<div.page--content
 DIAG   /vous-vous-posez-une-question | Vous vous posez une question ? | li.<ul.block__wrapper<div.block-quick-access#block-scn-quick-access-links<div.region.region-pre-content<div.main-content#main-content<main.main-wrapper<div.page--content
 DIAG   /contact-0 | Contactez-nous | li.<ul.block__wrapper<div.block-quick-access#block-scn-quick-access-links<div.region.region-pre-content<div.main-content#main-content<main.main-wrapper<div.page--content
 DIAG   /public-en-situation-de-handicap | Handicap | li.<ul.block__wrapper<div.block-quick-access#block-scn-quick-access-links<div.region.region-pre-content<div.main-content#main-content<main.main-wrapper<div.page--content
-DIAG M5003-agenda https://www.musee-moyenage.fr/en-ce-moment octets=234 liens=0 texte=44
+DIAG   /ouverture-des-salles-du-musee | Vérifiez l'ouverture des salles avant de venir | p.<div.wysiwyg-content<div.alert-container.alert-container-popin<div.popin-alert<div.block.block-alert.block-plugin-block_con#block-scn-alertepopup<body.path-actualites<html.
 DIAG M5001-expositions https://musee-archeologienationale.fr/actualites?categories%5B%5D=672 octets=90651 liens=127 texte=6550
-DIAG   #main-content | Aller au contenu principal | body.path-actualites<html.<[document].
-DIAG   /en/actualites?categories%5B0%5D=672 | en | li.en<ul.links<div.content<div.language-switcher-language-url.block.blo#block-scn-mobile-language-selector<div.region.region-header-menu-burger-top<div.sidebar-menu.flex.flex-column.flex-spaci#sidebar-menu<div.page--content
-DIAG   /actualites?categories%5B0%5D=672 | fr | li.fr.is-active<ul.links<div.content<div.language-switcher-language-url.block.blo#block-scn-mobile-language-selector<div.region.region-header-menu-burger-top<div.sidebar-menu.flex.flex-column.flex-spaci#sidebar-menu<div.page--content
-DIAG   /en/actualites?categories%5B0%5D=672 | en | li.en<ul.links<div.content<div.language-switcher-language-url.block.blo#block-scn-mobile-language-selector<div.region.region-header-menu-burger-top<div.sidebar-menu.flex.flex-column.flex-spaci#sidebar-menu<div.page--content
-DIAG   /actualites?categories%5B0%5D=672 | fr | li.fr.is-active<ul.links<div.content<div.language-switcher-language-url.block.blo#block-scn-mobile-language-selector<div.region.region-header-menu-burger-top<div.sidebar-menu.flex.flex-column.flex-spaci#sidebar-menu<div.page--content
-DIAG   /ouverture-des-salles-du-musee | Horaires | li.<ul.block__wrapper<div.block-quick-access#block-scn-quick-access-links<div.region.region-pre-content<div.main-content#main-content<main.main-wrapper<div.page--content
-DIAG   /acces-et-plans | Accès | li.<ul.block__wrapper<div.block-quick-access#block-scn-quick-access-links<div.region.region-pre-content<div.main-content#main-content<main.main-wrapper<div.page--content
-DIAG   /vous-vous-posez-une-question | Vous vous posez une question ? | li.<ul.block__wrapper<div.block-quick-access#block-scn-quick-access-links<div.region.region-pre-content<div.main-content#main-content<main.main-wrapper<div.page--content
-DIAG   /contact-0 | Contactez-nous | li.<ul.block__wrapper<div.block-quick-access#block-scn-quick-access-links<div.region.region-pre-content<div.main-content#main-content<main.main-wrapper<div.page--content
-DIAG   /public-en-situation-de-handicap | Handicap | li.<ul.block__wrapper<div.block-quick-access#block-scn-quick-access-links<div.region.region-pre-content<div.main-content#main-content<main.main-wrapper<div.page--content
-DIAG M0936-expositions https://www.ville-frejus.fr/archeologie-et-patrimoine/les-rendez-vous-du-patrimoine/expositions-recentes/ octets=323054 liens=459 texte=12919
-DIAG   tps://www.ville-frejus.fr/wp-content/uploads/2026/01/paysages-aff.webp |  | div.et_pb_gallery_image.portrait<div.et_pb_gallery_item.et_pb_grid_item.et_pb<div.et_pb_gallery_items.et_post_gallery.clea<div.et_pb_module.et_pb_gallery.et_pb_gallery<div.et_pb_column.et_pb_column_4_4.et_pb_colu<div.et_pb_row.et_pb_row_0<div.et_pb_section.et_pb_section_0.et_section
-DIAG   wp-content/uploads/2026/01/Dossier-de-presse-RS-EXPO-Paysages-2025.pdf | Télécharger le dossier de présentation | p.et_pb_gallery_caption<div.et_pb_gallery_item.et_pb_grid_item.et_pb<div.et_pb_gallery_items.et_post_gallery.clea<div.et_pb_module.et_pb_gallery.et_pb_gallery<div.et_pb_column.et_pb_column_4_4.et_pb_colu<div.et_pb_row.et_pb_row_0<div.et_pb_section.et_pb_section_0.et_section
-DIAG   ps://www.ville-frejus.fr/wp-content/uploads/2026/01/forum-mer-big.webp |  | div.et_pb_gallery_image.portrait<div.et_pb_gallery_item.et_pb_grid_item.et_pb<div.et_pb_gallery_items.et_post_gallery.clea<div.et_pb_module.et_pb_gallery.et_pb_gallery<div.et_pb_column.et_pb_column_4_4.et_pb_colu<div.et_pb_row.et_pb_row_0<div.et_pb_section.et_pb_section_0.et_section
-DIAG   rejus.fr/wp-content/uploads/2021/10/VIsuel-expo-Vivier-romain-2019.jpg |  | div.et_pb_gallery_image.portrait<div.et_pb_gallery_item.et_pb_grid_item.et_pb<div.et_pb_gallery_items.et_post_gallery.clea<div.et_pb_module.et_pb_gallery.et_pb_gallery<div.et_pb_column.et_pb_column_4_4.et_pb_colu<div.et_pb_row.et_pb_row_0<div.et_pb_section.et_pb_section_0.et_section
-DIAG   jus.fr/wp-content/uploads/2021/10/Depliant-expo-Vivier-romain-2019.pdf | Télécharger le dépliant | p.et_pb_gallery_caption<div.et_pb_gallery_item.et_pb_grid_item.et_pb<div.et_pb_gallery_items.et_post_gallery.clea<div.et_pb_module.et_pb_gallery.et_pb_gallery<div.et_pb_column.et_pb_column_4_4.et_pb_colu<div.et_pb_row.et_pb_row_0<div.et_pb_section.et_pb_section_0.et_section
-DIAG   ejus.fr/wp-content/uploads/2021/10/enceinte-medievale-moderne-2016.jpg |  | div.et_pb_gallery_image.portrait<div.et_pb_gallery_item.et_pb_grid_item.et_pb<div.et_pb_gallery_items.et_post_gallery.clea<div.et_pb_module.et_pb_gallery.et_pb_gallery<div.et_pb_column.et_pb_column_4_4.et_pb_colu<div.et_pb_row.et_pb_row_0<div.et_pb_section.et_pb_section_0.et_section
-DIAG   /2021/10/Depliant-expo-colloque-Enceinte-medievale-et-moderne-2016.pdf | Télécharger le dépliant | p.et_pb_gallery_caption<div.et_pb_gallery_item.et_pb_grid_item.et_pb<div.et_pb_gallery_items.et_post_gallery.clea<div.et_pb_module.et_pb_gallery.et_pb_gallery<div.et_pb_column.et_pb_column_4_4.et_pb_colu<div.et_pb_row.et_pb_row_0<div.et_pb_section.et_pb_section_0.et_section
-DIAG   https://www.ville-frejus.fr/archeologie-et-patrimoine/ | Archéologie et Patrimoine | li.page_item.page-item-336901.page_item_has<ul.page-menu.ancestor-tree<p.<div.textwidget<div.et_pb_widget.widget_text#text-8<div.et_pb_module.et_pb_sidebar_0_tb_body.pag<div.et_pb_column.et_pb_column_1_3.et_pb_colu
-DIAG   https://www.ville-frejus.fr/archeologie-et-patrimoine/archeologie/ | Archéologie | li.page_item.page-item-337357.page_item_has<ul.children<li.page_item.page-item-336901.page_item_has<ul.page-menu.ancestor-tree<p.<div.textwidget<div.et_pb_widget.widget_text#text-8
-DIAG   frejus.fr/archeologie-et-patrimoine/archeologie/larcheologie-a-frejus/ | L’archéologie à Fréjus | li.page_item.page-item-337407<ul.children<li.page_item.page-item-337357.page_item_has<ul.children<li.page_item.page-item-336901.page_item_has<ul.page-menu.ancestor-tree<p.
 DIAG M0116-expositions https://www.musee.patrimoine.lepuyenvelay.fr/musee-crozatier/les-expositions/a-venir/ octets=189255 liens=150 texte=4907
-DIAG   https://www.musee.patrimoine.lepuyenvelay.fr | Accueil | span.<div.breadcrumbs<div.container<div.section-breadcrumb.mb-lg-3x.hidden-sm.hi<div.layout-main<div.layout-container<body.wp-singular.page-template.page-template-
-DIAG   https://www.musee.patrimoine.lepuyenvelay.fr/musee-crozatier/ | Musée Crozatier | span.<div.breadcrumbs<div.container<div.section-breadcrumb.mb-lg-3x.hidden-sm.hi<div.layout-main<div.layout-container<body.wp-singular.page-template.page-template-
-DIAG   /www.musee.patrimoine.lepuyenvelay.fr/musee-crozatier/les-expositions/ | Les Expositions | span.<div.breadcrumbs<div.container<div.section-breadcrumb.mb-lg-3x.hidden-sm.hi<div.layout-main<div.layout-container<body.wp-singular.page-template.page-template-
 DIAG   https://www.musee.patrimoine.lepuyenvelay.fr | Accueil | span.<div.breadcrumbs<div.container<div.section-breadcrumb.mb-lg-3x.hidden-sm.hi<div.layout-main<div.layout-container<body.wp-singular.page-template.page-template-
 DIAG   https://www.musee.patrimoine.lepuyenvelay.fr/musee-crozatier/ | Musée Crozatier | span.<div.breadcrumbs<div.container<div.section-breadcrumb.mb-lg-3x.hidden-sm.hi<div.layout-main<div.layout-container<body.wp-singular.page-template.page-template-
 DIAG   /www.musee.patrimoine.lepuyenvelay.fr/musee-crozatier/les-expositions/ | Les Expositions | span.<div.breadcrumbs<div.container<div.section-breadcrumb.mb-lg-3x.hidden-sm.hi<div.layout-main<div.layout-container<body.wp-singular.page-template.page-template-
 DIAG   #top | Revenir en haut de la page | span.hidden.back-to-top#back-to-top<body.wp-singular.page-template.page-template-<html.<[document].
 DIAG   # | × | p.last<div.#outdated<body.wp-singular.page-template.page-template-<html.<[document].
 DIAG   # |  | li.#English<ul.ui-sortable#sortable<div.size18#flags<body.wp-singular.page-template.page-template-<html.<[document].
-DIAG   # |  | li.#French<ul.ui-sortable#sortable<div.size18#flags<body.wp-singular.page-template.page-template-<html.<[document].
-DIAG M1051-agenda https://academiedelavaldisere.fr/les-sorties/ octets=75057 liens=35 texte=1832
-DIAG   https://academiedelavaldisere.fr/ | Académie de la Val d'Isère | div.header-logo<div.cv-inner<div.cv-outer<div.entry-header<div.#page-header<div.#page-wrap<body.wp-singular.page-template-default.page.p
-DIAG   https://academiedelavaldisere.fr/ | Académie de la Val d'Isère | div.header-logo<div.cv-inner<div.cv-outer<div.entry-header<div.#page-header<div.#page-wrap<body.wp-singular.page-template-default.page.p
-DIAG M0347-agenda https://www.sortiradole.fr/ octets=222536 liens=387 texte=20430
-DIAG    |  | div.logo<div.#bandeau<div.#bandeau_wrapper<body.<html.<body.<html.
-DIAG   # | Sortir à Dole en 1 clic | li.cta<ul.<div.tools<div.#bandeau<div.#bandeau_wrapper<body.<html.
-DIAG   /plan | Plan | li.<ul.<li.cta<ul.<div.tools<div.#bandeau<div.#bandeau_wrapper
-DIAG   3&mois=12&type=agenda&uid=15867&cHash=109497556f605e1fdc8b172714a35648 | Marché de producteurs et d'artisans de Rainans Rai | div.listing-event<li.casesSly#c13<ul.clearfix<div.frame#forcecentered<div.wrap<div.tx-dklikfrise2017-pi1<div.frame-default.frame-type-list.frame-layo#c3504
-DIAG   3&mois=12&type=agenda&uid=15912&cHash=92daf5174b81af53a33a3a965ec7a767 | Balade des Pères Noël Motards Dole Place Grévy | div.listing-event<li.casesSly#c13<ul.clearfix<div.frame#forcecentered<div.wrap<div.tx-dklikfrise2017-pi1<div.frame-default.frame-type-list.frame-layo#c3504
-DIAG   3&mois=12&type=agenda&uid=15936&cHash=132efbbb624ee88efbc49ae51f8635b8 | Boutique éphémère de Noël au Delta Dole Le Delta | div.listing-event<li.casesSly#c13<ul.clearfix<div.frame#forcecentered<div.wrap<div.tx-dklikfrise2017-pi1<div.frame-default.frame-type-list.frame-layo#c3504
-DIAG   3&mois=12&type=agenda&uid=15931&cHash=1e3e7971e3b1185a39d1b6065a995bc3 | Noël des Animaux à la SPA de Dole et sa région Bia | div.listing-event<li.casesSly#c13<ul.clearfix<div.frame#forcecentered<div.wrap<div.tx-dklikfrise2017-pi1<div.frame-default.frame-type-list.frame-layo#c3504
-DIAG   3&mois=12&type=agenda&uid=15834&cHash=3c7ddf0c52a484510e7c6a6150153171 | Meeting International du Grand Dole de Natation Do | div.listing-event<li.casesSly#c13<ul.clearfix<div.frame#forcecentered<div.wrap<div.tx-dklikfrise2017-pi1<div.frame-default.frame-type-list.frame-layo#c3504
-DIAG   3&mois=12&type=agenda&uid=15893&cHash=3dc2bab34da3d94f0435004ab9c3a9d0 | Les Boutiques Éphémères de Noël Dole Centre-Ville | div.listing-event<li.casesSly#c13<ul.clearfix<div.frame#forcecentered<div.wrap<div.tx-dklikfrise2017-pi1<div.frame-default.frame-type-list.frame-layo#c3504
-DIAG   3&mois=12&type=agenda&uid=15533&cHash=7e1007783cdb1ca8c21c053fc1812ef5 | Les dessous de la restauration des œuvres d'art Do | div.listing-event<li.casesSly#c13<ul.clearfix<div.frame#forcecentered<div.wrap<div.tx-dklikfrise2017-pi1<div.frame-default.frame-type-list.frame-layo#c3504
-DIAG M0874-agenda https://www.menton.fr/-Agenda-.html octets=43190 liens=82 texte=2156
-DIAG   le-concert-du-nouvel-an.html | Voir l’événement : Le Concert du Nouvel An | li.vertical-image-container<ul.slider-container<div.swiffy-slider.slider-nav-round.slider-na<div.mt-5.mb-5<div.mt-5#contenu<div.col.col-md-10.text-center.mb-5<div.row.justify-content-center
-DIAG   Bain-du-nouvel-an-2027.html | Voir l’événement : Bain du nouvel an | li.vertical-image-container<ul.slider-container<div.swiffy-slider.slider-nav-round.slider-na<div.mt-5.mb-5<div.mt-5#contenu<div.col.col-md-10.text-center.mb-5<div.row.justify-content-center
-DIAG   les-jardins-enchantes-de-jean-cocteau-a-la-galerie-des-musees.html | Voir l’événement : « Les jardins enchantés de Jean | li.vertical-image-container<ul.slider-container<div.swiffy-slider.slider-nav-round.slider-na<div.mt-5.mb-5<div.mt-5#contenu<div.col.col-md-10.text-center.mb-5<div.row.justify-content-center
-DIAG   noel.html | Voir l’événement : Noël à Menton | li.vertical-image-container<ul.slider-container<div.swiffy-slider.slider-nav-round.slider-na<div.mt-5.mb-5<div.mt-5#contenu<div.col.col-md-10.text-center.mb-5<div.row.justify-content-center
-DIAG M0514-agenda https://musee-lorrain.nancy.fr/agenda octets=93546 liens=29 texte=2638
-DIAG   #contenu | Aller au contenu | body.<html.<[document].
-DIAG   https://musee-lorrain.nancy.fr/visiter | En savoir plus | div.col-12.col-md-3.p-md-0.text-center.alert<div.row#alerte_header<div.container<div.col-12<div.row<div.container-fluid.h_alerte<div.news
-DIAG   rrain.nancy.fr/fileadmin/MBA/PDF/Agenda_Musees_Nancy_011026_310327.pdf |  | figure.image<div.ce-column<div.ce-row<div.ce-gallery<div.col<div.row<div.container-lg.p-0
-DIAG   #h_top | Retour en haut de page | div.#haut-page<body.<html.<[document].
-DIAG M0525-agenda https://www.musee-princerie-verdun.fr/agenda/ octets=74507 liens=43 texte=1631
-DIAG   https://www.musee-princerie-verdun.fr/agenda/ | Agenda | li.<ul.menu-items<ul.accordion-menu.list-unstyled.ps-0<div.col-12<div.row.h-100<div.container-fluid.h-100<div.offcanvas.offcanvas-start.bg-primary.tex#offcanvasMenu
-DIAG   https://www.musee-princerie-verdun.fr/decouvrir/ | Découvrir | li.<ul.menu-items<ul.accordion-menu.list-unstyled.ps-0<div.col-12<div.row.h-100<div.container-fluid.h-100<div.offcanvas.offcanvas-start.bg-primary.tex#offcanvasMenu
-DIAG   https://www.musee-princerie-verdun.fr/decouvrir/presentation-du-musee/ | Présentation du Musée | li.<ul.menu-items<div.submenu.collapse#collapseExample263<li.<ul.menu-items<ul.accordion-menu.list-unstyled.ps-0<div.col-12
-DIAG   ttps://www.musee-princerie-verdun.fr/vous-etes-un-groupe-jeune-public/ | Vous êtes un groupe jeune public | li.<ul.menu-items<div.submenu.collapse#collapseExample2614<li.<ul.menu-items<ul.accordion-menu.list-unstyled.ps-0<div.col-12
-DIAG   //www.musee-princerie-verdun.fr/non-classe/les-mallettes-pedagogiques/ | Les mallettes pédagogiques | li.<ul.menu-items<div.submenu.collapse#collapseExample2623<li.<ul.menu-items<div.submenu.collapse#collapseExample2614<li.
-DIAG   https://www.musee-princerie-verdun.fr/vous-etes-un-groupe-adulte/ | Vous êtes un groupe adulte | li.<ul.menu-items<div.submenu.collapse#collapseExample2614<li.<ul.menu-items<ul.accordion-menu.list-unstyled.ps-0<div.col-12
-DIAG   https://www.musee-princerie-verdun.fr/explorer/ | Explorer | li.<ul.menu-items<ul.accordion-menu.list-unstyled.ps-0<div.col-12<div.row.h-100<div.container-fluid.h-100<div.offcanvas.offcanvas-start.bg-primary.tex#offcanvasMenu
-DIAG   ttps://www.musee-princerie-verdun.fr/explorer/collections-permanentes/ | Collections permanentes | li.<ul.menu-items<div.submenu.collapse#collapseExample289<li.<ul.menu-items<ul.accordion-menu.list-unstyled.ps-0<div.col-12
-DIAG   https://www.musee-princerie-verdun.fr/explorer/oeuvres-majeures/ | Œuvres majeures | li.<ul.menu-items<div.submenu.collapse#collapseExample289<li.<ul.menu-items<ul.accordion-menu.list-unstyled.ps-0<div.col-12
-DIAG   https://www.musee-princerie-verdun.fr/explorer/dernieres-acquisitions/ | Dernières acquisitions | li.<ul.menu-items<div.submenu.collapse#collapseExample289<li.<ul.menu-items<ul.accordion-menu.list-unstyled.ps-0<div.col-12[M1174-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1156-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+DIAG   # |  | li.#French<ul.ui-sortable#sortable<div.size18#flags<body.wp-singular.page-template.page-template-<html.<[document].[M1174-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1156-expositions] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
 [M0346-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M1200-expositions] 0 lus, 0 proposé(s) : page introuvable (404)
 [M0221-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
@@ -339,8 +59,7 @@ DIAG   https://www.musee-princerie-verdun.fr/explorer/dernieres-acquisitions/ | 
 [M0790-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0800-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0455-expositions] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0936-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M5003-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M5003-expositions] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
 [M5001-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0116-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0321-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
@@ -350,37 +69,54 @@ DIAG   https://www.musee-princerie-verdun.fr/explorer/dernieres-acquisitions/ | 
 [M1174-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0980-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0123-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1156-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1156-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1156-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M1156-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
 [M0131-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M1199-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M1200-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0252-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0287-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0015-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0790-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0696-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M0074-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[A036-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0848-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0545-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0545-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0455-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0455-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0560-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0560-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1210-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M1210-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M0874-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0883-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M5003-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M5003-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M0382-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M5001-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1051-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0347-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0321-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0514-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0525-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0798-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0798-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[A010-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[A018-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[A016-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 
+DIAG M1051-agenda https://academiedelavaldisere.fr/les-sorties/ octets=75057 liens=35 texte=1832
+DIAG M0347-agenda https://www.sortiradole.fr/ octets=222536 liens=387 texte=20430
+DIAG M0874-agenda https://www.menton.fr/-Agenda-.html octets=43190 liens=82 texte=2156
+DIAG M0514-agenda https://musee-lorrain.nancy.fr/agenda octets=93546 liens=29 texte=2638
+DIAG M0525-agenda https://www.musee-princerie-verdun.fr/agenda/ octets=74507 liens=43 texte=1631
 DIAG M0321-expositions https://www.musees-langres.fr/category/expositions-temporaires/ octets=17389 liens=35 texte=2214
-DIAG   tps://www.musees-langres.fr/wp-content/uploads/Spectacle-Image-JPG.jpg |  | figure.<article.post-6780.post.type-post.status-publish.#post-6780<li.archive-item<ol.<section.category-agenda.category-vde.category-in<div.content.content-agenda#content<body.archive.category.category-expositions-te
-DIAG   #site | Back to top | body.archive.category.category-expositions-te<html.<[document].
-DIAG   tps://www.musees-langres.fr/wp-content/uploads/Spectacle-Image-JPG.jpg |  | figure.<article.post-6780.post.type-post.status-publish.#post-6780<li.archive-item<ol.<section.category-agenda.category-vde.category-in<div.content.content-agenda#content<body.archive.category.category-expositions-te
-DIAG   #site | Back to top | body.archive.category.category-expositions-te<html.<[document].
 DIAG M0321-agenda https://www.musees-langres.fr/category/agenda/ octets=26547 liens=35 texte=4592
-DIAG   # | Imprimer | section.category-agenda<div.content.content-agenda#content<body.archive.category.category-agenda.categor<html.<[document].
-DIAG   #site | Back to top | body.archive.category.category-agenda.categor<html.<[document].
-DIAG   # | Imprimer | section.category-agenda<div.content.content-agenda#content<body.archive.category.category-agenda.categor<html.<[document].
-DIAG   #site | Back to top | body.archive.category.category-agenda.categor<html.<[document].
 DIAG A018-agenda https://www.cassinomagus.fr/evenements octets=1029649 liens=23 texte=826
 DIAG A016-agenda https://www.elusa.fr/agenda/toutes-les-animations/0/1 octets=26835 liens=45 texte=2821
 DIAG A010-agenda https://www.gisacum-normandie.fr/animation-et-evenements/evenements-2/ octets=57582 liens=52 texte=3748
-DIAG   https://www.gisacum-normandie.fr |  | div.container<div.#header<body.page-template-default.page.page-id-5581.<html.<[document].
-DIAG   https://www.gisacum-normandie.fr/en/ |  | div.#flags_language_selector<div.container<div.#header<body.page-template-default.page.page-id-5581.<html.<[document].
-DIAG   https://www.gisacum-normandie.fr | Actualités | li.page_item.cat-item.blogtab<ul.dropdown.dropdown--1.dropdown-horizontal#dropdown--1<div.menu-alignment-wrap<div.dropdown-horizontal-container.dm-align-c<div.#shailan-dropdown-wrapper--1<div.shailan-dropdown-menu<div.widget.shailan-dropdown-menu-widget
-DIAG   tion-et-evenements/hier-a-gisacum-2/expositions-temporaires-estivales/ | Exposition temporaire 2016 : MADE in Normandie. Sa | li.page_item.page-item-3666<ul.children<li.page_item.page-item-2146.page_item_has_c<ul.children<li.page_item.page-item-20.page_item_has_chi<ul.dropdown.dropdown--1.dropdown-horizontal#dropdown--1<div.menu-alignment-wrap
-DIAG   https://www.gisacum-normandie.fr/visiter-gisacum/ | Espace groupes | li.page_item.page-item-10.page_item_has_chi<ul.dropdown.dropdown--1.dropdown-horizontal#dropdown--1<div.menu-alignment-wrap<div.dropdown-horizontal-container.dm-align-c<div.#shailan-dropdown-wrapper--1<div.shailan-dropdown-menu<div.widget.shailan-dropdown-menu-widget
-DIAG   https://www.gisacum-normandie.fr/visiter-gisacum/visites-groupees/ | Groupes adultes | li.page_item.page-item-42<ul.children<li.page_item.page-item-10.page_item_has_chi<ul.dropdown.dropdown--1.dropdown-horizontal#dropdown--1<div.menu-alignment-wrap<div.dropdown-horizontal-container.dm-align-c<div.#shailan-dropdown-wrapper--1
-DIAG   https://www.gisacum-normandie.fr/visiter-gisacum/lieux-de-visite/ | Groupes scolaires | li.page_item.page-item-16<ul.children<li.page_item.page-item-10.page_item_has_chi<ul.dropdown.dropdown--1.dropdown-horizontal#dropdown--1<div.menu-alignment-wrap<div.dropdown-horizontal-container.dm-align-c<div.#shailan-dropdown-wrapper--1
-DIAG   https://www.gisacum-normandie.fr/visiter-gisacum/visite/ | Accueils de loisirs | li.page_item.page-item-14<ul.children<li.page_item.page-item-10.page_item_has_chi<ul.dropdown.dropdown--1.dropdown-horizontal#dropdown--1<div.menu-alignment-wrap<div.dropdown-horizontal-container.dm-align-c<div.#shailan-dropdown-wrapper--1
-DIAG   https://www.gisacum-normandie.fr/visiter-gisacum/sur-mesure/ | Sur mesure | li.page_item.page-item-2503<ul.children<li.page_item.page-item-10.page_item_has_chi<ul.dropdown.dropdown--1.dropdown-horizontal#dropdown--1<div.menu-alignment-wrap<div.dropdown-horizontal-container.dm-align-c<div.#shailan-dropdown-wrapper--1
-DIAG   https://www.gisacum-normandie.fr/visiter-gisacum/anniversaires/ | ANNIVERSAIRES | li.page_item.page-item-5158<ul.children<li.page_item.page-item-10.page_item_has_chi<ul.dropdown.dropdown--1.dropdown-horizontal#dropdown--1<div.menu-alignment-wrap<div.dropdown-horizontal-container.dm-align-c<div.#shailan-dropdown-wrapper--1
 DIAG M0382-agenda https://www.musee-prehistoire-idf.fr/fr/agenda octets=78472 liens=115 texte=6357
 DIAG   /fr/agenda?view_mode=mosaic | Vue mosaïque | div.filters__buttons-group<div.filters__buttons.-right<div.filters__wrapper<fieldset.<form.views-exposed-form.bef-exposed-form#views-exposed-form-events-list<div.filters__dropdown<div.container.filters__container.-lg
 DIAG   /fr/agenda?view_mode=ribbon | Vue liste | div.filters__buttons-group<div.filters__buttons.-right<div.filters__wrapper<fieldset.<form.views-exposed-form.bef-exposed-form#views-exposed-form-events-list<div.filters__dropdown<div.container.filters__container.-lg
@@ -406,6 +142,7 @@ DIAG   # | Retour en haut de la page | p.<div.go-to-top<div.site-wrapper<div.sit
 [M0891-expositions] 1 lus, 0 proposé(s)
 [M0919-expositions] 1 lus, 0 proposé(s)
 [M0918-expositions] 16 lus, 0 proposé(s)
+[M0936-expositions] 14 lus, 0 proposé(s)
 [M0382-expositions] 14 lus, 0 proposé(s)
 [M0436-expositions] 1 lus, 0 proposé(s)
 [M0110-expositions] 7 lus, 0 proposé(s)
@@ -445,39 +182,7 @@ DIAG   # | Retour en haut de la page | p.<div.go-to-top<div.site-wrapper<div.sit
 [M0221-agenda] 1 lus, 0 proposé(s)
 [M0259-actualites] 3 lus, 0 proposé(s)
 [M0259-agenda] 6 lus, 0 proposé(s)
-[M0327-actualites] 4 lus, 0 proposé(s)[M0015-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0790-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0696-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M0074-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[A036-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0848-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0545-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0545-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0455-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0455-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0560-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0560-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1210-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M1210-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M0874-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0883-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M5003-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M5003-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0382-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M5001-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1051-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0347-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0321-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0514-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0525-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0798-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0798-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[A010-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[A018-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[A016-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[A001-actualites] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
-[A001-agenda] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
-
+[M0327-actualites] 4 lus, 0 proposé(s)
 [M0327-agenda] 4 lus, 0 proposé(s)
 [M0015-agenda] 11 lus, 0 proposé(s)
 [M0025-actualites] 60 lus, 0 proposé(s)
@@ -575,7 +280,8 @@ DIAG   # | Retour en haut de la page | p.<div.go-to-top<div.site-wrapper<div.sit
 [A021-agenda] 6 lus, 0 proposé(s)
 [A016-actualites] 5 lus, 0 proposé(s)
 [A005-agenda] 3 lus, 0 proposé(s)
-[A002-agenda] 2 lus, 1 proposé(s)
+[A002-agenda] 2 lus, 1 proposé(s)[A001-actualites] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
+[A001-agenda] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
+
 [A006-agenda] 1 lus, 0 proposé(s)
 [A046-agenda] 3 lus, 1 proposé(s)
-Essai : 6 fiche(s) et 18 exposition(s) seraient proposées -> tools/essai_collecte.csv
