@@ -257,7 +257,7 @@
     "zone": "France",
     "periode": "Préhistoire",
     "credit_image": "",
-    "statut": "a_valider",
+    "statut": "rejete",
     "collecte_le": "2026-12-22T12:46:30+00:00",
     "issue": 122,
     "redaction": {
@@ -315,7 +315,8 @@
         }
       ],
       "image": null
-    }
+    },
+    "complements": []
   },
   {
     "id": "bba58c7912bb",
