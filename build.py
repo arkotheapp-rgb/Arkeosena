@@ -85,6 +85,11 @@ CSS_ARTICLE = """
 .fiche{list-style:none;padding:1rem 1.2rem;margin:2rem 0 1rem;border:1px solid var(--ligne);border-radius:8px;background:#fff;font:15px/1.8 system-ui,sans-serif}
 .fiche b{display:inline-block;min-width:7.5rem}/* Le titre d'une exposition peut dépasser la colonne de texte ; plus long, il se partage en lignes égales. */
 .titre.large{text-wrap:balance}@media(min-width:960px){.titre.large{margin-right:-100px}}
+@media(max-width:600px){.titre.large{font-size:1.6rem}}
+/* Avec une affiche : texte et informations à gauche, affiche à droite ; l'un sous l'autre sur petit écran. */
+@media(min-width:860px){.lecture.duo{max-width:1040px}.duo .titre.large{margin-right:0}
+.duo .cote{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:2rem;align-items:start}
+.duo .illus{grid-area:1/2;margin:.4rem 0 0}.duo .texte{grid-area:1/1}.duo .fiche{margin-top:1.4rem}}
 .infos li{display:flex}.infos b{flex:none}.infos span{white-space:pre-line}.avert{font:13px system-ui,sans-serif;color:var(--doux)}
 """
 
@@ -287,6 +292,7 @@ def page_expo(e: dict, a_venir: bool = False) -> str:
     if e.get("reservation"):
         lignes += (f'<li><b>🎫</b> <a href="{escape(e["reservation"])}" target="_blank" rel="noopener">'
                    "Réserver</a></li>")
+    img = image_expo(e, "illus affiche", "../", haut_max=600)
     nav = "".join(f'<a href="../{s}.html">{t}</a>' for s, t in MENU)
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -295,13 +301,14 @@ def page_expo(e: dict, a_venir: bool = False) -> str:
 {icone('../')}
 <style>{CSS}{CSS_ARTICLE}{fond('../')}</style></head><body>
 <div class="bandeau"><header>{marque('../')}</header>
-<nav>{nav}</nav></div><main class="lecture">
+<nav>{nav}</nav></div><main class="lecture{" duo" if img else ""}">
 <div class="meta">{surtitre_expo(e, a_venir)}</div>
 <h1 class="titre large">{escape(e['titre'])}</h1>
-{image_expo(e, "illus affiche", "../", haut_max=600)}
+<div class="cote">{img}<div class="texte">
 <p>{escape(e['resume'])}</p>
 <ul class="fiche infos">{lignes}<li><b>🔗 Source</b> <a href="{escape(e['lien'])}" target="_blank" rel="noopener">{escape(e['source'])}</a></li></ul>
 <p class="avert">Vérifiez les dates et les horaires auprès du lieu avant votre visite.</p>
+</div></div>
 </main></body></html>"""
 
 
