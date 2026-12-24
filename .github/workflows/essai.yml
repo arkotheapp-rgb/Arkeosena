@@ -1,11 +1,12 @@
 # Simulation de collecte à chaque changement de la liste des sources :
-# écrit tools/essai_collecte.csv (les fiches qui seraient proposées), sans ouvrir d'issue.
+# écrit tools/essai_collecte.csv (les fiches qui seraient proposées) et tools/essai_pages.csv (tout ce qui a été
+# examiné sur les pages des musées, avec la raison de chaque choix), sans ouvrir d'issue.
 name: Essai de collecte
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["sources.yaml", "collect.py"]
+    paths: ["sources.yaml", "collect.py", "veille.py", "pages.py"]
 permissions:
   contents: write
 concurrency:
@@ -27,7 +28,7 @@ jobs:
         run: |
           git config user.name "arkeosena-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tools/essai_collecte.csv tools/essai_journal.txt
+          git add tools/essai_collecte.csv tools/essai_pages.csv tools/essai_journal.txt
           git diff --cached --quiet || git commit -m "Essai de collecte"
           git pull --rebase
           git push

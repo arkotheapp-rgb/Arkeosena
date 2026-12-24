@@ -3,6 +3,8 @@
 Usage :
     python collect.py                       # collecte réelle (réseau)
     python collect.py --fixtures tests/fixtures   # lit <id>.xml / <id>.html en local
+
+Les sources de sources.yaml sont lues ici ; les pages sans flux (musées, sources ajoutées) par veille.py.
 """
 from __future__ import annotations
 
@@ -345,7 +347,7 @@ def charger_regles() -> dict:
     """Règles tirées de vos rejets : sources ignorées et mots à écarter."""
     if REGLES.exists():
         return json.loads(REGLES.read_text(encoding="utf-8"))
-    return {"sources_ignorees": [], "mots_exclus": {"*": []}}
+    return {"sources_ignorees": [], "sources_reactivees": [], "mots_exclus": {"*": []}}
 
 
 def exclu_par_regles(regles: dict, source_id: str, titre: str) -> bool:
@@ -354,7 +356,16 @@ def exclu_par_regles(regles: dict, source_id: str, titre: str) -> bool:
     return any(m.lower() in t for m in mots.get("*", []) + mots.get(source_id, []))
 
 
+def expositions_connues(issues) -> list[dict]:
+    """Expositions en ligne, à compléter ou écartées : la collecte ne les propose pas de nouveau."""
+    import expositions
+    return expositions.charger() + issues.fiches_expositions()
+
+
 def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path | None = None) -> list[dict]:
+    import issues  # validation par issues GitHub, active seulement dans GitHub Actions
+    import sources as registre
+    import veille
     sources = yaml.safe_load((BASE / "sources.yaml").read_text(encoding="utf-8"))["sources"]
     articles = charger()
     connus = {a["id"] for a in articles} | {identifiant(a["lien"]) for a in articles}
@@ -363,23 +374,25 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
     facebook_vues = {(a["source_id"], a.get("date")) for a in articles if "facebook.com/" in a["lien"]}
     nouveaux = []
     regles = charger_regles()
-    actives = {s["id"] for s in sources if s.get("actif", True)
-               and s["id"] not in regles.get("sources_ignorees", [])}
+    actives = {s["id"] for s in sources if registre.suivie(s["id"], s.get("actif", True), regles)}
     # Dans un flux Facebook groupé, chaque page est une source à part entière.
     actives |= {f"fb-{str(p).lower()}" for s in sources if s["id"] in actives for p in s.get("pages", {})
                 if f"fb-{str(p).lower()}" not in regles.get("sources_ignorees", [])}
-    bilan: dict[str, int] = {}
+    etats: dict[str, dict] = {}  # résultat de chaque lecture, affiché dans la page d'administration
     deja_suivies = {a["source_id"] for a in articles}
     for s in sources:
         if s["id"] not in actives:
             continue
         premiere_fois = s["id"] not in deja_suivies
+        etats[s["id"]] = etat = {"lu_le": datetime.now(timezone.utc).isoformat(timespec="seconds")}
         try:
             brut = lire(s, fixtures)
             items = depuis_rss(s, brut) if s["type"] == "rss" else depuis_html(s, brut)
         except Exception as exc:  # une source en panne ne bloque pas les autres
             print(f"[{s['id']}] échec : {exc}", file=sys.stderr)
+            etat["erreur"] = veille.message(exc)
             continue
+        avant = len(nouveaux)
         for it in items:
             if not it["lien"] or not it["titre"]:
                 continue
@@ -420,7 +433,12 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
             if "facebook.com/" not in it["lien"]:
                 liens_site.append(it["lien"])
         print(f"[{s['id']}] {len(items)} lus")
-        bilan[s["id"]] = len(items)
+        etat |= {"nb": len(items), "proposes": sum(f["statut"] == "a_valider" for f in nouveaux[avant:])}
+    pages = None
+    if not fixtures:
+        pages = veille.collecter(regles, connus, expositions_connues(issues), bool(essai))
+        nouveaux += pages["articles"]
+        actives |= {s["id"] for s in pages["sources"]}
     # Une fiche jugée trop ancienne lors d'une collecte précédente redevient proposable
     # si la fenêtre a été élargie.
     repechees = [a for a in articles if a["statut"] == "ancien" and a["source_id"] in actives and recent(a.get("date", ""), depuis_jours)]
@@ -434,10 +452,20 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
             w.writerow(["source", "date", "zone", "periode", "titre", "lien"])
             for a in sorted(a_valider, key=lambda a: (a["source_id"], a.get("date") or "")):
                 w.writerow([a["source"], (a.get("date") or "")[:10], a["zone"], a["periode"], a["titre"], a["lien"]])
-        print(f"Essai : {len(a_valider)} fiche(s) seraient proposées -> {essai}")
+        if pages:  # tout ce que la veille des pages a examiné, avec la raison de chaque choix
+            with open(essai.with_name("essai_pages.csv"), "w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, ["source", "nom", "filtre", "genre", "raison", "titre", "date", "debut", "fin", "lien"])
+                w.writeheader()
+                w.writerows(pages["rapport"])
+        print(f"Essai : {len(a_valider)} fiche(s) et {len(pages['expos']) if pages else 0} exposition(s) seraient proposées -> {essai}")
         return a_valider
-    import issues  # validation par issues GitHub, active seulement dans GitHub Actions
     issues.ouvrir(a_valider)
+    if pages:
+        for e in issues.ouvrir_expositions(pages["expos"]):
+            veille.oublier(pages, e)
+        registre._ecrire(veille.VUES, pages["vues"])
+        registre.publier_catalogue(etats | pages["etats"])
+        print(f"{len(pages['expos'])} exposition(s) à compléter")
     articles.extend(nouveaux)
     enregistrer(articles)
     print(f"{len(a_valider)} fiche(s) à valider, dont {len(repechees)} repêchée(s)")

@@ -1,0 +1,221 @@
+"""Sources : tout ce que la collecte suit, réuni pour la rubrique « Sources » de la page d'administration.
+
+Quatre origines :
+- « liste » : `sources.yaml` ;
+- « facebook » : les pages du flux Facebook groupé, chacune étant une source à part entière ;
+- « musee » : les pages actualités, expositions et agenda de la base des musées (`musees.charger()`) ;
+- « ajout » : les pages ajoutées par l'éditeur, dans `data/sources_ajoutees.json`.
+
+`data/regles.json` dit ce que l'éditeur a suspendu (`sources_ignorees`, aussi rempli par « Ne plus suivre cette
+source ») ou activé alors que la source est en pause par défaut (`sources_reactivees`). `data/sources.json` est le
+catalogue lu par la page d'administration, avec le résultat de la dernière lecture : ne pas le corriger à la main.
+Lancé par issues.py quand la page d'administration pose l'étiquette « modifier » sur une issue « source ».
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import unicodedata
+from urllib.parse import unquote, urlparse
+
+import yaml
+
+import collect
+import musees
+
+CATALOGUE = collect.BASE / "data" / "sources.json"
+AJOUTS = collect.BASE / "data" / "sources_ajoutees.json"
+MARQUE = "<!-- arkeosena:source "
+RE_SOURCE = re.compile(r"<!-- arkeosena:source (\{.*?\}) -->", re.S)
+# Mêmes valeurs dans admin/validation.html
+USAGES = {"actualites": "Actualités", "expositions": "Expositions", "agenda": "Agenda"}
+FILTRES = {"non": False, "oui": True, "strict": "strict"}
+ETAT = ["lu_le", "nb", "proposes", "erreur", "reste", "flux"]  # résultat de la dernière lecture
+
+
+def _json(chemin, defaut):
+    return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else defaut
+
+
+def _ecrire(chemin, contenu) -> None:
+    chemin.write_text(json.dumps(contenu, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+# --- Musées ---
+
+_MOTS_MUSEE = re.compile(r"mus(?:ee|eum|eo|al|at)|archeo|prehist|grotte|neandert|tumulus|megalith|menhir|crypte")
+_MOTS_VAGUES = set("musee musees archeologique archeologiques archeologie site departemental departementale municipal municipale "
+                   "gallo romain romaine histoire prehistoire parc centre interpretation regional national antique nationale "
+                   "collection collections maison beaux jardin".split())
+
+
+def _simple(t: str) -> str:
+    return unicodedata.normalize("NFD", unquote(t).lower()).encode("ascii", "ignore").decode()
+
+
+def page_propre(m: dict, url: str) -> bool:
+    """Vrai si la page est celle d'un musée, faux si c'est celle d'une commune ou d'un office de tourisme."""
+    u = urlparse(url)
+    adresse = _simple(u.netloc + u.path)
+    if _MOTS_MUSEE.search(adresse):
+        return True
+    mots = {x for x in re.split(r"[^a-z0-9]+", _simple(m["nom"])) if len(x) > 4} - _MOTS_VAGUES
+    if m["type"] != musees.TYPES[1]:  # un site archéologique porte souvent le nom du lieu ; un musée, celui de sa commune
+        mots -= set(re.split(r"[^a-z0-9]+", _simple(m["ville"])))
+    return any(x in _simple(u.netloc).replace("-", "") for x in mots)
+
+
+def nom_musee(m: dict) -> str:
+    return m["nom"] if _simple(m["ville"]) in _simple(m["nom"]) else f"{m['nom']} ({m['ville']})"
+
+
+def des_musees() -> list[dict]:
+    import veille
+    from pages import cle_lien
+    sortie, vues = [], set()
+    for m in musees.charger():
+        for usage in USAGES:
+            url = (m.get("rss") if usage == "actualites" else "") or m.get(usage) or ""
+            # Plusieurs musées d'une même ville partagent parfois une page, et un musée la même pour deux usages.
+            if not re.match(r"https?://", url) or cle_lien(url) in vues:
+                continue
+            vues.add(cle_lien(url))
+            propre = page_propre(m, url)
+            # Une ville qui réunit ses musées sur un même site y mêle beaux-arts et archéologie ; un musée d'histoire aussi.
+            archeo = (m["type"] == musees.TYPES[1] or m["type"] == musees.TYPES[0] and bool(veille.RE_ARCHEO.search(m["nom"]))) \
+                and not re.search(r"(?:^|[./-])musees[./-]", _simple(url).split("//")[-1])
+            # Les actualités d'un musée parlent surtout de sa vie : on n'y garde que ce qui touche à l'archéologie.
+            archeo = archeo and usage != "actualites"
+            sortie.append({"id": f"{m['id']}-{usage}", "nom": nom_musee(m), "type": "page", "url": url, "usage": usage,
+                           "zone": "France", "origine": "musee", "musee": m["id"], "lieu": m["nom"], "ville": m["ville"],
+                           "filtre": False if propre and archeo else True if propre else "strict", "actif": True})
+    return sortie
+
+
+# --- Catalogue ---
+
+def toutes() -> list[dict]:
+    """Toutes les sources, avec leurs réglages par défaut. Les pages Facebook restent dans leur flux groupé."""
+    liste = yaml.safe_load((collect.BASE / "sources.yaml").read_text(encoding="utf-8"))["sources"]
+    liste = [{"origine": "liste", "usage": "actualites", **s, "actif": s.get("actif", True)} for s in liste]
+    ajouts = [{**a, "type": "page", "origine": "ajout", "lieu": a["nom"], "ville": "", "actif": True,
+               "filtre": FILTRES[a["filtre"]]} for a in _json(AJOUTS, [])]
+    return liste + ajouts + des_musees()
+
+
+def suivie(sid: str, defaut: bool, regles: dict) -> bool:
+    return sid not in regles.get("sources_ignorees", []) and (defaut or sid in regles.get("sources_reactivees", []))
+
+
+def etats() -> dict[str, dict]:
+    return {s["id"]: s for s in _json(CATALOGUE, [])}
+
+
+def publier_catalogue(lectures: dict[str, dict] | None = None) -> None:
+    """Réécrit le catalogue. `lectures` : résultats de la collecte en cours, par source."""
+    anciens, lectures = etats(), lectures or {}
+    sortie = []
+    for s in toutes():
+        lignes = [s]
+        if s.get("facebook"):
+            lignes += [{"id": f"fb-{str(p).lower()}", "nom": v["nom"], "url": f"https://www.facebook.com/{p}", "usage": "actualites",
+                        "origine": "facebook", "filtre": s.get("filtre", False), "actif": s["actif"], "flux_groupe": s["id"]}
+                       for p, v in s["pages"].items()]
+        for l in lignes:
+            avant = anciens.get(l["id"], {})
+            etat = {k: avant[k] for k in ETAT if k in avant} if avant.get("url") == l["url"] else {}
+            etat = lectures.get(l["id"], etat)
+            filtre = next(k for k, v in FILTRES.items() if v == l.get("filtre", False))
+            sortie.append({**{k: l[k] for k in ("id", "nom", "url", "usage", "origine", "actif", "musee", "flux_groupe", "zone") if k in l},
+                           "filtre": filtre, **etat})
+    _ecrire(CATALOGUE, sortie)
+
+
+# --- Demandes de la page d'administration ---
+
+def est_source(issue: dict) -> bool:
+    return MARQUE in (issue.get("body") or "")
+
+
+def lire(issue: dict) -> dict | None:
+    """La demande de l'éditeur. Le dépôt étant public, seules comptent les issues de ses responsables."""
+    m = RE_SOURCE.search(issue.get("body") or "")
+    if not m or issue.get("author_association") not in ("OWNER", "MEMBER", "COLLABORATOR"):
+        return None
+    try:
+        d = json.loads(m.group(1))
+        if d["action"] not in ("activer", "suspendre", "enregistrer", "retirer") or not re.fullmatch(r"[\w.-]{2,60}", d["id"]):
+            return None
+        d["champs"] = {k: str(v or "").strip() for k, v in (d.get("champs") or {}).items()}
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return None
+    return d
+
+
+def erreur(c: dict, autres: list[dict]) -> str:
+    from pages import cle_lien
+    if not c.get("nom"):
+        return "nom manquant"
+    if not re.fullmatch(r"https?://[^\s<>\"]+", c.get("url", "")):
+        return "adresse invalide"
+    if re.search(r"(?:facebook|instagram)\.com/", c["url"]):
+        return "les pages Facebook et Instagram passent par RSS.app"
+    if c.get("usage") not in USAGES or c.get("filtre") not in FILTRES or c.get("zone") not in ("France", "Europe", "Monde"):
+        return "réglage inconnu"
+    double = next((s for s in autres if cle_lien(s["url"]) == cle_lien(c["url"])), None)
+    return f"page déjà suivie sous le nom « {double['nom']} »" if double else ""
+
+
+def appliquer(d: dict) -> str:
+    """Enregistre la demande ; rend l'erreur, ou une chaîne vide."""
+    sid, action = d["id"], d["action"]
+    regles = collect.charger_regles()
+    ignorees, reactivees = regles.setdefault("sources_ignorees", []), regles.setdefault("sources_reactivees", [])
+    if action in ("enregistrer", "retirer"):
+        if not re.fullmatch(r"S[0-9a-f]{4,12}", sid):
+            return "seules les sources ajoutées à la main peuvent être modifiées ici"
+        ajouts = [a for a in _json(AJOUTS, []) if a["id"] != sid]
+        if action == "enregistrer":
+            champs = {k: d["champs"].get(k, "") for k in ("nom", "url", "usage", "filtre", "zone")}
+            probleme = erreur(champs, [s for s in toutes() if s["id"] != sid])
+            if probleme:
+                return probleme
+            ajouts.append({"id": sid, **champs})
+        _ecrire(AJOUTS, ajouts)
+    if action != "enregistrer":  # une source retirée ne laisse pas de réglage derrière elle
+        for liste in (ignorees, reactivees):
+            if sid in liste:
+                liste.remove(sid)
+    if action in ("activer", "suspendre"):
+        (reactivees if action == "activer" else ignorees).append(sid)
+    collect.REGLES.write_text(json.dumps(regles, ensure_ascii=False, indent=2), encoding="utf-8")
+    publier_catalogue()
+    return ""
+
+
+def traiter(etiquette: str, issue: dict) -> bool:
+    import issues
+
+    if etiquette != "modifier":
+        return False
+    d = lire(issue)
+    if not d:
+        print("Demande illisible pour l'issue", issue["number"], file=sys.stderr)
+        return False
+    probleme = appliquer(d)
+    if issues.actif():
+        s, depot = issues._session()
+        adresse = f"{issues.API}/repos/{depot}/issues/{issue['number']}"
+        if probleme:
+            # Sans « modifier », l'issue restée ouverte signale l'échec dans la page d'administration.
+            s.post(f"{adresse}/comments", json={"body": f"Source non enregistrée : {probleme}."})
+        s.delete(f"{adresse}/labels/modifier")
+        if not probleme:
+            s.patch(adresse, json={"state": "closed", "state_reason": "completed"})
+    print(f"Source {d['id']} : {probleme or d['action']}", file=sys.stderr if probleme else sys.stdout)
+    return not probleme
+
+
+if __name__ == "__main__":
+    publier_catalogue()
