@@ -20,6 +20,8 @@ Les actualités de l'archéologie en France, en Europe et dans le monde, d'aprè
 ## Fichiers
 - `sources.yaml` : les sources suivies et leurs réglages.
 - `collect.py` : la collecte et la préparation des fiches.
+- `veille.py` et `pages.py` : la lecture des pages sans flux, celles des musées en premier lieu.
+- `sources.py` : la liste de toutes les sources, avec vos réglages.
 - `issues.py` : la validation par issues GitHub.
 - `expositions.py` : les fiches d'exposition.
 - `musees.py` : la base des musées et ses corrections.
@@ -98,7 +100,7 @@ dans `sitemap.xml`. Les fiches publiées sont dans `data/expositions.json`.
 ## Administration du site
 
 La page `validation.html` (`admin/validation.html` dans le dépôt) est l'outil d'administration du site. Elle est organisée en
-rubriques : **Articles** (la validation : « À trier », « À relire », « Publiés »), **Expositions** et **Musées**. Pour ajouter
+rubriques : **Articles** (la validation : « À trier », « À relire », « Publiés »), **Expositions**, **Musées** et **Sources**. Pour ajouter
 une rubrique, complétez la liste `RUBRIQUES` de la page. L'adresse et la clé d'accès sont celles de la page de validation.
 
 ### Musées
@@ -108,6 +110,26 @@ permet de chercher, filtrer, corriger, ajouter ou retirer un musée, et de confi
 Cette base n'est pas affichée sur le site public. Le relevé est dans `data/musees.json` et peut être remplacé en entier par un relevé plus
 récent ; vos modifications sont à part, dans `data/musees_corrections.json`, et l'emportent toujours. `musees.charger()`
 rend la base corrigée.
+
+### Sources
+
+La rubrique réunit tout ce que la collecte suit : `sources.yaml`, les pages Facebook, les pages des musées et celles que vous
+ajoutez. Chaque source se suspend ou s'active d'un bouton, et montre le résultat de sa dernière lecture ; le filtre « Actives,
+lecture en échec » liste celles à vérifier. « Ne plus suivre cette source », au rejet d'un article, la suspend aussi.
+Vos choix sont dans `data/regles.json`, vos ajouts dans `data/sources_ajoutees.json`. `data/sources.json` est réécrit par la
+collecte : ne le corrigez pas à la main. L'adresse d'une page de musée se corrige dans la fiche du musée.
+
+### Pages des musées
+
+Une fois par jour, la collecte lit les pages Actualités, Expositions et Agenda de la base des musées :
+- les actualités qui parlent d'archéologie rejoignent « À trier ». Visites, ateliers, conférences et horaires sont écartés ;
+- les expositions en cours ou à venir arrivent dans la rubrique Expositions, avec leur titre, leur lieu et leurs dates quand la
+  page les donne. Il reste à les préremplir, les relire et les publier, ou à les abandonner : une exposition abandonnée ne revient pas ;
+- pour un musée généraliste ou le site d'une commune, seules sont gardées celles qui touchent à l'archéologie.
+
+À la première lecture d'une page, ce qui n'a pas de date est ignoré. Une collecte propose au plus 40 expositions et 20 articles
+de musées, le reste attend la suivante. Les sites qui refusent les robots ne sont pas lus. Certaines pages s'affichent par un programme que la collecte n'exécute pas : elles
+sont signalées « aucun contenu reconnu ». `tools/essai_pages.csv` donne, pour le dernier essai, la raison de chaque choix.
 
 ## Valider depuis un téléphone
 
