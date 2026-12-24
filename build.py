@@ -72,7 +72,7 @@ CSS_ARTICLE = """
 .chapo{font-size:1.2rem;color:#3d362e;margin:0 0 1.2rem}.une{width:100%;max-height:420px;object-fit:cover;border-radius:6px}
 .lecture h2{font-size:1.25rem;margin:1.8rem 0 .5rem;color:var(--accent)}.lecture p{margin:0 0 .9rem}
 .fiche{list-style:none;padding:1rem 1.2rem;margin:2rem 0 1rem;border:1px solid var(--ligne);border-radius:8px;background:#fff;font:15px/1.8 system-ui,sans-serif}
-.fiche b{display:inline-block;min-width:7.5rem}.avert{font:13px system-ui,sans-serif;color:var(--doux)}
+.fiche b{display:inline-block;min-width:7.5rem}.infos li{display:flex}.infos b{flex:none}.infos span{white-space:pre-line}.avert{font:13px system-ui,sans-serif;color:var(--doux)}
 """
 
 
@@ -227,7 +227,7 @@ def page_expo(e: dict, a_venir: bool = False) -> str:
                 ("🕘 Horaires", e.get("horaires")), ("🎟 Tarifs", e.get("tarifs")), ("🚇 Accès", e.get("acces")),
                 ("📞 Téléphone", e.get("telephone")), ("👥 Public", e.get("public")),
                 ("🎧 À faire", e.get("programmation")), ("🏛 Commissariat", e.get("commissariat"))]
-    lignes = "".join(f"<li><b>{k}</b> {escape(v)}</li>" for k, v in pratique if v)
+    lignes = "".join(f"<li><b>{k}</b> <span>{escape(v)}</span></li>" for k, v in pratique if v)
     if e.get("reservation"):
         lignes += (f'<li><b>🎫</b> <a href="{escape(e["reservation"])}" target="_blank" rel="noopener">'
                    "Réserver</a></li>")
@@ -244,7 +244,7 @@ def page_expo(e: dict, a_venir: bool = False) -> str:
 <h1 class="titre">{escape(e['titre'])}</h1>
 {image_expo(e, "illus affiche", "../")}
 <p>{escape(e['resume'])}</p>
-<ul class="fiche">{lignes}<li><b>🔗 Source</b> <a href="{escape(e['lien'])}" target="_blank" rel="noopener">{escape(e['source'])}</a></li></ul>
+<ul class="fiche infos">{lignes}<li><b>🔗 Source</b> <a href="{escape(e['lien'])}" target="_blank" rel="noopener">{escape(e['source'])}</a></li></ul>
 <p class="avert">Vérifiez les dates et les horaires auprès du lieu avant votre visite.</p>
 </main></body></html>"""
 

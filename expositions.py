@@ -109,7 +109,7 @@ def completer(e: dict) -> bool:
         fin: str = Field(description="Dernier jour, au format AAAA-MM-JJ ; vide si l'exposition est permanente")
         periode: redaction.PERIODES = Field(description="Période archéologique traitée")
         commissariat: str = Field(description="Commissaires de l'exposition et leur fonction")
-        horaires: str = Field(description="Jours et heures d'ouverture, en une ligne")
+        horaires: str = Field(description="Jours et heures d'ouverture, une ligne par cas (ex. semaine, week-end, fermetures)")
         tarifs: str = Field(description="Tarifs et gratuités, en une ligne")
         acces: str = Field(description="Transports et arrêts pour venir (ex. Funiculaires F1 ou F2, arrêt Minimes)")
         telephone: str = Field(description="Téléphone du lieu pour les visiteurs, jamais celui d'un contact presse")
@@ -141,7 +141,8 @@ def completer(e: dict) -> bool:
         if champ in ("debut", "fin") and not re.fullmatch(r"\d{4}-\d\d-\d\d", valeur):
             continue
         if not e[champ] or (champ == "periode" and e[champ] == "Non précisée"):
-            e[champ] = " ".join(valeur.split())
+            lignes = [" ".join(l.split()) for l in valeur.splitlines()]
+            e[champ] = ("\n" if champ == "horaires" else " ").join(l for l in lignes if l)
     return True
 
 
