@@ -1,6 +1,6 @@
 [inrap] échec : 403 Client Error: Forbidden for url: https://www.inrap.fr/rss.xml?modele=kml2.xml&output=stdout
 [ccj] échec : 429 Client Error: Too Many Requests for url: https://ccj.cnrs.fr/spip.php?page=backend
-/home/runner/work/Arkeosena/Arkeosena/collect.py:90: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a URL than HTML or XML.
+/home/runner/work/Arkeosena/Arkeosena/collect.py:92: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a URL than HTML or XML.
 
 If you meant to use Beautiful Soup to parse the web page found at a certain URL, then something has gone wrong. You should use an Python package like 'requests' to fetch the content behind the URL. Once you have the content as a string, you can feed that string into Beautiful Soup.
 
@@ -13,6 +13,65 @@ However, if you want to parse some data that happens to look like a URL, then no
     
   s = BeautifulSoup(s, "html.parser").get_text(" ")
 [romanite] échec : 403 Client Error: Forbidden for url: https://museedelaromanite.fr/feed
+[M1174-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1156-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0346-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1200-expositions] 0 lus, 0 proposé(s) : page introuvable (404)
+[M0221-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0252-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0790-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0800-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0455-expositions] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0936-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M5003-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M5001-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0116-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0321-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0798-expositions] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[A001-expositions] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
+[M1174-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1174-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0980-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0123-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1156-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1156-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0131-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1199-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1200-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0252-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0287-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0015-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0790-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0696-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M0074-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[A036-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0848-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0545-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0545-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0455-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0455-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0560-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0560-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1210-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M1210-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M0874-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0883-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M5003-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M5003-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0382-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M5001-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1051-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0347-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0321-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0514-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0525-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0798-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0798-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[A010-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[A018-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[A016-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[A001-actualites] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
+[A001-agenda] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 [eveha] 10 lus
 [archeodunum] 5 lus
 [autun] 12 lus
@@ -42,11 +101,11 @@ However, if you want to parse some data that happens to look like a URL, then no
 [gisacum] 5 lus
 [atemporelle] 8 lus
 [autun-ville] 10 lus
-[aix] 12 lus
+[aix] 10 lus
 [besancon] 25 lus
 [bethune] 10 lus
 [seine-et-marne] 10 lus
-[sete] 0 lus
+[sete] 10 lus
 [frejus] 10 lus
 [haute-savoie] 15 lus
 [saint-denis] 10 lus
@@ -56,5 +115,165 @@ However, if you want to parse some data that happens to look like a URL, then no
 [laval] 10 lus
 [aisne] 10 lus
 [lot] 10 lus
-[facebook] 13 lus
-Essai : 1 fiche(s) seraient proposées -> tools/essai_collecte.csv
+[facebook] 12 lus
+[M0987-expositions] 5 lus, 0 proposé(s)
+[M0123-expositions] 2 lus, 1 proposé(s)
+[M1036-expositions] 8 lus, 4 proposé(s)
+[M0138-expositions] 9 lus, 2 proposé(s)
+[M0180-expositions] 3 lus, 1 proposé(s)
+[M0259-expositions] 10 lus, 0 proposé(s)
+[M0327-expositions] 25 lus, 0 proposé(s)
+[M0733-expositions] 6 lus, 0 proposé(s)
+[M0839-expositions] 2 lus, 0 proposé(s)
+[M1097-expositions] 10 lus, 0 proposé(s)
+[M0441-expositions] 7 lus, 0 proposé(s)
+[M1214-expositions] 7 lus, 0 proposé(s)
+[A011-expositions] 1 lus, 0 proposé(s)
+[M0472-expositions] 2 lus, 2 proposé(s)
+[M0765-expositions] 3 lus, 0 proposé(s)
+[M0874-expositions] 15 lus, 0 proposé(s)
+[M0885-expositions] 14 lus, 0 proposé(s)
+[M0891-expositions] 1 lus, 0 proposé(s)
+[M0919-expositions] 1 lus, 0 proposé(s)
+[M0918-expositions] 16 lus, 6 proposé(s)
+[M0382-expositions] 14 lus, 0 proposé(s)
+[M0436-expositions] 2 lus, 0 proposé(s)
+[M0110-expositions] 7 lus, 0 proposé(s)
+[M7042-expositions] 4 lus, 0 proposé(s)
+[M0337-expositions] 3 lus, 0 proposé(s)
+[M0165-expositions] 1 lus, 0 proposé(s)
+[M0208-expositions] 3 lus, 0 proposé(s)
+[M0301-expositions] 15 lus, 0 proposé(s)
+[M0303-expositions] 2 lus, 0 proposé(s)
+[M0028-expositions] 11 lus, 0 proposé(s)
+[M0309-expositions] 2 lus, 0 proposé(s)
+[M0312-expositions] 2 lus, 1 proposé(s)
+[M0803-expositions] 14 lus, 0 proposé(s)
+[M0809-expositions] 2 lus, 0 proposé(s)
+[A007-expositions] 3 lus, 1 proposé(s)
+[A003-expositions] 2 lus, 0 proposé(s)
+[A021-expositions] 2 lus, 0 proposé(s)
+[A046-expositions] 3 lus, 0 proposé(s)
+[M0107-agenda] 1 lus, 0 proposé(s)
+[M0978-agenda] 56 lus, 1 proposé(s)
+[M0982-agenda] 2 lus, 0 proposé(s)
+[M0987-actualites] 3 lus, 0 proposé(s)
+[M0989-actualites] 1 lus, 0 proposé(s)
+[M0989-agenda] 7 lus, 0 proposé(s)
+[M1000-agenda] 5 lus, 0 proposé(s)
+[A004-actualites] 9 lus, 0 proposé(s)
+[A004-agenda] 60 lus, 0 proposé(s)
+[M0123-actualites] 33 lus, 0 proposé(s)
+[M1036-actualites] 7 lus, 0 proposé(s)
+[M1036-agenda] 5 lus, 0 proposé(s)
+[M1043-agenda] 11 lus, 0 proposé(s)
+[M0138-actualites] 12 lus, 2 proposé(s)
+[M0138-agenda] 9 lus, 0 proposé(s)
+[M0346-agenda] 1 lus, 0 proposé(s)
+[M0180-agenda] 1 lus, 0 proposé(s)
+[M0221-actualites] 48 lus, 0 proposé(s)
+[M0221-agenda] 1 lus, 0 proposé(s)
+[M0259-actualites] 4 lus, 0 proposé(s)
+[M0259-agenda] 6 lus, 0 proposé(s)
+[M0327-actualites] 5 lus, 3 proposé(s)
+[M0327-agenda] 5 lus, 0 proposé(s)
+[M0015-agenda] 11 lus, 0 proposé(s)
+[M0025-actualites] 60 lus, 0 proposé(s)
+[M0025-agenda] 7 lus, 0 proposé(s)
+[M0790-actualites] 8 lus, 0 proposé(s)
+[A025-actualites] 10 lus, 0 proposé(s)
+[M0612-agenda] 3 lus, 0 proposé(s)
+[M0800-agenda] 10 lus, 0 proposé(s)
+[M0733-actualites] 2 lus, 0 proposé(s)
+[M0733-agenda] 11 lus, 0 proposé(s)
+[M0839-agenda] 1 lus, 0 proposé(s)
+[M0074-actualites] 24 lus, 0 proposé(s)
+[M0504-agenda] 3 lus, 0 proposé(s)
+[A036-actualites] 3 lus, 0 proposé(s)
+[M1097-actualites] 2 lus, 0 proposé(s)
+[M0544-actualites] 10 lus, 0 proposé(s)
+[M0544-agenda] 3 lus, 0 proposé(s)
+[M1176-actualites] 10 lus, 0 proposé(s)
+[M0441-agenda] 5 lus, 0 proposé(s)
+[M1214-agenda] 4 lus, 1 proposé(s)
+[M0556-actualites] 10 lus, 1 proposé(s)
+[M0556-agenda] 3 lus, 0 proposé(s)
+[M0465-actualites] 12 lus, 0 proposé(s)
+[M0465-agenda] 1 lus, 0 proposé(s)
+[M0472-agenda] 10 lus, 0 proposé(s)
+[M0475-agenda] 14 lus, 0 proposé(s)
+[M0483-agenda] 2 lus, 0 proposé(s)
+[M0575-actualites] 1 lus, 0 proposé(s)
+[M0580-actualites] 12 lus, 0 proposé(s)
+[M0581-agenda] 3 lus, 0 proposé(s)
+[M0585-actualites] 9 lus, 0 proposé(s)
+[M0585-agenda] 2 lus, 0 proposé(s)
+[M0493-actualites] 5 lus, 0 proposé(s)
+[M0498-actualites] 1 lus, 0 proposé(s)
+[M0498-agenda] 7 lus, 0 proposé(s)
+[M0765-agenda] 3 lus, 0 proposé(s)
+[A045-actualites] 4 lus, 0 proposé(s)
+[A045-agenda] 1 lus, 1 proposé(s)
+[M0874-actualites] 16 lus, 0 proposé(s)
+[M0883-actualites] 1 lus, 0 proposé(s)
+[M0885-actualites] 9 lus, 0 proposé(s)
+[M0891-agenda] 4 lus, 0 proposé(s)
+[M0919-agenda] 4 lus, 0 proposé(s)
+[M0918-actualites] 8 lus, 0 proposé(s)
+[M0918-agenda] 19 lus, 0 proposé(s)
+[M0936-actualites] 10 lus, 0 proposé(s)
+[M0936-agenda] 3 lus, 0 proposé(s)
+[M0382-actualites] 30 lus, 1 proposé(s)
+[M0436-actualites] 1 lus, 0 proposé(s)
+[M5001-agenda] 4 lus, 0 proposé(s)
+[M0977-actualites] 9 lus, 0 proposé(s)
+[M0977-agenda] 3 lus, 0 proposé(s)
+[M0110-actualites] 10 lus, 0 proposé(s)
+[M0110-agenda] 1 lus, 0 proposé(s)
+[M0988-actualites] 18 lus, 0 proposé(s)
+[M0988-agenda] 9 lus, 0 proposé(s)
+[M0116-agenda] 23 lus, 0 proposé(s)
+[M1017-actualites] 10 lus, 0 proposé(s)
+[M0120-actualites] 10 lus, 0 proposé(s)
+[M7042-actualites] 20 lus, 0 proposé(s)
+[M7042-agenda] 10 lus, 0 proposé(s)
+[M1051-actualites] 10 lus, 0 proposé(s)
+[M0136-agenda] 6 lus, 1 proposé(s)
+[M0337-agenda] 55 lus, 0 proposé(s)
+[M0165-actualites] 19 lus, 0 proposé(s)
+[M0184-agenda] 6 lus, 0 proposé(s)
+[M0189-actualites] 10 lus, 0 proposé(s)
+[M0189-agenda] 5 lus, 0 proposé(s)
+[M0208-agenda] 3 lus, 0 proposé(s)
+[M0301-actualites] 23 lus, 0 proposé(s)
+[M0301-agenda] 15 lus, 0 proposé(s)
+[M0303-actualites] 3 lus, 0 proposé(s)
+[M0303-agenda] 8 lus, 0 proposé(s)
+[M0028-actualites] 11 lus, 0 proposé(s)
+[M0028-agenda] 8 lus, 0 proposé(s)
+[M0321-actualites] 60 lus, 0 proposé(s)
+[M0323-actualites] 12 lus, 0 proposé(s)
+[M0309-agenda] 8 lus, 0 proposé(s)
+[M0312-actualites] 8 lus, 0 proposé(s)
+[M0312-agenda] 6 lus, 0 proposé(s)
+[M0517-agenda] 1 lus, 0 proposé(s)
+[M0794-agenda] 38 lus, 0 proposé(s)
+[M0803-agenda] 21 lus, 0 proposé(s)
+[M0809-actualites] 2 lus, 0 proposé(s)
+[M0809-agenda] 7 lus, 0 proposé(s)
+[A022-actualites] 9 lus, 0 proposé(s)
+[A008-agenda] 2 lus, 0 proposé(s)
+[A009-agenda] 3 lus, 0 proposé(s)
+[A026-agenda] 3 lus, 0 proposé(s)
+[A024-agenda] 10 lus, 0 proposé(s)
+[A010-actualites] 5 lus, 0 proposé(s)
+[A003-agenda] 3 lus, 0 proposé(s)
+[A019-agenda] 4 lus, 0 proposé(s)
+[A021-actualites] 11 lus, 0 proposé(s)
+[A021-agenda] 6 lus, 0 proposé(s)
+[A016-actualites] 5 lus, 0 proposé(s)
+[A005-agenda] 3 lus, 0 proposé(s)
+[A002-agenda] 2 lus, 1 proposé(s)
+[A006-agenda] 1 lus, 0 proposé(s)
+[A046-agenda] 3 lus, 1 proposé(s)
+Essai : 6 fiche(s) et 26 exposition(s) seraient proposées -> tools/essai_collecte.csv
