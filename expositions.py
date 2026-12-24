@@ -175,7 +175,9 @@ def traiter(etiquette: str, issue: dict) -> bool:
             oter("valide")
         return reussi
 
-    autres = [x for x in charger() if x["id"] != e["id"]]
+    expos = charger()
+    ancienne = next((x for x in expos if x["id"] == e["id"]), {})
+    autres = [x for x in expos if x["id"] != e["id"]]
     en_ligne = etiquette in ("publier", "modifier")
     if en_ligne:
         probleme = erreur(e)
@@ -188,7 +190,10 @@ def traiter(etiquette: str, issue: dict) -> bool:
         if s and e["image"]:
             issues.recuperer_image({"id": e["id"], "redaction": {"image": {"url": e["image"]}}}, issue["number"])
         # Le communiqué reste dans l'issue : le site n'en a pas besoin.
-        autres.append({"id": e["id"], "issue": issue["number"], **{c: e[c] for c in CHAMPS}})
+        autres.append({"id": e["id"], "issue": issue["number"], **{c: e[c] for c in CHAMPS},
+                       # Date de l'actualité affichée à l'accueil : une correction ne la fait pas remonter.
+                       "publiee_le": ancienne.get("publiee_le")
+                       or collect.datetime.now(collect.timezone.utc).isoformat(timespec="seconds")})
     enregistrer(autres)
     oublier_images(e if en_ligne else e | {"image": ""})
     if s:
