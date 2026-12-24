@@ -78,6 +78,7 @@ appliquer la limite de 15 jours. Le flux RSS reste chronologique.
 Dans la page de validation, l'onglet **Expositions** liste les expositions et permet d'en ajouter. Collez le communiqué de
 presse (ou indiquez la page officielle) puis cliquez sur **Préremplir d'après la source** : Arkeosena remplit les champs
 vides et propose un résumé de cinq lignes, à relire avant de publier. Vous pouvez aussi tout saisir à la main.
+Une illustration peut être ajoutée avec son crédit : elle s'affiche en vignette dans la liste et en grand sur la page de l'exposition.
 Sur le site, l'onglet « Expositions » montre celles en cours, puis celles à venir ; une exposition terminée disparaît
 la nuit suivante. Les fiches publiées sont dans `data/expositions.json`.
 

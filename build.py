@@ -58,9 +58,12 @@ article h2{font-size:1.2rem;margin:.1rem 0 .4rem}article h2 a{color:inherit;text
 article p{margin:0}.source{font:13px system-ui,sans-serif;margin-top:.5rem}.source a{color:var(--accent)}
 footer{max-width:820px;margin:2rem auto;padding:1rem;color:var(--doux);font:13px system-ui,sans-serif}
 .partie{font-size:1.35rem;color:var(--accent);margin:1.6rem 0 0}
-article h3{font-size:1.2rem;margin:.1rem 0 .4rem}
+article h3{font-size:1.2rem;margin:.1rem 0 .4rem}article h3 a{color:inherit;text-decoration:none}
 .pratique{list-style:none;padding:0;margin:.7rem 0 0;font:14px/1.6 system-ui,sans-serif}.pratique b{font-weight:600;color:var(--doux)}
 @media(max-width:600px){nav{gap:.3rem .75rem;padding:.7rem .4rem;flex-wrap:wrap}article{grid-template-columns:1fr}article img{width:100%;height:180px}.vignette figcaption{width:auto}}
+/* Une affiche d'exposition, souvent verticale, se montre en entier. */
+article .affiche img{height:auto;max-height:240px;object-fit:contain;object-position:left top}
+.illus.affiche img{display:block;max-width:100%;max-height:600px;border-radius:6px}
 """
 
 
@@ -192,33 +195,69 @@ def dates_expo(e: dict) -> str:
     return f"Du {date_fr(e['debut'])} au {date_fr(e['fin'])}" if e.get("fin") else f"Depuis le {date_fr(e['debut'])}"
 
 
-def carte_expo(e: dict, a_venir: bool = False) -> str:
+def surtitre_expo(e: dict, a_venir: bool = False) -> str:
     dates = f"À partir du {date_fr(e['debut'])}" if a_venir and not e.get("fin") else dates_expo(e)
     periode = "" if e.get("periode") == "Non précisée" else e.get("periode", "")
     ville = e["ville"] + (f" ({e['pays']})" if e.get("pays") not in ("", None, "France") else "")
-    meta = " · ".join(x for x in [f"<b>{escape(dates)}</b>", escape(ville), escape(periode)] if x)
-    pratique = [("Lieu", ", ".join(x for x in [e["lieu"], e.get("adresse"), e["ville"]] if x)),
-                ("Horaires", e.get("horaires")), ("Tarifs", e.get("tarifs")), ("Accès", e.get("acces")),
-                ("Téléphone", e.get("telephone")), ("Public", e.get("public")),
-                ("Autour de l'exposition", e.get("programmation")), ("Commissariat", e.get("commissariat"))]
-    lignes = "".join(f"<li><b>{k} :</b> {escape(v)}</li>" for k, v in pratique if v)
-    billets = (f' · <a href="{escape(e["reservation"])}" target="_blank" rel="noopener">Réserver</a>'
-               if e.get("reservation") else "")
-    return f"""<article class="sans-image"><div>
-<div class="meta">{meta}</div>
-<h3>{escape(e['titre'])}</h3>
+    return " · ".join(x for x in [f"<b>{escape(dates)}</b>", escape(ville), escape(periode)] if x)
+
+
+def image_expo(e: dict, classe: str, prefixe: str = "") -> str:
+    if not (e.get("image") and e.get("credit")):
+        return ""
+    return (f'<figure class="{classe}"><img src="{prefixe}{escape(e["image"])}" alt="">'
+            f'<figcaption>{escape(e["credit"])}</figcaption></figure>')
+
+
+def carte_expo(e: dict, a_venir: bool = False) -> str:
+    img = image_expo(e, "vignette affiche")
+    fiche = f"expositions/{e['id']}.html"
+    return f"""<article class="{'' if img else 'sans-image'}"><div>
+<div class="meta">{surtitre_expo(e, a_venir)}</div>
+<h3><a href="{fiche}">{escape(e['titre'])}</a></h3>
 <p>{escape(e['resume'])}</p>
-<ul class="pratique">{lignes}</ul>
-<div class="source">Source officielle : <a href="{escape(e['lien'])}" target="_blank" rel="noopener">{escape(e['source'])}</a>{billets}</div>
-</div></article>"""
+<ul class="pratique"><li><b>Lieu :</b> {escape(e['lieu'])}, {escape(e['ville'])}</li></ul>
+<div class="source"><a href="{fiche}">Horaires, tarifs et accès</a> · Source officielle : <a href="{escape(e['lien'])}" target="_blank" rel="noopener">{escape(e['source'])}</a></div>
+</div>{img}</article>"""
 
 
-def corps_expos(expos: list[dict], jour: date | None = None) -> str:
-    """Expositions en cours (la première à fermer d'abord), puis à venir. Les expositions terminées disparaissent."""
+def page_expo(e: dict, a_venir: bool = False) -> str:
+    """Présentation d'une exposition : illustration en grand, résumé et informations pratiques."""
+    pratique = [("📍 Lieu", ", ".join(x for x in [e["lieu"], e.get("adresse"), e["ville"]] if x)),
+                ("🕘 Horaires", e.get("horaires")), ("🎟 Tarifs", e.get("tarifs")), ("🚇 Accès", e.get("acces")),
+                ("📞 Téléphone", e.get("telephone")), ("👥 Public", e.get("public")),
+                ("🎧 À faire", e.get("programmation")), ("🏛 Commissariat", e.get("commissariat"))]
+    lignes = "".join(f"<li><b>{k}</b> {escape(v)}</li>" for k, v in pratique if v)
+    if e.get("reservation"):
+        lignes += (f'<li><b>🎫</b> <a href="{escape(e["reservation"])}" target="_blank" rel="noopener">'
+                   "Réserver</a></li>")
+    nav = "".join(f'<a href="../{s}.html">{t}</a>' for s, t in MENU)
+    return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(e['titre'])} · {NOM_SITE}</title>
+<meta name="description" content="{escape(e['resume'])}">
+{icone('../')}
+<style>{CSS}{CSS_ARTICLE}{fond('../')}</style></head><body>
+<header>{marque('../')}</header>
+<nav>{nav}</nav><main class="lecture">
+<div class="meta">{surtitre_expo(e, a_venir)}</div>
+<h1 class="titre">{escape(e['titre'])}</h1>
+{image_expo(e, "illus affiche", "../")}
+<p>{escape(e['resume'])}</p>
+<ul class="fiche">{lignes}<li><b>🔗 Source</b> <a href="{escape(e['lien'])}" target="_blank" rel="noopener">{escape(e['source'])}</a></li></ul>
+<p class="avert">Vérifiez les dates et les horaires auprès du lieu avant votre visite.</p>
+</main></body></html>"""
+
+
+def repartir_expos(expos: list[dict], jour: date | None = None) -> tuple[list[dict], list[dict]]:
+    """Expositions en cours (la première à fermer d'abord) et à venir. Les expositions terminées disparaissent."""
     j = (jour or datetime.now(timezone.utc).date()).isoformat()
     en_cours = sorted((e for e in expos if e["debut"] <= j and (not e.get("fin") or e["fin"] >= j)),
                       key=lambda e: e.get("fin") or "9999")
-    a_venir = sorted((e for e in expos if e["debut"] > j), key=lambda e: e["debut"])
+    return en_cours, sorted((e for e in expos if e["debut"] > j), key=lambda e: e["debut"])
+
+
+def corps_expos(en_cours: list[dict], a_venir: list[dict]) -> str:
     parties = [("En ce moment", en_cours, False), ("À venir", a_venir, True)]
     return "\n".join(f'<h2 class="partie">{t}</h2>' + "\n".join(carte_expo(e, futur) for e in liste)
                      for t, liste, futur in parties if liste) or "<p>Aucune exposition annoncée pour le moment.</p>"
@@ -278,8 +317,14 @@ def construire() -> int:
         corps = "\n".join(carte(a) for a in liste) or "<p>Aucune actualité pour le moment.</p>"
         (SORTIE / f"{slug}.html").write_text(page(slug, titre, corps), encoding="utf-8")
     expos = json.loads(EXPOS.read_text(encoding="utf-8")) if EXPOS.exists() else []
+    en_cours, a_venir = repartir_expos(expos)
     (SORTIE / "expositions.html").write_text(
-        page("expositions", "Expositions", corps_expos(expos)), encoding="utf-8")
+        page("expositions", "Expositions", corps_expos(en_cours, a_venir)), encoding="utf-8")
+    (SORTIE / "expositions").mkdir(exist_ok=True)
+    for ancienne in (SORTIE / "expositions").glob("*.html"):
+        ancienne.unlink()  # les expositions terminées ou supprimées ne doivent pas rester en ligne
+    for e in en_cours + a_venir:
+        (SORTIE / "expositions" / f"{e['id']}.html").write_text(page_expo(e, e in a_venir), encoding="utf-8")
     (SORTIE / "rss.xml").write_text(rss(publies), encoding="utf-8")
     (SORTIE / "articles").mkdir(exist_ok=True)
     for ancienne in (SORTIE / "articles").glob("*.html"):
