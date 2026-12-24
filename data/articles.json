@@ -487,7 +487,8 @@
           "description": "",
           "auteur": "Ministère grec de la Culture",
           "licence": "",
-          "licence_url": ""
+          "licence_url": "",
+          "cadre": "0.0000 0.0000 1.0000 0.5216 0.7588"
         }
       ],
       "image": {
@@ -497,7 +498,8 @@
         "description": "",
         "auteur": "Ministère grec de la Culture",
         "licence": "",
-        "licence_url": ""
+        "licence_url": "",
+        "cadre": "0.0000 0.0000 1.0000 0.5216 0.7588"
       }
     },
     "titre_source": "Une mosaïque de 150 m² mise au jour dans le gymnase royal de Miéza",
