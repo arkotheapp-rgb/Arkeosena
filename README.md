@@ -56,6 +56,13 @@ trouvé, par exemple une vidéo officielle. Indiquez l'organisme, la page offici
 la rédaction s'appuie sur ce texte et sur la page officielle, car elle ne regarde pas les vidéos. La fiche suit ensuite
 le chemin habituel (« À trier », « À relire », « Publiés »). Les vidéos sont citées en lien au bas de l'article.
 
+## Ajouter des sources à un article à relire
+
+Dans l'onglet « À relire », le cadre **Sources supplémentaires** accepte des liens et des textes copiés-collés. **Réécrire
+l'article avec ces sources** lance une nouvelle rédaction, qui part de la version affichée, corrections comprises, et garde
+la photo choisie. Si une page ne peut pas être lue, la fiche le signale : collez alors son texte. Les PDF, les vidéos et
+les pages Facebook ne sont pas lus. Les sources utilisées sont citées au bas de l'article, sauf un texte collé sans nom ni lien.
+
 ## Valider depuis un téléphone
 
 La page de validation s'adapte au téléphone : la liste, puis la fiche en plein écran, avec les boutons de décision toujours
