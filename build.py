@@ -83,7 +83,9 @@ CSS_ARTICLE = """
 .chapo{font-size:1.2rem;color:#3d362e;margin:0 0 1.2rem}.une{width:100%;max-height:420px;object-fit:cover;border-radius:6px}
 .lecture h2{font-size:1.25rem;margin:1.8rem 0 .5rem;color:var(--accent)}.lecture p{margin:0 0 .9rem}
 .fiche{list-style:none;padding:1rem 1.2rem;margin:2rem 0 1rem;border:1px solid var(--ligne);border-radius:8px;background:#fff;font:15px/1.8 system-ui,sans-serif}
-.fiche b{display:inline-block;min-width:7.5rem}.infos li{display:flex}.infos b{flex:none}.infos span{white-space:pre-line}.avert{font:13px system-ui,sans-serif;color:var(--doux)}
+.fiche b{display:inline-block;min-width:7.5rem}/* Le titre d'une exposition peut dépasser la colonne de texte ; plus long, il se partage en lignes égales. */
+.titre.large{text-wrap:balance}@media(min-width:960px){.titre.large{margin-right:-100px}}
+.infos li{display:flex}.infos b{flex:none}.infos span{white-space:pre-line}.avert{font:13px system-ui,sans-serif;color:var(--doux)}
 """
 
 
@@ -295,7 +297,7 @@ def page_expo(e: dict, a_venir: bool = False) -> str:
 <div class="bandeau"><header>{marque('../')}</header>
 <nav>{nav}</nav></div><main class="lecture">
 <div class="meta">{surtitre_expo(e, a_venir)}</div>
-<h1 class="titre">{escape(e['titre'])}</h1>
+<h1 class="titre large">{escape(e['titre'])}</h1>
 {image_expo(e, "illus affiche", "../", haut_max=600)}
 <p>{escape(e['resume'])}</p>
 <ul class="fiche infos">{lignes}<li><b>🔗 Source</b> <a href="{escape(e['lien'])}" target="_blank" rel="noopener">{escape(e['source'])}</a></li></ul>
