@@ -22,6 +22,7 @@ Les actualités de l'archéologie en France, en Europe et dans le monde, d'aprè
 - `collect.py` : la collecte et la préparation des fiches.
 - `issues.py` : la validation par issues GitHub.
 - `expositions.py` : les fiches d'exposition.
+- `musees.py` : la base des musées et ses corrections.
 - `build.py` : la génération du site (accueil, France, Europe, Monde, Expositions, flux RSS).
 - `admin.py` : une page de validation locale, utile pour essayer sans GitHub.
 
@@ -93,6 +94,20 @@ Sur le site, l'onglet « Expositions » montre celles en cours, puis celles à v
 l'onglet la nuit suivante. Sa page reste en ligne à la même adresse, sans les informations de visite, et rejoint la page
 « Archives des expositions », accessible en bas de l'onglet. Toutes les pages sont listées pour les moteurs de recherche
 dans `sitemap.xml`. Les fiches publiées sont dans `data/expositions.json`.
+
+## Administration du site
+
+La page `validation.html` (`admin/validation.html` dans le dépôt) est l'outil d'administration du site. Elle est organisée en
+rubriques : **Articles** (la validation : « À trier », « À relire », « Publiés »), **Expositions** et **Musées**. Pour ajouter
+une rubrique, complétez la liste `RUBRIQUES` de la page. L'adresse et la clé d'accès sont celles de la page de validation.
+
+### Musées
+
+La rubrique liste les musées et sites archéologiques qui serviront à collecter actualités, expositions et horaires. Elle
+permet de chercher, filtrer, corriger, ajouter ou retirer un musée, et de confirmer les comptes Facebook et Instagram.
+Cette base n'est pas affichée sur le site public. Le relevé est dans `data/musees.json` et peut être remplacé en entier par un relevé plus
+récent ; vos modifications sont à part, dans `data/musees_corrections.json`, et l'emportent toujours. `musees.charger()`
+rend la base corrigée.
 
 ## Valider depuis un téléphone
 
