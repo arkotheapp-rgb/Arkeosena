@@ -554,7 +554,7 @@ ${lirePeriode("a")}
 // expositions.py la complète d'après la source (« valide ») ou l'enregistre dans data/expositions.json.
 const RE_EXPO = /<!-- arkeosena:expo (\{[\s\S]*?\}) -->/;
 const RESUME_MAX = 560;  // environ cinq lignes sur le site ; même valeur dans expositions.py
-const CHAMPS_EXPO = ["titre", "source", "lien", "lieu", "ville", "pays", "adresse", "debut", "fin", "commissariat", "horaires", "tarifs", "public", "reservation", "programmation", "resume", "communique"];
+const CHAMPS_EXPO = ["titre", "source", "lien", "lieu", "ville", "pays", "adresse", "debut", "fin", "commissariat", "horaires", "tarifs", "acces", "telephone", "public", "reservation", "programmation", "resume", "image", "credit", "communique"];
 const NOUVELLE = -1;  // numéro provisoire de la fiche en cours d'ajout
 let expos = [];
 const expoVide = () => ({ n: NOUVELLE, id: [...crypto.getRandomValues(new Uint8Array(6))].map(o => o.toString(16).padStart(2, "0")).join(""), pays: "France", etape: "brouillon" });
@@ -619,9 +619,19 @@ function afficherExpos() {
     <div class="deux"><div>${champ("debut", "Début *", 'type="date"')}</div><div>${champ("fin", "Fin (vide si permanente)", 'type="date"')}</div></div>
     ${champsPeriode("e", e.periode)}
     <label for="e-resume">Résumé en 5 lignes * <span id="e-compte"></span></label><textarea id="e-resume" class="long" style="min-height:210px">${esc(e.resume)}</textarea>
+    <fieldset id="photos"><legend>Illustration (vignette et présentation)</legend>
+      <input type="hidden" id="e-image" value="${esc(e.image)}"><div id="e-apercu"></div>
+      <button type="button" class="secondaire" id="b-fichier"><span class="pc">Choisir une image sur mon PC</span><span class="tel">Choisir une image du téléphone</span></button>
+      <button type="button" class="secondaire" id="b-sans">Retirer l'image</button>
+      <input id="r-fichier" type="file" accept="image/*" hidden>
+      <div id="bloc-credit"><label for="e-credit">Crédit affiché sous l'image *</label><input id="e-credit" value="${esc(e.credit)}" placeholder="ex. Dessin © Jean-Claude Golvin">
+      <p class="note">Recopiez le crédit du dossier de presse. N'envoyez que des images dont la reprise est autorisée.</p></div>
+    </fieldset>
     ${champ("commissariat", "Commissariat")}
     ${champ("horaires", "Horaires")}
     ${champ("tarifs", "Tarifs")}
+    ${champ("acces", "Accès (transports)")}
+    ${champ("telephone", "Téléphone du lieu", 'type="tel"')}
     ${champ("public", "Public", 'placeholder="ex. Tout public, dès 6 ans"')}
     ${champ("reservation", "Lien de réservation", 'type="url" placeholder="https://…"')}
     ${champ("programmation", "Autour de l'exposition", 'placeholder="ex. Visites commentées, ateliers, conférences"')}
@@ -633,6 +643,28 @@ function afficherExpos() {
   </main>`;
   const compter = () => { const l = $("#e-resume").value.trim().length; $("#e-compte").textContent = `(${l} / ${RESUME_MAX} caractères)`; $("#e-compte").style.color = l > RESUME_MAX ? "var(--non)" : ""; };
   compter(); $("#e-resume").oninput = compter;
+  const montrerImage = () => {
+    const url = $("#e-image").value;
+    $("#e-apercu").innerHTML = url ? `<img src="${esc(envois.get(url)?.apercu || url)}" alt="Aperçu de l'illustration" style="display:block;max-width:100%;max-height:220px;border-radius:6px;margin:6px 0">` : "";
+    // Envoyée, mais pas encore sur le site : l'image n'a pas d'adresse tant que la fiche n'est pas publiée.
+    if (url) $("#e-apercu img").onerror = () => { $("#e-apercu").innerHTML = `<p class="note">Image enregistrée : l'aperçu reviendra une fois la fiche en ligne.</p>`; };
+    $("#b-sans").hidden = $("#bloc-credit").hidden = !url;
+  };
+  montrerImage();
+  $("#b-fichier").onclick = () => $("#r-fichier").click();
+  $("#b-sans").onclick = () => { $("#e-image").value = $("#e-credit").value = ""; montrerImage(); };
+  $("#r-fichier").onchange = async ev => {
+    const champFichier = ev.target, fichier = champFichier.files[0]; if (!fichier) return;
+    try {
+      const apercu = await reduireImage(fichier);
+      if (!champFichier.isConnected) return;  // une autre fiche a été ouverte entre-temps
+      const url = `images/${e.id}-${Date.now().toString(36)}.jpg`;
+      envois.set(url, { apercu, envoyee: false });
+      $("#e-image").value = url; $("#e-credit").value = "";
+      montrerImage(); $("#e-credit").focus();
+    } catch (err) { toast("Image refusée : " + err.message + "."); }
+    champFichier.value = "";
+  };
   $("#liste").onclick = ev => {
     const b = ev.target.closest("button"); if (!b) return;
     if (!TELEPHONE.matches || b.id || +b.dataset.n !== courante) {
@@ -668,6 +700,7 @@ function erreurExpo(e, etiquette) {
   }
   for (const [k, nom] of [["lien", "le lien vers la source"], ["source", "l'organisme"], ["titre", "le titre"], ["lieu", "le lieu"], ["ville", "la ville"], ["debut", "la date de début"], ["resume", "le résumé"]])
     if (!e[k]) return [k, `Indiquez ${nom}.`];
+  if (e.image && !e.credit) return ["credit", "Indiquez le crédit de l'image."];
   if (e.reservation && !/^https?:\/\/[^\s<>]+$/.test(e.reservation)) return ["reservation", "Indiquez l'adresse complète de réservation (https://…)."];
   if (e.fin && e.fin < e.debut) return ["fin", "La date de fin précède le début."];
   if (e.resume.length > RESUME_MAX) return ["resume", `Résumé trop long : ${RESUME_MAX} caractères au plus.`];
@@ -688,6 +721,7 @@ async function deciderExpo(e, etiquette) {
       const issue = await gh("/issues", { method: "POST", body: JSON.stringify({ ...contenu, labels: ["exposition"] }) });
       e.n = saisie.n = courante = issue.number;  // si la suite échoue, un nouvel essai reprend la même issue
     } else if (!retrait) await gh(`/issues/${e.n}`, { method: "PATCH", body: JSON.stringify(contenu) });
+    if (!retrait && saisie.image) await envoyerImage(e, saisie.image);
     // Une étiquette déjà posée ne déclenche rien : on l'enlève d'abord pour que chaque clic compte.
     await gh(`/issues/${e.n}/labels/${etiquette}`, { method: "DELETE" }).catch(x => { if (!x.message.startsWith("404")) throw x; });
     await gh(`/issues/${e.n}/labels`, { method: "POST", body: JSON.stringify({ labels: [etiquette] }) });

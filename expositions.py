@@ -21,7 +21,8 @@ RE_EXPO = re.compile(r"<!-- arkeosena:expo (\{.*?\}) -->", re.S)
 RESUME_MAX = 560  # environ cinq lignes sur le site ; même valeur dans admin/validation.html
 # Mêmes champs dans admin/validation.html
 CHAMPS = ["titre", "source", "lien", "lieu", "ville", "pays", "adresse", "debut", "fin", "periode",
-          "commissariat", "horaires", "tarifs", "public", "reservation", "programmation", "resume"]
+          "commissariat", "horaires", "tarifs", "acces", "telephone", "public", "reservation", "programmation", "resume",
+          "image", "credit"]
 OBLIGATOIRES = ["titre", "source", "lien", "lieu", "ville", "debut", "resume"]
 
 
@@ -60,6 +61,10 @@ def erreur(e: dict) -> str:
         return "lien vers la source invalide"
     if e["reservation"] and not re.match(r"https?://", e["reservation"]):
         return "lien de réservation invalide"
+    if e["image"] and not re.fullmatch(rf"images/{e['id']}-[0-9a-z]+\.jpg", e["image"]):
+        return "nom d'image inattendu"
+    if e["image"] and not e["credit"]:
+        return "crédit de l'illustration manquant"
     if len(e["resume"]) > RESUME_MAX:
         return "résumé trop long"
     try:
@@ -106,6 +111,8 @@ def completer(e: dict) -> bool:
         commissariat: str = Field(description="Commissaires de l'exposition et leur fonction")
         horaires: str = Field(description="Jours et heures d'ouverture, en une ligne")
         tarifs: str = Field(description="Tarifs et gratuités, en une ligne")
+        acces: str = Field(description="Transports et arrêts pour venir (ex. Funiculaires F1 ou F2, arrêt Minimes)")
+        telephone: str = Field(description="Téléphone du lieu pour les visiteurs, jamais celui d'un contact presse")
         public: str = Field(description="Public visé ou âge conseillé (ex. Tout public, dès 6 ans)")
         programmation: str = Field(description="Visites, ateliers, conférences, livrets prévus autour de l'exposition, "
                                                "en une phrase courte")
@@ -136,6 +143,13 @@ def completer(e: dict) -> bool:
         if not e[champ] or (champ == "periode" and e[champ] == "Non précisée"):
             e[champ] = " ".join(valeur.split())
     return True
+
+
+def oublier_images(e: dict) -> None:
+    """Efface les illustrations que la fiche n'utilise plus : elles ne doivent pas rester en ligne."""
+    for chemin in (collect.BASE / "data" / "images").glob(f"{e['id']}-*.jpg"):
+        if f"images/{chemin.name}" != e["image"]:
+            chemin.unlink()
 
 
 def traiter(etiquette: str, issue: dict) -> bool:
@@ -170,9 +184,12 @@ def traiter(etiquette: str, issue: dict) -> bool:
                 oter(etiquette)
                 s.post(f"{adresse}/comments", json={"body": f"Exposition non publiée : {probleme}."})
             return False
+        if s and e["image"]:
+            issues.recuperer_image({"id": e["id"], "redaction": {"image": {"url": e["image"]}}}, issue["number"])
         # Le communiqué reste dans l'issue : le site n'en a pas besoin.
         autres.append({"id": e["id"], "issue": issue["number"], **{c: e[c] for c in CHAMPS}})
     enregistrer(autres)
+    oublier_images(e if en_ligne else e | {"image": ""})
     if s:
         etat, contraire = ("publier", "rejeter") if en_ligne else ("rejeter", "publier")
         s.post(f"{adresse}/labels", json={"labels": [etat]})
