@@ -7,7 +7,9 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:00:39+00:00",
+  "erreur": "le site refuse la lecture automatique (403)"
  },
  {
   "id": "eveha",
@@ -17,7 +19,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:00:39+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "archeodunum",
@@ -27,7 +32,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:00:40+00:00",
+  "nb": 5,
+  "proposes": 0
  },
  {
   "id": "autun",
@@ -37,7 +45,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:00:41+00:00",
+  "nb": 12,
+  "proposes": 0
  },
  {
   "id": "cnrs-journal",
@@ -47,7 +58,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:00:43+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "cnrs-journal-tout",
@@ -57,7 +71,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:00:44+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "cnrs-inshs",
@@ -67,7 +84,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:00:45+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "nature",
@@ -87,7 +107,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:00:46+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "ccj",
@@ -97,7 +120,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:00:47+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "pacea",
@@ -107,7 +133,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:00:48+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "archeorient",
@@ -117,7 +146,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "Monde",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:00:50+00:00",
+  "nb": 5,
+  "proposes": 0
  },
  {
   "id": "antea",
@@ -127,7 +159,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:00:51+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "loiret",
@@ -137,7 +172,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:00:52+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "traces",
@@ -147,7 +185,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:00:56+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "sda04",
@@ -157,7 +198,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:00:57+00:00",
+  "nb": 15,
+  "proposes": 0
  },
  {
   "id": "paleotime",
@@ -167,7 +211,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:00:58+00:00",
+  "nb": 5,
+  "proposes": 0
  },
  {
   "id": "hades",
@@ -177,7 +224,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:00:59+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "arkemine",
@@ -187,7 +237,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:00+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "pasdecalais",
@@ -197,7 +250,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:08+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "adlfi",
@@ -207,7 +263,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:09+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "baefe",
@@ -217,7 +276,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "Monde",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:10+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "mom",
@@ -227,7 +289,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "Monde",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:11+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "arar",
@@ -237,7 +302,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:12+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "aoroc",
@@ -247,7 +315,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:13+00:00",
+  "nb": 13,
+  "proposes": 0
  },
  {
   "id": "ifao",
@@ -257,7 +328,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "Monde",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:14+00:00",
+  "nb": 13,
+  "proposes": 0
  },
  {
   "id": "ifpo",
@@ -267,7 +341,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "Monde",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:15+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "efa",
@@ -277,7 +354,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "Europe",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:17+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "efeo",
@@ -287,7 +367,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "Monde",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:19+00:00",
+  "nb": 12,
+  "proposes": 0
  },
  {
   "id": "romanite",
@@ -297,7 +380,9 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:20+00:00",
+  "erreur": "le site refuse la lecture automatique (403)"
  },
  {
   "id": "gisacum",
@@ -307,7 +392,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:20+00:00",
+  "nb": 5,
+  "proposes": 0
  },
  {
   "id": "atemporelle",
@@ -317,7 +405,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:21+00:00",
+  "nb": 8,
+  "proposes": 0
  },
  {
   "id": "autun-ville",
@@ -327,7 +418,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:22+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "aix",
@@ -337,7 +431,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:24+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "besancon",
@@ -347,7 +444,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:25+00:00",
+  "nb": 25,
+  "proposes": 0
  },
  {
   "id": "bethune",
@@ -357,7 +457,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:27+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "seine-et-marne",
@@ -367,7 +470,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:28+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "sete",
@@ -377,7 +483,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:29+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "frejus",
@@ -387,7 +496,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:30+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "haute-savoie",
@@ -397,7 +509,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:32+00:00",
+  "nb": 15,
+  "proposes": 0
  },
  {
   "id": "saint-denis",
@@ -407,7 +522,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:34+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "bordeaux-metropole",
@@ -417,7 +535,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:34+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "pyrenees-orientales",
@@ -427,7 +548,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:37+00:00",
+  "nb": 12,
+  "proposes": 0
  },
  {
   "id": "nice",
@@ -437,7 +561,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:38+00:00",
+  "nb": 24,
+  "proposes": 0
  },
  {
   "id": "laval",
@@ -447,7 +574,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:39+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "aisne",
@@ -457,7 +587,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:40+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "lot",
@@ -467,7 +600,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:41+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "facebook",
@@ -477,7 +613,10 @@
   "origine": "liste",
   "actif": true,
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:42+00:00",
+  "nb": 12,
+  "proposes": 1
  },
  {
   "id": "fb-inrapofficiel",
@@ -568,7 +707,10 @@
   "actif": true,
   "musee": "M0107",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:42+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M1174-actualites",
@@ -579,7 +721,11 @@
   "actif": true,
   "musee": "M1174",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:42+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M1174-expositions",
@@ -590,7 +736,11 @@
   "actif": true,
   "musee": "M1174",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:44+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M1174-agenda",
@@ -601,7 +751,11 @@
   "actif": true,
   "musee": "M1174",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:45+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0978-agenda",
@@ -612,7 +766,10 @@
   "actif": true,
   "musee": "M0978",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:42+00:00",
+  "nb": 56,
+  "proposes": 1
  },
  {
   "id": "M0980-agenda",
@@ -623,7 +780,11 @@
   "actif": true,
   "musee": "M0980",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:42+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0982-agenda",
@@ -634,7 +795,10 @@
   "actif": true,
   "musee": "M0982",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:42+00:00",
+  "nb": 2,
+  "proposes": 0
  },
  {
   "id": "M0987-actualites",
@@ -645,7 +809,10 @@
   "actif": true,
   "musee": "M0987",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:42+00:00",
+  "nb": 3,
+  "proposes": 1
  },
  {
   "id": "M0987-expositions",
@@ -656,7 +823,10 @@
   "actif": true,
   "musee": "M0987",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:44+00:00",
+  "nb": 5,
+  "proposes": 0
  },
  {
   "id": "M0989-actualites",
@@ -667,7 +837,10 @@
   "actif": true,
   "musee": "M0989",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:42+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M0989-agenda",
@@ -678,7 +851,10 @@
   "actif": true,
   "musee": "M0989",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:44+00:00",
+  "nb": 7,
+  "proposes": 0
  },
  {
   "id": "M1000-agenda",
@@ -689,7 +865,10 @@
   "actif": true,
   "musee": "M1000",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:42+00:00",
+  "nb": 5,
+  "proposes": 0
  },
  {
   "id": "A004-actualites",
@@ -700,7 +879,10 @@
   "actif": true,
   "musee": "A004",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:42+00:00",
+  "nb": 9,
+  "proposes": 0
  },
  {
   "id": "A004-agenda",
@@ -711,7 +893,10 @@
   "actif": true,
   "musee": "A004",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:45+00:00",
+  "nb": 60,
+  "proposes": 0
  },
  {
   "id": "M0123-actualites",
@@ -722,7 +907,10 @@
   "actif": true,
   "musee": "M0123",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:42+00:00",
+  "nb": 33,
+  "proposes": 0
  },
  {
   "id": "M0123-expositions",
@@ -733,7 +921,10 @@
   "actif": true,
   "musee": "M0123",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:45+00:00",
+  "nb": 2,
+  "proposes": 1
  },
  {
   "id": "M0123-agenda",
@@ -744,7 +935,11 @@
   "actif": true,
   "musee": "M0123",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:48+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M1036-actualites",
@@ -755,7 +950,10 @@
   "actif": true,
   "musee": "M1036",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:42+00:00",
+  "nb": 7,
+  "proposes": 0
  },
  {
   "id": "M1036-expositions",
@@ -766,7 +964,10 @@
   "actif": true,
   "musee": "M1036",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:44+00:00",
+  "nb": 8,
+  "proposes": 4
  },
  {
   "id": "M1036-agenda",
@@ -777,7 +978,10 @@
   "actif": true,
   "musee": "M1036",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:45+00:00",
+  "nb": 5,
+  "proposes": 0
  },
  {
   "id": "M1156-actualites",
@@ -788,7 +992,10 @@
   "actif": true,
   "musee": "M1156",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:42+00:00",
+  "erreur": "le site refuse la lecture automatique",
+  "proposes": 0
  },
  {
   "id": "M1156-expositions",
@@ -799,7 +1006,10 @@
   "actif": true,
   "musee": "M1156",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:44+00:00",
+  "erreur": "le site refuse la lecture automatique",
+  "proposes": 0
  },
  {
   "id": "M1156-agenda",
@@ -810,7 +1020,10 @@
   "actif": true,
   "musee": "M1156",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:44+00:00",
+  "erreur": "le site refuse la lecture automatique",
+  "proposes": 0
  },
  {
   "id": "M1043-agenda",
@@ -821,7 +1034,10 @@
   "actif": true,
   "musee": "M1043",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:43+00:00",
+  "nb": 11,
+  "proposes": 0
  },
  {
   "id": "M0131-agenda",
@@ -832,7 +1048,11 @@
   "actif": true,
   "musee": "M0131",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:43+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0138-actualites",
@@ -843,7 +1063,10 @@
   "actif": true,
   "musee": "M0138",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:44+00:00",
+  "nb": 12,
+  "proposes": 0
  },
  {
   "id": "M0138-expositions",
@@ -854,7 +1077,10 @@
   "actif": true,
   "musee": "M0138",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:46+00:00",
+  "nb": 9,
+  "proposes": 0
  },
  {
   "id": "M0138-agenda",
@@ -865,7 +1091,10 @@
   "actif": true,
   "musee": "M0138",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:50+00:00",
+  "nb": 9,
+  "proposes": 0
  },
  {
   "id": "M0346-expositions",
@@ -876,7 +1105,11 @@
   "actif": true,
   "musee": "M0346",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:45+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0346-agenda",
@@ -887,7 +1120,10 @@
   "actif": true,
   "musee": "M0346",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:47+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M1199-actualites",
@@ -898,7 +1134,11 @@
   "actif": true,
   "musee": "M1199",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:45+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0180-expositions",
@@ -909,7 +1149,10 @@
   "actif": true,
   "musee": "M0180",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:45+00:00",
+  "nb": 3,
+  "proposes": 1
  },
  {
   "id": "M0180-agenda",
@@ -920,7 +1163,10 @@
   "actif": true,
   "musee": "M0180",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:47+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M1200-expositions",
@@ -931,7 +1177,10 @@
   "actif": true,
   "musee": "M1200",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:45+00:00",
+  "erreur": "page introuvable (404)",
+  "proposes": 0
  },
  {
   "id": "M1200-agenda",
@@ -942,7 +1191,39 @@
   "actif": true,
   "musee": "M1200",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:46+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "A038-actualites",
+  "nom": "Musée de la Préhistoire finistérienne (Penmarc'h)",
+  "url": "https://www.penmarch.bzh/ma-ville/actualites/",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "A038",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:45+00:00",
+  "nb": 60,
+  "proposes": 0
+ },
+ {
+  "id": "A038-agenda",
+  "nom": "Musée de la Préhistoire finistérienne (Penmarc'h)",
+  "url": "https://www.penmarch.bzh/mes-sorties/agenda-des-evenements/",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "A038",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:48+00:00",
+  "nb": 12,
+  "proposes": 0
  },
  {
   "id": "M0221-actualites",
@@ -953,7 +1234,10 @@
   "actif": true,
   "musee": "M0221",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:45+00:00",
+  "nb": 48,
+  "proposes": 0
  },
  {
   "id": "M0221-expositions",
@@ -964,7 +1248,11 @@
   "actif": true,
   "musee": "M0221",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:56+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0221-agenda",
@@ -975,7 +1263,10 @@
   "actif": true,
   "musee": "M0221",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:57+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M0252-expositions",
@@ -986,7 +1277,11 @@
   "actif": true,
   "musee": "M0252",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:45+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0252-agenda",
@@ -997,7 +1292,11 @@
   "actif": true,
   "musee": "M0252",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:47+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0259-actualites",
@@ -1008,7 +1307,10 @@
   "actif": true,
   "musee": "M0259",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:46+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "M0259-expositions",
@@ -1019,7 +1321,10 @@
   "actif": true,
   "musee": "M0259",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:49+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "M0259-agenda",
@@ -1030,7 +1335,10 @@
   "actif": true,
   "musee": "M0259",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:55+00:00",
+  "nb": 6,
+  "proposes": 0
  },
  {
   "id": "M0287-agenda",
@@ -1041,7 +1349,11 @@
   "actif": true,
   "musee": "M0287",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:46+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0327-actualites",
@@ -1052,7 +1364,10 @@
   "actif": true,
   "musee": "M0327",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:47+00:00",
+  "nb": 4,
+  "proposes": 0
  },
  {
   "id": "M0327-expositions",
@@ -1063,7 +1378,10 @@
   "actif": true,
   "musee": "M0327",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:48+00:00",
+  "nb": 24,
+  "proposes": 0
  },
  {
   "id": "M0327-agenda",
@@ -1074,7 +1392,10 @@
   "actif": true,
   "musee": "M0327",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:57+00:00",
+  "nb": 4,
+  "proposes": 0
  },
  {
   "id": "M0015-actualites",
@@ -1085,7 +1406,11 @@
   "actif": true,
   "musee": "M0015",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:47+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0015-agenda",
@@ -1096,7 +1421,10 @@
   "actif": true,
   "musee": "M0015",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:49+00:00",
+  "nb": 11,
+  "proposes": 0
  },
  {
   "id": "M0025-actualites",
@@ -1107,7 +1435,10 @@
   "actif": true,
   "musee": "M0025",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:47+00:00",
+  "nb": 60,
+  "proposes": 0
  },
  {
   "id": "M0025-agenda",
@@ -1118,7 +1449,10 @@
   "actif": true,
   "musee": "M0025",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:49+00:00",
+  "nb": 7,
+  "proposes": 0
  },
  {
   "id": "M0790-actualites",
@@ -1129,7 +1463,10 @@
   "actif": true,
   "musee": "M0790",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:47+00:00",
+  "nb": 8,
+  "proposes": 0
  },
  {
   "id": "M0790-expositions",
@@ -1140,7 +1477,11 @@
   "actif": true,
   "musee": "M0790",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:51+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0790-agenda",
@@ -1151,7 +1492,11 @@
   "actif": true,
   "musee": "M0790",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:53+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "A025-actualites",
@@ -1162,7 +1507,10 @@
   "actif": true,
   "musee": "A025",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:47+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "M0612-agenda",
@@ -1173,7 +1521,10 @@
   "actif": true,
   "musee": "M0612",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:48+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "M0800-expositions",
@@ -1184,7 +1535,11 @@
   "actif": true,
   "musee": "M0800",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:49+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0800-agenda",
@@ -1195,7 +1550,10 @@
   "actif": true,
   "musee": "M0800",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:50+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "M0696-actualites",
@@ -1206,7 +1564,10 @@
   "actif": true,
   "musee": "M0696",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:49+00:00",
+  "erreur": "le site refuse la lecture automatique",
+  "proposes": 0
  },
  {
   "id": "M0733-actualites",
@@ -1217,7 +1578,10 @@
   "actif": true,
   "musee": "M0733",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:49+00:00",
+  "nb": 2,
+  "proposes": 0
  },
  {
   "id": "M0733-expositions",
@@ -1228,7 +1592,10 @@
   "actif": true,
   "musee": "M0733",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:51+00:00",
+  "nb": 6,
+  "proposes": 0
  },
  {
   "id": "M0733-agenda",
@@ -1239,7 +1606,10 @@
   "actif": true,
   "musee": "M0733",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:58+00:00",
+  "nb": 11,
+  "proposes": 0
  },
  {
   "id": "M0839-expositions",
@@ -1250,7 +1620,10 @@
   "actif": true,
   "musee": "M0839",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:49+00:00",
+  "nb": 2,
+  "proposes": 0
  },
  {
   "id": "M0839-agenda",
@@ -1261,7 +1634,10 @@
   "actif": true,
   "musee": "M0839",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:52+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M0074-actualites",
@@ -1272,7 +1648,10 @@
   "actif": true,
   "musee": "M0074",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:49+00:00",
+  "nb": 24,
+  "proposes": 0
  },
  {
   "id": "M0074-agenda",
@@ -1283,7 +1662,11 @@
   "actif": true,
   "musee": "M0074",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:56+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0504-agenda",
@@ -1294,7 +1677,10 @@
   "actif": true,
   "musee": "M0504",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:50+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "A036-actualites",
@@ -1305,7 +1691,10 @@
   "actif": true,
   "musee": "A036",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:50+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "A036-agenda",
@@ -1316,7 +1705,11 @@
   "actif": true,
   "musee": "A036",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:54+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0848-agenda",
@@ -1327,7 +1720,11 @@
   "actif": true,
   "musee": "M0848",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:51+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M1097-actualites",
@@ -1338,7 +1735,10 @@
   "actif": true,
   "musee": "M1097",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:51+00:00",
+  "nb": 2,
+  "proposes": 0
  },
  {
   "id": "M1097-expositions",
@@ -1349,7 +1749,10 @@
   "actif": true,
   "musee": "M1097",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:52+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "M0544-actualites",
@@ -1360,7 +1763,10 @@
   "actif": true,
   "musee": "M0544",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:51+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "M0544-agenda",
@@ -1371,7 +1777,10 @@
   "actif": true,
   "musee": "M0544",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:53+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "M0545-actualites",
@@ -1382,7 +1791,11 @@
   "actif": true,
   "musee": "M0545",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:51+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0545-agenda",
@@ -1393,7 +1806,11 @@
   "actif": true,
   "musee": "M0545",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:54+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M1176-actualites",
@@ -1404,7 +1821,11 @@
   "actif": true,
   "musee": "M1176",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:52+00:00",
+  "flux": "https://www.villedebram.fr/category/actualite/feed/",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "M0441-expositions",
@@ -1415,7 +1836,10 @@
   "actif": true,
   "musee": "M0441",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:53+00:00",
+  "nb": 7,
+  "proposes": 0
  },
  {
   "id": "M0441-agenda",
@@ -1426,7 +1850,10 @@
   "actif": true,
   "musee": "M0441",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:05+00:00",
+  "nb": 5,
+  "proposes": 0
  },
  {
   "id": "M1214-expositions",
@@ -1437,7 +1864,10 @@
   "actif": true,
   "musee": "M1214",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:53+00:00",
+  "nb": 7,
+  "proposes": 0
  },
  {
   "id": "M1214-agenda",
@@ -1448,7 +1878,10 @@
   "actif": true,
   "musee": "M1214",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:56+00:00",
+  "nb": 4,
+  "proposes": 1
  },
  {
   "id": "M0455-actualites",
@@ -1459,7 +1892,10 @@
   "actif": true,
   "musee": "M0455",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:53+00:00",
+  "erreur": "le site refuse la lecture automatique (403)",
+  "proposes": 0
  },
  {
   "id": "M0455-expositions",
@@ -1470,7 +1906,10 @@
   "actif": true,
   "musee": "M0455",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:55+00:00",
+  "erreur": "le site refuse la lecture automatique (403)",
+  "proposes": 0
  },
  {
   "id": "M0455-agenda",
@@ -1481,7 +1920,10 @@
   "actif": true,
   "musee": "M0455",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:56+00:00",
+  "erreur": "le site refuse la lecture automatique (403)",
+  "proposes": 0
  },
  {
   "id": "M0556-actualites",
@@ -1492,7 +1934,10 @@
   "actif": true,
   "musee": "M0556",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:54+00:00",
+  "nb": 10,
+  "proposes": 1
  },
  {
   "id": "M0556-agenda",
@@ -1503,7 +1948,10 @@
   "actif": true,
   "musee": "M0556",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:57+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "A011-expositions",
@@ -1514,7 +1962,10 @@
   "actif": true,
   "musee": "A011",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:55+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M0560-actualites",
@@ -1525,7 +1976,11 @@
   "actif": true,
   "musee": "M0560",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:56+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0560-agenda",
@@ -1536,7 +1991,11 @@
   "actif": true,
   "musee": "M0560",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:57+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0465-actualites",
@@ -1547,7 +2006,10 @@
   "actif": true,
   "musee": "M0465",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:56+00:00",
+  "nb": 12,
+  "proposes": 0
  },
  {
   "id": "M0465-agenda",
@@ -1558,7 +2020,10 @@
   "actif": true,
   "musee": "M0465",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:58+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M0472-expositions",
@@ -1569,7 +2034,10 @@
   "actif": true,
   "musee": "M0472",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:56+00:00",
+  "nb": 2,
+  "proposes": 2
  },
  {
   "id": "M0472-agenda",
@@ -1580,7 +2048,10 @@
   "actif": true,
   "musee": "M0472",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:58+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "M0475-agenda",
@@ -1591,7 +2062,10 @@
   "actif": true,
   "musee": "M0475",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:57+00:00",
+  "nb": 14,
+  "proposes": 0
  },
  {
   "id": "M0483-agenda",
@@ -1602,7 +2076,10 @@
   "actif": true,
   "musee": "M0483",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:57+00:00",
+  "nb": 2,
+  "proposes": 0
  },
  {
   "id": "M0575-actualites",
@@ -1613,7 +2090,10 @@
   "actif": true,
   "musee": "M0575",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:58+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M0580-actualites",
@@ -1624,7 +2104,10 @@
   "actif": true,
   "musee": "M0580",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:58+00:00",
+  "nb": 12,
+  "proposes": 0
  },
  {
   "id": "M0581-agenda",
@@ -1635,7 +2118,10 @@
   "actif": true,
   "musee": "M0581",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:58+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "M0585-actualites",
@@ -1646,7 +2132,10 @@
   "actif": true,
   "musee": "M0585",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:58+00:00",
+  "nb": 9,
+  "proposes": 0
  },
  {
   "id": "M0585-agenda",
@@ -1657,7 +2146,10 @@
   "actif": true,
   "musee": "M0585",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:00+00:00",
+  "nb": 2,
+  "proposes": 0
  },
  {
   "id": "M0493-actualites",
@@ -1668,7 +2160,10 @@
   "actif": true,
   "musee": "M0493",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:58+00:00",
+  "nb": 5,
+  "proposes": 0
  },
  {
   "id": "M0498-actualites",
@@ -1679,7 +2174,10 @@
   "actif": true,
   "musee": "M0498",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:58+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M0498-agenda",
@@ -1690,7 +2188,10 @@
   "actif": true,
   "musee": "M0498",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:00+00:00",
+  "nb": 7,
+  "proposes": 0
  },
  {
   "id": "M1210-actualites",
@@ -1701,7 +2202,10 @@
   "actif": true,
   "musee": "M1210",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:58+00:00",
+  "erreur": "le site refuse la lecture automatique",
+  "proposes": 0
  },
  {
   "id": "M1210-agenda",
@@ -1712,7 +2216,10 @@
   "actif": true,
   "musee": "M1210",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:01:59+00:00",
+  "erreur": "le site refuse la lecture automatique",
+  "proposes": 0
  },
  {
   "id": "M0765-expositions",
@@ -1723,7 +2230,10 @@
   "actif": true,
   "musee": "M0765",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:59+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "M0765-agenda",
@@ -1734,7 +2244,10 @@
   "actif": true,
   "musee": "M0765",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:01+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "A045-actualites",
@@ -1745,7 +2258,10 @@
   "actif": true,
   "musee": "A045",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:59+00:00",
+  "nb": 4,
+  "proposes": 0
  },
  {
   "id": "A045-agenda",
@@ -1756,7 +2272,10 @@
   "actif": true,
   "musee": "A045",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:01+00:00",
+  "nb": 1,
+  "proposes": 1
  },
  {
   "id": "M0874-actualites",
@@ -1767,7 +2286,10 @@
   "actif": true,
   "musee": "M0874",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:59+00:00",
+  "nb": 16,
+  "proposes": 0
  },
  {
   "id": "M0874-expositions",
@@ -1778,7 +2300,10 @@
   "actif": true,
   "musee": "M0874",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:00+00:00",
+  "nb": 14,
+  "proposes": 0
  },
  {
   "id": "M0874-agenda",
@@ -1789,7 +2314,11 @@
   "actif": true,
   "musee": "M0874",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:11+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0883-actualites",
@@ -1800,7 +2329,10 @@
   "actif": true,
   "musee": "M0883",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:01:59+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M0883-agenda",
@@ -1811,7 +2343,11 @@
   "actif": true,
   "musee": "M0883",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:00+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0885-actualites",
@@ -1822,7 +2358,10 @@
   "actif": true,
   "musee": "M0885",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:59+00:00",
+  "nb": 9,
+  "proposes": 0
  },
  {
   "id": "M0885-expositions",
@@ -1833,7 +2372,10 @@
   "actif": true,
   "musee": "M0885",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:03+00:00",
+  "nb": 14,
+  "proposes": 0
  },
  {
   "id": "M0891-expositions",
@@ -1844,7 +2386,10 @@
   "actif": true,
   "musee": "M0891",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:59+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M0891-agenda",
@@ -1855,7 +2400,10 @@
   "actif": true,
   "musee": "M0891",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:02+00:00",
+  "nb": 4,
+  "proposes": 0
  },
  {
   "id": "M0919-expositions",
@@ -1866,7 +2414,10 @@
   "actif": true,
   "musee": "M0919",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:01:59+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M0919-agenda",
@@ -1877,7 +2428,10 @@
   "actif": true,
   "musee": "M0919",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:02+00:00",
+  "nb": 4,
+  "proposes": 0
  },
  {
   "id": "M0918-actualites",
@@ -1888,7 +2442,10 @@
   "actif": true,
   "musee": "M0918",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:00+00:00",
+  "nb": 8,
+  "proposes": 0
  },
  {
   "id": "M0918-expositions",
@@ -1899,7 +2456,10 @@
   "actif": true,
   "musee": "M0918",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:03+00:00",
+  "nb": 16,
+  "proposes": 0
  },
  {
   "id": "M0918-agenda",
@@ -1910,7 +2470,10 @@
   "actif": true,
   "musee": "M0918",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:09+00:00",
+  "nb": 19,
+  "proposes": 0
  },
  {
   "id": "M0936-actualites",
@@ -1921,7 +2484,10 @@
   "actif": true,
   "musee": "M0936",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:01+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "M0936-expositions",
@@ -1932,7 +2498,11 @@
   "actif": true,
   "musee": "M0936",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:04+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0936-agenda",
@@ -1943,7 +2513,10 @@
   "actif": true,
   "musee": "M0936",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:06+00:00",
+  "nb": 2,
+  "proposes": 0
  },
  {
   "id": "M5003-actualites",
@@ -1954,7 +2527,10 @@
   "actif": true,
   "musee": "M5003",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:01+00:00",
+  "erreur": "le site refuse la lecture automatique",
+  "proposes": 0
  },
  {
   "id": "M5003-expositions",
@@ -1965,7 +2541,10 @@
   "actif": true,
   "musee": "M5003",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:02+00:00",
+  "erreur": "le site refuse la lecture automatique",
+  "proposes": 0
  },
  {
   "id": "M5003-agenda",
@@ -1976,7 +2555,10 @@
   "actif": true,
   "musee": "M5003",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:03+00:00",
+  "erreur": "le site refuse la lecture automatique",
+  "proposes": 0
  },
  {
   "id": "M0382-actualites",
@@ -1987,7 +2569,10 @@
   "actif": true,
   "musee": "M0382",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:01+00:00",
+  "nb": 30,
+  "proposes": 1
  },
  {
   "id": "M0382-expositions",
@@ -1998,7 +2583,10 @@
   "actif": true,
   "musee": "M0382",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:08+00:00",
+  "nb": 14,
+  "proposes": 0
  },
  {
   "id": "M0382-agenda",
@@ -2009,7 +2597,11 @@
   "actif": true,
   "musee": "M0382",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:20+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0436-actualites",
@@ -2020,7 +2612,10 @@
   "actif": true,
   "musee": "M0436",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:01+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M0436-expositions",
@@ -2031,7 +2626,10 @@
   "actif": true,
   "musee": "M0436",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:03+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M5001-actualites",
@@ -2042,7 +2640,11 @@
   "actif": true,
   "musee": "M5001",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:01+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M5001-expositions",
@@ -2053,7 +2655,11 @@
   "actif": true,
   "musee": "M5001",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:03+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M5001-agenda",
@@ -2064,7 +2670,10 @@
   "actif": true,
   "musee": "M5001",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:04+00:00",
+  "nb": 4,
+  "proposes": 0
  },
  {
   "id": "M0977-actualites",
@@ -2075,7 +2684,10 @@
   "actif": true,
   "musee": "M0977",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:03+00:00",
+  "nb": 9,
+  "proposes": 0
  },
  {
   "id": "M0977-agenda",
@@ -2086,7 +2698,10 @@
   "actif": true,
   "musee": "M0977",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:04+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "M0110-actualites",
@@ -2097,7 +2712,10 @@
   "actif": true,
   "musee": "M0110",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:03+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "M0110-expositions",
@@ -2108,7 +2726,10 @@
   "actif": true,
   "musee": "M0110",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:07+00:00",
+  "nb": 7,
+  "proposes": 0
  },
  {
   "id": "M0110-agenda",
@@ -2119,7 +2740,10 @@
   "actif": true,
   "musee": "M0110",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:14+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M0988-actualites",
@@ -2130,7 +2754,10 @@
   "actif": true,
   "musee": "M0988",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:04+00:00",
+  "nb": 18,
+  "proposes": 0
  },
  {
   "id": "M0988-agenda",
@@ -2141,7 +2768,10 @@
   "actif": true,
   "musee": "M0988",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:05+00:00",
+  "nb": 9,
+  "proposes": 0
  },
  {
   "id": "M0116-expositions",
@@ -2152,7 +2782,11 @@
   "actif": true,
   "musee": "M0116",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:04+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0116-agenda",
@@ -2163,7 +2797,80 @@
   "actif": true,
   "musee": "M0116",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:06+00:00",
+  "nb": 23,
+  "proposes": 0
+ },
+ {
+  "id": "M1057-actualites",
+  "nom": "Musée de Thonon-les-Bains",
+  "url": "https://www.thonon-leman-tourisme.com/actualites/",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M1057",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:04+00:00",
+  "nb": 6,
+  "proposes": 0
+ },
+ {
+  "id": "M1057-expositions",
+  "nom": "Musée de Thonon-les-Bains",
+  "url": "https://www.thonon-leman-tourisme.com/agenda-evenements/expositions/",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M1057",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:06+00:00",
+  "nb": 22,
+  "proposes": 0
+ },
+ {
+  "id": "M1057-agenda",
+  "nom": "Musée de Thonon-les-Bains",
+  "url": "https://www.thonon-leman-tourisme.com/agenda-evenements/tout-lagenda/",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M1057",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:19+00:00",
+  "nb": 23,
+  "proposes": 0
+ },
+ {
+  "id": "M1014-actualites",
+  "nom": "Musée de Feurs",
+  "url": "https://www.feurs.org/actualites",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M1014",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:05+00:00",
+  "nb": 10,
+  "proposes": 0
+ },
+ {
+  "id": "M1014-agenda",
+  "nom": "Musée de Feurs",
+  "url": "https://www.feurs.org/manifestations",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M1014",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:06+00:00",
+  "nb": 2,
+  "proposes": 0
  },
  {
   "id": "M1017-actualites",
@@ -2174,7 +2881,10 @@
   "actif": true,
   "musee": "M1017",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:05+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "M0120-actualites",
@@ -2185,7 +2895,10 @@
   "actif": true,
   "musee": "M0120",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:06+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "M7042-actualites",
@@ -2196,7 +2909,10 @@
   "actif": true,
   "musee": "M7042",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:06+00:00",
+  "nb": 20,
+  "proposes": 0
  },
  {
   "id": "M7042-expositions",
@@ -2207,7 +2923,10 @@
   "actif": true,
   "musee": "M7042",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:08+00:00",
+  "nb": 4,
+  "proposes": 0
  },
  {
   "id": "M7042-agenda",
@@ -2218,7 +2937,10 @@
   "actif": true,
   "musee": "M7042",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:12+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "M1051-actualites",
@@ -2229,7 +2951,11 @@
   "actif": true,
   "musee": "M1051",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:06+00:00",
+  "flux": "https://academiedelavaldisere.fr/category/actualites/feed/",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "M1051-agenda",
@@ -2240,7 +2966,25 @@
   "actif": true,
   "musee": "M1051",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:11+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M0134-agenda",
+  "nom": "Musée des beaux-arts (Beaune)",
+  "url": "https://www.beaune.fr/agenda/",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0134",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:07+00:00",
+  "nb": 9,
+  "proposes": 0
  },
  {
   "id": "M0136-agenda",
@@ -2251,7 +2995,10 @@
   "actif": true,
   "musee": "M0136",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:08+00:00",
+  "nb": 6,
+  "proposes": 1
  },
  {
   "id": "M0337-expositions",
@@ -2262,7 +3009,10 @@
   "actif": true,
   "musee": "M0337",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:08+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "M0337-agenda",
@@ -2273,7 +3023,68 @@
   "actif": true,
   "musee": "M0337",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:12+00:00",
+  "nb": 55,
+  "proposes": 0
+ },
+ {
+  "id": "M0357-expositions",
+  "nom": "Musée Baron Martin (Gray)",
+  "url": "https://www.musee-baronmartin.fr/expositions.html",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0357",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:10+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M0357-agenda",
+  "nom": "Musée Baron Martin (Gray)",
+  "url": "https://www.musee-baronmartin.fr/eacuteveacutenements.html",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0357",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:11+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M0358-actualites",
+  "nom": "Musée de la tour des échevins (Luxeuil-les-Bains)",
+  "url": "https://www.ville-luxeuil-les-bains.fr/actualites.htm",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0358",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:10+00:00",
+  "nb": 3,
+  "proposes": 0
+ },
+ {
+  "id": "M0358-agenda",
+  "nom": "Musée de la tour des échevins (Luxeuil-les-Bains)",
+  "url": "https://www.ville-luxeuil-les-bains.fr/culture/agenda.htm",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0358",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:14+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "M0347-agenda",
@@ -2284,7 +3095,11 @@
   "actif": true,
   "musee": "M0347",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:11+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0165-actualites",
@@ -2295,7 +3110,10 @@
   "actif": true,
   "musee": "M0165",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:11+00:00",
+  "nb": 19,
+  "proposes": 0
  },
  {
   "id": "M0165-expositions",
@@ -2306,7 +3124,10 @@
   "actif": true,
   "musee": "M0165",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:15+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M0184-agenda",
@@ -2317,7 +3138,39 @@
   "actif": true,
   "musee": "M0184",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:12+00:00",
+  "nb": 6,
+  "proposes": 0
+ },
+ {
+  "id": "M0186-expositions",
+  "nom": "Musée de l'Avallonnais Jean Després",
+  "url": "https://musee.ville-avallon.fr/expositions/",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0186",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:12+00:00",
+  "nb": 1,
+  "proposes": 0
+ },
+ {
+  "id": "M0186-agenda",
+  "nom": "Musée de l'Avallonnais Jean Després",
+  "url": "https://musee.ville-avallon.fr/agenda/",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0186",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:14+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0189-actualites",
@@ -2328,7 +3181,10 @@
   "actif": true,
   "musee": "M0189",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:13+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "M0189-agenda",
@@ -2339,7 +3195,39 @@
   "actif": true,
   "musee": "M0189",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:15+00:00",
+  "nb": 5,
+  "proposes": 0
+ },
+ {
+  "id": "M0200-expositions",
+  "nom": "Port musée (Douarnenez)",
+  "url": "https://www.port-musee.org/expositions/",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0200",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:13+00:00",
+  "nb": 29,
+  "proposes": 0
+ },
+ {
+  "id": "M0200-agenda",
+  "nom": "Port musée (Douarnenez)",
+  "url": "https://www.port-musee.org/agenda",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0200",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:33+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0208-expositions",
@@ -2350,7 +3238,10 @@
   "actif": true,
   "musee": "M0208",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:13+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "M0208-agenda",
@@ -2361,7 +3252,113 @@
   "actif": true,
   "musee": "M0208",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:18+00:00",
+  "nb": 3,
+  "proposes": 0
+ },
+ {
+  "id": "M0211-actualites",
+  "nom": "Musée des beaux-arts (Rennes)",
+  "url": "https://mba.rennes.fr/expositions-collections-menu/parcours-permanent/actualites",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0211",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:13+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M0211-expositions",
+  "nom": "Musée des beaux-arts (Rennes)",
+  "url": "https://mba.rennes.fr/expositions-collections-menu/expositions-temporaires",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0211",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:15+00:00",
+  "nb": 8,
+  "proposes": 0
+ },
+ {
+  "id": "M0211-agenda",
+  "nom": "Musée des beaux-arts (Rennes)",
+  "url": "https://mba.rennes.fr/programmation-menu/activites",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0211",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:25+00:00",
+  "nb": 9,
+  "proposes": 0
+ },
+ {
+  "id": "M0233-actualites",
+  "nom": "Musée Emile Chénon (Châteaumeillant)",
+  "url": "https://musee-emile-chenon.fr/",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0233",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:15+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M0233-expositions",
+  "nom": "Musée Emile Chénon (Châteaumeillant)",
+  "url": "https://musee-emile-chenon.fr/agenda/expositions/",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0233",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:20+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M0233-agenda",
+  "nom": "Musée Emile Chénon (Châteaumeillant)",
+  "url": "https://musee-emile-chenon.fr/agenda/evenements/",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0233",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:21+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M0281-actualites",
+  "nom": "Musée d'art et d'archéologie (Châtillon-Coligny)",
+  "url": "https://museechatilloncoligny.jimdoweb.com/actualit%C3%A9s/",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0281",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:15+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0301-actualites",
@@ -2372,7 +3369,10 @@
   "actif": true,
   "musee": "M0301",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:15+00:00",
+  "nb": 23,
+  "proposes": 0
  },
  {
   "id": "M0301-expositions",
@@ -2383,7 +3383,10 @@
   "actif": true,
   "musee": "M0301",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:19+00:00",
+  "nb": 15,
+  "proposes": 0
  },
  {
   "id": "M0301-agenda",
@@ -2394,7 +3397,10 @@
   "actif": true,
   "musee": "M0301",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:29+00:00",
+  "nb": 15,
+  "proposes": 0
  },
  {
   "id": "M0303-actualites",
@@ -2405,7 +3411,10 @@
   "actif": true,
   "musee": "M0303",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:16+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "M0303-expositions",
@@ -2416,7 +3425,10 @@
   "actif": true,
   "musee": "M0303",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:19+00:00",
+  "nb": 2,
+  "proposes": 0
  },
  {
   "id": "M0303-agenda",
@@ -2427,7 +3439,24 @@
   "actif": true,
   "musee": "M0303",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:23+00:00",
+  "nb": 8,
+  "proposes": 0
+ },
+ {
+  "id": "M0024-agenda",
+  "nom": "Musée sundgauvien (Altkirch)",
+  "url": "https://altkirch-alsace.fr/agenda/",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0024",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:17+00:00",
+  "nb": 18,
+  "proposes": 0
  },
  {
   "id": "M0028-actualites",
@@ -2438,7 +3467,10 @@
   "actif": true,
   "musee": "M0028",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:17+00:00",
+  "nb": 11,
+  "proposes": 0
  },
  {
   "id": "M0028-expositions",
@@ -2449,7 +3481,10 @@
   "actif": true,
   "musee": "M0028",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:19+00:00",
+  "nb": 11,
+  "proposes": 0
  },
  {
   "id": "M0028-agenda",
@@ -2460,7 +3495,24 @@
   "actif": true,
   "musee": "M0028",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:35+00:00",
+  "nb": 8,
+  "proposes": 0
+ },
+ {
+  "id": "M0317-actualites",
+  "nom": "Musée municipal (Bourbonne-les-Bains)",
+  "url": "https://bourbonne.com/actualites/",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0317",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:17+00:00",
+  "nb": 6,
+  "proposes": 0
  },
  {
   "id": "M0321-actualites",
@@ -2471,7 +3523,10 @@
   "actif": true,
   "musee": "M0321",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:19+00:00",
+  "nb": 60,
+  "proposes": 0
  },
  {
   "id": "M0321-expositions",
@@ -2482,7 +3537,10 @@
   "actif": true,
   "musee": "M0321",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:27+00:00",
+  "erreur": "site injoignable",
+  "proposes": 0
  },
  {
   "id": "M0321-agenda",
@@ -2493,7 +3551,11 @@
   "actif": true,
   "musee": "M0321",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:28+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0323-actualites",
@@ -2504,7 +3566,10 @@
   "actif": true,
   "musee": "M0323",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:20+00:00",
+  "nb": 12,
+  "proposes": 0
  },
  {
   "id": "M0309-expositions",
@@ -2515,7 +3580,10 @@
   "actif": true,
   "musee": "M0309",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:20+00:00",
+  "nb": 2,
+  "proposes": 0
  },
  {
   "id": "M0309-agenda",
@@ -2526,7 +3594,10 @@
   "actif": true,
   "musee": "M0309",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:25+00:00",
+  "nb": 8,
+  "proposes": 0
  },
  {
   "id": "M0312-actualites",
@@ -2537,7 +3608,10 @@
   "actif": true,
   "musee": "M0312",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:21+00:00",
+  "nb": 8,
+  "proposes": 1
  },
  {
   "id": "M0312-expositions",
@@ -2548,7 +3622,10 @@
   "actif": true,
   "musee": "M0312",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:24+00:00",
+  "nb": 2,
+  "proposes": 1
  },
  {
   "id": "M0312-agenda",
@@ -2559,7 +3636,10 @@
   "actif": true,
   "musee": "M0312",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:27+00:00",
+  "nb": 6,
+  "proposes": 0
  },
  {
   "id": "M0514-agenda",
@@ -2570,7 +3650,53 @@
   "actif": true,
   "musee": "M0514",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:22+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M0515-actualites",
+  "nom": "Musée d'art et d'histoire (Toul)",
+  "url": "https://www.toul.fr/spip.php?page=rss",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0515",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:22+00:00",
+  "erreur": "le site refuse la lecture automatique (403)",
+  "proposes": 0
+ },
+ {
+  "id": "M0515-expositions",
+  "nom": "Musée d'art et d'histoire (Toul)",
+  "url": "https://www.toul.fr/?actuellement-au-musee",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0515",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:23+00:00",
+  "erreur": "le site refuse la lecture automatique (403)",
+  "proposes": 0
+ },
+ {
+  "id": "M0515-agenda",
+  "nom": "Musée d'art et d'histoire (Toul)",
+  "url": "https://www.toul.fr/?agenda",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0515",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:24+00:00",
+  "erreur": "le site refuse la lecture automatique (403)",
+  "proposes": 0
  },
  {
   "id": "M0517-agenda",
@@ -2581,7 +3707,10 @@
   "actif": true,
   "musee": "M0517",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:23+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "M0525-agenda",
@@ -2592,7 +3721,40 @@
   "actif": true,
   "musee": "M0525",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:24+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M0527-agenda",
+  "nom": "Musée du sel (Marsal)",
+  "url": "https://moselle-culture.fr/agenda/",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0527",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:24+00:00",
+  "nb": 3,
+  "proposes": 0
+ },
+ {
+  "id": "M0534-agenda",
+  "nom": "Musée de la Tour-aux-Puces (Thionville)",
+  "url": "https://www.thionville.fr/agenda",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0534",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:25+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "M0794-agenda",
@@ -2603,7 +3765,52 @@
   "actif": true,
   "musee": "M0794",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:25+00:00",
+  "nb": 38,
+  "proposes": 0
+ },
+ {
+  "id": "M0615-agenda",
+  "nom": "Musée municipal (Cambrai)",
+  "url": "https://www.villedecambrai.com/culture/lagenda-culturel",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0615",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:26+00:00",
+  "nb": 8,
+  "proposes": 0
+ },
+ {
+  "id": "M0633-actualites",
+  "nom": "Musée Henri Boez (Maubeuge)",
+  "url": "https://ville-maubeuge.fr/actualites/",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0633",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:26+00:00",
+  "nb": 12,
+  "proposes": 0
+ },
+ {
+  "id": "M0633-agenda",
+  "nom": "Musée Henri Boez (Maubeuge)",
+  "url": "https://ville-maubeuge.fr/agenda",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0633",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:29+00:00",
+  "nb": 12,
+  "proposes": 0
  },
  {
   "id": "M0798-actualites",
@@ -2614,7 +3821,10 @@
   "actif": true,
   "musee": "M0798",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:27+00:00",
+  "erreur": "le site refuse la lecture automatique (403)",
+  "proposes": 0
  },
  {
   "id": "M0798-expositions",
@@ -2625,7 +3835,10 @@
   "actif": true,
   "musee": "M0798",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:27+00:00",
+  "erreur": "le site refuse la lecture automatique (403)",
+  "proposes": 0
  },
  {
   "id": "M0798-agenda",
@@ -2636,7 +3849,10 @@
   "actif": true,
   "musee": "M0798",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:28+00:00",
+  "erreur": "le site refuse la lecture automatique (403)",
+  "proposes": 0
  },
  {
   "id": "M0803-expositions",
@@ -2647,7 +3863,10 @@
   "actif": true,
   "musee": "M0803",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:27+00:00",
+  "nb": 14,
+  "proposes": 0
  },
  {
   "id": "M0803-agenda",
@@ -2658,7 +3877,10 @@
   "actif": true,
   "musee": "M0803",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:31+00:00",
+  "nb": 21,
+  "proposes": 0
  },
  {
   "id": "M0809-actualites",
@@ -2669,7 +3891,10 @@
   "actif": true,
   "musee": "M0809",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:28+00:00",
+  "nb": 2,
+  "proposes": 0
  },
  {
   "id": "M0809-expositions",
@@ -2680,7 +3905,10 @@
   "actif": true,
   "musee": "M0809",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:29+00:00",
+  "nb": 2,
+  "proposes": 0
  },
  {
   "id": "M0809-agenda",
@@ -2691,7 +3919,859 @@
   "actif": true,
   "musee": "M0809",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:31+00:00",
+  "nb": 7,
+  "proposes": 0
+ },
+ {
+  "id": "M0646-agenda",
+  "nom": "Musée Quentovic (Etaples-sur-mer )",
+  "url": "https://www.etaples-sur-mer.fr/evenement/",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0646",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:28+00:00",
+  "nb": 10,
+  "proposes": 0
+ },
+ {
+  "id": "M0815-actualites",
+  "nom": "Musée Danicourt (Péronne)",
+  "url": "https://www.ville-peronne.fr/actualites",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0815",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:29+00:00",
+  "nb": 8,
+  "proposes": 0
+ },
+ {
+  "id": "M0815-agenda",
+  "nom": "Musée Danicourt (Péronne)",
+  "url": "https://www.ville-peronne.fr/agenda",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0815",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:32+00:00",
+  "nb": 9,
+  "proposes": 0
+ },
+ {
+  "id": "M0655-actualites",
+  "nom": "Tapisserie de Bayeux - MAHB musée d'art et d'histoire Baron Gérard",
+  "url": "https://www.bayeuxmuseum.com/actualites/",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0655",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:29+00:00",
+  "nb": 12,
+  "proposes": 0
+ },
+ {
+  "id": "M0658-expositions",
+  "nom": "Musée de Normandie (Caen)",
+  "url": "https://musee-de-normandie.caen.fr/expositions",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0658",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:29+00:00",
+  "nb": 1,
+  "proposes": 0
+ },
+ {
+  "id": "M0658-agenda",
+  "nom": "Musée de Normandie (Caen)",
+  "url": "https://musee-de-normandie.caen.fr/agenda",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0658",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:33+00:00",
+  "nb": 1,
+  "proposes": 0
+ },
+ {
+  "id": "M0703-agenda",
+  "nom": "Musée d'art, histoire et archéologie d'Evreux",
+  "url": "https://culture.evreux.fr/evenements/",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0703",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:29+00:00",
+  "nb": 8,
+  "proposes": 0
+ },
+ {
+  "id": "M0064-expositions",
+  "nom": "Musée d'Aquitaine (Bordeaux)",
+  "url": "https://www.musee-aquitaine-bordeaux.fr/visiter/expositions",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0064",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:30+00:00",
+  "nb": 4,
+  "proposes": 0
+ },
+ {
+  "id": "M0064-agenda",
+  "nom": "Musée d'Aquitaine (Bordeaux)",
+  "url": "https://www.musee-aquitaine-bordeaux.fr/agenda",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0064",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:36+00:00",
+  "nb": 5,
+  "proposes": 0
+ },
+ {
+  "id": "M0506-expositions",
+  "nom": "Musée départemental d'art contemporain (Rochechouart)",
+  "url": "https://musee-rochechouart.com/expositions-en-cours/",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0506",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:31+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M0506-agenda",
+  "nom": "Musée départemental d'art contemporain (Rochechouart)",
+  "url": "https://musee-rochechouart.com/programme/",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0506",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:32+00:00",
+  "nb": 6,
+  "proposes": 0
+ },
+ {
+  "id": "M0084-actualites",
+  "nom": "Musée d’art et d’histoire du Cap de Gascogne (Saint-Sever)",
+  "url": "https://www.mahcapdegascogne.fr/actualites",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0084",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:31+00:00",
+  "nb": 1,
+  "proposes": 0
+ },
+ {
+  "id": "M0090-agenda",
+  "nom": "Musée municipal (Sauveterre-la-Lémance)",
+  "url": "https://www.sauveterre-prehistoire.fr/agenda/",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0090",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:32+00:00",
+  "nb": 1,
+  "proposes": 0
+ },
+ {
+  "id": "M0852-actualites",
+  "nom": "Musée Sainte-Croix (Poitiers)",
+  "url": "https://www.musee-saintecroix.fr/les-actualites",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0852",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:32+00:00",
+  "nb": 6,
+  "proposes": 0
+ },
+ {
+  "id": "M0852-expositions",
+  "nom": "Musée Sainte-Croix (Poitiers)",
+  "url": "https://www.musee-saintecroix.fr/les-expositions-en-cours",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0852",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:34+00:00",
+  "nb": 1,
+  "proposes": 0
+ },
+ {
+  "id": "M0447-actualites",
+  "nom": "Musée des Corbières (Sigean)",
+  "url": "https://www.sigean.fr/decouvrir-sigean/actualites.html",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0447",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:32+00:00",
+  "nb": 7,
+  "proposes": 0
+ },
+ {
+  "id": "M0447-agenda",
+  "nom": "Musée des Corbières (Sigean)",
+  "url": "https://www.sigean.fr/culture-loisirs/agenda.html",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0447",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:35+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M0549-actualites",
+  "nom": "Musée municipal (Millau)",
+  "url": "https://mumig.fr/pages-informations-cachees/actualites",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0549",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:33+00:00",
+  "nb": 5,
+  "proposes": 0
+ },
+ {
+  "id": "M0551-expositions",
+  "nom": "Musée Fenaille (Rodez)",
+  "url": "https://musee-fenaille.rodezagglo.fr/expositions/",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0551",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:33+00:00",
+  "nb": 18,
+  "proposes": 1
+ },
+ {
+  "id": "M0551-agenda",
+  "nom": "Musée Fenaille (Rodez)",
+  "url": "https://musee-fenaille.rodezagglo.fr/agenda/",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0551",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:35+00:00",
+  "nb": 13,
+  "proposes": 0
+ },
+ {
+  "id": "M7051-actualites",
+  "nom": "Muséum d'histoire naturelle et de préhistoire (Nîmes)",
+  "url": "https://www.nimes.fr/flux-rss",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M7051",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:33+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M7051-agenda",
+  "nom": "Muséum d'histoire naturelle et de préhistoire (Nîmes)",
+  "url": "https://www.nimes.fr/que-faire-a-nimes/culture/les-musees-le-planetarium/museum-dhistoire-naturelle-et-de-prehistoire/agenda-du-museeum-dhistoire-naturelle-et-de-prehistoire",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M7051",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:34+00:00",
+  "nb": 7,
+  "proposes": 0
+ },
+ {
+  "id": "M0463-actualites",
+  "nom": "Musée municipal Georges Borias (Uzès)",
+  "url": "https://uzesmusee.blogspot.com/feeds/posts/default",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0463",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:33+00:00",
+  "nb": 25,
+  "proposes": 0
+ },
+ {
+  "id": "M0463-expositions",
+  "nom": "Musée municipal Georges Borias (Uzès)",
+  "url": "https://uzesmusee.blogspot.com/p/les-expositions-temporaires.html",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0463",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:35+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M0569-actualites",
+  "nom": "Musée des Amériques - Auch",
+  "url": "https://www.ameriques-auch.fr/blog",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0569",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:33+00:00",
+  "nb": 8,
+  "proposes": 0
+ },
+ {
+  "id": "M0569-expositions",
+  "nom": "Musée des Amériques - Auch",
+  "url": "https://www.ameriques-auch.fr/expositions",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0569",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:34+00:00",
+  "nb": 7,
+  "proposes": 0
+ },
+ {
+  "id": "M0569-agenda",
+  "nom": "Musée des Amériques - Auch",
+  "url": "https://www.ameriques-auch.fr/agenda",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0569",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:41+00:00",
+  "nb": 2,
+  "proposes": 0
+ },
+ {
+  "id": "M0586-actualites",
+  "nom": "Musée Salies (Bagnères-de-Bigorre)",
+  "url": "https://www.ville-bagneresdebigorre.fr/actualites-rss",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0586",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:34+00:00",
+  "nb": 200,
+  "proposes": 0
+ },
+ {
+  "id": "M0586-agenda",
+  "nom": "Musée Salies (Bagnères-de-Bigorre)",
+  "url": "https://www.ville-bagneresdebigorre.fr/agenda/tous-les-evenements/0/0/1",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0586",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:36+00:00",
+  "nb": 8,
+  "proposes": 0
+ },
+ {
+  "id": "M0576-expositions",
+  "nom": "Musée Henri-Martin (Cahors)",
+  "url": "https://museehenrimartin.fr/la-programmation/lexposition/",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0576",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:34+00:00",
+  "nb": 1,
+  "proposes": 0
+ },
+ {
+  "id": "M0576-agenda",
+  "nom": "Musée Henri-Martin (Cahors)",
+  "url": "https://museehenrimartin.fr/la-programmation/lagenda-des-animations/",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0576",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:37+00:00",
+  "nb": 1,
+  "proposes": 0
+ },
+ {
+  "id": "M0578-actualites",
+  "nom": "Musée Champollion – les Ecritures du monde (Figeac)",
+  "url": "https://musee-champollion.fr/toute-lactualite/",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0578",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:34+00:00",
+  "nb": 6,
+  "proposes": 0
+ },
+ {
+  "id": "M0578-expositions",
+  "nom": "Musée Champollion – les Ecritures du monde (Figeac)",
+  "url": "https://musee-champollion.fr/expositions/",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0578",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:43+00:00",
+  "nb": 5,
+  "proposes": 0
+ },
+ {
+  "id": "M0578-agenda",
+  "nom": "Musée Champollion – les Ecritures du monde (Figeac)",
+  "url": "https://musee-champollion.fr/nos-rendez-vous/",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0578",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:54+00:00",
+  "nb": 8,
+  "proposes": 0
+ },
+ {
+  "id": "M0745-agenda",
+  "nom": "Musée Dobrée (Nantes)",
+  "url": "https://www.musee-dobree.fr/44/evenements/dobree_5166",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0745",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:35+00:00",
+  "nb": 5,
+  "proposes": 0
+ },
+ {
+  "id": "M0749-agenda",
+  "nom": "Musée Pincé (Angers)",
+  "url": "https://musees.angers.fr/activites/notre-selection/index.html",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0749",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:35+00:00",
+  "nb": 8,
+  "proposes": 0
+ },
+ {
+  "id": "M7041-expositions",
+  "nom": "Musée des sciences (Laval)",
+  "url": "https://www.laval.fr/decouvrir-sortir/musees-lieux-dexposition",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M7041",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:35+00:00",
+  "nb": 11,
+  "proposes": 0
+ },
+ {
+  "id": "M7041-agenda",
+  "nom": "Musée des sciences (Laval)",
+  "url": "https://www.laval.fr/decouvrir-sortir/agenda",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M7041",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:47+00:00",
+  "nb": 11,
+  "proposes": 0
+ },
+ {
+  "id": "M0767-actualites",
+  "nom": "Musée du château (Mayenne)",
+  "url": "https://www.museeduchateaudemayenne.fr/feed",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0767",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:36+00:00",
+  "nb": 3,
+  "proposes": 1
+ },
+ {
+  "id": "M0773-actualites",
+  "nom": "Musée de Fontenay-le-Comte",
+  "url": "https://www.fontenay-le-comte.fr/musee-fontenay/114-actualites-du-musee",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0773",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:36+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M0773-agenda",
+  "nom": "Musée de Fontenay-le-Comte",
+  "url": "https://www.fontenay-le-comte.fr/musee-fontenay/agenda-du-musee",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0773",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:37+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M1121-actualites",
+  "nom": "Historial de la Vendée (Les Lucs-sur-Boulogne)",
+  "url": "https://nossites.vendee.fr/historial-de-vendee/actualites",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M1121",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:36+00:00",
+  "nb": 1,
+  "proposes": 0
+ },
+ {
+  "id": "M1121-expositions",
+  "nom": "Historial de la Vendée (Les Lucs-sur-Boulogne)",
+  "url": "https://nossites.vendee.fr/historial-de-vendee/expositions-actualites/les-expositions-temporaires",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M1121",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:38+00:00",
+  "nb": 1,
+  "proposes": 0
+ },
+ {
+  "id": "M1121-agenda",
+  "nom": "Historial de la Vendée (Les Lucs-sur-Boulogne)",
+  "url": "https://nossites.vendee.fr/historial-de-vendee/agenda-de-lhistorial-de-la-vendee",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M1121",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:39+00:00",
+  "nb": 7,
+  "proposes": 0
+ },
+ {
+  "id": "M0894-expositions",
+  "nom": "Musée Granet (Aix-en-Provence)",
+  "url": "https://www.museegranet-aixenprovence.fr/expositions",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0894",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:36+00:00",
+  "nb": 9,
+  "proposes": 0
+ },
+ {
+  "id": "M0894-agenda",
+  "nom": "Musée Granet (Aix-en-Provence)",
+  "url": "https://www.museegranet-aixenprovence.fr/agenda",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0894",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:39+00:00",
+  "nb": 9,
+  "proposes": 0
+ },
+ {
+  "id": "M0952-agenda",
+  "nom": "Musée de l'hôtel-Dieu (Cavaillon)",
+  "url": "https://www.cavaillon.fr/que-faire.html",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0952",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:37+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M0405-agenda",
+  "nom": "Musée municipal (Etampes)",
+  "url": "https://www.mairie-etampes.fr/saison-culturelle-de-la-ville-detampes/",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0405",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:37+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M1104-expositions",
+  "nom": "Musée Carnavalet - histoire de Paris",
+  "url": "https://www.carnavalet.paris.fr/expositions/expositions-en-cours",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M1104",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:37+00:00",
+  "nb": 9,
+  "proposes": 1
+ },
+ {
+  "id": "M1104-agenda",
+  "nom": "Musée Carnavalet - histoire de Paris",
+  "url": "https://www.carnavalet.paris.fr/evenements-et-activites/agenda",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M1104",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:44+00:00",
+  "nb": 5,
+  "proposes": 0
+ },
+ {
+  "id": "M5031-actualites",
+  "nom": "Musée du Louvre (Paris)",
+  "url": "https://www.louvre.fr/decouvrir/vie-du-musee",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M5031",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:38+00:00",
+  "nb": 9,
+  "proposes": 0
+ },
+ {
+  "id": "M5031-expositions",
+  "nom": "Musée du Louvre (Paris)",
+  "url": "https://www.louvre.fr/agenda/expositions",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M5031",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:40+00:00",
+  "nb": 8,
+  "proposes": 2
+ },
+ {
+  "id": "M5031-agenda",
+  "nom": "Musée du Louvre (Paris)",
+  "url": "https://www.louvre.fr/agenda",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M5031",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:48+00:00",
+  "nb": 13,
+  "proposes": 0
+ },
+ {
+  "id": "A048-actualites",
+  "nom": "Musée de l'Homme (Paris)",
+  "url": "https://www.museedelhomme.fr/fr/actualites",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "A048",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:38+00:00",
+  "nb": 9,
+  "proposes": 2
+ },
+ {
+  "id": "A048-expositions",
+  "nom": "Musée de l'Homme (Paris)",
+  "url": "https://www.museedelhomme.fr/fr/expositions",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "A048",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:41+00:00",
+  "nb": 5,
+  "proposes": 0
+ },
+ {
+  "id": "A048-agenda",
+  "nom": "Musée de l'Homme (Paris)",
+  "url": "https://www.museedelhomme.fr/fr/agenda",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "A048",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:50+00:00",
+  "nb": 20,
+  "proposes": 0
+ },
+ {
+  "id": "M0422-expositions",
+  "nom": "Musée d'art et d'histoire Paul Eluard (Saint-Denis)",
+  "url": "https://musee-saint-denis.com/expositions-en-cours-et-a-venir/",
+  "usage": "expositions",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0422",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:38+00:00",
+  "nb": 1,
+  "proposes": 0
+ },
+ {
+  "id": "M0422-agenda",
+  "nom": "Musée d'art et d'histoire Paul Eluard (Saint-Denis)",
+  "url": "https://musee-saint-denis.com/events/",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0422",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:49+00:00",
+  "nb": 4,
+  "proposes": 0
+ },
+ {
+  "id": "M0379-agenda",
+  "nom": "Musée de Melun",
+  "url": "https://www.ville-melun.fr/temps-libre/musee-d-art-et-d-histoire-de-la-ville-de-melun/agenda",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0379",
+  "zone": "France",
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:38+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
+ },
+ {
+  "id": "M0383-agenda",
+  "nom": "Musée de Provins et du provinois",
+  "url": "https://provins.net/agenda/",
+  "usage": "agenda",
+  "origine": "musee",
+  "actif": true,
+  "musee": "M0383",
+  "zone": "France",
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:40+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "A022-actualites",
@@ -2702,7 +4782,10 @@
   "actif": true,
   "musee": "A022",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:40+00:00",
+  "nb": 9,
+  "proposes": 0
  },
  {
   "id": "A008-agenda",
@@ -2713,7 +4796,10 @@
   "actif": true,
   "musee": "A008",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:42+00:00",
+  "nb": 2,
+  "proposes": 0
  },
  {
   "id": "A007-expositions",
@@ -2724,7 +4810,10 @@
   "actif": true,
   "musee": "A007",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:42+00:00",
+  "nb": 3,
+  "proposes": 1
  },
  {
   "id": "A009-agenda",
@@ -2735,18 +4824,10 @@
   "actif": true,
   "musee": "A009",
   "zone": "France",
-  "filtre": "non"
- },
- {
-  "id": "A026-agenda",
-  "nom": "Parc archéologique européen de Bliesbruck-Reinheim",
-  "url": "https://moselle-culture.fr/agenda/",
-  "usage": "agenda",
-  "origine": "musee",
-  "actif": true,
-  "musee": "A026",
-  "zone": "France",
-  "filtre": "strict"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:42+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "A024-agenda",
@@ -2757,7 +4838,10 @@
   "actif": true,
   "musee": "A024",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:42+00:00",
+  "nb": 10,
+  "proposes": 0
  },
  {
   "id": "A010-actualites",
@@ -2768,7 +4852,10 @@
   "actif": true,
   "musee": "A010",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:42+00:00",
+  "nb": 5,
+  "proposes": 0
  },
  {
   "id": "A010-agenda",
@@ -2779,7 +4866,11 @@
   "actif": true,
   "musee": "A010",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:45+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "A018-agenda",
@@ -2790,7 +4881,11 @@
   "actif": true,
   "musee": "A018",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:42+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "A003-expositions",
@@ -2801,7 +4896,10 @@
   "actif": true,
   "musee": "A003",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:42+00:00",
+  "nb": 2,
+  "proposes": 0
  },
  {
   "id": "A003-agenda",
@@ -2812,7 +4910,10 @@
   "actif": true,
   "musee": "A003",
   "zone": "France",
-  "filtre": "strict"
+  "filtre": "strict",
+  "lu_le": "2026-12-24T22:02:44+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "A019-agenda",
@@ -2823,7 +4924,10 @@
   "actif": true,
   "musee": "A019",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:43+00:00",
+  "nb": 4,
+  "proposes": 0
  },
  {
   "id": "A021-actualites",
@@ -2834,7 +4938,10 @@
   "actif": true,
   "musee": "A021",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:43+00:00",
+  "nb": 11,
+  "proposes": 0
  },
  {
   "id": "A021-expositions",
@@ -2845,7 +4952,10 @@
   "actif": true,
   "musee": "A021",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:47+00:00",
+  "nb": 2,
+  "proposes": 0
  },
  {
   "id": "A021-agenda",
@@ -2856,7 +4966,10 @@
   "actif": true,
   "musee": "A021",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:49+00:00",
+  "nb": 6,
+  "proposes": 0
  },
  {
   "id": "A016-actualites",
@@ -2867,7 +4980,10 @@
   "actif": true,
   "musee": "A016",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:44+00:00",
+  "nb": 5,
+  "proposes": 0
  },
  {
   "id": "A016-agenda",
@@ -2878,7 +4994,11 @@
   "actif": true,
   "musee": "A016",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:45+00:00",
+  "nb": 0,
+  "erreur": "aucun contenu reconnu sur cette page",
+  "proposes": 0
  },
  {
   "id": "A005-agenda",
@@ -2889,7 +5009,10 @@
   "actif": true,
   "musee": "A005",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:45+00:00",
+  "nb": 3,
+  "proposes": 0
  },
  {
   "id": "A002-agenda",
@@ -2900,7 +5023,10 @@
   "actif": true,
   "musee": "A002",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:45+00:00",
+  "nb": 2,
+  "proposes": 1
  },
  {
   "id": "A001-actualites",
@@ -2911,7 +5037,10 @@
   "actif": true,
   "musee": "A001",
   "zone": "France",
-  "filtre": "oui"
+  "filtre": "oui",
+  "lu_le": "2026-12-24T22:02:45+00:00",
+  "erreur": "certificat de sécurité du site invalide",
+  "proposes": 0
  },
  {
   "id": "A001-expositions",
@@ -2922,7 +5051,10 @@
   "actif": true,
   "musee": "A001",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:47+00:00",
+  "erreur": "certificat de sécurité du site invalide",
+  "proposes": 0
  },
  {
   "id": "A001-agenda",
@@ -2933,7 +5065,10 @@
   "actif": true,
   "musee": "A001",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:47+00:00",
+  "erreur": "certificat de sécurité du site invalide",
+  "proposes": 0
  },
  {
   "id": "A006-agenda",
@@ -2944,7 +5079,10 @@
   "actif": true,
   "musee": "A006",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:46+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "A046-expositions",
@@ -2955,7 +5093,10 @@
   "actif": true,
   "musee": "A046",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:46+00:00",
+  "nb": 1,
+  "proposes": 0
  },
  {
   "id": "A046-agenda",
@@ -2966,6 +5107,9 @@
   "actif": true,
   "musee": "A046",
   "zone": "France",
-  "filtre": "non"
+  "filtre": "non",
+  "lu_le": "2026-12-24T22:02:48+00:00",
+  "nb": 3,
+  "proposes": 1
  }
 ]
