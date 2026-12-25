@@ -38,10 +38,17 @@ def est_expo(issue: dict) -> bool:
     return MARQUE in (issue.get("body") or "")
 
 
+def auteur_admis(issue: dict) -> bool:
+    """Le dépôt étant public, seules comptent les fiches de ses responsables et celles ouvertes par la collecte."""
+    auteur = issue.get("user") or {}
+    return (issue.get("author_association") in ("OWNER", "MEMBER", "COLLABORATOR")
+            or (auteur.get("type") == "Bot" and auteur.get("login") == "github-actions[bot]"))
+
+
 def lire(issue: dict) -> dict | None:
-    """La fiche décrite par l'issue. Le dépôt étant public, seules comptent celles de ses responsables."""
+    """La fiche décrite par l'issue, si son auteur est admis."""
     m = RE_EXPO.search(issue.get("body") or "")
-    if not m or issue.get("author_association") not in ("OWNER", "MEMBER", "COLLABORATOR"):
+    if not m or not auteur_admis(issue):
         return None
     try:
         d = json.loads(m.group(1))
