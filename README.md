@@ -17,6 +17,12 @@ Les actualités de l'archéologie en France, en Europe et dans le monde, d'aprè
 - *Settings → Actions → General → Workflow permissions* : **Read and write permissions**.
 - Onglet *Actions* : lancer une première fois **Collecte** puis **Site** (bouton *Run workflow*).
 
+## Nom de domaine
+Le nom de domaine se règle dans *Settings → Pages → Custom domain*, avant les enregistrements DNS chez le registraire. Le flux RSS et
+`sitemap.xml` prennent la nouvelle adresse à la mise en ligne suivante (workflow **Site**) : il n'y a rien à changer dans le code.
+GitHub Pages n'accepte qu'un domaine par site : le second se redirige vers le premier chez le registraire. À la nouvelle adresse, la page
+de validation redemande la clé d'accès une fois par appareil.
+
 ## Fichiers
 - `sources.yaml` : les sources suivies et leurs réglages.
 - `collect.py` : la collecte et la préparation des fiches.

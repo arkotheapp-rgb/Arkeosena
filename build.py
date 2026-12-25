@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 from datetime import date, datetime, timedelta, timezone
@@ -15,7 +16,9 @@ DATA = BASE / "data" / "articles.json"
 EXPOS = BASE / "data" / "expositions.json"
 SORTIE = BASE / "public"
 NOM_SITE = "Arkeosena"
-URL_SITE = "https://arkotheapp-rgb.github.io/Arkeosena"  # adresse GitHub Pages, en attendant un nom de domaine
+# Adresse du site, pour le flux RSS et le plan du site. En ligne, le workflow Site la lit dans les réglages
+# GitHub Pages : elle suit donc le nom de domaine choisi. La valeur par défaut sert aux essais locaux.
+URL_SITE = (os.environ.get("URL_SITE") or "https://arkotheapp-rgb.github.io/Arkeosena").rstrip("/")
 
 # Tag « À la Une » : l'article passe en tête, dans la limite de UNE_MAX articles et de UNE_JOURS jours
 # (jour du tag compris, en heure UTC). Mêmes valeurs dans admin/validation.html.
