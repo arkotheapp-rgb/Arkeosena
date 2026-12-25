@@ -538,7 +538,26 @@
     "credit_image": "",
     "statut": "a_valider",
     "collecte_le": "2026-12-24T22:03:01+00:00",
-    "issue": 166
+    "issue": 166,
+    "redaction": {
+      "avis": "a_publier",
+      "motif_avis": "Découverte d'un vaste site agricole et religieux de la culture Chimú, cartographié avec de nouvelles technologies et publié dans une revue scientifique.",
+      "pays": "Pérou",
+      "lieu": "Lescano, dans la vallée de Chicama, côte nord du Pérou",
+      "zone": "Monde",
+      "periode": "Moyen Âge",
+      "datation": "Entre 1100 et 1470 après J.-C. environ (période Chimú)",
+      "titre": "Un paysage agricole Chimú cartographié avec précision grâce au drone",
+      "chapo": "Au nord du Pérou, le site de Lescano révèle un ensemble organisé autour de champs irrigués, d'une élite fortifiée et de lieux de cérémonie. Des chercheurs l'ont enfin cartographié avec des outils modernes.",
+      "decouverte": "Grâce à un drone, à des systèmes d'information géographique et à un relevé topographique, les chercheurs ont pu dresser une carte précise du site de Lescano. Ils y ont identifié environ 125 hectares de champs agricoles, avec des zones de stockage et un réseau de canaux d'irrigation.\n\nLe site comprend aussi un bâtiment fortifié de 34 hectares, construit sur les pentes du Cerro Lescano, qui aurait abrité l'élite locale. On y trouve également des zones résidentielles, des temples et un grand espace clos, pouvant accueillir plusieurs centaines de personnes pour des rassemblements et des cérémonies.\n\nLes archéologues ont aussi repéré une route ou un géoglyphe (un dessin tracé au sol) long de 4 km. Selon eux, il pourrait servir à orienter les personnes dans le désert.",
+      "interet": "La culture Chimú a prospéré sur la côte nord du Pérou, entre 1100 et 1470 après J.-C. environ, avant l'arrivée des Incas. Son État, parfois qualifié d'empire, était centré sur la capitale Chan Chan et s'étendait sur plusieurs centaines de kilomètres le long de la côte désertique.\n\nL'économie reposait en grande partie sur l'agriculture et sur la maîtrise de l'eau, grâce à de grands canaux d'irrigation. Le site de Lescano, relié au réseau de canaux, montre comment un territoire entier pouvait être aménagé pour nourrir une société et organiser la circulation des produits agricoles.",
+      "ce_que_l_on_sait": "Le site a été attribué à la période Chimú grâce au style des tessons de céramique ramassés en surface et à la forme des sillons de culture.\nLes Chimú cultivaient notamment du maïs, des haricots et des courges.\nLe site est relié au canal principal qui amène l'eau depuis la vallée de Chicama.\nLes chercheurs ont recensé au moins 2 250 km² de terres agricoles liées au réseau.\nLe site est menacé par le pillage, notamment de son grand cimetière, et par l'empiètement de constructions modernes, comme une entreprise avicole.\nDes échantillons ont été prélevés pour des analyses ultérieures.",
+      "ce_que_l_on_ne_sait_pas": "La chronologie précise du bâtiment fortifié reste à établir, et une occupation plus ancienne de ce secteur est possible.\nLes archéologues ignorent encore précisément ce que faisaient les habitants de ce secteur.\nLa fonction exacte du géoglyphe n'est pas tranchée : il s'agit d'une hypothèse, et son rôle d'orientation reste à confirmer.\nLes chercheurs espèrent, si des financements sont trouvés, mener dès 2027 des fouilles et des analyses génétiques et isotopiques sur la population (alimentation, origines, migrations).",
+      "fouilles": "Étude conduite par Henry Tantálean (Instituto Peruano de Estudios Arqueológicos) et Julio Bendezú-Sarmiento (CNRS, Muséum national d'Histoire naturelle), publiée dans la revue Antiquity",
+      "recherche_image": "complexe archéologique de Lescano vallée de Chicama Pérou",
+      "images_proposees": [],
+      "image": null
+    }
   },
   {
     "id": "a9e80e7e2ea2",
