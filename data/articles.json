@@ -527,8 +527,8 @@
     "id": "a15ac33d503f",
     "source_id": "A048-actualites",
     "source": "Musée de l'Homme (Paris)",
-    "titre": "Le complexe archéologique de Lescano au nord du Pérou enfin cartographié avec précision",
-    "chapo": "Le complexe archéologique de Lescano au nord du Pérou enfin cartographié avec précision 21 décembre 2026 Sciences",
+    "titre": "Un territoire Chimú cartographié avec précision grâce au drone",
+    "chapo": "Au nord du Pérou, le site de Lescano révèle un ensemble organisé autour de champs irrigués, d'un espace fortifié et de lieux de cérémonie.",
     "lien": "https://www.museedelhomme.fr/fr/actualites/le-complexe-archeologique-de-lescano-au-nord-du-perou-enfin-cartographie-avec-precision",
     "date": "2026-12-21",
     "image": "https://www.museedelhomme.fr/system/files/styles/16_10_medium/mnhn/2026-12/site-archeologique-lescano-1.jpeg.webp?itok=tRE0jxrw",
@@ -536,7 +536,7 @@
     "zone": "Monde",
     "periode": "",
     "credit_image": "",
-    "statut": "a_valider",
+    "statut": "publie",
     "collecte_le": "2026-12-24T22:03:01+00:00",
     "issue": 166,
     "redaction": {
@@ -545,19 +545,111 @@
       "pays": "Pérou",
       "lieu": "Lescano, dans la vallée de Chicama, côte nord du Pérou",
       "zone": "Monde",
-      "periode": "Moyen Âge",
+      "periode": "Non précisée",
       "datation": "Entre 1100 et 1470 après J.-C. environ (période Chimú)",
-      "titre": "Un paysage agricole Chimú cartographié avec précision grâce au drone",
-      "chapo": "Au nord du Pérou, le site de Lescano révèle un ensemble organisé autour de champs irrigués, d'une élite fortifiée et de lieux de cérémonie. Des chercheurs l'ont enfin cartographié avec des outils modernes.",
-      "decouverte": "Grâce à un drone, à des systèmes d'information géographique et à un relevé topographique, les chercheurs ont pu dresser une carte précise du site de Lescano. Ils y ont identifié environ 125 hectares de champs agricoles, avec des zones de stockage et un réseau de canaux d'irrigation.\n\nLe site comprend aussi un bâtiment fortifié de 34 hectares, construit sur les pentes du Cerro Lescano, qui aurait abrité l'élite locale. On y trouve également des zones résidentielles, des temples et un grand espace clos, pouvant accueillir plusieurs centaines de personnes pour des rassemblements et des cérémonies.\n\nLes archéologues ont aussi repéré une route ou un géoglyphe (un dessin tracé au sol) long de 4 km. Selon eux, il pourrait servir à orienter les personnes dans le désert.",
+      "titre": "Un territoire Chimú cartographié avec précision grâce au drone",
+      "chapo": "Au nord du Pérou, le site de Lescano révèle un ensemble organisé autour de champs irrigués, d'un espace fortifié et de lieux de cérémonie.",
+      "decouverte": "Grâce à l'utilisation d'un drone, de systèmes d'information géographique et à un relevé topographique, les chercheurs ont pu dresser une carte précise du site de Lescano. Ils y ont identifié environ 125 hectares de champs agricoles, avec des zones de stockage et un réseau de canaux d'irrigation.\n\nLe site comprend aussi un bâtiment fortifié de 34 hectares, construit sur les pentes du Cerro Lescano, qui aurait abrité l'élite locale. On y trouve également des zones résidentielles, des temples et un grand espace clos, pouvant accueillir plusieurs centaines de personnes pour des rassemblements et des cérémonies.\n\nLes archéologues ont aussi repéré une route ou un géoglyphe (un dessin tracé au sol) long de 4 km. Selon eux, il pourrait servir à orienter les personnes dans le désert.",
       "interet": "La culture Chimú a prospéré sur la côte nord du Pérou, entre 1100 et 1470 après J.-C. environ, avant l'arrivée des Incas. Son État, parfois qualifié d'empire, était centré sur la capitale Chan Chan et s'étendait sur plusieurs centaines de kilomètres le long de la côte désertique.\n\nL'économie reposait en grande partie sur l'agriculture et sur la maîtrise de l'eau, grâce à de grands canaux d'irrigation. Le site de Lescano, relié au réseau de canaux, montre comment un territoire entier pouvait être aménagé pour nourrir une société et organiser la circulation des produits agricoles.",
-      "ce_que_l_on_sait": "Le site a été attribué à la période Chimú grâce au style des tessons de céramique ramassés en surface et à la forme des sillons de culture.\nLes Chimú cultivaient notamment du maïs, des haricots et des courges.\nLe site est relié au canal principal qui amène l'eau depuis la vallée de Chicama.\nLes chercheurs ont recensé au moins 2 250 km² de terres agricoles liées au réseau.\nLe site est menacé par le pillage, notamment de son grand cimetière, et par l'empiètement de constructions modernes, comme une entreprise avicole.\nDes échantillons ont été prélevés pour des analyses ultérieures.",
+      "ce_que_l_on_sait": "Le site a été attribué à la période Chimú grâce au style des tessons de céramique ramassés en surface et à la forme caractéristique  des sillons de culture.\nLes Chimú cultivaient notamment du maïs, des haricots et des courges.\nLe site est relié au canal principal qui amène l'eau depuis la vallée de Chicama.\nLes chercheurs ont recensé au moins 2 250 km² de terres agricoles liées au réseau.\nLe site est menacé par le pillage, notamment de son grand cimetière, et par l'empiètement de constructions modernes, comme une entreprise avicole.\nDes échantillons ont été prélevés pour des analyses ultérieures.",
       "ce_que_l_on_ne_sait_pas": "La chronologie précise du bâtiment fortifié reste à établir, et une occupation plus ancienne de ce secteur est possible.\nLes archéologues ignorent encore précisément ce que faisaient les habitants de ce secteur.\nLa fonction exacte du géoglyphe n'est pas tranchée : il s'agit d'une hypothèse, et son rôle d'orientation reste à confirmer.\nLes chercheurs espèrent, si des financements sont trouvés, mener dès 2027 des fouilles et des analyses génétiques et isotopiques sur la population (alimentation, origines, migrations).",
       "fouilles": "Étude conduite par Henry Tantálean (Instituto Peruano de Estudios Arqueológicos) et Julio Bendezú-Sarmiento (CNRS, Muséum national d'Histoire naturelle), publiée dans la revue Antiquity",
       "recherche_image": "complexe archéologique de Lescano vallée de Chicama Pérou",
-      "images_proposees": [],
-      "image": null
-    }
+      "images_proposees": [
+        {
+          "url": "images/a15ac33d503f-my3fh2wt.jpg",
+          "page": "",
+          "titre": "site-archeologique-lescano-2",
+          "description": "",
+          "auteur": "© H. Tantálean - J. Bendezú-Sarmiento",
+          "licence": "",
+          "licence_url": ""
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Photomontage_Chimu_Culture.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "page": "https://commons.wikimedia.org/wiki/File:Photomontage_Chimu_Culture.jpg",
+          "titre": "Photomontage Chimu Culture",
+          "description": "Photomontage Chimu Culture",
+          "auteur": "Trustsongs",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Detalle_de_un_arma_Chimu._Museo_Larco.webp/960px-Detalle_de_un_arma_Chimu._Museo_Larco.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Detalle_de_un_arma_Chimu._Museo_Larco.webp",
+          "titre": "Detalle de un arma Chimu. Museo Larco",
+          "description": "Arma Chimú. Museo Larco",
+          "auteur": "Pachamanca212",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Tapestry_Shirt%2C_Chim%C3%BA_%28Peru%29.jpg/960px-Tapestry_Shirt%2C_Chim%C3%BA_%28Peru%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Tapestry_Shirt,_Chim%C3%BA_(Peru).jpg",
+          "titre": "Tapestry Shirt, Chimú (Peru)",
+          "description": "Tapestry Shirt, Chimú (Peru), 1400–1540 CE, Camelid fiber and cotton, PC.B.503",
+          "auteur": "Unknown Chimú weaver",
+          "licence": "Public domain",
+          "licence_url": ""
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Buenos_Aires_Subte_Linea_B_Estacion_Los_Incas.jpg/960px-Buenos_Aires_Subte_Linea_B_Estacion_Los_Incas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_Subte_Linea_B_Estacion_Los_Incas.jpg",
+          "titre": "Buenos Aires Subte Linea B Estacion Los Incas",
+          "description": "Estación Los Incas de la Linea B del subterraneo de Buenos Aires",
+          "auteur": "Arcibel",
+          "licence": "Public domain",
+          "licence_url": ""
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/VISTA_INTERNA_DEL_PABELL%C3%93N_DEL_PER%C3%9A_EN_LA_EXPO_SHANGHAI_2010_%284628078354%29.jpg/960px-VISTA_INTERNA_DEL_PABELL%C3%93N_DEL_PER%C3%9A_EN_LA_EXPO_SHANGHAI_2010_%284628078354%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:VISTA_INTERNA_DEL_PABELL%C3%93N_DEL_PER%C3%9A_EN_LA_EXPO_SHANGHAI_2010_(4628078354).jpg",
+          "titre": "VISTA INTERNA DEL PABELLÓN DEL PERÚ EN LA EXPO SHANGHAI 2010 (4628078354)",
+          "description": "VISTA INTERNA DEL PABELLÓN DEL PERÚ EN LA EXPO SHANGHAI 2010",
+          "auteur": "Ministerio de Relaciones Exteriores from Perú",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+        },
+        {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Buenos_Aires_-_Subte_-_Los_Incas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "page": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Subte_-_Los_Incas.jpg",
+          "titre": "Buenos Aires - Subte - Los Incas",
+          "description": "Estación Los Incas/Parque Chas de la línea B de la red de subterráneos de la Ciudad de Buenos Aires",
+          "auteur": "Diego + from https://flickr.com/photos/n2h/105839982/",
+          "licence": "CC BY-SA 2.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Bajo_y_Tamboril_para_baylar_cantando._Tonada_del_Chimo.jpg/960px-Bajo_y_Tamboril_para_baylar_cantando._Tonada_del_Chimo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Bajo_y_Tamboril_para_baylar_cantando._Tonada_del_Chimo.jpg",
+          "titre": "Bajo y Tamboril para baylar cantando. Tonada del Chimo",
+          "description": "Partitura con letra de una tonada chimú. Recogida en el códice Martínez Compañón.",
+          "auteur": "¿Pedro José Solís?",
+          "licence": "Public domain",
+          "licence_url": ""
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Arma_chim%C3%BA._Museo_Larco.jpg/960px-Arma_chim%C3%BA._Museo_Larco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Arma_chim%C3%BA._Museo_Larco.jpg",
+          "titre": "Arma chimú. Museo Larco",
+          "description": "Arma Chimú. Museo Larco",
+          "auteur": "Pachamanca212",
+          "licence": "CC0",
+          "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+        }
+      ],
+      "image": {
+        "url": "images/a15ac33d503f-my3fh2wt.jpg",
+        "page": "",
+        "titre": "site-archeologique-lescano-2",
+        "description": "",
+        "auteur": "© H. Tantálean - J. Bendezú-Sarmiento",
+        "licence": "",
+        "licence_url": ""
+      }
+    },
+    "complements": [],
+    "titre_source": "Le complexe archéologique de Lescano au nord du Pérou enfin cartographié avec précision"
   },
   {
     "id": "a9e80e7e2ea2",
