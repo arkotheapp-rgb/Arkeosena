@@ -30,6 +30,7 @@ PAGES = {
                  "Qui publie Arkeosena, d'après quelles sources et comment les articles sont préparés, relus et validés.", ""),
     "newsletter": (f"Newsletter : l'archéologie chaque semaine · {NOM_SITE}",
                    "Recevez chaque semaine par e-mail les découvertes archéologiques et les expositions à voir, d'après les sources officielles.", ""),
+    "newsletter-confirmee": (f"Inscription confirmée · {NOM_SITE}", "Votre inscription à la newsletter d'Arkeosena est confirmée.", ""),
     "archives-expositions": (f"Archives des expositions d'archéologie · {NOM_SITE}",
                              "Les expositions d'archéologie terminées, classées par année de fermeture.", ""),
 }

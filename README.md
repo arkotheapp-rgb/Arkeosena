@@ -36,7 +36,8 @@ Mise en route, une seule fois :
 3. Dans *Paramètres → Contacts → Consentement au suivi par pixel*, activez l'option et refusez le suivi des contacts sans réponse (recommandation de la CNIL).
 4. Créez un formulaire d'inscription relié à cette liste, avec **double confirmation** et captcha (Turnstile de préférence).
 5. Créez une clé API et ajoutez-la dans GitHub : *Settings → Secrets and variables → Actions*, sous le nom `BREVO_API_KEY`. Ne l'écrivez jamais dans le dépôt.
-6. Collez le lien direct du formulaire dans `FORMULAIRE`, en tête de `newsletter.py` : l'invitation à s'inscrire apparaît alors sur tout le site.
+6. Dans les paramètres du formulaire, indiquez `https://arkeosena.fr/newsletter-confirmee.html` comme page affichée après la confirmation.
+7. Collez le lien direct du formulaire dans `FORMULAIRE`, en tête de `newsletter.py` : l'invitation à s'inscrire apparaît alors sur tout le site.
 
 L'offre gratuite de Brevo envoie 300 e-mails par jour : au-delà de 300 abonnés, il faut relancer l'envoi chaque jour ou passer à une offre payante.
 Les adresses des abonnés restent chez Brevo, jamais dans ce dépôt public. Pour voir la lettre sans rien envoyer :

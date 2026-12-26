@@ -456,6 +456,8 @@ def page(slug: str, corps: str) -> str:
     else:
         titre, description, titre_lu = seo.PAGES[slug]
         entete = seo.balises(URL_SITE, f"{slug}.html", titre, description)
+        if slug == "newsletter-confirmee":  # étape de l'inscription : inutile dans les résultats de recherche
+            entete = entete.replace('content="max-image-preview:large"', 'content="noindex"')
         if slug == "index":
             entete += "\n" + seo.donnees_accueil(URL_SITE)
     h1 = f'<h1 class="lu">{escape(titre_lu)}</h1>' if titre_lu else ""
@@ -467,7 +469,7 @@ def page(slug: str, corps: str) -> str:
 <style>{police(prefixe)}{CSS}</style></head><body>
 <div class="bandeau"><header>{marque(prefixe)}<p>Les découvertes et la recherche archéologiques, d'après les sources officielles</p></header>
 <nav>{nav}</nav></div><main>{h1}{corps}</main>
-{pied("Vérifiez les dates et les horaires auprès du lieu avant votre visite." if slug == "expositions" else "Chaque article résume une publication officielle et renvoie vers elle.", prefixe, inviter=slug != "newsletter")}
+{pied("Vérifiez les dates et les horaires auprès du lieu avant votre visite." if slug == "expositions" else "Chaque article résume une publication officielle et renvoie vers elle.", prefixe, inviter=slug not in ("newsletter", "newsletter-confirmee"))}
 </body></html>"""
 
 
@@ -553,7 +555,14 @@ def construire() -> int:
     vignettes(publies)
     inscription = SORTIE / "newsletter.html"
     inscription.unlink(missing_ok=True)
+    confirmee = SORTIE / "newsletter-confirmee.html"
+    confirmee.unlink(missing_ok=True)
     if newsletter.FORMULAIRE:
+        derniers = [a for a in ordre if a.get("redaction")][:A_LIRE_AUSSI]
+        confirmee.write_text(page("newsletter-confirmee", page_simple("Votre inscription est confirmée", newsletter.corps_confirmee(
+            '<h2 class="partie suite">À lire en attendant</h2><div class="grille">' + "".join(
+                f'<article class="expo"><div class="texte"><div class="meta">{surtitre(a)}</div>'
+                f'<h3><a href="{lien_article(a)}">{composer(a["titre"])}</a></h3></div></article>' for a in derniers) + "</div>"))), encoding="utf-8")
         inscription.write_text(page("newsletter", page_simple("Recevoir la newsletter", newsletter.corps())), encoding="utf-8")
     chemins = [(f"{s}.html", "") for s, _ in MENU] + [("a-propos.html", "")] + ([("newsletter.html", "")] if newsletter.FORMULAIRE else []) + ([("archives-expositions.html", "")] if terminees else [])
     chemins += [(f"expositions/{e['id']}.html", "") for e in en_cours + a_venir + terminees]
