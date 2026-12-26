@@ -217,8 +217,9 @@ def deposer(lettre: dict[str, str], jour: date) -> None:
     if deja:
         brevo("PUT", f"/emailCampaigns/{deja['id']}", json=campagne)
     numero = deja["id"] if deja else brevo("POST", "/emailCampaigns", json=campagne)["id"]
+    # Brevo n'envoie de test qu'à un abonné. L'adresse vient d'un secret : ce dépôt et son journal sont publics.
     print(f"Brouillon « {nom} » déposé dans Brevo (campagne {numero}).")
-    brevo("POST", f"/emailCampaigns/{numero}/sendTest", json={"emailTo": [apropos.COURRIEL]})
+    brevo("POST", f"/emailCampaigns/{numero}/sendTest", json={"emailTo": [os.environ.get("NEWSLETTER_TEST", "").strip() or apropos.COURRIEL]})
     print("E-mail de test envoyé à l'éditeur.")
 
 
