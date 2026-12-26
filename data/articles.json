@@ -720,8 +720,26 @@
       "ce_que_l_on_ne_sait_pas": "Selon la source, l'interprétation de l'objet reste complexe, surtout dans un contexte artisanal. Le prénom de la personne n'est pas restituable. Les archéologues estiment qu'il ne faut pas y voir une étiquette commerciale ni une marque de production, car l'écriture était surtout réservée aux élites. Deux pistes sont envisagées : la présence d'une communauté de marchands ibères à Toulouse, ou un témoignage des pratiques d'écriture courantes dans le sud-ouest de la Gaule.",
       "fouilles": "Fouille préventive dirigée par Nora Hounieu. La publication ne précise pas l'organisme qui a réalisé la fouille. L'étude de l'inscription a été menée par Coline Ruiz Darasse (CNRS, Institut Ausonius, université Bordeaux Montaigne).",
       "recherche_image": "Toulouse Pech David",
-      "images_proposees": [],
-      "image": null
+      "images_proposees": [
+        {
+          "url": "images/a05f8d4c1cf2-my4j4pkc.jpg",
+          "page": "",
+          "titre": "939138875_1486803103658670_6114289281598776221_n",
+          "description": "",
+          "auteur": "© Éveha",
+          "licence": "",
+          "licence_url": ""
+        }
+      ],
+      "image": {
+        "url": "images/a05f8d4c1cf2-my4j4pkc.jpg",
+        "page": "",
+        "titre": "939138875_1486803103658670_6114289281598776221_n",
+        "description": "",
+        "auteur": "© Éveha",
+        "licence": "",
+        "licence_url": ""
+      }
     },
     "titre_source": "Un fragment d’os avec une série de signes incisés en ibère a été découvert à Toulouse… Lors de la fouill...",
     "une": "2026-12-24T13:41:15Z"
