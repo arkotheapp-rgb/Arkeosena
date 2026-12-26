@@ -927,11 +927,11 @@ const RE_MUSEE = /<!-- arkeosena:musee (\{[\s\S]*?\}) -->/;
 const TYPES_MUSEE = ["Musée d'archéologie", "Site archéologique ou centre d'interprétation", "Musée généraliste avec fonds archéologique"];
 const LIENS_MUSEE = [["site", "Site internet"], ["actualites", "Page Actualités"], ["expositions", "Page Expositions"], ["agenda", "Page Agenda et conférences"],
   ["infos_pratiques", "Page Horaires et infos pratiques"], ["rss", "Flux RSS"], ["reference", "Autre page de référence"]];
-const COMPTES = [["facebook", "Facebook"], ["instagram", "Instagram"]];
+const COMPTES = [["facebook", "Facebook"], ["instagram", "Instagram"], ["youtube", "YouTube"]];
 const VERIFIE = "Vérifié par l'éditeur";
 const TITULAIRES = ["Propre au musée", "Commune ou réseau"];
-const CHAMPS_MUSEE = ["nom", "ville", "departement", "region", "type", "adresse", "telephone", ...LIENS_MUSEE.map(l => l[0]), "facebook", "instagram",
-  "horaires", "note", "facebook_titulaire", "facebook_source", "instagram_titulaire", "instagram_source", "image", "credit", "valide"];
+const CHAMPS_MUSEE = ["nom", "ville", "departement", "region", "type", "adresse", "telephone", ...LIENS_MUSEE.map(l => l[0]), "facebook", "instagram", "youtube",
+  "horaires", "note", "facebook_titulaire", "facebook_source", "instagram_titulaire", "instagram_source", "youtube_titulaire", "youtube_source", "image", "credit", "valide"];
 // Une validation que GitHub n'a pas enregistrée ne compte pas.
 const estValide = m => !!m.valide && !(m.attente === "echec" && m.refuses?.valide);
 const aConfirmer = (m, k) => !!m[k] && (m[k + "_source"] || "").includes("à confirmer");

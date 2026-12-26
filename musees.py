@@ -21,9 +21,10 @@ CORRECTIONS = collect.BASE / "data" / "musees_corrections.json"
 MARQUE = "<!-- arkeosena:musee "
 RE_MUSEE = re.compile(r"<!-- arkeosena:musee (\{.*?\}) -->", re.S)
 # Mêmes listes dans admin/validation.html
-LIENS = ["site", "facebook", "instagram", "actualites", "expositions", "agenda", "infos_pratiques", "rss", "reference"]
+LIENS = ["site", "facebook", "instagram", "youtube", "actualites", "expositions", "agenda", "infos_pratiques", "rss", "reference"]
 CHAMPS = ["nom", "ville", "departement", "region", "type", "adresse", "telephone", *LIENS, "horaires", "note",
           "facebook_titulaire", "facebook_source", "instagram_titulaire", "instagram_source",
+          "youtube_titulaire", "youtube_source",
           "image", "credit",  # photo du musée, dans data/images, et son auteur
           "valide"]  # valide : date à laquelle l'éditeur a validé la fiche, vide si elle reste à valider
 OBLIGATOIRES = ["nom", "ville", "region", "type"]

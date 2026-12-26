@@ -113,7 +113,7 @@ une rubrique, complétez la liste `RUBRIQUES` de la page. L'adresse et la clé d
 ### Musées
 
 La rubrique liste les musées et sites archéologiques qui serviront à collecter actualités, expositions et horaires. Elle
-permet de chercher, filtrer, corriger, ajouter ou retirer un musée, et de confirmer les comptes Facebook et Instagram.
+permet de chercher, filtrer, corriger, ajouter ou retirer un musée, et de confirmer les comptes Facebook, Instagram et YouTube.
 Dans la liste, un « V » sur fond vert signale une fiche validée, un « x » sur fond orange une fiche qui reste à valider ; les filtres
 « À valider » et « Validés » les isolent. **Valider la fiche** enregistre vos corrections et pose le tag « Validé » ; **Enregistrer sans
 valider** garde la fiche à valider. Une fiche validée se corrige sans perdre son tag ; **Remettre à valider** le retire.
