@@ -22,3 +22,4 @@ jobs:
         env:
           URL_SITE: https://arkeosena.fr  # adresse des liens et des images dans les e-mails
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          NEWSLETTER_TEST: ${{ secrets.NEWSLETTER_TEST }}  # adresse qui reçoit la lettre test
