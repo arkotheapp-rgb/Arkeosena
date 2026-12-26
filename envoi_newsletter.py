@@ -11,6 +11,7 @@ import argparse
 import json
 import os
 import sys
+import textwrap
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -181,7 +182,7 @@ def composer_lettre(articles: list[dict], expos: list[tuple[dict, str]], jour: d
         return t.replace("{", "(").replace("}", ")")
     return {"subject": objet, "htmlContent": html,
             # Affiché après l'objet dans la boîte de réception : les titres de la semaine, celui de tête en premier.
-            "previewText": brut(" · ".join(a["titre"] for a in articles[:3]))[:150]}
+            "previewText": textwrap.shorten(brut(" · ".join(a["titre"] for a in articles[:3])), 150, placeholder="…")}
 
 
 def brevo(methode: str, chemin: str, **options) -> dict:

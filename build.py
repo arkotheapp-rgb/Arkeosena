@@ -76,7 +76,7 @@ def date_fr(iso: str) -> str:
         d = datetime.fromisoformat(iso.replace("Z", "+00:00"))
     except ValueError:
         return iso
-    return f"{d.day} {mois[d.month - 1]} {d.year}"
+    return f"{'1er' if d.day == 1 else d.day} {mois[d.month - 1]} {d.year}"
 
 
 def lien_article(a: dict, prefixe: str = "") -> str:
