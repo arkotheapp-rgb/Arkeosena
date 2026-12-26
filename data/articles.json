@@ -926,6 +926,15 @@
       "recherche_image": "amphithéâtre antique Limoges jardin d'Orsay",
       "images_proposees": [
         {
+          "url": "images/9b881390ac89-my4jmxef.jpg",
+          "page": "",
+          "titre": "orsay_vue2",
+          "description": "",
+          "auteur": "© C. Mangier Merceron, Inrap",
+          "licence": "",
+          "licence_url": ""
+        },
+        {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Anfiteatro_de_Pula%2C_Croacia%2C_2017-04-16%2C_DD_01-06_PAN.jpg/960px-Anfiteatro_de_Pula%2C_Croacia%2C_2017-04-16%2C_DD_01-06_PAN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "page": "https://commons.wikimedia.org/wiki/File:Anfiteatro_de_Pula,_Croacia,_2017-04-16,_DD_01-06_PAN.jpg",
           "titre": "Anfiteatro de Pula, Croacia, 2017-04-16, DD 01-06 PAN",
@@ -999,13 +1008,13 @@
         }
       ],
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Amphith%C3%A9%C3%A2tre_d%E2%80%99El_Jem_vue_aerienne_%282023%29_1.jpg/960px-Amphith%C3%A9%C3%A2tre_d%E2%80%99El_Jem_vue_aerienne_%282023%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "page": "https://commons.wikimedia.org/wiki/File:Amphith%C3%A9%C3%A2tre_d%E2%80%99El_Jem_vue_aerienne_(2023)_1.jpg",
-        "titre": "Amphithéâtre d’El Jem vue aerienne (2023) 1",
-        "description": "Roman The El Jem Amphitheater, also 'Colosseum of Thysdrus', present-day El Jem, Tunisia",
-        "auteur": "Skander zarrad",
-        "licence": "CC BY-SA 4.0",
-        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        "url": "images/9b881390ac89-my4jmxef.jpg",
+        "page": "",
+        "titre": "orsay_vue2",
+        "description": "",
+        "auteur": "© C. Mangier Merceron, Inrap",
+        "licence": "",
+        "licence_url": ""
       }
     },
     "titre_source": "À Limoges (Haute-Vienne), dans le cadre du projet de réaménagement du jardin d’Orsay porté par la ville, un suivi archéo..."
