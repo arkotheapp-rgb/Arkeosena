@@ -31,6 +31,9 @@ FERMETURE = 14  # une exposition est rappelée quand elle ferme dans ce nombre d
 
 ENCRE, CIEL, ACCENT = "#2a1a10", "#cfe6ea", "#a8452c"  # couleurs du site (strates.py)
 POLICE = "font-family:Helvetica,Arial,sans-serif"
+# Outlook pour Windows ignore max-width : sans ce cadre, la lettre prendrait toute la largeur de la fenêtre.
+OUTLOOK = ('<!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0"><tr><td><![endif]-->',
+           '<!--[if mso]></td></tr></table><![endif]-->')
 
 
 def charger(chemin: Path) -> list[dict]:
@@ -165,8 +168,9 @@ def composer_lettre(articles: list[dict], expos: list[tuple[dict, str]], jour: d
     html = (f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{sur(build.escape(tete["titre"]))}</title></head><body style="margin:0;padding:0;background:#f3efe8">'
             f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3efe8"><tr><td align="center" style="padding:16px 0">'
+            f'{OUTLOOK[0]}'
             f'<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff">'
-            f'{"".join(lignes)}</table></td></tr></table></body></html>')
+            f'{"".join(lignes)}</table>{OUTLOOK[1]}</td></tr></table></body></html>')
 
     def brut(t: str) -> str:
         return t.replace("{", "(").replace("}", ")")
