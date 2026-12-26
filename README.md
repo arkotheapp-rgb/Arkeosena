@@ -32,6 +32,7 @@ de validation redemande la clé d'accès une fois par appareil.
 - `expositions.py` : les fiches d'exposition.
 - `musees.py` : la base des musées et ses corrections.
 - `build.py` : la génération du site (accueil, France, Europe, Monde, Expositions, flux RSS).
+- `referencement.py` : les titres, descriptions et données lus par les moteurs de recherche et les réseaux sociaux.
 - `strates.py` : l'habillage du site (couleurs, police, couches de terre par période). Un article va dans la couche de sa période ; « Non précisée » et « Plusieurs périodes » vont dans « Toutes époques ». La période se corrige dans l'onglet « Publiés » de la page de validation.
 - `admin.py` : une page de validation locale, utile pour essayer sans GitHub.
 
@@ -42,6 +43,14 @@ python collect.py --fixtures tests/fixtures --depuis-jours 9999
 python admin.py        # puis ouvrir http://127.0.0.1:8000
 ```
 Les fichiers de `tests/fixtures` sont des données d'exemple : leurs liens ne mènent pas à de vrais articles.
+
+Pour voir le site construit : `python -m http.server -d public`, puis ouvrir http://127.0.0.1:8000.
+
+## Référencement
+Chaque page a un titre, une description, une adresse de référence, un aperçu de partage et des données structurées (article, exposition,
+nom du site). Les titres et descriptions des rubriques se modifient dans `referencement.py`. Pour un article, ce sont le titre et le chapô
+de sa fiche. `robots.txt` et `sitemap.xml` sont refaits à chaque mise en ligne ; les dates viennent de `data/decisions.json`.
+Sans photo, une page partagée montre `assets/partage.png`. Le flux RSS mène aux articles d'Arkeosena, qui renvoient à la source.
 
 ## Points ouverts
 - L'Inrap refuse les robots (erreur 403) : demander l'autorisation de reprendre son flux RSS.

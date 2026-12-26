@@ -11,13 +11,15 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlparse
 
+import referencement as seo
 from strates import CSS, CSS_ARTICLE, couche, police, section_strate, objet, onde, COUCHES
 
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "data" / "articles.json"
 EXPOS = BASE / "data" / "expositions.json"
 SORTIE = BASE / "public"
-NOM_SITE = "Arkeosena"
+DECISIONS = BASE / "data" / "decisions.json"
+NOM_SITE = seo.NOM_SITE
 # Adresse du site, pour le flux RSS et le plan du site. En ligne, le workflow Site la lit dans les réglages
 # GitHub Pages : elle suit donc le nom de domaine choisi. La valeur par défaut sert aux essais locaux.
 URL_SITE = (os.environ.get("URL_SITE") or "https://arkotheapp-rgb.github.io/Arkeosena").rstrip("/")
@@ -26,6 +28,7 @@ URL_SITE = (os.environ.get("URL_SITE") or "https://arkotheapp-rgb.github.io/Arke
 # (jour du tag compris, en heure UTC). Mêmes valeurs dans admin/validation.html.
 UNE_MAX = 3
 UNE_JOURS = 15
+A_LIRE_AUSSI = 3  # articles proposés au bas de chaque article
 EXPOS_ACCUEIL = 3  # expositions annoncées au bas des pages d'actualités ; toutes sont sur la page Expositions
 
 
@@ -38,10 +41,15 @@ def icone(prefixe: str = "") -> str:
     return f'<link rel="icon" type="image/svg+xml" href="{prefixe}logo.svg">'
 
 
+def vers(slug: str, prefixe: str = "") -> str:
+    """Lien vers une page de rubrique. L'accueil n'a qu'une adresse, la racine du site, sans « index.html »."""
+    return (prefixe or "./") if slug == "index" else f"{prefixe}{slug}.html"
+
+
 def marque(prefixe: str = "") -> str:
-    """Logo et nom du site, avec lien vers l'accueil."""
-    return (f'<h1><a href="{prefixe}index.html"><img class="logo" src="{prefixe}logo.svg" alt="" width="47" height="54">'
-            f'{NOM_SITE}</a></h1>')
+    """Logo et nom du site, avec lien vers l'accueil. Le titre principal (h1) est celui de la page."""
+    return (f'<div class="marque"><a href="{vers("index", prefixe)}"><img class="logo" src="{prefixe}logo.svg" alt="" width="47" height="54">'
+            f'{NOM_SITE}</a></div>')
 
 
 def date_fr(iso: str) -> str:
@@ -72,7 +80,31 @@ def paragraphes(t: str) -> str:
     return "".join(f"<p>{escape(p.strip())}</p>" for p in (t or "").split("\n\n") if p.strip())
 
 
-def page_article(a: dict) -> str:
+def dates_publication() -> dict[str, tuple[str, str]]:
+    """Pour chaque article, d'après le journal des décisions : (première mise en ligne, dernière modification)."""
+    dates: dict[str, tuple[str, str]] = {}
+    for d in json.loads(DECISIONS.read_text(encoding="utf-8")) if DECISIONS.exists() else []:
+        if d["decision"] in ("publie", "modifie"):
+            dates[d["id"]] = (dates.get(d["id"], (d["le"],))[0], d["le"])
+    return dates
+
+
+def a_lire_aussi(a: dict, publies: list[dict]) -> str:
+    """Liens vers les articles les plus proches : même période, puis même zone, puis les plus récents."""
+    def cle(x: dict) -> str:
+        return couche((x.get("redaction") or {}).get("periode") or x.get("periode", ""))
+    autres = [x for x in publies if x.get("redaction") and x["id"] != a["id"]]
+    proches = sorted(autres, key=lambda x: (cle(x) != cle(a), x["zone"] != a["zone"]))[:A_LIRE_AUSSI]
+    if not proches:
+        return ""
+    return ('<section class="colonne expos"><div class="intitule"><h2>À lire aussi</h2></div><div class="grille">'
+            + "".join(f'<article class="expo"><div class="texte"><div class="meta">{surtitre(x)}</div>'
+                      f'<h3><a href="{lien_article(x, "../")}">{composer(x["titre"])}</a></h3></div></article>' for x in proches)
+            + "</div></section>")
+
+
+def page_article(a: dict, publies: list[dict], dates: tuple[str, str] = ("", "")) -> str:
+    """dates : (mise en ligne, dernière modification) sur Arkeosena ; la date du surtitre est celle de la source."""
     r = a["redaction"]
     quand = r.get("datation") or ("" if r.get("periode") == "Non précisée" else r.get("periode", ""))
     ou = ", ".join(x for x in [r.get("lieu"), r.get("pays")] if x)
@@ -80,7 +112,7 @@ def page_article(a: dict) -> str:
              ("🏛 Source", a["source"])]
     lignes = "".join(f"<li><b>{k}</b> {escape(v)}</li>" for k, v in fiche if v)
     ill = illustration(a, "../")
-    img = (f'<figure class="illus">{balise_image(ill[0], cadre_article(a), 'class="une" ', haut_max=600)}'
+    img = (f'<figure class="illus">{balise_image(ill[0], cadre_article(a), 'class="une" ', haut_max=600, alt=texte_image(a))}'
            f'<figcaption>{ill[1]}</figcaption></figure>') if ill else ""
     sections = [("Ce qui a été découvert", r.get("decouverte")), ("Pourquoi c'est intéressant", r.get("interet")),
                 ("Ce que l'on sait", r.get("ce_que_l_on_sait")), ("Ce que l'on ne sait pas encore", r.get("ce_que_l_on_ne_sait_pas"))]
@@ -94,12 +126,15 @@ def page_article(a: dict) -> str:
         f'<a href="{escape(c["lien"])}" target="_blank" rel="noopener">{escape(c.get("nom") or urlparse(c["lien"]).netloc.removeprefix("www."))}</a>'
         if c.get("lien") else escape(c["nom"])) + "</li>" for c in autres)
     avert = ("les publications citées, qui font foi" if citees else "la publication officielle citée, qui fait foi")
-    nav = "".join(f'<a href="../{s}.html" data-titre="{t}">{t}</a>' for s, t in MENU)
+    nav = "".join(f'<a href="{vers(s, "../")}" data-titre="{t}">{t}</a>' for s, t in MENU)
     c = COUCHES[couche(r.get("periode") or a.get("periode", ""))]
+    chemin = f"articles/{a['id']}.html"
+    image = illustration(a)[0] if ill else ""
+    en_ligne = f' Mis en ligne le <time datetime="{dates[0]}">{date_fr(dates[0])}</time>.' if dates[0] else ""
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(a['titre'])} · {NOM_SITE}</title>
-<meta name="description" content="{escape(a.get('chapo', ''))}">
+{seo.balises(URL_SITE, chemin, f"{a['titre']} · {NOM_SITE}", a.get('chapo', ''), image, "article")}
+{seo.donnees_article(URL_SITE, chemin, a, image, *dates)}
 {icone('../')}
 <style>{police('../')}{CSS}{CSS_ARTICLE}</style></head><body>
 <div class="bandeau"><header>{marque('../')}</header>
@@ -112,8 +147,8 @@ def page_article(a: dict) -> str:
 <section class="strate" style="background:{c.fond};color:{c.texte}">{onde(1, c.fond)}<div class="lecture">
 <div class="epoque">{objet(c)}<h2>{escape(c.nom)}</h2></div>
 <ul class="fiche">{lignes}<li><b>🔗</b> <a href="{escape(a['lien'])}" target="_blank" rel="noopener">Voir la publication originale</a></li>{videos}{citees}</ul>
-<p class="avert">Article rédigé par Arkeosena d'après {avert}.</p>
-</div></section></main></body></html>"""
+<p class="avert">Article rédigé par Arkeosena d'après {avert}.{en_ligne}</p>
+</div></section>{a_lire_aussi(a, publies)}</main></body></html>"""
 
 
 def surtitre(a: dict) -> str:
@@ -143,15 +178,17 @@ def lire_cadre(cadre: str | None) -> tuple[float, ...] | None:
     return x, y, l, h, ratio
 
 
-def balise_image(src: str, cadre: str | None, attributs: str = "", forme: float = 0, haut_max: int = 0) -> str:
+def balise_image(src: str, cadre: str | None, attributs: str = "", forme: float = 0, haut_max: int = 0,
+                 alt: str = "") -> str:
     """Balise <img>, dans un cadre qui n'en montre qu'une partie si l'image est recadrée.
 
     forme : proportions imposées (largeur / hauteur), prises au centre du recadrage ; 0 pour le montrer entier.
+    alt : description de l'image ; vide pour une vignette, à côté de son titre.
     haut_max : hauteur à ne pas dépasser, en pixels. Même calcul dans admin/validation.html.
     """
     zone = lire_cadre(cadre)
     if not zone:
-        return f'<img {attributs}src="{escape(src)}" alt="">'
+        return f'<img {attributs}src="{escape(src)}" alt="{escape(alt)}">'
     x, y, l, h, ratio = zone
     if forme and l * ratio / h > forme:
         x, l = x + (l - h * forme / ratio) / 2, h * forme / ratio
@@ -160,8 +197,14 @@ def balise_image(src: str, cadre: str | None, attributs: str = "", forme: float 
     proportions = l * ratio / h
     largeur = f"min(100%,{haut_max * proportions:.0f}px)" if haut_max else "100%"
     return (f'<span class="recadre" style="width:{largeur};aspect-ratio:{proportions:.4f}">'
-            f'<img src="{escape(src)}" alt="" style="width:{100 / l:.2f}%;height:{100 / h:.2f}%;'
+            f'<img src="{escape(src)}" alt="{escape(alt)}" style="width:{100 / l:.2f}%;height:{100 / h:.2f}%;'
             f'left:{-100 * x / l:.2f}%;top:{-100 * y / h:.2f}%"></span>')
+
+
+def texte_image(a: dict) -> str:
+    """Description de la photo d'un article : celle de Wikimedia Commons, sinon le sujet qu'elle illustre."""
+    image = (a.get("redaction") or {}).get("image") or {}
+    return image.get("description") or f"Illustration de l'article : {a['titre']}"
 
 
 def cadre_article(a: dict, vignette: bool = False) -> str:
@@ -271,10 +314,10 @@ def surtitre_expo(e: dict, etat: str = EN_COURS) -> str:
     return " · ".join(x for x in [f"<b>{escape(dates)}</b>", escape(ville), escape(periode)] if x)
 
 
-def image_expo(e: dict, classe: str, prefixe: str = "", haut_max: int = 240) -> str:
+def image_expo(e: dict, classe: str, prefixe: str = "", haut_max: int = 240, alt: str = "") -> str:
     if not (e.get("image") and e.get("credit")):
         return ""
-    return (f'<figure class="{classe}">{balise_image(prefixe + e["image"], e.get("cadre"), haut_max=haut_max)}'
+    return (f'<figure class="{classe}">{balise_image(prefixe + e["image"], e.get("cadre"), haut_max=haut_max, alt=alt)}'
             f'<figcaption>{escape(e["credit"])}</figcaption></figure>')
 
 
@@ -306,12 +349,13 @@ def page_expo(e: dict, etat: str = EN_COURS) -> str:
     if e.get("reservation"):
         lignes += (f'<li><b>🎫</b> <a href="{escape(e["reservation"])}" target="_blank" rel="noopener">'
                    "Réserver</a></li>")
-    img = image_expo(e, "illus affiche", "../", haut_max=600)
-    nav = "".join(f'<a href="../{s}.html" data-titre="{t}">{t}</a>' for s, t in MENU)
+    img = image_expo(e, "illus affiche", "../", haut_max=600, alt=f"Visuel de l'exposition « {e['titre']} »")
+    chemin = f"expositions/{e['id']}.html"
+    nav = "".join(f'<a href="{vers(s, "../")}" data-titre="{t}">{t}</a>' for s, t in MENU)
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(e['titre'])} · {NOM_SITE}</title>
-<meta name="description" content="{escape(e['resume'])}">
+{seo.balises(URL_SITE, chemin, f"{e['titre']} : exposition ({e['ville']}) · {NOM_SITE}", e['resume'], e['image'] if img else "")}
+{seo.donnees_expo(URL_SITE, chemin, e)}
 {icone('../')}
 <style>{police('../')}{CSS}{CSS_ARTICLE}</style></head><body>
 <div class="bandeau"><header>{marque('../')}</header>
@@ -354,28 +398,32 @@ def corps_archives(terminees: list[dict]) -> str:
 
 def page_simple(titre: str, corps: str) -> str:
     """Titre sur fond de ciel, puis le contenu."""
-    return f'<div class="ciel"><h2 class="colonne titre">{escape(titre)}</h2></div><div class="colonne expos">{corps}</div>'
+    return f'<div class="ciel"><h1 class="colonne titre">{escape(titre)}</h1></div><div class="colonne expos">{corps}</div>'
 
 
-def plan_du_site(chemins: list[str]) -> str:
-    """sitemap.xml : les pages à faire connaître aux moteurs de recherche."""
-    urls = "".join(f"<url><loc>{URL_SITE}/{c}</loc></url>" for c in chemins)
-    return ('<?xml version="1.0" encoding="utf-8"?>'
-            f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
-
-
-def page(slug: str, titre: str, corps: str) -> str:
-    nav = "".join(f'<a href="{s}.html" class="{"actif" if s == slug else ""}" data-titre="{t}">{t}</a>'
+def page(slug: str, corps: str) -> str:
+    """Page de rubrique. L'erreur 404 s'affiche à n'importe quelle adresse : ses liens partent de la racine du site."""
+    perdue = slug == "404"
+    prefixe = f"{urlparse(URL_SITE).path}/" if perdue else ""
+    nav = "".join(f'<a href="{vers(s, prefixe)}" class="{"actif" if s == slug else ""}" data-titre="{t}">{t}</a>'
                   for s, t in MENU)
+    if perdue:
+        entete, titre_lu = f'<title>Page introuvable · {NOM_SITE}</title>\n<meta name="robots" content="noindex">', ""
+    else:
+        titre, description, titre_lu = seo.PAGES[slug]
+        entete = seo.balises(URL_SITE, f"{slug}.html", titre, description)
+        if slug == "index":
+            entete += "\n" + seo.donnees_accueil(URL_SITE)
+    h1 = f'<h1 class="lu">{escape(titre_lu)}</h1>' if titre_lu else ""
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(titre)} · {NOM_SITE}</title>
-<link rel="alternate" type="application/rss+xml" href="rss.xml" title="{NOM_SITE}">
-{icone()}
-<style>{police()}{CSS}</style></head><body>
-<div class="bandeau"><header>{marque()}<p>Les découvertes et la recherche archéologiques, d'après les sources officielles</p></header>
-<nav>{nav}</nav></div><main>{corps}</main>
-<footer><div class="colonne">{"Vérifiez les dates et les horaires auprès du lieu avant votre visite." if slug == "expositions" else "Chaque article résume une publication officielle et renvoie vers elle."} <a href="rss.xml">Flux RSS</a></div></footer>
+{entete}
+<link rel="alternate" type="application/rss+xml" href="{prefixe}rss.xml" title="{NOM_SITE}">
+{icone(prefixe)}
+<style>{police(prefixe)}{CSS}</style></head><body>
+<div class="bandeau"><header>{marque(prefixe)}<p>Les découvertes et la recherche archéologiques, d'après les sources officielles</p></header>
+<nav>{nav}</nav></div><main>{h1}{corps}</main>
+<footer><div class="colonne">{"Vérifiez les dates et les horaires auprès du lieu avant votre visite." if slug == "expositions" else "Chaque article résume une publication officielle et renvoie vers elle."} <a href="{prefixe}rss.xml">Flux RSS</a></div></footer>
 </body></html>"""
 
 
@@ -387,8 +435,10 @@ def rss(articles: list[dict]) -> str:
         except Exception:
             d = ""
         titre, lien = a["titre"], a["lien"]
+        if a.get("expo") or a.get("redaction"):  # la page Arkeosena ; la source reste citée dans <source>
+            lien = f"{URL_SITE}/{lien_article(a)}"
         if a.get("expo"):
-            titre, lien = f"Exposition : {titre}", f"{URL_SITE}/{lien_article(a)}"
+            titre = f"Exposition : {titre}"
         items.append(f"<item><title>{escape(titre)}</title><link>{escape(lien)}</link>"
                      f"<guid isPermaLink=\"false\">{a['id']}</guid><description>{escape(a.get('chapo', ''))}</description>"
                      f"{f'<pubDate>{d}</pubDate>' if d else ''}<source url=\"{escape(a['lien'])}\">{escape(a['source'])}</source></item>")
@@ -425,17 +475,17 @@ def construire() -> int:
                   key=lambda a: a.get("date") or "", reverse=True)
     annoncees = [(e, EN_COURS) for e in en_cours] + [(e, A_VENIR) for e in a_venir]
     SORTIE.mkdir(exist_ok=True)
-    for slug, titre, zone in RUBRIQUES:
+    for slug, _, zone in RUBRIQUES:
         liste = [{**a, "en_tete": a in tete} for a in ordre if zone is None or a["zone"] == zone]
         corps = corps_actus(liste,
                             [(e, etat) for e, etat in annoncees if zone is None or actu_expo(e, etat)["zone"] == zone])
-        (SORTIE / f"{slug}.html").write_text(page(slug, titre, corps), encoding="utf-8")
+        (SORTIE / f"{slug}.html").write_text(page(slug, corps), encoding="utf-8")
     (SORTIE / "expositions.html").write_text(
-        page("expositions", "Expositions", page_simple("Expositions", corps_expos(en_cours, a_venir, terminees))), encoding="utf-8")
+        page("expositions", page_simple("Expositions", corps_expos(en_cours, a_venir, terminees))), encoding="utf-8")
     archives = SORTIE / "archives-expositions.html"
     archives.unlink(missing_ok=True)
     if terminees:
-        archives.write_text(page("archives-expositions", "Archives des expositions",
+        archives.write_text(page("archives-expositions",
                                  page_simple("Archives des expositions", corps_archives(terminees))), encoding="utf-8")
     (SORTIE / "expositions").mkdir(exist_ok=True)
     for ancienne in (SORTIE / "expositions").glob("*.html"):
@@ -447,16 +497,23 @@ def construire() -> int:
     (SORTIE / "articles").mkdir(exist_ok=True)
     for ancienne in (SORTIE / "articles").glob("*.html"):
         ancienne.unlink()  # les articles supprimés ne doivent pas rester en ligne
+    dates = dates_publication()
     for a in publies:
         if a.get("redaction"):
-            (SORTIE / "articles" / f"{a['id']}.html").write_text(page_article(a), encoding="utf-8")
-    chemins = [f"{s}.html" for s, _ in MENU] + (["archives-expositions.html"] if terminees else [])
-    chemins += [f"expositions/{e['id']}.html" for e in en_cours + a_venir + terminees]
-    chemins += [f"articles/{a['id']}.html" for a in publies if a.get("redaction")]
-    (SORTIE / "sitemap.xml").write_text(plan_du_site(chemins), encoding="utf-8")
+            (SORTIE / "articles" / f"{a['id']}.html").write_text(page_article(a, publies, dates.get(a["id"], ("", ""))), encoding="utf-8")
+    (SORTIE / "404.html").write_text(page("404", page_simple(
+        "Page introuvable", '<p>Cette page n\'existe pas ou a été retirée.</p>'
+        f'<p><a href="{urlparse(URL_SITE).path}/">Voir les dernières actualités de l\'archéologie</a></p>')), encoding="utf-8")
+    chemins = [(f"{s}.html", "") for s, _ in MENU] + ([("archives-expositions.html", "")] if terminees else [])
+    chemins += [(f"expositions/{e['id']}.html", "") for e in en_cours + a_venir + terminees]
+    chemins += [(f"articles/{a['id']}.html", dates.get(a["id"], ("", ""))[1]) for a in publies if a.get("redaction")]
+    (SORTIE / "sitemap.xml").write_text(seo.plan_du_site(URL_SITE, chemins), encoding="utf-8")
+    (SORTIE / "robots.txt").write_text(seo.robots(URL_SITE), encoding="utf-8")
     if (BASE / "data" / "images").exists():
         shutil.copytree(BASE / "data" / "images", SORTIE / "images", dirs_exist_ok=True)
     shutil.copy(BASE / "assets" / "logo.svg", SORTIE / "logo.svg")
+    shutil.copy(BASE / "assets" / seo.IMAGE_PARTAGE, SORTIE)
+    shutil.copy(BASE / "assets" / "icone-512.png", SORTIE)  # logo des données structurées
     shutil.copytree(BASE / "assets" / "polices", SORTIE / "polices", dirs_exist_ok=True)
     # Page de validation (protégée par la clé GitHub de l'éditeur, non indexée)
     admin = BASE / "admin" / "validation.html"
