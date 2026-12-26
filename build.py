@@ -278,11 +278,16 @@ suisse tchéquie ukraine vatican""".split()) | {"macédoine du nord", "pays de g
 
 
 def actu_expo(e: dict, etat: str) -> dict:
-    """L'actualité qui annonce une exposition : même forme qu'un article, avec un lien vers la page de l'exposition."""
+    """L'actualité qui annonce une exposition : même forme qu'un article, avec un lien vers la page de l'exposition.
+
+    Elle est classée à la date de début de l'exposition. Avant l'ouverture, elle garde sa date de publication :
+    une date future la maintiendrait en tête du site pendant des semaines.
+    """
     pays = (e.get("pays") or "France").strip().lower()
     zone = "France" if pays == "france" else "Europe" if pays in PAYS_EUROPE else "Monde"
     return {"expo": e, "etat": etat, "id": f"expo-{e['id']}", "titre": e["titre"], "chapo": e["resume"], "zone": zone,
-            "periode": e.get("periode", ""), "date": e.get("publiee_le", ""), "source": e["source"], "lien": e["lien"]}
+            "periode": e.get("periode", ""), "source": e["source"], "lien": e["lien"],
+            "date": e.get("publiee_le", "") if etat == A_VENIR else e["debut"]}
 
 
 EN_COURS, A_VENIR, TERMINEE = "en cours", "à venir", "terminée"
@@ -436,11 +441,14 @@ def construire() -> int:
                      key=lambda a: a.get("date") or "", reverse=True)
     expos = json.loads(EXPOS.read_text(encoding="utf-8")) if EXPOS.exists() else []
     en_cours, a_venir, terminees = repartir_expos(expos)
-    # Une exposition est aussi annoncée parmi les actualités, à sa date de publication, jusqu'à sa fermeture.
+    # Une exposition est aussi annoncée parmi les actualités, jusqu'à sa fermeture (place : voir actu_expo).
     actus = sorted(publies + [actu_expo(e, EN_COURS) for e in en_cours] + [actu_expo(e, A_VENIR) for e in a_venir],
                    key=lambda a: a.get("date") or "", reverse=True)
     tete = en_tete(publies)
-    ordre = tete + [a for a in actus if a not in tete]  # le flux RSS, lui, reste chronologique
+    ordre = tete + [a for a in actus if a not in tete]
+    # Le flux RSS suit les dates de publication : une exposition ajoutée après son ouverture y reste une nouveauté.
+    flux = sorted(({**a, "date": a["expo"].get("publiee_le", "")} if a.get("expo") else a for a in actus),
+                  key=lambda a: a.get("date") or "", reverse=True)
     SORTIE.mkdir(exist_ok=True)
     for slug, titre, zone in RUBRIQUES:
         liste = [a for a in ordre if zone is None or a["zone"] == zone]
@@ -458,7 +466,7 @@ def construire() -> int:
     for liste, etat in [(en_cours, EN_COURS), (a_venir, A_VENIR), (terminees, TERMINEE)]:
         for e in liste:
             (SORTIE / "expositions" / f"{e['id']}.html").write_text(page_expo(e, etat), encoding="utf-8")
-    (SORTIE / "rss.xml").write_text(rss(actus), encoding="utf-8")
+    (SORTIE / "rss.xml").write_text(rss(flux), encoding="utf-8")
     (SORTIE / "articles").mkdir(exist_ok=True)
     for ancienne in (SORTIE / "articles").glob("*.html"):
         ancienne.unlink()  # les articles supprimés ne doivent pas rester en ligne
