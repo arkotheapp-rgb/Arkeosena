@@ -140,10 +140,10 @@ def composer_lettre(articles: list[dict], expos: list[tuple[dict, str]], jour: d
     tete, suite, titres = articles[0], articles[1:1 + AVEC_IMAGE], articles[1 + AVEC_IMAGE:]
     # Logo et nom dans deux cellules : Outlook pour Windows n'aligne pas une image avec le texte qui la suit.
     # Le nom est centré sur le disque du logo, sans compter sa pointe.
-    accueil = f'<a href="{URL_SITE}/" style="color:{ENCRE};text-decoration:none;font-size:26px;font-weight:bold">'
+    accueil = f'<a class="nom" href="{URL_SITE}/" style="color:{ENCRE};text-decoration:none;font-size:26px;font-weight:bold">'
     lignes = [ligne(f'<table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="47" valign="top" style="padding:0 12px 0 0">'
                     f'<a href="{URL_SITE}/"><img src="{URL_SITE}/logo-lettre.png" width="47" height="54" alt="" style="display:block;border:0"></a></td>'
-                    f'<td valign="top" style="{POLICE};mso-line-height-rule:exactly;line-height:46px">{accueil}{NOM_SITE}</a></td></tr></table>'
+                    f'<td valign="top" style="{POLICE};mso-line-height-rule:exactly;line-height:46px">{accueil}Newsletter {NOM_SITE}</a></td></tr></table>'
                     f'<p style="margin:10px 0 0;font-size:14px">L\'actualité de l\'archéologie · {date_fr(jour.isoformat())}</p>', "24px 32px", CIEL),
               ligne("", "0 0 28px"), article(tete, tete=True)]
     if suite:
@@ -172,7 +172,7 @@ def composer_lettre(articles: list[dict], expos: list[tuple[dict, str]], jour: d
         f'<a href="{URL_SITE}/a-propos.html" style="{gris}">Mentions légales</a></div>', "24px 32px", ENCRE))
     objet = f"Newsletter {NOM_SITE} - {date_fr(jour.isoformat())}"
     html = (f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{objet}</title></head><body style="margin:0;padding:0;background:#f3efe8">'
+            f'<title>{objet}</title><style>@media (max-width:480px){{.nom{{font-size:20px !important}}}}</style></head><body style="margin:0;padding:0;background:#f3efe8">'
             f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3efe8"><tr><td align="center" style="padding:16px 0">'
             f'{OUTLOOK[0]}'
             f'<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff">'
