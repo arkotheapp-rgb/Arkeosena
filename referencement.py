@@ -26,6 +26,8 @@ PAGES = {
               "Actualités de l'archéologie dans le monde"),
     "expositions": (f"Expositions d'archéologie en cours et à venir · {NOM_SITE}",
                     "Les expositions d'archéologie à voir en ce moment et à venir : dates, lieux, horaires et tarifs.", ""),
+    "a-propos": (f"À propos et mentions légales · {NOM_SITE}",
+                 "Qui publie Arkeosena, d'après quelles sources et comment les articles sont préparés, relus et validés.", ""),
     "archives-expositions": (f"Archives des expositions d'archéologie · {NOM_SITE}",
                              "Les expositions d'archéologie terminées, classées par année de fermeture.", ""),
 }

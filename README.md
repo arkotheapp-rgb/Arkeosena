@@ -33,6 +33,7 @@ de validation redemande la clé d'accès une fois par appareil.
 - `musees.py` : la base des musées et ses corrections.
 - `build.py` : la génération du site (accueil, France, Europe, Monde, Expositions, flux RSS).
 - `referencement.py` : les titres, descriptions et données lus par les moteurs de recherche et les réseaux sociaux.
+- `apropos.py` : la page « À propos et mentions légales » (éditeur, contact, hébergeur).
 - `strates.py` : l'habillage du site (couleurs, police, couches de terre par période). Un article va dans la couche de sa période ; « Non précisée » et « Plusieurs périodes » vont dans « Toutes époques ». La période se corrige dans l'onglet « Publiés » de la page de validation.
 - `admin.py` : une page de validation locale, utile pour essayer sans GitHub.
 

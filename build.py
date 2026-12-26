@@ -11,6 +11,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlparse
 
+import apropos
 import referencement as seo
 from strates import CSS, CSS_ARTICLE, couche, police, section_strate, objet, onde, COUCHES
 
@@ -50,6 +51,12 @@ def marque(prefixe: str = "") -> str:
     """Logo et nom du site, avec lien vers l'accueil. Le titre principal (h1) est celui de la page."""
     return (f'<div class="marque"><a href="{vers("index", prefixe)}"><img class="logo" src="{prefixe}logo.svg" alt="" width="47" height="54">'
             f'{NOM_SITE}</a></div>')
+
+
+def pied(texte: str = "", prefixe: str = "") -> str:
+    """Bas de toutes les pages, avec les mentions légales."""
+    return (f'<footer><div class="colonne">{texte} <a href="{prefixe}a-propos.html">À propos et mentions légales</a>'
+            f'<a href="{prefixe}rss.xml">Flux RSS</a></div></footer>')
 
 
 def date_fr(iso: str) -> str:
@@ -148,7 +155,8 @@ def page_article(a: dict, publies: list[dict], dates: tuple[str, str] = ("", "")
 <div class="epoque">{objet(c)}<h2>{escape(c.nom)}</h2></div>
 <ul class="fiche">{lignes}<li><b>🔗</b> <a href="{escape(a['lien'])}" target="_blank" rel="noopener">Voir la publication originale</a></li>{videos}{citees}</ul>
 <p class="avert">Article rédigé par Arkeosena d'après {avert}.{en_ligne}</p>
-</div></section>{a_lire_aussi(a, publies)}</main></body></html>"""
+</div></section>{a_lire_aussi(a, publies)}</main>
+{pied("Chaque article résume une publication officielle et renvoie vers elle.", "../")}</body></html>"""
 
 
 def surtitre(a: dict) -> str:
@@ -367,7 +375,8 @@ def page_expo(e: dict, etat: str = EN_COURS) -> str:
 <ul class="fiche infos">{lignes}<li><b>🔗 Source</b> <a href="{escape(e['lien'])}" target="_blank" rel="noopener">{escape(e['source'])}</a></li></ul>
 <p class="avert">{avert}</p>
 </div></div></div>
-</main></body></html>"""
+</main>
+{pied("Les informations pratiques viennent de la source officielle citée.", "../")}</body></html>"""
 
 
 def repartir_expos(expos: list[dict], jour: date | None = None) -> tuple[list[dict], list[dict], list[dict]]:
@@ -423,7 +432,7 @@ def page(slug: str, corps: str) -> str:
 <style>{police(prefixe)}{CSS}</style></head><body>
 <div class="bandeau"><header>{marque(prefixe)}<p>Les découvertes et la recherche archéologiques, d'après les sources officielles</p></header>
 <nav>{nav}</nav></div><main>{h1}{corps}</main>
-<footer><div class="colonne">{"Vérifiez les dates et les horaires auprès du lieu avant votre visite." if slug == "expositions" else "Chaque article résume une publication officielle et renvoie vers elle."} <a href="{prefixe}rss.xml">Flux RSS</a></div></footer>
+{pied("Vérifiez les dates et les horaires auprès du lieu avant votre visite." if slug == "expositions" else "Chaque article résume une publication officielle et renvoie vers elle.", prefixe)}
 </body></html>"""
 
 
@@ -501,10 +510,12 @@ def construire() -> int:
     for a in publies:
         if a.get("redaction"):
             (SORTIE / "articles" / f"{a['id']}.html").write_text(page_article(a, publies, dates.get(a["id"], ("", ""))), encoding="utf-8")
+    (SORTIE / "a-propos.html").write_text(
+        page("a-propos", page_simple("À propos et mentions légales", apropos.corps())), encoding="utf-8")
     (SORTIE / "404.html").write_text(page("404", page_simple(
         "Page introuvable", '<p>Cette page n\'existe pas ou a été retirée.</p>'
         f'<p><a href="{urlparse(URL_SITE).path}/">Voir les dernières actualités de l\'archéologie</a></p>')), encoding="utf-8")
-    chemins = [(f"{s}.html", "") for s, _ in MENU] + ([("archives-expositions.html", "")] if terminees else [])
+    chemins = [(f"{s}.html", "") for s, _ in MENU] + [("a-propos.html", "")] + ([("archives-expositions.html", "")] if terminees else [])
     chemins += [(f"expositions/{e['id']}.html", "") for e in en_cours + a_venir + terminees]
     chemins += [(f"articles/{a['id']}.html", dates.get(a["id"], ("", ""))[1]) for a in publies if a.get("redaction")]
     (SORTIE / "sitemap.xml").write_text(seo.plan_du_site(URL_SITE, chemins), encoding="utf-8")
