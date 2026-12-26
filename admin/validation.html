@@ -368,7 +368,7 @@ function listeComplements(f) {
   }).join("");
 }
 function formSources(f) {
-  return `${f.enCours ? `<div class="avis oui">Nouvelle rédaction en cours. Cliquez sur ↻ d'ici une à deux minutes pour la relire. En attendant, cet article ne peut pas être publié.</div>`
+  return `${f.enCours ? `<div class="avis oui">Nouvelle rédaction en cours. Rechargez les fiches d'ici une à deux minutes pour la relire. En attendant, cet article ne peut pas être publié.<br><button type="button" class="secondaire" id="b-relire" style="margin-top:8px">Recharger les fiches</button></div>`
     : f.echec ? `<div class="avis non">La nouvelle rédaction n'a pas abouti : l'article ci-dessous n'a pas changé. Vérifiez les sources ajoutées, puis réessayez.</div>` : ""}
     <fieldset id="sources"><legend>Sources supplémentaires</legend>
       <p class="note" style="margin:4px 0">Ajoutez un lien ou collez un texte, de source officielle, pour enrichir l'article.</p>
@@ -719,7 +719,30 @@ function lireExpo(issue) {
   let d;
   try { d = JSON.parse((issue.body || "").match(RE_EXPO)[1]); } catch (e) { return null; }
   const a = nom => (issue.labels || []).some(l => l.name === nom);
-  return { ...d, n: issue.number, enCours: a("valide"), etape: a("publier") || a("modifier") ? "publie" : "brouillon" };
+  return { ...d, n: issue.number, enCours: a("valide") && !tropLong(issue), panne: a("valide") && tropLong(issue), etape: a("publier") || a("modifier") ? "publie" : "brouillon" };
+}
+// Une préparation qui n'a rien donné au bout de ce délai ne bloque plus la publication.
+const tropLong = issue => Date.now() - Date.parse(issue.updated_at) > 10 * 60000;
+// Tant qu'une fiche est en préparation, on relit son issue : le résultat s'affiche sans rien recharger.
+let suivi = null;
+function suivreExpo(e) {
+  clearTimeout(suivi);
+  if (!e.enCours) return;
+  const visible = () => file === "expo" && courante === e.n && expos.includes(e) && $("#e-titre");
+  suivi = setTimeout(async () => {
+    if (!visible()) return;
+    let recue = null;
+    try { recue = lireExpo(await gh(`/issues/${e.n}`)); } catch (x) {}  // réseau coupé : nouvel essai au tour suivant
+    if (!visible()) return;
+    if (!recue || recue.enCours || !e.enCours) { suivreExpo(e); return; }
+    // Ce qui a été saisi pendant la préparation l'emporte sur ce qu'elle a rempli.
+    const saisie = saisirExpo({ ...e }), gardes = {};
+    for (const k of [...CHAMPS_EXPO, "periode"]) if (saisie[k] !== (e[k] || (k === "periode" ? PERIODES[0] : ""))) gardes[k] = saisie[k];
+    Object.assign(e, recue, gardes);
+    const haut = $("#fiche").scrollTop;
+    afficherExpos(); $("#fiche").scrollTop = haut;
+    toast(e.echec || e.panne ? "La préparation n'a pas abouti." : "La fiche est prête : relisez-la, puis publiez.");
+  }, 8000);
 }
 // Même format que corps() dans expositions.py.
 function corpsExpo(e) {
@@ -762,7 +785,8 @@ function afficherExpos() {
     <div class="retour tel"><button type="button" id="b-retour">‹ Liste</button><span>${esc(etatExpo(e))}</span></div>
     <div class="entete"><div class="site">${nouvelle ? "Ajouter une exposition" : esc(e.titre || "Exposition sans titre")}</div><div class="domaine">${esc(etatExpo(e))}</div></div>
     ${e.origine === "collecte" && !e.enCours && !publie ? `<div class="avis oui">Repérée sur la page du musée. Cliquez sur « Préremplir d'après la source », relisez, puis publiez, ou abandonnez la fiche.</div>` : ""}
-    ${e.enCours ? `<div class="avis oui">Arkeosena prépare la fiche. Cliquez sur ↻ d'ici une à deux minutes pour la relire.</div>`
+    ${e.enCours ? `<div class="avis oui">Arkeosena prépare la fiche. Elle s'affichera ici toute seule d'ici une à deux minutes.</div>`
+      : e.panne ? `<div class="avis non">La préparation n'a pas abouti. Relancez-la, ou complétez la fiche vous-même et publiez.</div>`
       : e.echec ? `<div class="avis non">La source n'a pas pu être lue. Collez le texte du communiqué, puis réessayez.</div>` : ""}
     <fieldset id="sources"><legend>Source</legend>
       ${champ("lien", "Lien vers la source officielle *", 'type="url" placeholder="https://…"')}
@@ -802,6 +826,7 @@ function afficherExpos() {
   </main>`;
   const compter = () => { const l = $("#e-resume").value.trim().length; $("#e-compte").textContent = `(${l} / ${RESUME_MAX} caractères)`; $("#e-compte").style.color = l > RESUME_MAX ? "var(--non)" : ""; };
   compter(); $("#e-resume").oninput = compter;
+  suivreExpo(e);
   const montrerImage = () => {
     const url = $("#e-image").value;
     montrerCadre($("#e-apercu"), url, $("#e-cadre").value, true, cadre => { $("#e-cadre").value = cadre; montrerImage(); });
@@ -883,8 +908,8 @@ async function deciderExpo(e, etiquette) {
     await gh(`/issues/${e.n}/labels/${etiquette}`, { method: "DELETE" }).catch(x => { if (!x.message.startsWith("404")) throw x; });
     await gh(`/issues/${e.n}/labels`, { method: "POST", body: JSON.stringify({ labels: [etiquette] }) });
     if (retrait) { expos = expos.filter(x => x !== e); if (document.body.classList.contains("en-fiche")) fermerFiche(); }
-    else Object.assign(e, saisie, { echec: false, enCours: etiquette === "valide", etape: etiquette === "valide" ? "brouillon" : "publie" });
-    toast({ valide: "Préparation en cours : cliquez sur ↻ d'ici une à deux minutes.", publier: "Publiée : en ligne d'ici une à deux minutes.",
+    else Object.assign(e, saisie, { echec: false, panne: false, enCours: etiquette === "valide", etape: etiquette === "valide" ? "brouillon" : "publie" });
+    toast({ valide: "Préparation en cours : la fiche s'affichera d'ici une à deux minutes.", publier: "Publiée : en ligne d'ici une à deux minutes.",
       modifier: "Modifications enregistrées : en ligne d'ici une à deux minutes.", supprimer: "Supprimée : elle disparaît du site d'ici une à deux minutes.", rejeter: "Fiche abandonnée." }[etiquette]);
     if (file === "expo") afficherExpos();
   } catch (x) {
@@ -1436,6 +1461,7 @@ function afficher() {
       const b = e.target.closest("button"); if (!b) return;
       f.complements.splice(+b.dataset.i, 1); $("#complements").innerHTML = listeComplements(f);
     };
+    if ($("#b-relire")) $("#b-relire").onclick = recharger;
     $("#b-enrichir").onclick = () => {
       if (!prendreSource(f)) return;
       if (!f.complements.length) { toast("Ajoutez d'abord un lien ou un texte."); $("#s-lien").focus(); return; }
@@ -1511,7 +1537,7 @@ async function decider(f, etiquette) {
       if (etiquette === "publier") fiches[i] = { ...lire({ number: f.n, body: corps }), etape: "publie" };
       else fiches.splice(i, 1);
     }
-    toast(reecrire ? "Nouvelle rédaction en cours : cliquez sur ↻ d'ici une à deux minutes." : { publier: "Publié : en ligne d'ici une à deux minutes.", valide: "Validé : rédaction en cours, l'article arrivera dans « À relire » d'ici une à deux minutes.", rejeter: "Non validé : fiche écartée.",
+    toast(reecrire ? "Nouvelle rédaction en cours : elle sera prête d'ici une à deux minutes." : { publier: "Publié : en ligne d'ici une à deux minutes.", valide: "Validé : rédaction en cours, l'article arrivera dans « À relire » d'ici une à deux minutes.", rejeter: "Non validé : fiche écartée.",
       modifier: "Modifications enregistrées : en ligne d'ici une à deux minutes.", supprimer: "Supprimé : l'article disparaît du site d'ici une à deux minutes." }[etiquette]);
     afficher();
   } catch (e) {
