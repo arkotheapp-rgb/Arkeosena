@@ -169,8 +169,9 @@ def composer_lettre(articles: list[dict], expos: list[tuple[dict, str]], jour: d
         f'Éditeur : {build.escape(apropos.EDITEUR)}, <a href="mailto:{apropos.COURRIEL}" style="{gris}">{apropos.COURRIEL}</a>.<br><br>'
         f'<a href="{{{{ unsubscribe }}}}" style="{gris}">Se désinscrire</a> · <a href="{{{{ mirror }}}}" style="{gris}">Voir dans le navigateur</a> · '
         f'<a href="{URL_SITE}/a-propos.html" style="{gris}">Mentions légales</a></div>', "24px 32px", ENCRE))
+    objet = f"Newsletter {NOM_SITE} - {date_fr(jour.isoformat())}"
     html = (f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<title>{sur(build.escape(tete["titre"]))}</title></head><body style="margin:0;padding:0;background:#f3efe8">'
+            f'<title>{objet}</title></head><body style="margin:0;padding:0;background:#f3efe8">'
             f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3efe8"><tr><td align="center" style="padding:16px 0">'
             f'{OUTLOOK[0]}'
             f'<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff">'
@@ -178,8 +179,9 @@ def composer_lettre(articles: list[dict], expos: list[tuple[dict, str]], jour: d
 
     def brut(t: str) -> str:
         return t.replace("{", "(").replace("}", ")")
-    return {"subject": brut(tete["titre"]), "htmlContent": html,
-            "previewText": brut(" · ".join(a["titre"] for a in articles[1:3]) or tete.get("chapo", ""))[:150]}
+    return {"subject": objet, "htmlContent": html,
+            # Affiché après l'objet dans la boîte de réception : les titres de la semaine, celui de tête en premier.
+            "previewText": brut(" · ".join(a["titre"] for a in articles[:3]))[:150]}
 
 
 def brevo(methode: str, chemin: str, **options) -> dict:

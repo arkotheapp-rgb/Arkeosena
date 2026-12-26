@@ -26,7 +26,7 @@ de validation redemande la clé d'accès une fois par appareil.
 ## Newsletter
 Chaque vendredi matin, le workflow **Newsletter** compose la lettre avec les articles mis en ligne du vendredi précédent au jeudi : un article
 de tête (le dernier « À la Une » illustré), trois articles avec image, le titre des autres, puis les expositions nouvelles, qui ouvrent
-ou qui ferment bientôt. Il la dépose **en brouillon** dans Brevo et envoie un test à l'adresse du secret `NEWSLETTER_TEST` (à défaut, l'adresse de contact), qui doit être abonnée. Relisez, corrigez si besoin,
+ou qui ferment bientôt. L'objet est « Newsletter Arkeosena - date du jour », suivi des premiers titres dans l'aperçu. Il la dépose **en brouillon** dans Brevo et envoie un test à l'adresse du secret `NEWSLETTER_TEST` (à défaut, l'adresse de contact), qui doit être abonnée. Relisez, corrigez si besoin,
 puis envoyez depuis Brevo (*Marketing → Campagnes*) : rien ne part aux abonnés sans vous. Une semaine sans article, il n'y a pas de lettre.
 Relancer le workflow le même jour refait le brouillon, et efface donc vos corrections ; une lettre programmée ou envoyée n'est pas touchée.
 
