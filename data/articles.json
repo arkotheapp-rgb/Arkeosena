@@ -1921,6 +1921,15 @@
       "fouilles": "Bureau d'études Éveha, sous la responsabilité de Hervé Delhoofs, pour le compte de SAS Michel Hostin dans le cadre d'un projet d'aménagement",
       "images_proposees": [
         {
+          "url": "images/39f4c3cd8b27-my4jvvvw.jpg",
+          "page": "",
+          "titre": "Fig.-4_Four-cesarien-112-Herve-DELHOOFS.resized-768x576",
+          "description": "",
+          "auteur": "© Éveha",
+          "licence": "",
+          "licence_url": ""
+        },
+        {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Monument_gergovie_fr.jpg/960px-Monument_gergovie_fr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
           "page": "https://commons.wikimedia.org/wiki/File:Monument_gergovie_fr.jpg",
           "titre": "Monument gergovie fr",
@@ -1994,13 +2003,13 @@
         }
       ],
       "image": {
-        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Monument_gergovie_fr.jpg/960px-Monument_gergovie_fr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-        "page": "https://commons.wikimedia.org/wiki/File:Monument_gergovie_fr.jpg",
-        "titre": "Monument gergovie fr",
+        "url": "images/39f4c3cd8b27-my4jvvvw.jpg",
+        "page": "",
+        "titre": "Fig.-4_Four-cesarien-112-Herve-DELHOOFS.resized-768x576",
         "description": "",
-        "auteur": "Auteur inconnu",
-        "licence": "CC BY-SA 2.0 fr",
-        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en"
+        "auteur": "© Éveha",
+        "licence": "",
+        "licence_url": ""
       }
     },
     "titre_source": "ORCET (63) – Rue de la Mornesse, rue du Camp Romain"
