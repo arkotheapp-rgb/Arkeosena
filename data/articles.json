@@ -1100,8 +1100,26 @@
       "ce_que_l_on_ne_sait_pas": "La fonction et la datation précise des premières occupations protohistoriques restent à déterminer.\nUne fosse pourrait avoir servi à la cémentation (procédé d'enrichissement du métal en carbone), hypothèse qui devra être vérifiée.\nLa fonction d'une fosse située dans un bâtiment sur poteaux reste énigmatique.\nLa nature précise des productions de la forge et la chronologie du sanctuaire feront l'objet de l'étude de post-fouille.",
       "fouilles": "Bureau d'études Éveha, sous la responsabilité de Sarah Soufi, pour la Communauté de Communes Touraine Vallée de l'Indre",
       "recherche_image": "Sorigny zone d'activité Isoparc",
-      "images_proposees": [],
-      "image": null
+      "images_proposees": [
+        {
+          "url": "images/2a94d1cfc764-my4k9u9v.jpg",
+          "page": "",
+          "titre": "Fig.2-Sarah-Soufi-768x543",
+          "description": "",
+          "auteur": "© Éveha",
+          "licence": "",
+          "licence_url": ""
+        }
+      ],
+      "image": {
+        "url": "images/2a94d1cfc764-my4k9u9v.jpg",
+        "page": "",
+        "titre": "Fig.2-Sarah-Soufi-768x543",
+        "description": "",
+        "auteur": "© Éveha",
+        "licence": "",
+        "licence_url": ""
+      }
     },
     "complements": [],
     "titre_source": "SORIGNY (37) – Zone d’activité Isoparc (enclos)"
