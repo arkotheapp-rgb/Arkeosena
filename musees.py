@@ -23,7 +23,8 @@ RE_MUSEE = re.compile(r"<!-- arkeosena:musee (\{.*?\}) -->", re.S)
 # Mêmes listes dans admin/validation.html
 LIENS = ["site", "facebook", "instagram", "actualites", "expositions", "agenda", "infos_pratiques", "rss", "reference"]
 CHAMPS = ["nom", "ville", "departement", "region", "type", "adresse", "telephone", *LIENS, "horaires", "note",
-          "facebook_titulaire", "facebook_source", "instagram_titulaire", "instagram_source"]
+          "facebook_titulaire", "facebook_source", "instagram_titulaire", "instagram_source",
+          "valide"]  # valide : date à laquelle l'éditeur a validé la fiche, vide si elle reste à valider
 OBLIGATOIRES = ["nom", "ville", "region", "type"]
 TYPES = ["Musée d'archéologie", "Site archéologique ou centre d'interprétation",
          "Musée généraliste avec fonds archéologique"]
@@ -75,6 +76,8 @@ def erreur(m: dict) -> str:
         return "champs manquants : " + ", ".join(manquants)
     if m["type"] not in TYPES:
         return "type inconnu"
+    if m.get("valide") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", m["valide"]):
+        return "date de validation invalide"
     mauvais = [c for c in LIENS if m.get(c) and not re.fullmatch(r"https?://[^\s<>\"]+", m[c])]
     return "adresse invalide : " + ", ".join(mauvais) if mauvais else ""
 
