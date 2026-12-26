@@ -1,0 +1,26 @@
+# Quatre fois par jour, copie la liste des abonnés de Brevo dans le dépôt privé lu par la page d'administration.
+# Le journal de ce workflow est public : il n'affiche que des nombres, jamais une adresse.
+name: Abonnés
+on:
+  schedule:
+    - cron: "47 4,10,16,22 * * *"  # heures UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: abonnes
+jobs:
+  copier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "requests>=2.31"
+      - run: python abonnes.py
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          CONTACTS_TOKEN: ${{ secrets.CONTACTS_TOKEN }}  # clé limitée au dépôt privé arkeosena-contacts, permission Issues

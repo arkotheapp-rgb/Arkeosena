@@ -40,10 +40,21 @@ Mise en route, une seule fois :
 7. Collez le lien direct du formulaire dans `FORMULAIRE`, en tête de `newsletter.py` : l'invitation à s'inscrire apparaît alors sur tout le site.
 
 L'offre gratuite de Brevo envoie 300 e-mails par jour : au-delà de 300 abonnés, il faut relancer l'envoi chaque jour ou passer à une offre payante.
-Les adresses des abonnés restent chez Brevo, jamais dans ce dépôt public. Pour voir la lettre sans rien envoyer :
+Les adresses des abonnés ne sont jamais dans ce dépôt public. Pour voir la lettre sans rien envoyer :
 `python envoi_newsletter.py --apercu lettre.html`.
 
+### Abonnés
+La rubrique **Newsletter** de l'administration montre les abonnés, leur date d'inscription et le nombre de désinscriptions. Quatre fois par jour, le
+workflow **Abonnés** copie la liste de Brevo dans une issue du dépôt privé `arkeosena-contacts`. La copie précédente est supprimée à chaque changement :
+une adresse retirée de Brevo disparaît donc aussi d'ici. On ne modifie rien dans cette rubrique, Brevo fait foi.
+
+Mise en route, une seule fois :
+1. Sur GitHub, créez une [clé](https://github.com/settings/personal-access-tokens/new) nommée « Arkeosena abonnés », limitée au dépôt `arkeosena-contacts`, avec la permission *Issues : Read and write*.
+2. Ajoutez-la dans *Settings → Secrets and variables → Actions* du dépôt Arkeosena, sous le nom `CONTACTS_TOKEN`.
+3. Onglet *Actions* : lancez **Abonnés** une première fois. À l'expiration de la clé, refaites ces étapes.
+
 ## Fichiers
+- `abonnes.py` : la copie des abonnés de Brevo vers le dépôt privé.
 - `newsletter.py` : l'invitation et la page d'inscription. `envoi_newsletter.py` : la composition de la lettre et son dépôt dans Brevo.
 - `sources.yaml` : les sources suivies et leurs réglages.
 - `collect.py` : la collecte et la préparation des fiches.

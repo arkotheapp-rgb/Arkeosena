@@ -102,6 +102,10 @@ fieldset.champs input:not([type=checkbox]){width:100%;margin:0}
 fieldset .contact label{display:block;margin:10px 0 4px;min-height:0;font-size:12px;font-weight:600;color:var(--doux)}
 .contact .retirer{border:0;background:none;color:var(--non);font:inherit;font-size:13px;cursor:pointer;padding:8px 0}
 #contacts .secondaire{margin:10px 0 6px}
+/* Newsletter */
+.abonnes{flex:1;overflow:auto;padding:20px 24px calc(24px + env(safe-area-inset-bottom))}.abonnes>*{max-width:760px}.abonnes h2{margin:0 0 6px;font-size:22px}
+.abonnes table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}.abonnes th{text-align:left;font-size:12px;color:var(--doux)}
+.abonnes th,.abonnes td{padding:9px 8px;border-bottom:1px solid var(--ligne);overflow-wrap:anywhere}.abonnes :is(th,td):last-child{white-space:nowrap;width:1%}
 .tel{display:none}
 @media(max-width:1100px){main{grid-template-columns:220px minmax(0,1fr)}#cadre{display:none}}
 /* Téléphone : la liste ou la fiche en plein écran. Même condition que TELEPHONE dans le script. */
@@ -327,7 +331,7 @@ function ecranCle() {
   <p>Cette page agit sur les fiches du dépôt GitHub. Elle a besoin d'une clé d'accès personnelle, créée une seule fois :</p>
   <ol><li>Ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la création de clé sur GitHub</a>.</li>
   <li>Nom : « Arkeosena administration ». Expiration : 1 an.</li>
-  <li><b>Repository access</b> : « Only select repositories », puis choisissez <b>Arkeosena</b> et <b>arkeosena-contacts</b> (le dépôt privé des contacts des musées).</li>
+  <li><b>Repository access</b> : « Only select repositories », puis choisissez <b>Arkeosena</b> et <b>arkeosena-contacts</b> (le dépôt privé des contacts des musées et des abonnés).</li>
   <li><b>Permissions → Issues</b> : « Read and write ». Rien d'autre.</li>
   <li>Cliquez sur « Generate token », copiez la clé et collez-la ici.</li></ol>
   <label for="champ-cle">Clé d'accès</label><input id="champ-cle" type="password" autocomplete="off" placeholder="github_pat_…">
@@ -361,7 +365,7 @@ async function charger() {
     for (const i of lot.filter(i => !i.pull_request && !enAttente(i) && !RE_EXPO.test(i.body))) fiches.push({ ...lire(i), etape: "publie" });
     if (lot.length < 100) break;
   }
-  await Promise.all([chargerExpos(), chargerMusees(), chargerSources()]);
+  await Promise.all([chargerExpos(), chargerMusees(), chargerSources(), chargerAbonnes()]);
   // Vos ajouts à la main passent en tête : sans date, ils se perdraient à la fin de la liste.
   const ajout = f => f.etape !== "publie" && f.corps.includes(" source=manuel -->") ? 1 : 0;
   fiches.sort((a, b) => ajout(b) - ajout(a) || (b.date || "").localeCompare(a.date || ""));
@@ -1571,6 +1575,49 @@ async function demanderSource(s, d) {
 // Sans « afficher », la rubrique est celle des articles. Une rubrique à onglets donne l'onglet ouvert, le nombre de
 // fiches de chacun, et ce que font un clic sur un onglet et le bouton « + Ajouter ».
 let file = "trier", dernierOnglet = "trier";
+// Abonnés à la newsletter : copiés de Brevo dans le dépôt privé par abonnes.py, et seulement lus ici.
+const RE_ABONNES = /<!-- arkeosena:abonnes (\{[\s\S]*?\}) -->/;
+const lireMarque = texte => { try { return JSON.parse(texte.match(RE_ABONNES)[1]); } catch (e) { return null; } };
+let abonnes = [], suiviAbonnes = null, erreurAbonnes = "", chercheAbonne = "";
+async function chargerAbonnes() {
+  abonnes = []; suiviAbonnes = null; erreurAbonnes = "";
+  const tout = async chemin => {
+    for (let page = 1, lus = []; ; page++) {
+      const lot = await ghContacts(`${chemin}?state=open&per_page=100&page=${page}`);
+      lus.push(...lot); if (lot.length < 100) return lus;
+    }
+  };
+  try {
+    const issue = (await tout("/issues")).find(i => !i.pull_request && RE_ABONNES.test(i.body));
+    const suivi = issue && lireMarque(issue.body);
+    if (!suivi?.lot) return;
+    const parties = (await tout(`/issues/${issue.number}/comments`)).map(c => lireMarque(c.body)).filter(d => d?.lot === suivi.lot).sort((a, b) => a.partie - b.partie);
+    if (parties.length !== suivi.parties) throw new Error("la liste est en cours de mise à jour. Cliquez sur ↻ dans une minute");
+    abonnes = parties.flatMap(d => d.abonnes); suiviAbonnes = suivi;
+  } catch (e) { erreurAbonnes = [403, 404].includes(e.statut) ? "votre clé n'ouvre pas le dépôt privé arkeosena-contacts, avec la permission Issues" : e.message; }
+}
+function afficherAbonnes() {
+  onglets(); enFiche(false);
+  $("#app").style.cssText = "flex:1;display:flex;min-height:0";
+  const jour = d => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  const recents = abonnes.filter(([, d]) => Date.now() - new Date(d) < 7 * 864e5).length;
+  $("#app").innerHTML = `<section class="abonnes"><h2>${erreurAbonnes || !suiviAbonnes ? "Newsletter" : `${abonnes.length} abonné${abonnes.length > 1 ? "s" : ""}`}</h2>
+  ${erreurAbonnes ? `<p>La liste des abonnés n'a pas pu être lue : ${esc(erreurAbonnes)}.</p>`
+    : !suiviAbonnes ? `<p>La liste n'a pas encore été copiée depuis Brevo. La mise en route est expliquée dans le <a href="https://github.com/${DEPOT}#abonnés" target="_blank" rel="noopener">README</a>.</p>`
+    : `<p>${recents} inscription${recents > 1 ? "s" : ""} ces 7 derniers jours, ${+suiviAbonnes.desinscrits || 0} désinscription(s) au total.</p>
+  <p class="note">Copie du ${esc(new Date(suiviAbonnes.maj).toLocaleString("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }))}, refaite quatre fois par jour.
+    <a href="https://github.com/${DEPOT}/actions/workflows/abonnes.yml" target="_blank" rel="noopener">La refaire maintenant</a> (« Run workflow », puis ↻ ici une minute après).
+    Pour retirer ou corriger une adresse, passez par <a href="https://app.brevo.com" target="_blank" rel="noopener">Brevo</a>.</p>
+  <label for="q-abonne">Chercher une adresse</label><input id="q-abonne" type="search" autocomplete="off" value="${esc(chercheAbonne)}">
+  <table><thead><tr><th scope="col">Adresse</th><th scope="col">Inscription</th></tr></thead><tbody id="lignes-abonnes"></tbody></table>`}</section>`;
+  if (!$("#q-abonne")) return;
+  const montrer = () => {
+    const lus = abonnes.filter(([a]) => sansAccent(a).includes(sansAccent(chercheAbonne.trim())));
+    $("#lignes-abonnes").innerHTML = lus.map(([a, d]) => `<tr><td>${esc(a)}</td><td>${esc(jour(d))}</td></tr>`).join("") || `<tr><td colspan="2">Aucune adresse.</td></tr>`;
+  };
+  $("#q-abonne").oninput = e => { chercheAbonne = e.target.value; montrer(); };
+  montrer();
+}
 const nbFiches = e => fiches.filter(f => f.etape === e).length;
 const nbExpos = onglet => expos.filter(e => e.n !== NOUVELLE && ongletDe(e) === onglet).length;
 const RUBRIQUES = [
@@ -1580,6 +1627,7 @@ const RUBRIQUES = [
     ouvert: () => ongletExpo, nbOnglet: e => nbExpos(e), ouvrir: e => { ongletExpo = e; }, ajout: "une exposition", ajouter: () => ajouterExpo(), afficher: () => afficherExpos() },
   { cle: "musee", nom: "Musées", nb: () => musees.filter(m => !m.retire && !m.nouveau).length, afficher: () => afficherMusees() },
   { cle: "source", nom: "Sources", nb: () => listeSources.filter(s => s.active && !s.nouveau).length, afficher: () => afficherSources() },
+  { cle: "newsletter", nom: "Newsletter", nb: () => abonnes.length, afficher: () => afficherAbonnes() },
 ];
 const rubrique = () => RUBRIQUES.find(r => r.cle === file) || RUBRIQUES[0];
 function onglets() {

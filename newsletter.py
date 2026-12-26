@@ -51,6 +51,7 @@ def donnees_personnelles() -> str:
 la newsletter d'Arkeosena, et rien d'autre. Elle n'est ni vendue ni transmise à des partenaires. Elle est conservée jusqu'à votre
 désinscription, possible à tout moment par le lien placé au bas de chaque lettre. Les envois et la liste des abonnés sont confiés
 à Brevo, une société française (<a href="https://www.brevo.com/fr/legal/privacypolicy/" target="_blank" rel="noopener">politique
-de confidentialité de Brevo</a>), dont le formulaire s'affiche sur la page d'inscription. Vous pouvez demander à consulter, corriger
+de confidentialité de Brevo</a>), dont le formulaire s'affiche sur la page d'inscription.
+Une copie de la liste, mise à jour plusieurs fois par jour, est gardée dans un espace privé chez GitHub, réservé à l'éditeur. Vous pouvez demander à consulter, corriger
 ou effacer vos données en écrivant à l'adresse de contact ci-dessus, et adresser une réclamation à la
 <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">CNIL</a>.</p>"""
