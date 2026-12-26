@@ -62,7 +62,7 @@ def marque(prefixe: str = "") -> str:
 
 
 def pied(texte: str = "", prefixe: str = "", inviter: bool = True) -> str:
-    """Bas de toutes les pages : invitation à la newsletter, puis mentions légales."""
+    """Bas de toutes les pages : invitation à la newsletter (sauf si la page a la sienne), puis mentions légales."""
     return (f'{newsletter.bandeau(prefixe) if inviter else ""}<footer><div class="colonne">{texte} <a href="{prefixe}a-propos.html">À propos et mentions légales</a>'
             f'<a href="{prefixe}rss.xml">Flux RSS</a></div></footer>')
 
@@ -158,13 +158,13 @@ def page_article(a: dict, publies: list[dict], dates: tuple[str, str] = ("", "")
 <h1 class="titre">{composer(a['titre'])}</h1>
 <p class="chapo">{composer(a.get('chapo', ''))}</p></div></div>
 <div class="lecture corps">{img}
-{corps}</div>
+{corps}{newsletter.encart("../")}</div>
 <section class="strate" style="background:{c.fond};color:{c.texte}">{onde(1, c.fond)}<div class="lecture">
 <div class="epoque">{objet(c)}<h2>{escape(c.nom)}</h2></div>
 <ul class="fiche">{lignes}<li><b>🔗</b> <a href="{escape(a['lien'])}" target="_blank" rel="noopener">Voir la publication originale</a></li>{videos}{citees}</ul>
 <p class="avert">Article rédigé par Arkeosena d'après {avert}.{en_ligne}</p>
 </div></section>{a_lire_aussi(a, publies)}</main>
-{pied("Chaque article résume une publication officielle et renvoie vers elle.", "../")}</body></html>"""
+{pied("Chaque article résume une publication officielle et renvoie vers elle.", "../", inviter=False)}</body></html>"""
 
 
 def surtitre(a: dict) -> str:

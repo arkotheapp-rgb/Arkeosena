@@ -1,4 +1,4 @@
-"""Inscription à la newsletter : bandeau au bas des pages et page du formulaire.
+"""Inscription à la newsletter : encart à la fin des articles, bandeau au bas des autres pages et page du formulaire.
 
 La liste des abonnés est chez Brevo, jamais dans ce dépôt, qui est public. Tant que FORMULAIRE est vide, le site
 n'annonce pas la newsletter. La composition et la préparation de chaque lettre sont dans envoi_newsletter.py.
@@ -16,11 +16,19 @@ PROMESSE = f"Chaque {JOUR}, l'essentiel des découvertes de la semaine et les ex
 
 
 def bandeau(prefixe: str = "") -> str:
-    """Invitation à s'inscrire, au bas de toutes les pages. Aucun appel à Brevo : seule la page du formulaire en fait."""
+    """Invitation à s'inscrire, au bas des pages. Aucun appel à Brevo : seule la page du formulaire en fait."""
     if not FORMULAIRE:
         return ""
     return (f'<aside class="lettre"><div class="colonne"><div><h2>La newsletter d\'Arkeosena</h2><p>{PROMESSE}</p></div>'
             f'<a class="bouton" href="{prefixe}newsletter.html">S\'inscrire</a></div></aside>')
+
+
+def encart(prefixe: str = "") -> str:
+    """Invitation à s'inscrire placée juste après le texte d'un article, à la place du bandeau."""
+    if not FORMULAIRE:
+        return ""
+    return (f'<aside class="encart"><h2>Envie d\'en lire d\'autres ?</h2><p>Recevez la newsletter d\'Arkeosena. {PROMESSE}</p>'
+            f'<a class="bouton" href="{prefixe}newsletter.html">S\'inscrire à la newsletter</a></aside>')
 
 
 def corps() -> str:
