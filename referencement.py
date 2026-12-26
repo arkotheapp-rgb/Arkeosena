@@ -28,6 +28,8 @@ PAGES = {
                     "Les expositions d'archéologie à voir en ce moment et à venir : dates, lieux, horaires et tarifs.", ""),
     "a-propos": (f"À propos et mentions légales · {NOM_SITE}",
                  "Qui publie Arkeosena, d'après quelles sources et comment les articles sont préparés, relus et validés.", ""),
+    "newsletter": (f"Newsletter : l'archéologie chaque semaine · {NOM_SITE}",
+                   "Recevez chaque semaine par e-mail les découvertes archéologiques et les expositions à voir, d'après les sources officielles.", ""),
     "archives-expositions": (f"Archives des expositions d'archéologie · {NOM_SITE}",
                              "Les expositions d'archéologie terminées, classées par année de fermeture.", ""),
 }

@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import apropos
+import newsletter
 import referencement as seo
 from strates import CSS, CSS_ARTICLE, couche, police, section_strate, objet, onde, COUCHES
 
@@ -53,9 +54,9 @@ def marque(prefixe: str = "") -> str:
             f'{NOM_SITE}</a></div>')
 
 
-def pied(texte: str = "", prefixe: str = "") -> str:
-    """Bas de toutes les pages, avec les mentions légales."""
-    return (f'<footer><div class="colonne">{texte} <a href="{prefixe}a-propos.html">À propos et mentions légales</a>'
+def pied(texte: str = "", prefixe: str = "", inviter: bool = True) -> str:
+    """Bas de toutes les pages : invitation à la newsletter, puis mentions légales."""
+    return (f'{newsletter.bandeau(prefixe) if inviter else ""}<footer><div class="colonne">{texte} <a href="{prefixe}a-propos.html">À propos et mentions légales</a>'
             f'<a href="{prefixe}rss.xml">Flux RSS</a></div></footer>')
 
 
@@ -238,6 +239,40 @@ def illustration(a: dict, prefixe: str = "", vignette: bool = False) -> tuple[st
     if a.get("image") and a.get("credit_image"):
         return a["image"], f'Photo : {escape(a["credit_image"])}'
     return None
+
+
+def vignette(a: dict) -> str:
+    """Chemin, sur le site, de l'image d'un article déjà recadrée pour la newsletter."""
+    return f"lettre/{a['id']}.jpg"
+
+
+def vignettes(publies: list[dict]) -> None:
+    """Images de la newsletter : une messagerie ne sait pas recadrer, le recadrage est donc fait ici, à la largeur utile."""
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:  # essai local sans Pillow : l'image d'origine, non recadrée
+        Image = None
+    (SORTIE / "lettre").mkdir(exist_ok=True)
+    for a in publies:
+        ill = illustration(a, vignette=True)
+        source = BASE / "data" / ill[0] if ill and ill[0].startswith("images/") else None
+        if not source or not source.exists():
+            continue
+        cible = SORTIE / vignette(a)
+        try:
+            if not Image:
+                raise OSError("Pillow absent")
+            with Image.open(source) as brute:
+                im = ImageOps.exif_transpose(brute)
+                profil = im.info.get("icc_profile")
+                x, y, l, h, _ = lire_cadre(cadre_article(a, vignette=True)) or (0, 0, 1, 1, 1)
+                im = im.crop((round(x * im.width), round(y * im.height), round((x + l) * im.width), round((y + h) * im.height)))
+                forme = 1.45  # comme les vignettes du site
+                taille = (min(1072, im.width), round(min(1072, im.width) / forme))
+                ImageOps.fit(im.convert("RGB"), taille).save(cible, quality=82, icc_profile=profil)
+        except OSError as e:
+            print(f"Image de newsletter non recadrée pour {a['id']} : {e}")
+            shutil.copy(source, cible)
 
 
 def carte(a: dict, tete: bool = False) -> str:
@@ -432,7 +467,7 @@ def page(slug: str, corps: str) -> str:
 <style>{police(prefixe)}{CSS}</style></head><body>
 <div class="bandeau"><header>{marque(prefixe)}<p>Les découvertes et la recherche archéologiques, d'après les sources officielles</p></header>
 <nav>{nav}</nav></div><main>{h1}{corps}</main>
-{pied("Vérifiez les dates et les horaires auprès du lieu avant votre visite." if slug == "expositions" else "Chaque article résume une publication officielle et renvoie vers elle.", prefixe)}
+{pied("Vérifiez les dates et les horaires auprès du lieu avant votre visite." if slug == "expositions" else "Chaque article résume une publication officielle et renvoie vers elle.", prefixe, inviter=slug != "newsletter")}
 </body></html>"""
 
 
@@ -515,7 +550,12 @@ def construire() -> int:
     (SORTIE / "404.html").write_text(page("404", page_simple(
         "Page introuvable", '<p>Cette page n\'existe pas ou a été retirée.</p>'
         f'<p><a href="{urlparse(URL_SITE).path}/">Voir les dernières actualités de l\'archéologie</a></p>')), encoding="utf-8")
-    chemins = [(f"{s}.html", "") for s, _ in MENU] + [("a-propos.html", "")] + ([("archives-expositions.html", "")] if terminees else [])
+    vignettes(publies)
+    inscription = SORTIE / "newsletter.html"
+    inscription.unlink(missing_ok=True)
+    if newsletter.FORMULAIRE:
+        inscription.write_text(page("newsletter", page_simple("Recevoir la newsletter", newsletter.corps())), encoding="utf-8")
+    chemins = [(f"{s}.html", "") for s, _ in MENU] + [("a-propos.html", "")] + ([("newsletter.html", "")] if newsletter.FORMULAIRE else []) + ([("archives-expositions.html", "")] if terminees else [])
     chemins += [(f"expositions/{e['id']}.html", "") for e in en_cours + a_venir + terminees]
     chemins += [(f"articles/{a['id']}.html", dates.get(a["id"], ("", ""))[1]) for a in publies if a.get("redaction")]
     (SORTIE / "sitemap.xml").write_text(seo.plan_du_site(URL_SITE, chemins), encoding="utf-8")
@@ -523,6 +563,7 @@ def construire() -> int:
     if (BASE / "data" / "images").exists():
         shutil.copytree(BASE / "data" / "images", SORTIE / "images", dirs_exist_ok=True)
     shutil.copy(BASE / "assets" / "logo.svg", SORTIE / "logo.svg")
+    shutil.copy(BASE / "assets" / "logo-lettre.png", SORTIE)  # les messageries n'affichent pas le SVG
     shutil.copy(BASE / "assets" / seo.IMAGE_PARTAGE, SORTIE)
     shutil.copy(BASE / "assets" / "icone-512.png", SORTIE)  # logo des données structurées
     shutil.copytree(BASE / "assets" / "polices", SORTIE / "polices", dirs_exist_ok=True)

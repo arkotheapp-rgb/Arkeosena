@@ -1,0 +1,24 @@
+# Chaque vendredi matin (6 h 05 à Paris en hiver, 7 h 05 en été), prépare la newsletter en brouillon dans Brevo
+# et envoie un test à l'éditeur. L'envoi aux abonnés se fait à la main, dans Brevo.
+name: Newsletter
+on:
+  schedule:
+    - cron: "5 5 * * 5"  # heure UTC ; le jour est aussi annoncé aux lecteurs dans newsletter.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preparer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "requests>=2.31"
+      - run: python envoi_newsletter.py
+        env:
+          URL_SITE: https://arkeosena.fr  # adresse des liens et des images dans les e-mails
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}

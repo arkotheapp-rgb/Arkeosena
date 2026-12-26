@@ -23,7 +23,27 @@ Le nom de domaine se règle dans *Settings → Pages → Custom domain*, avant l
 GitHub Pages n'accepte qu'un domaine par site : le second se redirige vers le premier chez le registraire. À la nouvelle adresse, la page
 de validation redemande la clé d'accès une fois par appareil.
 
+## Newsletter
+Chaque vendredi matin, le workflow **Newsletter** compose la lettre avec les articles mis en ligne du vendredi précédent au jeudi : un article
+de tête (le dernier « À la Une » illustré), trois articles avec image, le titre des autres, puis les expositions nouvelles, qui ouvrent
+ou qui ferment bientôt. Il la dépose **en brouillon** dans Brevo et envoie un test à l'adresse de contact. Relisez, corrigez si besoin,
+puis envoyez depuis Brevo (*Marketing → Campagnes*) : rien ne part aux abonnés sans vous. Une semaine sans article, il n'y a pas de lettre.
+Relancer le workflow le même jour refait le brouillon, et efface donc vos corrections ; une lettre programmée ou envoyée n'est pas touchée.
+
+Mise en route, une seule fois :
+1. Dans Brevo, authentifiez le domaine `arkeosena.com` (*Paramètres → Expéditeurs, domaines, IP*) et ajoutez l'expéditeur `contact@arkeosena.com`.
+2. Créez une liste nommée exactement **Newsletter Arkeosena**, et ajoutez `contact@arkeosena.com` à vos contacts pour recevoir les tests.
+3. Dans *Paramètres → Contacts → Consentement au suivi par pixel*, activez l'option et refusez le suivi des contacts sans réponse (recommandation de la CNIL).
+4. Créez un formulaire d'inscription relié à cette liste, avec **double confirmation** et captcha (Turnstile de préférence).
+5. Créez une clé API et ajoutez-la dans GitHub : *Settings → Secrets and variables → Actions*, sous le nom `BREVO_API_KEY`. Ne l'écrivez jamais dans le dépôt.
+6. Collez le lien direct du formulaire dans `FORMULAIRE`, en tête de `newsletter.py` : l'invitation à s'inscrire apparaît alors sur tout le site.
+
+L'offre gratuite de Brevo envoie 300 e-mails par jour : au-delà de 300 abonnés, il faut relancer l'envoi chaque jour ou passer à une offre payante.
+Les adresses des abonnés restent chez Brevo, jamais dans ce dépôt public. Pour voir la lettre sans rien envoyer :
+`python envoi_newsletter.py --apercu lettre.html`.
+
 ## Fichiers
+- `newsletter.py` : l'invitation et la page d'inscription. `envoi_newsletter.py` : la composition de la lettre et son dépôt dans Brevo.
 - `sources.yaml` : les sources suivies et leurs réglages.
 - `collect.py` : la collecte et la préparation des fiches.
 - `veille.py` et `pages.py` : la lecture des pages sans flux, celles des musées en premier lieu.
