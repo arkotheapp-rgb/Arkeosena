@@ -93,7 +93,8 @@ appliquer la limite de 15 jours. Le flux RSS reste chronologique.
 
 ## Ajouter une exposition
 
-Dans la page de validation, l'onglet **Expositions** liste les expositions et permet d'en ajouter. Collez le communiqué de
+Dans la page de validation, la rubrique **Expositions** a trois onglets : « À compléter », « Publiées » (en cours et à venir)
+et « Archives ». **+ Ajouter une exposition** ouvre une fiche vide. Collez le communiqué de
 presse (ou indiquez la page officielle) puis cliquez sur **Préremplir d'après la source** : Arkeosena remplit les champs
 vides et propose un résumé de cinq lignes, à relire avant de publier. Vous pouvez aussi tout saisir à la main.
 L'exposition en cours d'ajout est gardée dans le navigateur jusqu'à son envoi, même après une erreur ou un rechargement de la page.
@@ -101,6 +102,8 @@ Une illustration peut être ajoutée avec son crédit : elle s'affiche en vignet
 Dès sa publication, l'exposition est aussi annoncée parmi les actualités (accueil, rubrique du pays et flux RSS), avec un lien vers
 sa page. L'annonce suit les corrections de la fiche et disparaît à la fin de l'exposition.
 Elle est classée à la date de début de l'exposition ; avant l'ouverture, elle reste à sa date de publication.
+Le lendemain de sa date de fin, une exposition publiée passe d'elle-même de « Publiées » à « Archives ». Repousser la date de fin
+l'en ressort. Sans date de fin, elle reste dans « Publiées ».
 Sur le site, l'onglet « Expositions » montre celles en cours, puis celles à venir ; une exposition terminée quitte
 l'onglet la nuit suivante. Sa page reste en ligne à la même adresse, sans les informations de visite, et rejoint la page
 « Archives des expositions », accessible en bas de l'onglet. Toutes les pages sont listées pour les moteurs de recherche
