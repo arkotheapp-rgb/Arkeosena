@@ -206,7 +206,7 @@ def traiter(etiquette: str, issue: dict) -> bool:
     if s:
         etat, contraire = ("publier", "rejeter") if en_ligne else ("rejeter", "publier")
         s.post(f"{adresse}/labels", json={"labels": [etat]})
-        oter("modifier", "supprimer", contraire)
+        oter("modifier", "supprimer", "valide", contraire)
         s.patch(adresse, json={"state": "closed", "state_reason": "completed" if en_ligne else "not_planned"})
     print(f"Exposition {e['id']} : {'en ligne' if en_ligne else 'retirée'}")
     return True
