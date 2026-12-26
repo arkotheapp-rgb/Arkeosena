@@ -100,14 +100,16 @@ CSS = """
 /* La barre de défilement est toujours là : sans elle, les pages courtes se décaleraient vers la droite. */
 html{overflow-y:scroll;scroll-padding-top:7rem}
 .colonne{max-width:1240px;margin-inline:auto;padding-inline:32px}
+/* Titre lu par les moteurs de recherche et les lecteurs d'écran ; à l'œil, le menu indique déjà la rubrique. */
+.lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-weight:600;letter-spacing:-.02em;text-wrap:balance}
 a{color:inherit;text-underline-offset:.2em}a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-h1 a,h2 a,h3 a{text-decoration:none}h2 a:hover,h3 a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.marque a,h2 a,h3 a{text-decoration:none}h2 a:hover,h3 a:hover{text-decoration:underline;text-decoration-thickness:2px}
 /* Logo et rubriques restent en haut pendant le défilement. */
 .bandeau{position:sticky;top:0;z-index:2;background:var(--ciel);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 28px;
 padding:14px max(32px,calc(50% - 588px))}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}header h1{font-size:1.7rem;font-weight:700}
-header h1 a{display:inline-flex;align-items:center;gap:.65rem}header .logo{display:block;height:3rem;width:auto}header p{font-size:14px;max-width:20rem;line-height:1.3}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}.marque{font-size:1.7rem;font-weight:700;letter-spacing:-.02em}
+.marque a{display:inline-flex;align-items:center;gap:.65rem}header .logo{display:block;height:3rem;width:auto}header p{font-size:14px;max-width:20rem;line-height:1.3}
 nav{display:flex;flex-wrap:wrap;gap:0 26px;font-size:17px}
 /* Copie invisible en gras : chaque rubrique garde la même largeur, active ou non. */
 nav a{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;text-decoration:none}
@@ -151,7 +153,7 @@ footer{background:var(--encre);color:#fff;padding:30px 0;font-size:15px}footer a
 .titre{font-size:clamp(34px,4vw,50px);line-height:1.06}
 @media(max-width:1000px){header p{display:none}.strate>.colonne{grid-template-columns:minmax(0,1fr);gap:28px}
 .epoque{display:flex;align-items:center;gap:18px}.epoque h2{margin:0 0 2px;font-size:32px}.objet{width:60px;height:66px;flex:none}.grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){html{scroll-padding-top:8rem}.colonne{padding-inline:20px}.bandeau{padding:8px 20px 0}header h1{font-size:1.45rem}header .logo{height:2.3rem}
+@media(max-width:700px){html{scroll-padding-top:8rem}.colonne{padding-inline:20px}.bandeau{padding:8px 20px 0}.marque{font-size:1.45rem}header .logo{height:2.3rem}
 nav{gap:0 clamp(10px,4vw,18px);font-size:15px}.ciel{padding:14px 0 66px}
 .tete .avec-image,.autres,.articles,.articles .avec-image:first-child,.grille{grid-template-columns:minmax(0,1fr)}.tete article{gap:22px}.tete .image{order:0}.tete .texte{gap:12px}.tete .texte>p{font-size:18px}
 .articles .avec-image:first-child{gap:14px}.articles .avec-image:first-child h3,.seule h3{font-size:25px}.autres .avec-image{grid-template-columns:104px minmax(0,1fr);gap:16px}.autres h3{font-size:21px}
