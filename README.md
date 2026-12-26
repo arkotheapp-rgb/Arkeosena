@@ -114,6 +114,9 @@ une rubrique, complétez la liste `RUBRIQUES` de la page. L'adresse et la clé d
 
 La rubrique liste les musées et sites archéologiques qui serviront à collecter actualités, expositions et horaires. Elle
 permet de chercher, filtrer, corriger, ajouter ou retirer un musée, et de confirmer les comptes Facebook et Instagram.
+Dans la liste, un « V » sur fond vert signale une fiche validée, un « x » sur fond orange une fiche qui reste à valider ; les filtres
+« À valider » et « Validés » les isolent. **Valider la fiche** enregistre vos corrections et pose le tag « Validé » ; **Enregistrer sans
+valider** garde la fiche à valider. Une fiche validée se corrige sans perdre son tag ; **Remettre à valider** le retire.
 Cette base n'est pas affichée sur le site public. Le relevé est dans `data/musees.json` et peut être remplacé en entier par un relevé plus
 récent ; vos modifications sont à part, dans `data/musees_corrections.json`, et l'emportent toujours. `musees.charger()`
 rend la base corrigée.

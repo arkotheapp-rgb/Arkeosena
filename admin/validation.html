@@ -93,6 +93,8 @@ header .onglet[aria-current]{background:#1f4e9c;color:#fff;border-color:#1f4e9c}
 .filtres{position:sticky;top:0;z-index:1;background:#faf8f5;padding:10px 12px;border-bottom:1px solid var(--ligne)}
 .filtres select,.filtres input{font-size:14px;padding:6px 8px;margin-bottom:6px}.filtres .note{margin:0}
 #liste .etat{color:var(--non)}
+.repere{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:7px;border-radius:3px;background:#b85000;color:#fff;font-size:12px;font-weight:700;line-height:1;vertical-align:1px}.repere.ok{background:var(--ok)}
+.tag-valide{display:inline-block;background:var(--ok);color:#fff;border-radius:4px;padding:2px 8px;font-size:13px;font-weight:600;margin-top:8px}
 .lien{display:flex;gap:8px;align-items:center}.lien a{flex:none;color:var(--bleu);font-size:14px}
 fieldset.champs>label:not(.coche){display:block;margin:12px 0 4px;font-size:12px;font-weight:600;color:var(--doux)}
 fieldset.champs input:not([type=checkbox]){width:100%;margin:0}
@@ -929,10 +931,14 @@ const COMPTES = [["facebook", "Facebook"], ["instagram", "Instagram"]];
 const VERIFIE = "Vérifié par l'éditeur";
 const TITULAIRES = ["Propre au musée", "Commune ou réseau"];
 const CHAMPS_MUSEE = ["nom", "ville", "departement", "region", "type", "adresse", "telephone", ...LIENS_MUSEE.map(l => l[0]), "facebook", "instagram",
-  "horaires", "note", "facebook_titulaire", "facebook_source", "instagram_titulaire", "instagram_source"];
+  "horaires", "note", "facebook_titulaire", "facebook_source", "instagram_titulaire", "instagram_source", "valide"];
+// Une validation que GitHub n'a pas enregistrée ne compte pas.
+const estValide = m => !!m.valide && !(m.attente === "echec" && m.refuses?.valide);
 const aConfirmer = (m, k) => !!m[k] && (m[k + "_source"] || "").includes("à confirmer");
 const ETATS_MUSEE = [
   ["Tous les musées", m => !m.retire],
+  ["À valider", m => !m.retire && !estValide(m)],
+  ["Validés", m => !m.retire && estValide(m)],
   ["Comptes à confirmer", m => !m.retire && COMPTES.some(([k]) => aConfirmer(m, k))],
   ["Relevé à faire", m => !m.retire && etatMusee(m) === "Relevé à faire"],
   ["Site à ouvrir à la main", m => !m.retire && etatMusee(m) === "Site à ouvrir à la main"],
@@ -945,6 +951,8 @@ const filtres = { texte: "", region: "", type: "", etat: 0 };
 const brouillons = new Map();  // identifiant -> champs modifiés, pas encore enregistrés
 const nouvelId = () => "E" + [...crypto.getRandomValues(new Uint8Array(5))].map(o => o.toString(16).padStart(2, "0")).join("");
 const sansAccent = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, " ").toLowerCase();
+// Valider une fiche sans rien y changer n'est pas une correction.
+const estCorrection = (id, champs) => id.startsWith("E") || Object.keys(champs).some(k => k !== "valide");
 function etatMusee(m) {
   if (!m.site) return "Pas de site connu";
   return !m.releve_statut || m.releve_statut === "Pas de site connu" ? "Relevé à faire" : m.releve_statut;
@@ -967,7 +975,8 @@ async function chargerMusees() {
     const parId = new Map(releve.map(m => [m.id, { ...m }]));
     const appliquer = (id, champs, etat) => {
       if (!parId.has(id)) { if (!id.startsWith("E")) return; parId.set(id, { id }); }
-      Object.assign(parId.get(id), champs, { corrige: true }, etat);
+      const m = parId.get(id);
+      Object.assign(m, champs, { corrige: m.corrige || estCorrection(id, champs) }, etat);
     };
     for (const [id, champs] of Object.entries(corrections)) appliquer(id, champs);
     // Pas encore traitées : « modifier » est posée tant que l'enregistrement est en cours ou en file.
@@ -993,11 +1002,16 @@ function etiquetteMusee(m) {
   return m.nouveau ? "Nouvelle fiche" : m.attente === "echec" ? "Non enregistré" : brouillons.has(m.id) ? "Modifications non enregistrées"
     : COMPTES.some(([k]) => aConfirmer(m, k)) ? "Compte à confirmer" : "";
 }
+function repereMusee(m) {
+  if (m.retire) return "";
+  const [classe, signe, nom] = estValide(m) ? [" ok", "V", "Validé"] : ["", "x", "À valider"];
+  return `<span class="repere${classe}" role="img" aria-label="${nom}" title="${nom}">${signe}</span>`;
+}
 function listeMusees() {
   const liste = museesFiltres();
   $("#nb-musees").textContent = `${liste.filter(m => !m.nouveau).length} résultat(s)`;
   $("#resultats").innerHTML = liste.map(m => `<button data-id="${esc(m.id)}" ${m.id === courante ? 'aria-current="true"' : ""}><span class="s">${esc(m.ville || "Ville à préciser")}${m.departement ? " · " + esc(m.departement) : ""}${
-    etiquetteMusee(m) ? ` · <span class="etat">${etiquetteMusee(m)}</span>` : ""}</span><span class="t">${esc(m.nom || "Musée sans nom")}</span></button>`).join("") || `<p class="note" style="padding:0 12px">Aucun musée ne correspond à ces critères.</p>`;
+    etiquetteMusee(m) ? ` · <span class="etat">${etiquetteMusee(m)}</span>` : ""}</span><span class="t">${repereMusee(m)}${esc(m.nom || "Musée sans nom")}</span></button>`).join("") || `<p class="note" style="padding:0 12px">Aucun musée ne correspond à ces critères.</p>`;
   return liste;
 }
 function afficherMusees() {
@@ -1044,7 +1058,8 @@ function ficheMusee(regions) {
   $("#fiche").innerHTML = `
     <div class="retour tel"><button type="button" id="b-retour">‹ Liste</button><span>${esc(m.ville)}</span></div>
     <div class="entete"><div class="site">${origine.nouveau ? "Ajouter un musée" : esc(m.nom)}</div>
-      <div class="domaine">${esc([etat, m.releve_date && "relevé du " + new Date(m.releve_date + "T12:00:00").toLocaleDateString("fr-FR"), m.id.startsWith("M") && "musée de France " + m.id].filter(Boolean).join(" · "))}</div></div>
+      <div class="domaine">${esc([etat, m.releve_date && "relevé du " + new Date(m.releve_date + "T12:00:00").toLocaleDateString("fr-FR"), m.id.startsWith("M") && "musée de France " + m.id].filter(Boolean).join(" · "))}</div>
+      ${estValide(origine) && !origine.retire ? `<span class="tag-valide" title="Validé le ${new Date(origine.valide + "T12:00:00").toLocaleDateString("fr-FR")}">Validé</span>` : ""}</div>
     ${origine.attente === "cours" ? `<div class="avis oui">Modification en cours d'enregistrement, une à deux minutes.</div>`
       : origine.attente === "echec" ? `<div class="avis non">La dernière modification n'a pas pu être enregistrée. Vérifiez la fiche, puis enregistrez de nouveau.</div>` : ""}
     ${champ("nom", "Nom *")}
@@ -1062,13 +1077,15 @@ function ficheMusee(regions) {
     ${champ("telephone", "Téléphone", 'type="tel"')}
     <label for="u-note">À savoir</label><textarea id="u-note">${esc(m.note)}</textarea>
     <p class="note">Cette base n'est pas affichée sur le site. Elle est enregistrée dans le dépôt GitHub, qui est public : n'y mettez rien de confidentiel.</p>
+    ${origine.retire || origine.nouveau ? "" : `<button type="button" class="secondaire" id="b-attente">${estValide(origine) ? "Remettre à valider" : "Enregistrer sans valider"}</button>`}
     <div class="boutons">${origine.retire ? `<button class="valide" id="b-oui">Remettre dans la base</button>`
-      : `<button class="valide" id="b-oui">${origine.nouveau ? "Ajouter à la base" : "Enregistrer"}</button><button class="nonvalide" id="b-non">${origine.nouveau ? "Abandonner" : "Retirer de la base"}</button>`}</div>`;
+      : `<button class="valide" id="b-oui">${origine.nouveau ? "Ajouter à la base" : estValide(origine) ? "Enregistrer" : "Valider la fiche"}</button><button class="nonvalide" id="b-non">${origine.nouveau ? "Abandonner" : "Retirer de la base"}</button>`}</div>`;
   const page = [m.site, m.reference].find(u => /^https?:\/\//.test(u || ""));
   $("#cadre").innerHTML = `<div class="barre">Site du musée${page ? `<a href="${esc(page)}" target="_blank" rel="noopener noreferrer">Si la page reste blanche, l'ouvrir ici</a>` : " : adresse inconnue"}</div>
     ${page ? `<iframe ${GRAND.matches ? "src" : "data-src"}="${esc(page)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" title="Site du musée"></iframe>` : ""}`;
   $("#b-retour").onclick = () => { garderMusee(); listeMusees(); fermerFiche(); };
-  $("#b-oui").onclick = () => enregistrerMusee(origine, origine.retire ? { retire: false } : saisirMusee(origine));
+  $("#b-oui").onclick = () => enregistrerMusee(origine, origine.retire ? { retire: false } : { ...saisirMusee(origine), ...(estValide(origine) ? {} : { valide: aujourdhui() }) });
+  if ($("#b-attente")) $("#b-attente").onclick = () => enregistrerMusee(origine, { ...saisirMusee(origine), ...(origine.valide || origine.refuses?.valide ? { valide: "" } : {}) });
   if ($("#b-non")) $("#b-non").onclick = ev => {
     const b = ev.currentTarget;
     if (!b.dataset.sur) { b.dataset.sur = "1"; b.textContent = origine.nouveau ? "Confirmer l'abandon" : "Confirmer le retrait"; return; }
@@ -1078,6 +1095,7 @@ function ficheMusee(regions) {
     afficherMusees();
   };
 }
+const aujourdhui = () => new Date().toLocaleDateString("sv");  // AAAA-MM-JJ, à l'heure locale
 // Les champs qui diffèrent de la fiche enregistrée.
 function saisirMusee(m) {
   const v = {};
@@ -1107,21 +1125,22 @@ async function enregistrerMusee(m, champs) {
   if (!retrait && !Object.keys(champs).length && m.attente !== "echec") { toast("Aucune modification à enregistrer."); return; }
   const complet = { ...m, ...champs }, erreur = retrait ? null : erreurMusee(complet);
   if (erreur) { toast(erreur[1]); $("#u-" + erreur[0]).focus(); return; }
-  const boutons = [...document.querySelectorAll(".boutons button")];
+  const boutons = [...document.querySelectorAll(".boutons button, #b-attente")];
   for (const b of boutons) b.disabled = true;
   try {
     if (m.nouveau) champs = Object.fromEntries(CHAMPS_MUSEE.filter(k => complet[k]).map(k => [k, complet[k]]));
     const reprise = m.attente === "echec" && m.n;
     if (reprise) champs = { ...m.refuses, ...champs };
+    const modifies = Object.keys(champs).filter(k => k !== "valide");
     const contenu = { title: `[Musée] ${complet.nom}, ${complet.ville}`.slice(0, 250),
       body: `<!-- arkeosena:musee ${JSON.stringify({ id: m.id, champs }).replace(/--/g, "-\\u002d")} -->\n**Musée** : ${complet.nom}, ${complet.ville}\n\n${
-        retrait ? (champs.retire ? "Retiré de la base." : "Remis dans la base.") : "Champs modifiés : " + Object.keys(champs).join(", ")}\n` };
+        retrait ? (champs.retire ? "Retiré de la base." : "Remis dans la base.") : [champs.valide && "Fiche validée.", champs.valide === "" && "Fiche à valider.", modifies.length && "Champs modifiés : " + modifies.join(", ")].filter(Boolean).join(" ")}\n` };
     const issue = await gh(reprise ? `/issues/${m.n}` : "/issues", { method: reprise ? "PATCH" : "POST", body: JSON.stringify(reprise ? contenu : { ...contenu, labels: ["musée"] }) });
     Object.assign(m, { n: issue.number, attente: "echec", refuses: champs });  // si l'étiquette n'est pas posée, un nouvel essai reprend la même issue
     await gh(`/issues/${issue.number}/labels`, { method: "POST", body: JSON.stringify({ labels: ["modifier"] }) });
-    Object.assign(m, champs, { corrige: true, attente: "cours", refuses: null }); delete m.nouveau;
+    Object.assign(m, champs, { corrige: m.corrige || estCorrection(m.id, champs), attente: "cours", refuses: null }); delete m.nouveau;
     brouillons.delete(m.id);
-    toast(retrait ? (champs.retire ? "Musée retiré. Vous le retrouvez avec le filtre « Retirés de la base »." : "Musée remis dans la base.") : "Fiche enregistrée.");
+    toast(retrait ? (champs.retire ? "Musée retiré. Vous le retrouvez avec le filtre « Retirés de la base »." : "Musée remis dans la base.") : champs.valide ? "Fiche validée." : champs.valide === "" ? "Fiche remise à valider." : "Fiche enregistrée.");
     if (champs.retire) { if (courante === m.id) courante = null; if (document.body.classList.contains("en-fiche")) fermerFiche(); }
     if (file === "musee") afficherMusees();
   } catch (e) {
