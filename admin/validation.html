@@ -66,7 +66,7 @@ header .onglet[aria-current]{background:#1f4e9c;color:#fff;border-color:#1f4e9c}
 .photo{display:flex;flex-direction:column;border:1px solid var(--ligne);border-radius:6px;padding:4px;font-size:11px;cursor:pointer;font-weight:normal}
 .photo img{width:100%;height:100px;object-fit:cover;border-radius:4px}.photo:has(input:checked){outline:3px solid #1f4e9c}
 .photo.aucune{justify-content:center;align-items:center;min-height:100px;font-size:13px}
-.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px}
+.toast{pointer-events:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px}
 .complement{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--ligne);border-radius:6px;padding:8px 10px;margin:8px 0;font-size:14px;overflow-wrap:anywhere}
 .complement div{flex:1}.complement small{display:block;color:var(--doux)}.complement small.non{color:var(--non)}
 .complement button{border:0;background:none;color:var(--non);font:inherit;font-size:13px;cursor:pointer;padding:4px}
@@ -222,11 +222,22 @@ document.addEventListener("visibilitychange", () => {
 });
 try { cle = localStorage.getItem("arkeosena-cle"); } catch (e) {}
 
-function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 3500); }
+function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), Math.max(3500, t.length * 60)); }
 
+const CLE_SANS_ECRITURE = "votre clé n'a pas le droit d'écrire sur le dépôt Arkeosena. Sur GitHub, donnez-lui ce dépôt et la permission Issues : Read and write, puis réessayez ici";
+// Une clé limitée à un autre dépôt lit quand même celui-ci, qui est public. Une issue sans titre est toujours
+// refusée : 422 si la clé peut écrire, 403 ou 404 sinon. Rien n'est créé.
+async function verifierCle() {
+  try { await gh("/issues", { method: "POST", body: "{}" }); }
+  catch (e) { if (e.message === CLE_SANS_ECRITURE || /^40[134] /.test(e.message)) throw e; }
+}
 async function gh(chemin, options = {}) {
   const r = await fetch(API + chemin, { cache: "no-store", ...options, headers: { Authorization: "Bearer " + cle, Accept: "application/vnd.github+json", "Content-Type": "application/json" } });
-  if (!r.ok) throw new Error(r.status + " " + (await r.text()).slice(0, 200));
+  if (!r.ok) {
+    const texte = await r.text();
+    if (r.status === 403 && texte.includes("not accessible by personal access token")) throw new Error(CLE_SANS_ECRITURE);
+    throw new Error(r.status + " " + texte.slice(0, 200));
+  }
   return r.status === 204 ? null : r.json();
 }
 
@@ -324,8 +335,8 @@ function ecranCle() {
   <button id="valider-cle">Se connecter</button></div>`;
   $("#valider-cle").onclick = async () => {
     cle = $("#champ-cle").value.trim();
-    try { await gh("/issues?per_page=1"); try { localStorage.setItem("arkeosena-cle", cle); } catch (e) {} demarrer(); }
-    catch (e) { toast("Clé refusée par GitHub : vérifiez le dépôt choisi et la permission Issues."); }
+    try { await gh("/issues?per_page=1"); await verifierCle(); try { localStorage.setItem("arkeosena-cle", cle); } catch (e) {} demarrer(); }
+    catch (e) { toast("Clé refusée : " + (e.message === CLE_SANS_ECRITURE ? e.message : "vérifiez qu'elle est complète, avec le dépôt Arkeosena et la permission Issues") + "."); }
   };
 }
 
@@ -722,6 +733,26 @@ const CHAMPS_EXPO = ["titre", "source", "lien", "lieu", "ville", "pays", "adress
 const NOUVELLE = -1;  // numéro provisoire de la fiche en cours d'ajout
 let expos = [];
 const expoVide = () => ({ n: NOUVELLE, id: [...crypto.getRandomValues(new Uint8Array(6))].map(o => o.toString(16).padStart(2, "0")).join(""), pays: "France", etape: "brouillon" });
+// L'exposition en cours d'ajout est gardée dans ce navigateur jusqu'à son envoi : elle survit à une erreur, à un
+// changement de clé et à un rechargement de la page.
+const CLE_EXPO = "arkeosena-expo";
+function garderExpo(e) {
+  const d = { id: e.id, periode: e.periode }; for (const k of CHAMPS_EXPO) d[k] = e[k];
+  const remplie = CHAMPS_EXPO.some(k => k !== "pays" && e[k]);
+  try {
+    if (!remplie) { localStorage.removeItem(CLE_EXPO); return; }
+    localStorage.setItem(CLE_EXPO, JSON.stringify({ ...d, apercu: envois.get(e.image)?.apercu }));
+  } catch (x) {}
+}
+function oublierExpo() { try { localStorage.removeItem(CLE_EXPO); } catch (x) {} }
+function reprendreExpo() {
+  try {
+    const { apercu, ...d } = JSON.parse(localStorage.getItem(CLE_EXPO)) || {};
+    if (!d.id || expos.some(x => x.id === d.id)) return;
+    if (d.image && !envois.has(d.image)) { if (apercu) envois.set(d.image, { apercu, envoyee: false }); else d.image = d.cadre = ""; }
+    expos.push({ ...expoVide(), ...d });
+  } catch (x) {}
+}
 function lireExpo(issue) {
   let d;
   try { d = JSON.parse((issue.body || "").match(RE_EXPO)[1]); } catch (e) { return null; }
@@ -767,6 +798,7 @@ async function chargerExpos() {
     }
     if (lot.length < 100) break;
   }
+  reprendreExpo();
 }
 function etatExpo(e) {
   if (e.n === NOUVELLE) return "Nouvelle fiche";
@@ -838,8 +870,12 @@ function afficherExpos() {
     const url = $("#e-image").value;
     montrerCadre($("#e-apercu"), url, $("#e-cadre").value, true, cadre => { $("#e-cadre").value = cadre; montrerImage(); });
     $("#b-sans").hidden = $("#bloc-credit").hidden = !url;
+    garder();
   };
+  // Chaque frappe, choix ou image met à jour la copie gardée dans le navigateur.
+  const garder = () => { if (e.n === NOUVELLE && $("#e-titre")) garderExpo(saisirExpo(e)); };
   montrerImage();
+  $("#fiche").oninput = $("#fiche").onchange = garder;
   $("#b-fichier").onclick = () => $("#r-fichier").click();
   $("#b-sans").onclick = () => { $("#e-image").value = $("#e-cadre").value = $("#e-credit").value = ""; montrerImage(); };
   $("#r-fichier").onchange = async ev => {
@@ -869,7 +905,7 @@ function afficherExpos() {
   $("#b-non").onclick = ev => {
     const b = ev.currentTarget;
     if (!b.dataset.sur) { b.dataset.sur = "1"; b.textContent = publie ? "Confirmer la suppression" : "Confirmer l'abandon"; return; }
-    if (nouvelle) { expos = expos.filter(x => x !== e); fermerFiche(); afficherExpos(); return; }
+    if (e.n === NOUVELLE) { oublierExpo(); expos = expos.filter(x => x !== e); fermerFiche(); afficherExpos(); return; }
     deciderExpo(e, publie ? "supprimer" : "rejeter");
   };
 }
@@ -909,6 +945,7 @@ async function deciderExpo(e, etiquette) {
     if (e.n === NOUVELLE) {
       const issue = await gh("/issues", { method: "POST", body: JSON.stringify({ ...contenu, labels: ["exposition"] }) });
       e.n = saisie.n = courante = issue.number;  // si la suite échoue, un nouvel essai reprend la même issue
+      oublierExpo();
     } else if (!retrait) await gh(`/issues/${e.n}`, { method: "PATCH", body: JSON.stringify(contenu) });
     if (!retrait && saisie.image) await envoyerImage(e, saisie.image);
     // Une étiquette déjà posée ne déclenche rien : on l'enlève d'abord pour que chaque clic compte.
