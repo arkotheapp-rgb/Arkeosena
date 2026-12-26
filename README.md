@@ -27,8 +27,12 @@ de validation redemande la clé d'accès une fois par appareil.
 Chaque vendredi matin, le workflow **Newsletter** compose la lettre avec les articles mis en ligne du vendredi précédent au jeudi : un article
 de tête (le dernier « À la Une » illustré), trois articles avec image, le titre des autres, puis les expositions nouvelles, qui ouvrent
 ou qui ferment bientôt. L'objet est « Newsletter Arkeosena - date du jour », suivi des premiers titres dans l'aperçu. Il la dépose **en brouillon** dans Brevo et envoie un test à l'adresse du secret `NEWSLETTER_TEST` (à défaut, l'adresse de contact), qui doit être abonnée. Relisez, corrigez si besoin,
-puis envoyez depuis Brevo (*Marketing → Campagnes*) : rien ne part aux abonnés sans vous. Une semaine sans article, il n'y a pas de lettre.
+puis validez l'envoi dans la rubrique **Newsletter** de l'administration (ou depuis Brevo, *Marketing → Campagnes*) : rien ne part aux abonnés sans vous. Une semaine sans article, il n'y a pas de lettre.
 Relancer le workflow le même jour refait le brouillon, et efface donc vos corrections ; une lettre programmée ou envoyée n'est pas touchée.
+
+Le bouton « Envoyer aux abonnés » demande confirmation, puis pose l'étiquette `envoyer` sur l'issue de la lettre, ouverte par le workflow **Newsletter**.
+Le workflow **Envoi de la newsletter** envoie alors la version qui se trouve dans Brevo, corrections comprises, et ferme l'issue. Il n'obéit qu'au
+propriétaire du dépôt, et une lettre déjà partie n'est jamais envoyée deux fois.
 
 Mise en route, une seule fois :
 1. Dans Brevo, authentifiez le domaine `arkeosena.com` (*Paramètres → Expéditeurs, domaines, IP*) et ajoutez l'expéditeur `contact@arkeosena.com`.
@@ -46,7 +50,7 @@ Les adresses des abonnés ne sont jamais dans ce dépôt public. Pour voir la le
 ### Abonnés
 La rubrique **Newsletter** de l'administration montre les abonnés, leur date d'inscription et le nombre de désinscriptions. Quatre fois par jour, le
 workflow **Abonnés** copie la liste de Brevo dans une issue du dépôt privé `arkeosena-contacts`. La copie précédente est supprimée à chaque changement :
-une adresse retirée de Brevo disparaît donc aussi d'ici. On ne modifie rien dans cette rubrique, Brevo fait foi.
+une adresse retirée de Brevo disparaît donc aussi d'ici. On ne modifie pas la liste dans cette rubrique, Brevo fait foi.
 
 Mise en route, une seule fois :
 1. Sur GitHub, créez une [clé](https://github.com/settings/personal-access-tokens/new) nommée « Arkeosena abonnés », limitée au dépôt `arkeosena-contacts`, avec la permission *Issues : Read and write*.

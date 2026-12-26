@@ -106,6 +106,9 @@ fieldset .contact label{display:block;margin:10px 0 4px;min-height:0;font-size:1
 .abonnes{flex:1;overflow:auto;padding:20px 24px calc(24px + env(safe-area-inset-bottom))}.abonnes>*{max-width:760px}.abonnes h2{margin:0 0 6px;font-size:22px}
 .abonnes table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}.abonnes th{text-align:left;font-size:12px;color:var(--doux)}
 .abonnes th,.abonnes td{padding:9px 8px;border-bottom:1px solid var(--ligne);overflow-wrap:anywhere}.abonnes :is(th,td):last-child{white-space:nowrap;width:1%}
+.lettre{border:1px solid var(--ligne);border-radius:10px;background:var(--carte);padding:16px;margin-bottom:26px}.lettre ul{margin:10px 0;padding-left:20px}.lettre p{margin:6px 0}.lettre .alerte{color:var(--non);font-weight:600}
+.lettre .valide,#envoi .valide{min-height:48px;padding:0 20px;border:0;border-radius:8px;color:#fff;font:600 16px inherit;font-family:inherit;cursor:pointer}.lettre .valide{margin-top:8px}
+#envoi{width:min(460px,calc(100vw - 32px));border:0;border-radius:12px;padding:20px}#envoi::backdrop{background:rgba(0,0,0,.5)}#envoi h2{margin:0 0 8px;font-size:20px}#envoi div{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:16px}#envoi .secondaire{min-height:48px}
 .tel{display:none}
 @media(max-width:1100px){main{grid-template-columns:220px minmax(0,1fr)}#cadre{display:none}}
 /* Téléphone : la liste ou la fiche en plein écran. Même condition que TELEPHONE dans le script. */
@@ -365,7 +368,7 @@ async function charger() {
     for (const i of lot.filter(i => !i.pull_request && !enAttente(i) && !RE_EXPO.test(i.body))) fiches.push({ ...lire(i), etape: "publie" });
     if (lot.length < 100) break;
   }
-  await Promise.all([chargerExpos(), chargerMusees(), chargerSources(), chargerAbonnes()]);
+  await Promise.all([chargerExpos(), chargerMusees(), chargerSources(), chargerAbonnes(), chargerLettre()]);
   // Vos ajouts à la main passent en tête : sans date, ils se perdraient à la fin de la liste.
   const ajout = f => f.etape !== "publie" && f.corps.includes(" source=manuel -->") ? 1 : 0;
   fiches.sort((a, b) => ajout(b) - ajout(a) || (b.date || "").localeCompare(a.date || ""));
@@ -1596,12 +1599,62 @@ async function chargerAbonnes() {
     abonnes = parties.flatMap(d => d.abonnes); suiviAbonnes = suivi;
   } catch (e) { erreurAbonnes = [403, 404].includes(e.statut) ? "votre clé n'ouvre pas le dépôt privé arkeosena-contacts, avec la permission Issues" : e.message; }
 }
+// Lettre de la semaine : une issue écrite par envoi_newsletter.py. L'étiquette « envoyer » déclenche l'envoi aux abonnés.
+const RE_LETTRE = /<!-- arkeosena:lettre (\{[\s\S]*?\}) -->/;
+let lettre = null, erreurLettre = "";
+async function chargerLettre() {
+  lettre = null; erreurLettre = "";
+  try {
+    // Le dépôt est public : une issue ouverte par quelqu'un d'autre que le workflow ne compte pas.
+    const issue = (await gh("/issues?state=all&labels=newsletter&per_page=20")).find(i => !i.pull_request && i.user.login === "github-actions[bot]" && RE_LETTRE.test(i.body));
+    if (!issue) return;
+    const suivi = JSON.parse(issue.body.match(RE_LETTRE)[1]);
+    if (issue.state === "closed" && !suivi.envoyee) return;
+    lettre = { ...suivi, n: issue.number, cours: issue.state === "open" && issue.labels.some(l => l.name === "envoyer") };
+  } catch (e) { erreurLettre = e.message; }
+}
+const nbAbonnes = () => abonnes.length ? `${abonnes.length} abonné${abonnes.length > 1 ? "s" : ""}` : "tous les abonnés";
+function blocLettre() {
+  const brevo = `<a href="https://app.brevo.com/campaigns/listing" target="_blank" rel="noopener">Brevo</a>`;
+  if (erreurLettre) return `<div class="lettre"><p>La lettre de la semaine n'a pas pu être lue : ${esc(erreurLettre)}.</p></div>`;
+  if (!lettre) return `<div class="lettre"><p>Aucune lettre à envoyer. La prochaine se prépare vendredi matin.</p></div>`;
+  const le = d => esc(new Date(d).toLocaleString("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }));
+  if (lettre.envoyee) return `<div class="lettre"><h2>${esc(lettre.objet)}</h2><p>Envoyée le ${le(lettre.envoyee)}. Les ouvertures et les clics sont dans ${brevo}.</p></div>`;
+  return `<div class="lettre"><h2>${esc(lettre.objet)}</h2>
+    ${lettre.cours ? `<p><b>Envoi en cours.</b> Cliquez sur ↻ dans une minute pour vérifier qu'il a abouti. S'il est toujours en cours après cinq minutes, regardez dans ${brevo} si la campagne est partie.</p>` : `
+    ${lettre.echec ? `<p class="alerte">Le dernier envoi n'a pas abouti. ${esc(lettre.echec)}</p>` : ""}
+    <p>Prête à partir. Relisez d'abord l'e-mail de test reçu dans votre boîte.</p>
+    <details><summary>${lettre.titres.length} article${lettre.titres.length > 1 ? "s" : ""}</summary><ul>${lettre.titres.map(t => `<li>${esc(t)}</li>`).join("")}</ul></details>
+    <p class="note">Pour la corriger, passez par ${brevo} : c'est la version de Brevo qui part.</p>
+    <button type="button" class="valide" id="b-envoi">Envoyer aux abonnés…</button>`}</div>`;
+}
+function confirmerEnvoi() {
+  const d = document.createElement("dialog"); d.id = "envoi"; d.setAttribute("aria-labelledby", "envoi-titre");
+  d.innerHTML = `<h2 id="envoi-titre">Envoyer la lettre à ${nbAbonnes()} ?</h2><p>« ${esc(lettre.objet)} »</p><p>L'envoi est immédiat et ne peut pas être annulé.</p>
+    ${abonnes.length > 300 ? `<p>L'offre gratuite de Brevo s'arrête à 300 e-mails par jour : vérifiez votre offre avant d'envoyer.</p>` : ""}
+    <div><button type="button" class="secondaire" autofocus>Annuler</button><button type="button" class="valide">Envoyer maintenant</button></div>`;
+  document.body.append(d);
+  d.onclose = () => d.remove();
+  d.querySelector(".secondaire").onclick = () => d.close();
+  d.querySelector(".valide").onclick = () => { d.close(); envoyerLettre(); };
+  d.showModal();
+}
+async function envoyerLettre() {
+  const l = lettre;
+  $("#b-envoi").disabled = true;
+  try {
+    await gh(`/issues/${l.n}/labels`, { method: "POST", body: JSON.stringify({ labels: ["envoyer"] }) });
+    l.cours = true;
+    toast("Envoi demandé : la lettre part d'ici une minute.");
+  } catch (e) { toast("L'envoi n'a pas pu être demandé : " + e.message); }
+  if (file === "newsletter") afficherAbonnes();
+}
 function afficherAbonnes() {
   onglets(); enFiche(false);
   $("#app").style.cssText = "flex:1;display:flex;min-height:0";
   const jour = d => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
   const recents = abonnes.filter(([, d]) => Date.now() - new Date(d) < 7 * 864e5).length;
-  $("#app").innerHTML = `<section class="abonnes"><h2>${erreurAbonnes || !suiviAbonnes ? "Newsletter" : `${abonnes.length} abonné${abonnes.length > 1 ? "s" : ""}`}</h2>
+  $("#app").innerHTML = `<section class="abonnes">${blocLettre()}<h2>${erreurAbonnes || !suiviAbonnes ? "Newsletter" : `${abonnes.length} abonné${abonnes.length > 1 ? "s" : ""}`}</h2>
   ${erreurAbonnes ? `<p>La liste des abonnés n'a pas pu être lue : ${esc(erreurAbonnes)}.</p>`
     : !suiviAbonnes ? `<p>La liste n'a pas encore été copiée depuis Brevo. La mise en route est expliquée dans le <a href="https://github.com/${DEPOT}#abonnés" target="_blank" rel="noopener">README</a>.</p>`
     : `<p>${recents} inscription${recents > 1 ? "s" : ""} ces 7 derniers jours, ${+suiviAbonnes.desinscrits || 0} désinscription(s) au total.</p>
@@ -1610,6 +1663,7 @@ function afficherAbonnes() {
     Pour retirer ou corriger une adresse, passez par <a href="https://app.brevo.com" target="_blank" rel="noopener">Brevo</a>.</p>
   <label for="q-abonne">Chercher une adresse</label><input id="q-abonne" type="search" autocomplete="off" value="${esc(chercheAbonne)}">
   <table><thead><tr><th scope="col">Adresse</th><th scope="col">Inscription</th></tr></thead><tbody id="lignes-abonnes"></tbody></table>`}</section>`;
+  if ($("#b-envoi")) $("#b-envoi").onclick = confirmerEnvoi;
   if (!$("#q-abonne")) return;
   const montrer = () => {
     const lus = abonnes.filter(([a]) => sansAccent(a).includes(sansAccent(chercheAbonne.trim())));
