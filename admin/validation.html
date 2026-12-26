@@ -958,7 +958,7 @@ const API_CONTACTS = "https://api.github.com/repos/arkotheapp-rgb/arkeosena-cont
 const RE_CONTACTS = /<!-- arkeosena:contacts (\{[\s\S]*?\}) -->/;
 const CHAMPS_CONTACT = [["email", "Email *"], ["service", "Service *"], ["prenom", "Prénom"], ["nom", "Nom"], ["fonction", "Fonction"]];
 const SERVICES = ["Accueil", "Direction", "Conservation", "Collections", "Communication", "Presse", "Médiation et publics", "Réservations", "Documentation"];
-let contacts = new Map(), etatContacts = "";  // identifiant du musée -> { n, liste } ; état : "" (lus), "absent" ou l'erreur
+let contacts = new Map(), etatContacts = "";  // identifiant du musée -> { n, liste } ; état : "" (lus), "absent" (dépôt invisible pour la clé), "permission" ou l'erreur
 const brouillonsContacts = new Map();
 async function ghContacts(chemin, options = {}) {
   const r = await fetch(API_CONTACTS + chemin, { cache: "no-store", ...options, headers: { Authorization: "Bearer " + cle, Accept: "application/vnd.github+json", "Content-Type": "application/json" } });
@@ -969,7 +969,8 @@ function lireContacts(issue) {
   try { const d = JSON.parse(issue.body.match(RE_CONTACTS)[1]); return Array.isArray(d.contacts) ? d : null; } catch (e) { return null; }
 }
 async function listerContacts() {
-  if ((await ghContacts("")).private !== true) throw new Error("le dépôt des contacts n'est pas privé");
+  const depot = await ghContacts("").catch(e => { throw [403, 404].includes(e.statut) ? Object.assign(e, { etat: "absent" }) : e; });
+  if (depot.private !== true) throw new Error("le dépôt des contacts n'est pas privé");
   const lus = new Map();
   for (let page = 1; ; page++) {
     const lot = await ghContacts(`/issues?state=open&per_page=100&direction=asc&page=${page}`);
@@ -979,7 +980,7 @@ async function listerContacts() {
 }
 async function chargerContacts() {
   try { contacts = await listerContacts(); etatContacts = ""; }
-  catch (e) { contacts = new Map(); etatContacts = [403, 404].includes(e.statut) ? "absent" : e.message; }
+  catch (e) { contacts = new Map(); etatContacts = e.etat || ([403, 404].includes(e.statut) ? "permission" : e.message); }
 }
 const listeContacts = id => brouillonsContacts.get(id) || contacts.get(id)?.liste || [];
 const memesContacts = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -992,8 +993,12 @@ function formContacts(liste) {
   }).join("");
 }
 function blocContacts(m) {
-  const aide = etatContacts === "absent" ? `<p class="note">Votre clé d'accès n'ouvre pas encore le dépôt privé des contacts. Dans <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">vos clés GitHub</a>, ouvrez celle d'Arkeosena, ajoutez <b>arkeosena-contacts</b> aux dépôts choisis, enregistrez, puis cliquez sur ↻ ici.</p>`
-    : etatContacts ? `<p class="note">Les contacts n'ont pas pu être lus : ${esc(etatContacts)}. Cliquez sur ↻ pour réessayer.</p>` : "";
+  const cles = `<a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">vos clés GitHub</a>`;
+  const raison = etatContacts === "absent" ? `La clé enregistrée dans ce navigateur ne voit pas le dépôt privé <b>arkeosena-contacts</b>. Dans ${cles}, ajoutez-le aux dépôts de votre clé, puis réessayez. S'il y est déjà, ce navigateur utilise une autre clé : cliquez sur « Changer de clé ».`
+    : etatContacts === "permission" ? `La clé voit le dépôt privé, mais pas son contenu. Dans ${cles}, donnez-lui la permission <b>Issues : Read and write</b>, puis réessayez.`
+    : etatContacts ? `Les contacts n'ont pas pu être lus : ${esc(etatContacts)}.` : "";
+  const aide = raison && `<p class="note">${raison}</p><button type="button" class="secondaire" id="b-contacts-relire">Réessayer</button>
+    <button type="button" class="secondaire" id="b-contacts-cle">Changer de clé</button>`;
   return `<fieldset class="champs" id="contacts"><legend>Contacts</legend>${aide || `<div id="liste-contacts">${formContacts(listeContacts(m.id))}</div>
     <datalist id="services">${SERVICES.map(s => `<option value="${s}">`).join("")}</datalist>
     <button type="button" class="secondaire" id="b-contact">+ Ajouter un contact</button>
@@ -1006,7 +1011,18 @@ function saisirContacts() {
 }
 const contactVide = c => !CHAMPS_CONTACT.some(([k]) => c[k]);
 function brancherContacts() {
-  const bloc = $("#liste-contacts"); if (!bloc) return;
+  const bloc = $("#liste-contacts");
+  if (!bloc) {
+    if (!$("#b-contacts-relire")) return;  // musée retiré de la base
+    $("#b-contacts-cle").onclick = () => { garderMusee(); if (document.body.classList.contains("en-fiche")) fermerFiche(); $("#oublier").click(); };
+    $("#b-contacts-relire").onclick = async ev => {
+      ev.currentTarget.disabled = true;
+      await chargerContacts();
+      if (etatContacts) toast("Les contacts restent inaccessibles.");
+      if (file === "musee" && $("#contacts")) { garderMusee(); afficherMusees(); $("#contacts")?.scrollIntoView({ block: "center" }); }
+    };
+    return;
+  }
   $("#b-contact").onclick = () => {
     const liste = [...saisirContacts(), {}];
     bloc.innerHTML = formContacts(liste); $(`#c-${liste.length - 1}-email`).focus();
