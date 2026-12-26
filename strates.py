@@ -152,6 +152,11 @@ details .articles{margin-top:24px}
 /* Page « À propos ». */
 .mentions{max-width:728px}.mentions h2{font-size:27px;line-height:1.15;margin:2.2rem 0 .6rem;color:var(--accent)}.mentions h2:first-child{margin-top:0}
 .mentions h3{font-size:19px;margin:1.2rem 0 .3rem}.mentions p{margin:0 0 .9rem}
+/* Newsletter. */
+.lettre{background:var(--ciel);padding:34px 0}.lettre .colonne{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px}
+.lettre h2{font-size:28px;line-height:1.1;margin-bottom:6px}.lettre p{max-width:44rem}
+.bouton{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;background:var(--encre);color:#fff;font-weight:600;text-decoration:none}.bouton:hover{background:var(--accent)}
+.formulaire{display:block;width:100%;height:620px;border:0;margin:20px 0}
 footer{background:var(--encre);color:#fff;padding:30px 0;font-size:15px}footer a{margin-left:18px}
 .titre{font-size:clamp(34px,4vw,50px);line-height:1.06}
 @media(max-width:1000px){header p{display:none}.strate>.colonne{grid-template-columns:minmax(0,1fr);gap:28px}
