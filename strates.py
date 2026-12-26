@@ -143,7 +143,7 @@ summary{display:inline-flex;align-items:center;min-height:44px;margin-top:28px;f
 details .articles{margin-top:24px}
 /* Expositions. */
 .expos{padding-block:52px 60px}.intitule{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;margin-bottom:26px}
-.intitule h2,.partie{font-size:36px;line-height:1.1}.intitule a{font-weight:600}.partie{margin:0 0 24px}.grille+.partie{margin-top:52px}.grille+.source,.source+.partie{margin-top:40px}
+.intitule h2,.partie{font-size:36px;line-height:1.1}.intitule a{font-weight:600}.partie{margin:0 0 24px}.grille+.partie,.partie.suite{margin-top:52px}.grille+.source,.source+.partie{margin-top:40px}
 .grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 36px}.expo{display:grid;gap:16px;align-content:start}
 .expo h3{font-size:23px;line-height:1.15}
 /* Une affiche d'exposition, souvent verticale, se montre en entier. */

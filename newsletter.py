@@ -36,6 +36,15 @@ def corps() -> str:
 </div>"""
 
 
+def corps_confirmee(derniers: str) -> str:
+    """Page où Brevo ramène le lecteur après son clic de confirmation ; derniers : les derniers articles, en HTML."""
+    return f"""<div class="mentions">
+<p>Merci ! Vous recevrez la newsletter d'Arkeosena chaque {JOUR} : l'essentiel des découvertes de la semaine et les expositions à voir.</p>
+<p>Pour être sûr de la recevoir, ajoutez contact@arkeosena.com à vos contacts.</p>
+</div>{derniers}
+<p class="source"><a href="./">Voir toutes les actualités</a> · <a href="expositions.html">Voir les expositions</a></p>"""
+
+
 def donnees_personnelles() -> str:
     """Paragraphes de la page « À propos », une fois la newsletter ouverte."""
     return """<p><b>Newsletter.</b> Si vous vous inscrivez, votre adresse e-mail est enregistrée, avec votre accord, pour vous envoyer
