@@ -931,7 +931,7 @@ const COMPTES = [["facebook", "Facebook"], ["instagram", "Instagram"]];
 const VERIFIE = "Vérifié par l'éditeur";
 const TITULAIRES = ["Propre au musée", "Commune ou réseau"];
 const CHAMPS_MUSEE = ["nom", "ville", "departement", "region", "type", "adresse", "telephone", ...LIENS_MUSEE.map(l => l[0]), "facebook", "instagram",
-  "horaires", "note", "facebook_titulaire", "facebook_source", "instagram_titulaire", "instagram_source", "valide"];
+  "horaires", "note", "facebook_titulaire", "facebook_source", "instagram_titulaire", "instagram_source", "image", "credit", "valide"];
 // Une validation que GitHub n'a pas enregistrée ne compte pas.
 const estValide = m => !!m.valide && !(m.attente === "echec" && m.refuses?.valide);
 const aConfirmer = (m, k) => !!m[k] && (m[k + "_source"] || "").includes("à confirmer");
@@ -1067,6 +1067,16 @@ function ficheMusee(regions) {
     <datalist id="departements">${departements.map(d => `<option value="${esc(d)}">`).join("")}</datalist>
     <label for="u-region">Région *</label>${choix("region", regions.map(r => r[0]), "Choisir une région")}
     <label for="u-type">Type *</label>${choix("type", TYPES_MUSEE, "Choisir un type")}
+    <fieldset id="photos"><legend>Photo</legend>
+      <input type="hidden" id="u-image" value="${esc(m.image)}"><div id="u-apercu"></div>
+      <button type="button" class="secondaire" id="b-fichier"><span class="pc">Choisir une photo sur mon PC</span><span class="tel">Choisir une photo du téléphone</span></button>
+      <button type="button" class="secondaire tel" id="b-camera">Prendre une photo</button>
+      <button type="button" class="secondaire" id="b-sans">Retirer la photo</button>
+      <input id="r-fichier" type="file" accept="image/*" hidden>
+      <input id="r-camera" type="file" accept="image/*" capture="environment" hidden>
+      <div id="bloc-credit"><label for="u-credit">Crédit de la photo (auteur ou organisme) *</label><input id="u-credit" value="${esc(m.credit)}" placeholder="ex. Marie Dupont, musée de Bibracte">
+      <p class="note">N'envoyez que vos propres photos ou celles dont vous avez l'autorisation : le fichier est enregistré dans le dépôt GitHub, qui est public.</p></div>
+    </fieldset>
     <fieldset class="champs"><legend>Pages internet</legend>${LIENS_MUSEE.map(([k, nom]) => lien(k, nom)).join("")}</fieldset>
     <fieldset class="champs"><legend>Réseaux sociaux</legend>${COMPTES.map(([k, nom]) => `${lien(k, nom)}
       <label for="u-${k}_titulaire">Compte ${nom} de</label>${choix(k + "_titulaire", TITULAIRES, "Non précisé")}
@@ -1084,6 +1094,29 @@ function ficheMusee(regions) {
   $("#cadre").innerHTML = `<div class="barre">Site du musée${page ? `<a href="${esc(page)}" target="_blank" rel="noopener noreferrer">Si la page reste blanche, l'ouvrir ici</a>` : " : adresse inconnue"}</div>
     ${page ? `<iframe ${GRAND.matches ? "src" : "data-src"}="${esc(page)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" title="Site du musée"></iframe>` : ""}`;
   $("#b-retour").onclick = () => { garderMusee(); listeMusees(); fermerFiche(); };
+  const montrerPhoto = () => {
+    const url = $("#u-image").value, bloc = $("#u-apercu");
+    $("#b-sans").hidden = $("#bloc-credit").hidden = !url;
+    bloc.innerHTML = url ? `<img src="${esc(envois.get(url)?.apercu || url)}" alt="Photo du musée" style="display:block;max-width:100%;max-height:260px;border-radius:4px;margin:8px 0">` : "";
+    // Envoyée, mais le site n'est pas encore reconstruit.
+    if (url) bloc.firstChild.onerror = () => { bloc.innerHTML = `<p class="note">La photo ne s'affiche pas encore. Après un enregistrement, l'aperçu arrive en une à deux minutes.</p>`; };
+  };
+  montrerPhoto();
+  $("#b-fichier").onclick = () => $("#r-fichier").click();
+  $("#b-camera").onclick = () => $("#r-camera").click();
+  $("#b-sans").onclick = () => { $("#u-image").value = $("#u-credit").value = ""; montrerPhoto(); };
+  $("#r-fichier").onchange = $("#r-camera").onchange = async ev => {
+    const champFichier = ev.target, fichier = champFichier.files[0]; if (!fichier) return;
+    try {
+      const apercu = await reduireImage(fichier);
+      if (!champFichier.isConnected) return;  // une autre fiche a été ouverte entre-temps
+      const url = `images/${origine.id}-${Date.now().toString(36)}.jpg`;
+      envois.set(url, { apercu, envoyee: false });
+      $("#u-image").value = url; $("#u-credit").value = "";
+      montrerPhoto(); $("#u-credit").focus();
+    } catch (err) { toast("Photo refusée : " + err.message + "."); }
+    champFichier.value = "";
+  };
   $("#b-oui").onclick = () => enregistrerMusee(origine, origine.retire ? { retire: false } : { ...saisirMusee(origine), ...(estValide(origine) ? {} : { valide: aujourdhui() }) });
   if ($("#b-attente")) $("#b-attente").onclick = () => enregistrerMusee(origine, { ...saisirMusee(origine), ...(origine.valide || origine.refuses?.valide ? { valide: "" } : {}) });
   if ($("#b-non")) $("#b-non").onclick = ev => {
@@ -1117,6 +1150,7 @@ function garderMusee() {
 function erreurMusee(m) {
   for (const [k, nom] of [["nom", "le nom du musée"], ["ville", "la ville"], ["region", "la région"], ["type", "le type"]]) if (!m[k]) return [k, `Indiquez ${nom}.`];
   for (const [k, nom] of [...LIENS_MUSEE, ...COMPTES]) if (m[k] && !/^https?:\/\/[^\s<>"]+$/.test(m[k])) return [k, `${nom} : indiquez l'adresse complète (https://…).`];
+  if (m.image && !m.credit) return ["credit", "Indiquez le crédit de la photo."];
   return null;
 }
 async function enregistrerMusee(m, champs) {
@@ -1137,6 +1171,7 @@ async function enregistrerMusee(m, champs) {
         retrait ? (champs.retire ? "Retiré de la base." : "Remis dans la base.") : [champs.valide && "Fiche validée.", champs.valide === "" && "Fiche à valider.", modifies.length && "Champs modifiés : " + modifies.join(", ")].filter(Boolean).join(" ")}\n` };
     const issue = await gh(reprise ? `/issues/${m.n}` : "/issues", { method: reprise ? "PATCH" : "POST", body: JSON.stringify(reprise ? contenu : { ...contenu, labels: ["musée"] }) });
     Object.assign(m, { n: issue.number, attente: "echec", refuses: champs });  // si l'étiquette n'est pas posée, un nouvel essai reprend la même issue
+    if (champs.image) await envoyerImage(m, champs.image);
     await gh(`/issues/${issue.number}/labels`, { method: "POST", body: JSON.stringify({ labels: ["modifier"] }) });
     Object.assign(m, champs, { corrige: m.corrige || estCorrection(m.id, champs), attente: "cours", refuses: null }); delete m.nouveau;
     brouillons.delete(m.id);
