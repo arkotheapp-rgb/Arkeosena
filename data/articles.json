@@ -1139,6 +1139,15 @@
       "recherche_image": "Cognac",
       "images_proposees": [
         {
+          "url": "images/ab794730a54a-my4k10sn.jpg",
+          "page": "",
+          "titre": "Cognac_header3",
+          "description": "",
+          "auteur": "© Éveha - J. Moquel (Pixalt)",
+          "licence": "",
+          "licence_url": ""
+        },
+        {
           "url": "images/ab794730a54a-mxxuly04.jpg",
           "page": "",
           "titre": "Anneau de terre brisé, intérieur épuré",
@@ -1221,11 +1230,11 @@
         }
       ],
       "image": {
-        "url": "images/ab794730a54a-mxxuly04.jpg",
+        "url": "images/ab794730a54a-my4k10sn.jpg",
         "page": "",
-        "titre": "Anneau de terre brisé, intérieur épuré",
+        "titre": "Cognac_header3",
         "description": "",
-        "auteur": "Arkeosena",
+        "auteur": "© Éveha - J. Moquel (Pixalt)",
         "licence": "",
         "licence_url": ""
       }
