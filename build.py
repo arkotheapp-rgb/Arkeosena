@@ -48,6 +48,13 @@ def vers(slug: str, prefixe: str = "") -> str:
     return (prefixe or "./") if slug == "index" else f"{prefixe}{slug}.html"
 
 
+def menu(prefixe: str = "", actif: str = "") -> str:
+    """Rubriques du haut de page, puis la newsletter, mise en avant comme un bouton dès que l'inscription est ouverte."""
+    liens = [(s, t, "") for s, t in MENU] + ([("newsletter", "Newsletter", "abo")] if newsletter.FORMULAIRE else [])
+    return "".join(f'<a href="{vers(s, prefixe)}" class="{" ".join(c for c in (genre, "actif" if s == actif else "") if c)}" '
+                   f'data-titre="{t}">{t}</a>' for s, t, genre in liens)
+
+
 def marque(prefixe: str = "") -> str:
     """Logo et nom du site, avec lien vers l'accueil. Le titre principal (h1) est celui de la page."""
     return (f'<div class="marque"><a href="{vers("index", prefixe)}"><img class="logo" src="{prefixe}logo.svg" alt="" width="47" height="54">'
@@ -134,7 +141,7 @@ def page_article(a: dict, publies: list[dict], dates: tuple[str, str] = ("", "")
         f'<a href="{escape(c["lien"])}" target="_blank" rel="noopener">{escape(c.get("nom") or urlparse(c["lien"]).netloc.removeprefix("www."))}</a>'
         if c.get("lien") else escape(c["nom"])) + "</li>" for c in autres)
     avert = ("les publications citées, qui font foi" if citees else "la publication officielle citée, qui fait foi")
-    nav = "".join(f'<a href="{vers(s, "../")}" data-titre="{t}">{t}</a>' for s, t in MENU)
+    nav = menu("../")
     c = COUCHES[couche(r.get("periode") or a.get("periode", ""))]
     chemin = f"articles/{a['id']}.html"
     image = illustration(a)[0] if ill else ""
@@ -394,7 +401,7 @@ def page_expo(e: dict, etat: str = EN_COURS) -> str:
                    "Réserver</a></li>")
     img = image_expo(e, "illus affiche", "../", haut_max=600, alt=f"Visuel de l'exposition « {e['titre']} »")
     chemin = f"expositions/{e['id']}.html"
-    nav = "".join(f'<a href="{vers(s, "../")}" data-titre="{t}">{t}</a>' for s, t in MENU)
+    nav = menu("../")
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {seo.balises(URL_SITE, chemin, f"{e['titre']} : exposition ({e['ville']}) · {NOM_SITE}", e['resume'], e['image'] if img else "")}
@@ -449,8 +456,7 @@ def page(slug: str, corps: str) -> str:
     """Page de rubrique. L'erreur 404 s'affiche à n'importe quelle adresse : ses liens partent de la racine du site."""
     perdue = slug == "404"
     prefixe = f"{urlparse(URL_SITE).path}/" if perdue else ""
-    nav = "".join(f'<a href="{vers(s, prefixe)}" class="{"actif" if s == slug else ""}" data-titre="{t}">{t}</a>'
-                  for s, t in MENU)
+    nav = menu(prefixe, slug)
     if perdue:
         entete, titre_lu = f'<title>Page introuvable · {NOM_SITE}</title>\n<meta name="robots" content="noindex">', ""
     else:

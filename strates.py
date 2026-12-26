@@ -115,6 +115,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 26px;font-size:17px}
 nav a{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;text-decoration:none}
 nav a::after{content:attr(data-titre);height:0;overflow:hidden;visibility:hidden;font-weight:600}
 nav a:hover{box-shadow:inset 0 -2px currentColor}nav a.actif{font-weight:600;box-shadow:inset 0 -3px var(--accent)}
+nav .abo{min-height:36px;align-self:center;padding:0 16px;background:var(--encre);color:#fff;font-weight:600}nav .abo:hover,nav .abo.actif{background:var(--accent);box-shadow:none}
 .meta,.source,figcaption{font-size:14px;line-height:1.4}.meta b{font-weight:700}
 .meta .tag{display:inline-block;background:var(--accent);color:#fff;border-radius:3px;padding:.1rem .5rem;margin-right:.5rem;font-weight:600}
 figcaption{margin-top:6px}article .texte{display:grid;gap:8px;align-content:start}
@@ -159,15 +160,18 @@ details .articles{margin-top:24px}
 .formulaire{display:block;width:100%;height:620px;border:0;margin:20px 0}
 footer{background:var(--encre);color:#fff;padding:30px 0;font-size:15px}footer a{margin-left:18px}
 .titre{font-size:clamp(34px,4vw,50px);line-height:1.06}
-@media(max-width:1000px){header p{display:none}.strate>.colonne{grid-template-columns:minmax(0,1fr);gap:28px}
+@media(max-width:1160px){header p{display:none}}
+@media(max-width:1000px){.strate>.colonne{grid-template-columns:minmax(0,1fr);gap:28px}
 .epoque{display:flex;align-items:center;gap:18px}.epoque h2{margin:0 0 2px;font-size:32px}.objet{width:60px;height:66px;flex:none}.grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){html{scroll-padding-top:8rem}.colonne{padding-inline:20px}.bandeau{padding:8px 20px 0}.marque{font-size:1.45rem}header .logo{height:2.3rem}
 nav{gap:0 clamp(10px,4vw,18px);font-size:15px}.ciel{padding:14px 0 66px}
+/* Sur téléphone, le bouton Newsletter se place à droite du logo : les rubriques tiennent toujours sur une ligne. */
+nav .abo{position:absolute;top:9px;right:20px}
 .tete .avec-image,.autres,.articles,.articles .avec-image:first-child,.grille{grid-template-columns:minmax(0,1fr)}.tete article{gap:22px}.tete .image{order:0}.tete .texte{gap:12px}.tete .texte>p{font-size:18px}
 .articles .avec-image:first-child{gap:14px}.articles .avec-image:first-child h3,.seule h3{font-size:25px}.autres .avec-image{grid-template-columns:104px minmax(0,1fr);gap:16px}.autres h3{font-size:21px}
 .autres .image img{aspect-ratio:1}.affiche img{height:auto;max-height:300px}.strate{padding:28px 0 76px}.expos{padding-block:36px 44px}footer a{margin-left:0;display:block;margin-top:8px}}
 /* Téléphone tenu à l'horizontale : le bandeau prendrait trop de place, il défile avec la page. */
-@media(max-height:480px){html{scroll-padding-top:0}.bandeau{position:static}}
+@media(max-height:480px){html{scroll-padding-top:0}.bandeau{position:relative}}
 """
 
 
