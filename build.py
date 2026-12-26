@@ -11,6 +11,8 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlparse
 
+from strates import CSS, CSS_ARTICLE, couche, police, section_strate, objet, onde, COUCHES
+
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "data" / "articles.json"
 EXPOS = BASE / "data" / "expositions.json"
@@ -24,83 +26,12 @@ URL_SITE = (os.environ.get("URL_SITE") or "https://arkotheapp-rgb.github.io/Arke
 # (jour du tag compris, en heure UTC). Mêmes valeurs dans admin/validation.html.
 UNE_MAX = 3
 UNE_JOURS = 15
-
-
-def fond(prefixe: str) -> str:
-    """Sanglier gaulois en filigrane, très pâle, fixe derrière le texte.
-
-    Dessiné deux fois au même endroit : dans le bandeau, dont le fond opaque masque les articles qui
-    défilent, et derrière la page. Les deux partent du bas du bandeau, puis remontent pour que la frise de
-    chevrons du haut (centre à 6,7 % de la hauteur de l'image) tombe sur la ligne des rubriques.
-    """
-    return (".bandeau::after,main::before{content:'';position:fixed;z-index:-1;left:50%;pointer-events:none;"
-            "width:min(1200px,96vw);aspect-ratio:1400/788;transform:translate(-50%,calc(-6.7% - 21.7px));"
-            f"background:url({prefixe}sanglier.webp) center/100% 100% no-repeat}}"
-            "main::before{margin-top:-1rem}")  # annule la marge intérieure de main
+EXPOS_ACCUEIL = 3  # expositions annoncées au bas des pages d'actualités ; toutes sont sur la page Expositions
 
 
 RUBRIQUES = [("index", "À la une", None), ("france", "France", "France"),
              ("europe", "Europe", "Europe"), ("monde", "Monde", "Monde")]
 MENU = [(s, t) for s, t, _ in RUBRIQUES] + [("expositions", "Expositions")]
-
-CSS = """
-:root{--fond:#faf7f2;--texte:#2b2620;--doux:#6b6358;--accent:#8a4b2a;--ligne:#e4ddd2}
-*{box-sizing:border-box}body{margin:0;font:17px/1.55 Georgia,serif;background:var(--fond);color:var(--texte)}
-/* Logo et rubriques restent en haut pendant le défilement ; clip-path retient le filigrane dans le bandeau. */
-/* La barre de défilement est toujours là : sans elle, les pages courtes se décaleraient vers la droite. */
-html{overflow-y:scroll;scroll-padding-top:11rem}.bandeau{position:sticky;top:0;z-index:1;background:var(--fond);clip-path:inset(0)}
-/* Logo, nom et rubriques partent du bord gauche de la colonne des articles (820 px, marge de 1rem). */
-header,nav{--bord:max(1rem,calc(50% - 410px + 1rem))}
-header{border-bottom:1px solid var(--ligne);padding:1.2rem var(--bord)}
-header h1{margin:0;font-size:1.7rem;letter-spacing:.02em}header h1 a{display:inline-flex;vertical-align:top;align-items:center;gap:.6rem;color:inherit;text-decoration:none}
-header .logo{display:block;height:3.4rem;width:auto}header p{margin:.2rem 0 0;color:var(--doux);font:14px system-ui,sans-serif}
-nav{display:flex;gap:1.4rem;padding:.7rem var(--bord);border-bottom:1px solid var(--ligne);font:15px system-ui,sans-serif}
-nav a{color:var(--texte);text-decoration:none}nav a.actif{color:var(--accent);font-weight:600}
-/* Copie invisible en gras : chaque rubrique garde la même largeur, active ou non. */
-nav a{display:inline-flex;flex-direction:column}nav a::after{content:attr(data-titre);height:0;overflow:hidden;visibility:hidden;font-weight:600}
-main{max-width:820px;margin:0 auto;padding:1rem}
-article{display:grid;grid-template-columns:1fr 160px;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--ligne)}
-article.sans-image{grid-template-columns:1fr}
-article img{width:160px;height:110px;object-fit:cover;border-radius:4px}
-figure{margin:0}figcaption{font-size:.7rem;color:#7a7063;line-height:1.3;margin-top:.2rem}
-.vignette figcaption{width:160px}.illus{margin:0 0 1.2rem}
-.meta{font:13px system-ui,sans-serif;color:var(--doux);margin-bottom:.3rem}
-.meta b{color:var(--accent);font-weight:600}
-.meta .tag{display:inline-block;background:var(--accent);color:#fff;border-radius:3px;padding:.12rem .45rem 0;margin-right:.5rem;font-weight:600}
-article h2{font-size:1.2rem;margin:.1rem 0 .4rem}article h2 a{color:inherit;text-decoration:none}
-article p{margin:0}.source{font:13px system-ui,sans-serif;margin-top:.5rem}.source a{color:var(--accent)}
-footer{max-width:820px;margin:2rem auto;padding:1rem;color:var(--doux);font:13px system-ui,sans-serif}
-.partie{font-size:1.35rem;color:var(--accent);margin:1.6rem 0 0}
-/* Image recadrée dans la page de validation : voir balise_image(). */
-.recadre{display:block;position:relative;overflow:hidden;border-radius:4px}.illus .recadre{border-radius:6px}
-.recadre img{position:absolute;max-width:none!important;max-height:none!important;object-fit:fill!important;border-radius:0!important}
-article h3{font-size:1.2rem;margin:.1rem 0 .4rem}article h3 a{color:inherit;text-decoration:none}
-.pratique{list-style:none;padding:0;margin:.7rem 0 0;font:14px/1.6 system-ui,sans-serif}.pratique b{font-weight:600;color:var(--doux)}
-@media(max-width:600px){nav{gap:.3rem .5rem;flex-wrap:wrap}article{grid-template-columns:1fr}article img{width:100%;height:180px}.vignette figcaption{width:auto}
-header{padding-block:.5rem}header h1{font-size:1.4rem}header .logo{height:2.4rem}header p{font-size:12px;line-height:1.3}}
-/* Téléphone tenu à l'horizontale : le bandeau prendrait trop de place, il défile avec la page. */
-@media(max-height:480px){html{scroll-padding-top:0}.bandeau{position:static}}
-/* Une affiche d'exposition, souvent verticale, se montre en entier. */
-article .affiche img{height:auto;max-height:240px;object-fit:contain;object-position:left top}
-.illus.affiche img{display:block;max-width:100%;max-height:600px;border-radius:6px}
-"""
-
-
-CSS_ARTICLE = """
-.lecture{max-width:720px;margin-left:max(0px,calc(50% - 410px))}.titre{font-size:2rem;line-height:1.15;margin:.3rem 0 .8rem}
-.chapo{font-size:1.2rem;color:#3d362e;margin:0 0 1.2rem}.une{width:100%;max-height:420px;object-fit:cover;border-radius:6px}
-.lecture h2{font-size:1.25rem;margin:1.8rem 0 .5rem;color:var(--accent)}.lecture p{margin:0 0 .9rem}
-.fiche{list-style:none;padding:1rem 1.2rem;margin:2rem 0 1rem;border:1px solid var(--ligne);border-radius:8px;background:#fff;font:15px/1.8 system-ui,sans-serif}
-.fiche b{display:inline-block;min-width:7.5rem}/* Le titre d'une exposition peut dépasser la colonne de texte ; plus long, il se partage en lignes égales. */
-.titre.large{text-wrap:balance}@media(min-width:960px){.titre.large{margin-right:-100px}}
-@media(max-width:600px){.titre.large{font-size:1.6rem}}
-/* Avec une affiche : texte et informations à gauche, affiche à droite ; l'un sous l'autre sur petit écran. */
-@media(min-width:860px){.lecture.duo{max-width:1040px}.duo .titre.large{margin-right:0}
-.duo .cote{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:2rem;align-items:start}
-.duo .illus{grid-area:1/2;margin:.4rem 0 0}.duo .texte{grid-area:1/1}.duo .fiche{margin-top:1.4rem}}
-.infos li{display:flex}.infos b{flex:none}.infos span{white-space:pre-line}.avert{font:13px system-ui,sans-serif;color:var(--doux)}
-"""
-
 
 def icone(prefixe: str = "") -> str:
     """Logo dans l'onglet du navigateur."""
@@ -132,6 +63,11 @@ def lien_article(a: dict, prefixe: str = "") -> str:
     return f"{prefixe}articles/{a['id']}.html" if a.get("redaction") else escape(a["lien"])
 
 
+def composer(t: str) -> str:
+    """Titre ou chapô en HTML, sans coupure de ligne dans « 7 000 ans » ou « 150 m² »."""
+    return re.sub(r"(?<=\d) (?=\d{3}(?!\d)|m²|ans\b|km\b|%)| (?=[:;?!»])|(?<=«) ", "\u00a0", escape(t or ""))
+
+
 def paragraphes(t: str) -> str:
     return "".join(f"<p>{escape(p.strip())}</p>" for p in (t or "").split("\n\n") if p.strip())
 
@@ -159,21 +95,25 @@ def page_article(a: dict) -> str:
         if c.get("lien") else escape(c["nom"])) + "</li>" for c in autres)
     avert = ("les publications citées, qui font foi" if citees else "la publication officielle citée, qui fait foi")
     nav = "".join(f'<a href="../{s}.html" data-titre="{t}">{t}</a>' for s, t in MENU)
+    c = COUCHES[couche(r.get("periode") or a.get("periode", ""))]
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(a['titre'])} · {NOM_SITE}</title>
 <meta name="description" content="{escape(a.get('chapo', ''))}">
 {icone('../')}
-<style>{CSS}{CSS_ARTICLE}{fond('../')}</style></head><body>
+<style>{police('../')}{CSS}{CSS_ARTICLE}</style></head><body>
 <div class="bandeau"><header>{marque('../')}</header>
-<nav>{nav}</nav></div><main class="lecture">
+<nav>{nav}</nav></div><main><div class="ciel"><div class="lecture">
 <div class="meta">{surtitre(a)}</div>
-<h1 class="titre">{escape(a['titre'])}</h1>
-<p class="chapo">{escape(a.get('chapo', ''))}</p>{img}
-{corps}
+<h1 class="titre">{composer(a['titre'])}</h1>
+<p class="chapo">{composer(a.get('chapo', ''))}</p></div></div>
+<div class="lecture corps">{img}
+{corps}</div>
+<section class="strate" style="background:{c.fond};color:{c.texte}">{onde(1, c.fond)}<div class="lecture">
+<div class="epoque">{objet(c)}<h2>{escape(c.nom)}</h2></div>
 <ul class="fiche">{lignes}<li><b>🔗</b> <a href="{escape(a['lien'])}" target="_blank" rel="noopener">Voir la publication originale</a></li>{videos}{citees}</ul>
 <p class="avert">Article rédigé par Arkeosena d'après {avert}.</p>
-</main></body></html>"""
+</div></section></main></body></html>"""
 
 
 def surtitre(a: dict) -> str:
@@ -249,19 +189,48 @@ def illustration(a: dict, prefixe: str = "", vignette: bool = False) -> tuple[st
     return None
 
 
-def carte(a: dict) -> str:
-    e = a.get("expo")
-    ill = None if e else illustration(a, vignette=True)
-    img = image_expo(e, "vignette affiche") if e else (f'<figure class="vignette">{balise_image(ill[0], cadre_article(a, vignette=True), 'loading="lazy" ', forme=16 / 11)}'
+def carte(a: dict, tete: bool = False) -> str:
+    """Un article : en tête de page (grand titre, grande image) ou dans la couche de sa période."""
+    ill = illustration(a, vignette=True)
+    attente = "" if tete else 'loading="lazy" '
+    img = (f'<figure class="image">{balise_image(ill[0], cadre_article(a, vignette=True), attente, forme=1.2 if tete else 1.45)}'
            f'<figcaption>{ill[1]}</figcaption></figure>') if ill else ""
-    meta = ('<span class="tag">Exposition</span>' if e else "") + surtitre(a)
-    visite = f'<ul class="pratique"><li>{escape(dates_expo(e, a["etat"]))}, {escape(e["lieu"])}, {escape(e["ville"])}</li></ul>' if e else ""
-    return f"""<article class="{'' if img else 'sans-image'}"><div>
-<div class="meta">{meta}</div>
-<h2><a href="{lien_article(a)}"{'' if e or a.get('redaction') else ' target="_blank" rel="noopener"'}>{escape(a['titre'])}</a></h2>
-<p>{escape(a.get('chapo', ''))}</p>{visite}
+    n = 2 if tete else 3
+    return f"""<article class="{'avec-image' if img else 'sans-image'}">{img}<div class="texte">
+<div class="meta">{surtitre(a)}</div>
+<h{n}><a href="{lien_article(a)}"{'' if a.get('redaction') else ' target="_blank" rel="noopener"'}>{composer(a['titre'])}</a></h{n}>
+<p>{composer(a.get('chapo', ''))}</p>
 <div class="source">Source officielle : <a href="{escape(a['lien'])}" target="_blank" rel="noopener">{escape(a['source'])}</a></div>
-</div>{img}</article>"""
+</div></article>"""
+
+
+def corps_actus(articles: list[dict], expos: list[tuple[dict, str]]) -> str:
+    """Page d'actualités : l'article de tête et les autres « À la Une » en surface, puis une couche par période.
+
+    articles : dans l'ordre d'affichage, les « À la Une » en premier (voir en_tete) ; expos : (exposition, état).
+    """
+    une = [a for a in articles if a.get("en_tete")]
+    # La tête de page a besoin d'une image : le dernier « À la Une » illustré, sinon le premier article.
+    premier = next((a for a in une if illustration(a)), None) or next(iter(articles), None)
+    if not premier:
+        haut = '<div class="ciel"><p class="colonne">Aucune actualité pour le moment.</p></div>'
+    else:
+        autres = [a for a in une if a is not premier]
+        haut = (f'<div class="ciel"><div class="colonne tete">{carte(premier, tete=True)}</div>'
+                + (f'<div class="colonne autres">{"".join(carte(a) for a in autres)}</div>' if autres else "") + "</div>")
+        articles = [a for a in articles if a is not premier and a not in autres]
+    rangees: dict[str, list[str]] = {}
+    for a in articles:
+        cle = couche((a.get("redaction") or {}).get("periode") or a.get("periode", ""))
+        rangees.setdefault(cle, []).append(carte(a))
+    strates = "".join(section_strate(COUCHES[cle], rangees[cle], i)
+                      for i, cle in enumerate(c for c in COUCHES if c in rangees))
+    bas = ""
+    if expos:
+        bas = ('<section class="colonne expos"><div class="intitule"><h2>Expositions</h2>'
+               '<a href="expositions.html">Toutes les expositions</a></div><div class="grille">'
+               + "".join(carte_expo(e, etat) for e, etat in expos[:EXPOS_ACCUEIL]) + "</div></section>")
+    return haut + strates + bas
 
 
 def dates_expo(e: dict, etat: str = "") -> str:
@@ -310,15 +279,15 @@ def image_expo(e: dict, classe: str, prefixe: str = "", haut_max: int = 240) -> 
 
 
 def carte_expo(e: dict, etat: str = EN_COURS) -> str:
-    img = image_expo(e, "vignette affiche")
+    img = image_expo(e, "image affiche", haut_max=300)
     fiche = f"expositions/{e['id']}.html"
-    return f"""<article class="{'' if img else 'sans-image'}"><div>
+    return f"""<article class="expo">{img}<div class="texte">
 <div class="meta">{surtitre_expo(e, etat)}</div>
-<h3><a href="{fiche}">{escape(e['titre'])}</a></h3>
+<h3><a href="{fiche}">{composer(e['titre'])}</a></h3>
 <p>{escape(e['resume'])}</p>
 <ul class="pratique"><li><b>Lieu :</b> {escape(e['lieu'])}, {escape(e['ville'])}</li></ul>
 <div class="source"><a href="{fiche}">{"Voir la présentation" if etat == TERMINEE else "Horaires, tarifs et accès"}</a> · Source officielle : <a href="{escape(e['lien'])}" target="_blank" rel="noopener">{escape(e['source'])}</a></div>
-</div>{img}</article>"""
+</div></article>"""
 
 
 def page_expo(e: dict, etat: str = EN_COURS) -> str:
@@ -344,16 +313,16 @@ def page_expo(e: dict, etat: str = EN_COURS) -> str:
 <title>{escape(e['titre'])} · {NOM_SITE}</title>
 <meta name="description" content="{escape(e['resume'])}">
 {icone('../')}
-<style>{CSS}{CSS_ARTICLE}{fond('../')}</style></head><body>
+<style>{police('../')}{CSS}{CSS_ARTICLE}</style></head><body>
 <div class="bandeau"><header>{marque('../')}</header>
-<nav>{nav}</nav></div><main class="lecture{" duo" if img else ""}">
+<nav>{nav}</nav></div><main><div class="ciel"><div class="lecture large">
 <div class="meta">{surtitre_expo(e, etat)}</div>
-<h1 class="titre large">{escape(e['titre'])}</h1>
-<div class="cote">{img}<div class="texte">
+<h1 class="titre">{composer(e['titre'])}</h1></div></div>
+<div class="lecture large corps{" duo" if img else ""}"><div class="cote">{img}<div class="texte">
 <p>{escape(e['resume'])}</p>
 <ul class="fiche infos">{lignes}<li><b>🔗 Source</b> <a href="{escape(e['lien'])}" target="_blank" rel="noopener">{escape(e['source'])}</a></li></ul>
 <p class="avert">{avert}</p>
-</div></div>
+</div></div></div>
 </main></body></html>"""
 
 
@@ -369,7 +338,7 @@ def repartir_expos(expos: list[dict], jour: date | None = None) -> tuple[list[di
 
 def corps_expos(en_cours: list[dict], a_venir: list[dict], terminees: list[dict]) -> str:
     parties = [("En ce moment", en_cours, EN_COURS), ("À venir", a_venir, A_VENIR)]
-    corps = "\n".join(f'<h2 class="partie">{t}</h2>' + "\n".join(carte_expo(e, etat) for e in liste)
+    corps = "\n".join(f'<h2 class="partie">{t}</h2><div class="grille">' + "\n".join(carte_expo(e, etat) for e in liste) + "</div>"
                       for t, liste, etat in parties if liste) or "<p>Aucune exposition annoncée pour le moment.</p>"
     # Seul lien vers les archives : hors du menu, mais à portée des moteurs de recherche.
     return corps + ('<p class="source"><a href="archives-expositions.html">Archives des expositions</a></p>' if terminees else "")
@@ -379,8 +348,13 @@ def corps_archives(terminees: list[dict]) -> str:
     """Expositions terminées, par année de fermeture."""
     annees = sorted({e["fin"][:4] for e in terminees}, reverse=True)
     return ('<p class="source"><a href="expositions.html">Voir les expositions du moment</a></p>'
-            + "\n".join(f'<h2 class="partie">Expositions terminées en {an}</h2>'
-                        + "\n".join(carte_expo(e, TERMINEE) for e in terminees if e["fin"][:4] == an) for an in annees))
+            + "\n".join(f'<h2 class="partie">Expositions terminées en {an}</h2><div class="grille">'
+                        + "\n".join(carte_expo(e, TERMINEE) for e in terminees if e["fin"][:4] == an) + "</div>" for an in annees))
+
+
+def page_simple(titre: str, corps: str) -> str:
+    """Titre sur fond de ciel, puis le contenu."""
+    return f'<div class="ciel"><h2 class="colonne titre">{escape(titre)}</h2></div><div class="colonne expos">{corps}</div>'
 
 
 def plan_du_site(chemins: list[str]) -> str:
@@ -398,10 +372,10 @@ def page(slug: str, titre: str, corps: str) -> str:
 <title>{escape(titre)} · {NOM_SITE}</title>
 <link rel="alternate" type="application/rss+xml" href="rss.xml" title="{NOM_SITE}">
 {icone()}
-<style>{CSS}{fond('')}</style></head><body>
+<style>{police()}{CSS}</style></head><body>
 <div class="bandeau"><header>{marque()}<p>Les découvertes et la recherche archéologiques, d'après les sources officielles</p></header>
 <nav>{nav}</nav></div><main>{corps}</main>
-<footer>{"Vérifiez les dates et les horaires auprès du lieu avant votre visite." if slug == "expositions" else "Chaque article résume une publication officielle et renvoie vers elle."} <a href="rss.xml">Flux RSS</a></footer>
+<footer><div class="colonne">{"Vérifiez les dates et les horaires auprès du lieu avant votre visite." if slug == "expositions" else "Chaque article résume une publication officielle et renvoie vers elle."} <a href="rss.xml">Flux RSS</a></div></footer>
 </body></html>"""
 
 
@@ -441,25 +415,28 @@ def construire() -> int:
                      key=lambda a: a.get("date") or "", reverse=True)
     expos = json.loads(EXPOS.read_text(encoding="utf-8")) if EXPOS.exists() else []
     en_cours, a_venir, terminees = repartir_expos(expos)
-    # Une exposition est aussi annoncée parmi les actualités, jusqu'à sa fermeture (place : voir actu_expo).
+    # Une exposition est aussi annoncée dans le flux RSS et au bas des pages d'actualités, jusqu'à sa fermeture.
     actus = sorted(publies + [actu_expo(e, EN_COURS) for e in en_cours] + [actu_expo(e, A_VENIR) for e in a_venir],
                    key=lambda a: a.get("date") or "", reverse=True)
     tete = en_tete(publies)
-    ordre = tete + [a for a in actus if a not in tete]
+    ordre = tete + [a for a in publies if a not in tete]
     # Le flux RSS suit les dates de publication : une exposition ajoutée après son ouverture y reste une nouveauté.
     flux = sorted(({**a, "date": a["expo"].get("publiee_le", "")} if a.get("expo") else a for a in actus),
                   key=lambda a: a.get("date") or "", reverse=True)
+    annoncees = [(e, EN_COURS) for e in en_cours] + [(e, A_VENIR) for e in a_venir]
     SORTIE.mkdir(exist_ok=True)
     for slug, titre, zone in RUBRIQUES:
-        liste = [a for a in ordre if zone is None or a["zone"] == zone]
-        corps = "\n".join(carte(a) for a in liste) or "<p>Aucune actualité pour le moment.</p>"
+        liste = [{**a, "en_tete": a in tete} for a in ordre if zone is None or a["zone"] == zone]
+        corps = corps_actus(liste,
+                            [(e, etat) for e, etat in annoncees if zone is None or actu_expo(e, etat)["zone"] == zone])
         (SORTIE / f"{slug}.html").write_text(page(slug, titre, corps), encoding="utf-8")
     (SORTIE / "expositions.html").write_text(
-        page("expositions", "Expositions", corps_expos(en_cours, a_venir, terminees)), encoding="utf-8")
+        page("expositions", "Expositions", page_simple("Expositions", corps_expos(en_cours, a_venir, terminees))), encoding="utf-8")
     archives = SORTIE / "archives-expositions.html"
     archives.unlink(missing_ok=True)
     if terminees:
-        archives.write_text(page("archives-expositions", "Archives des expositions", corps_archives(terminees)), encoding="utf-8")
+        archives.write_text(page("archives-expositions", "Archives des expositions",
+                                 page_simple("Archives des expositions", corps_archives(terminees))), encoding="utf-8")
     (SORTIE / "expositions").mkdir(exist_ok=True)
     for ancienne in (SORTIE / "expositions").glob("*.html"):
         ancienne.unlink()  # les expositions supprimées ne doivent pas rester en ligne
@@ -480,8 +457,8 @@ def construire() -> int:
     if (BASE / "data" / "images").exists():
         shutil.copytree(BASE / "data" / "images", SORTIE / "images", dirs_exist_ok=True)
     shutil.copy(BASE / "assets" / "logo.svg", SORTIE / "logo.svg")
+    shutil.copytree(BASE / "assets" / "polices", SORTIE / "polices", dirs_exist_ok=True)
     # Page de validation (protégée par la clé GitHub de l'éditeur, non indexée)
-    shutil.copy(BASE / "assets" / "sanglier.webp", SORTIE / "sanglier.webp")
     admin = BASE / "admin" / "validation.html"
     if admin.exists():
         (SORTIE / "validation.html").write_text(admin.read_text(encoding="utf-8"), encoding="utf-8")
