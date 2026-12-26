@@ -149,6 +149,9 @@ details .articles{margin-top:24px}
 /* Une affiche d'exposition, souvent verticale, se montre en entier. */
 .affiche img{width:auto;aspect-ratio:auto;height:300px;object-fit:contain;object-position:left bottom}.affiche .recadre img{height:auto}
 .pratique{list-style:none;padding:0;margin:0;font-size:16px}
+/* Page « À propos ». */
+.mentions{max-width:728px}.mentions h2{font-size:27px;line-height:1.15;margin:2.2rem 0 .6rem;color:var(--accent)}.mentions h2:first-child{margin-top:0}
+.mentions h3{font-size:19px;margin:1.2rem 0 .3rem}.mentions p{margin:0 0 .9rem}
 footer{background:var(--encre);color:#fff;padding:30px 0;font-size:15px}footer a{margin-left:18px}
 .titre{font-size:clamp(34px,4vw,50px);line-height:1.06}
 @media(max-width:1000px){header p{display:none}.strate>.colonne{grid-template-columns:minmax(0,1fr);gap:28px}
