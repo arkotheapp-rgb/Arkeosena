@@ -805,24 +805,52 @@ function etatExpo(e) {
   if (e.enCours) return "Préparation en cours";
   if (e.etape === "brouillon" && e.origine === "collecte") return "Trouvée par la collecte · à compléter";
   if (e.etape === "brouillon") return "À compléter";
-  const jour = maintenant().slice(0, 10);
-  return e.fin && e.fin < jour ? "Terminée · en archives" : e.debut > jour ? "En ligne · à venir" : "En ligne · en cours";
+  if (terminee(e)) return `Terminée le ${dateCourte(e.fin)}`;
+  return aVenir(e) ? `À venir · dès le ${dateCourte(e.debut)}` : e.fin ? `En cours · jusqu'au ${dateCourte(e.fin)}` : "En cours · sans date de fin";
+}
+// L'archivage ne demande aucun geste : il découle de la date de fin, comme sur le site (repartir_expos dans build.py).
+const terminee = e => !!e.fin && e.fin < maintenant().slice(0, 10);
+const aVenir = e => e.debut > maintenant().slice(0, 10);
+const dateCourte = d => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+let ongletExpo = "brouillon";
+const ongletDe = e => e.etape !== "publie" ? "brouillon" : terminee(e) ? "archive" : "publie";
+// Dans l'ordre du site pour « Publiées » (en cours, la première à fermer d'abord, puis à venir) et « Archives » (la dernière fermée d'abord).
+const TRI_EXPO = {
+  brouillon: (a, b) => (b.n === NOUVELLE) - (a.n === NOUVELLE) || (b.debut || "").localeCompare(a.debut || ""),
+  publie: (a, b) => aVenir(a) - aVenir(b) || (aVenir(a) ? a.debut.localeCompare(b.debut) : (a.fin || "9999").localeCompare(b.fin || "9999")),
+  archive: (a, b) => b.fin.localeCompare(a.fin),
+};
+const exposDe = onglet => expos.filter(e => ongletDe(e) === onglet).sort(TRI_EXPO[onglet]);
+const VIDE_EXPO = {
+  brouillon: "Aucune exposition à compléter. La prochaine collecte en apportera peut-être ; vous pouvez aussi en ajouter une.",
+  publie: "Aucune exposition en ligne pour le moment.",
+  archive: "Aucune exposition archivée. Une exposition publiée arrive ici le lendemain de sa date de fin.",
+};
+function noteArchivage(e) {
+  if (e.etape !== "publie") return "";
+  return `<p class="note">${terminee(e) ? "Exposition terminée, archivée automatiquement : sa page reste en ligne dans les archives du site. Pour la remettre dans « Publiées », repoussez sa date de fin."
+    : e.fin ? `Archivage automatique après le ${dateCourte(e.fin)}.`
+    : "Sans date de fin, cette exposition ne sera jamais archivée automatiquement."}</p>`;
+}
+function ajouterExpo() {
+  if (!expos.some(x => x.n === NOUVELLE)) expos.push(expoVide());
+  ongletExpo = "brouillon"; courante = NOUVELLE; afficherExpos(); ouvrirFiche();
 }
 function afficherExpos() {
   onglets();
-  if (!expos.length) expos.push(expoVide());
-  // D'abord les fiches à compléter, puis les expositions en ligne, les plus récentes en tête.
-  expos.sort((a, b) => (a.etape === "publie") - (b.etape === "publie") || (a.n === NOUVELLE ? -1 : b.n === NOUVELLE ? 1 : 0) || (b.debut || "").localeCompare(a.debut || ""));
-  const e = expos.find(x => x.n === courante) || expos[0]; courante = e.n;
+  const liste = exposDe(ongletExpo);
+  if (!liste.length) { if (document.body.classList.contains("en-fiche")) fermerFiche(); $("#app").innerHTML = `<p id="message">${VIDE_EXPO[ongletExpo]}</p>`; return; }
+  const e = liste.find(x => x.n === courante) || liste[0]; courante = e.n;
+  const zone = "expo-" + ongletExpo, avant = $("#liste"), defile = avant?.dataset.file === zone ? avant.scrollTop : 0;
   const publie = e.etape === "publie", nouvelle = e.n === NOUVELLE;
   const champ = (k, nom, attr = "") => `<label for="e-${k}">${nom}</label><input id="e-${k}" value="${esc(e[k])}" ${attr}>`;
   $("#app").style.cssText = "flex:1;display:flex;min-height:0";
   $("#app").innerHTML = `<main style="flex:1">
-  <nav id="liste" aria-label="Expositions"><button id="b-expo"><span class="t"><b>+ Ajouter une exposition</b></span></button>
-    ${expos.map(x => `<button data-n="${x.n}" ${x === e ? 'aria-current="true"' : ""}><span class="s">${esc(etatExpo(x))}${x.ville ? " · " + esc(x.ville) : ""}</span><span class="t">${esc(x.titre || "Sans titre")}</span></button>`).join("")}</nav>
+  <nav id="liste" data-file="${zone}" aria-label="Expositions">${liste.map(x => `<button data-n="${x.n}" ${x === e ? 'aria-current="true"' : ""}><span class="s">${esc(etatExpo(x))}${x.ville ? " · " + esc(x.ville) : ""}</span><span class="t">${esc(x.titre || "Sans titre")}</span></button>`).join("")}</nav>
   <section id="fiche" class="expo">
     <div class="retour tel"><button type="button" id="b-retour">‹ Liste</button><span>${esc(etatExpo(e))}</span></div>
     <div class="entete"><div class="site">${nouvelle ? "Ajouter une exposition" : esc(e.titre || "Exposition sans titre")}</div><div class="domaine">${esc(etatExpo(e))}</div></div>
+    ${noteArchivage(e)}
     ${e.origine === "collecte" && !e.enCours && !publie ? `<div class="avis oui">Repérée sur la page du musée. Cliquez sur « Préremplir d'après la source », relisez, puis publiez, ou abandonnez la fiche.</div>` : ""}
     ${e.enCours ? `<div class="avis oui">Arkeosena prépare la fiche. Elle s'affichera ici toute seule d'ici une à deux minutes.</div>`
       : e.panne ? `<div class="avis non">La préparation n'a pas abouti. Relancez-la, ou complétez la fiche vous-même et publiez.</div>`
@@ -863,6 +891,7 @@ function afficherExpos() {
   <section id="cadre"><div class="barre">Page source${e.lien ? `<a href="${esc(e.lien)}" target="_blank" rel="noopener noreferrer">Si la page reste blanche, l'ouvrir ici</a>` : ""}</div>
     ${/^https?:\/\//.test(e.lien || "") ? `<iframe ${GRAND.matches ? "src" : "data-src"}="${esc(e.lien)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" title="Page source"></iframe>` : ""}</section>
   </main>`;
+  $("#liste").scrollTop = defile;
   const compter = () => { const l = $("#e-resume").value.trim().length; $("#e-compte").textContent = `(${l} / ${RESUME_MAX} caractères)`; $("#e-compte").style.color = l > RESUME_MAX ? "var(--non)" : ""; };
   compter(); $("#e-resume").oninput = compter;
   suivreExpo(e);
@@ -892,10 +921,9 @@ function afficherExpos() {
   };
   $("#liste").onclick = ev => {
     const b = ev.target.closest("button"); if (!b) return;
-    if (!TELEPHONE.matches || b.id || +b.dataset.n !== courante) {
+    if (!TELEPHONE.matches || +b.dataset.n !== courante) {
       if (courante === NOUVELLE) saisirExpo(e);  // une fiche pas encore enregistrée ne se perd pas
-      if (b.id && !expos.some(x => x.n === NOUVELLE)) expos.push(expoVide());
-      courante = b.id ? NOUVELLE : +b.dataset.n; afficherExpos();
+      courante = +b.dataset.n; afficherExpos();
     }
     ouvrirFiche();
   };
@@ -951,9 +979,16 @@ async function deciderExpo(e, etiquette) {
     // Une étiquette déjà posée ne déclenche rien : on l'enlève d'abord pour que chaque clic compte.
     await gh(`/issues/${e.n}/labels/${etiquette}`, { method: "DELETE" }).catch(x => { if (!x.message.startsWith("404")) throw x; });
     await gh(`/issues/${e.n}/labels`, { method: "POST", body: JSON.stringify({ labels: [etiquette] }) });
+    // Une fiche publiée quitte « À compléter » : on enchaîne sur la suivante, à défaut la précédente.
+    if ((retrait || etiquette === "publier") && courante === e.n) {
+      const memes = exposDe(ongletExpo), k = memes.indexOf(e);
+      courante = (memes[k + 1] || memes[k - 1])?.n ?? null;
+    }
     if (retrait) { expos = expos.filter(x => x !== e); if (document.body.classList.contains("en-fiche")) fermerFiche(); }
     else Object.assign(e, saisie, { echec: false, panne: false, enCours: etiquette === "valide", etape: etiquette === "valide" ? "brouillon" : "publie" });
-    toast({ valide: "Préparation en cours : la fiche s'affichera d'ici une à deux minutes.", publier: "Publiée : en ligne d'ici une à deux minutes.",
+    // Une date de fin corrigée peut faire passer la fiche de « Publiées » à « Archives », ou l'inverse : on la suit.
+    if (etiquette === "modifier" && courante === e.n) ongletExpo = ongletDe(e);
+    toast({ valide: "Préparation en cours : la fiche s'affichera d'ici une à deux minutes.", publier: `Publiée : en ligne d'ici une à deux minutes. Retrouvez-la dans « ${ongletDe(e) === "archive" ? "Archives" : "Publiées"} ».`,
       modifier: "Modifications enregistrées : en ligne d'ici une à deux minutes.", supprimer: "Supprimée : elle disparaît du site d'ici une à deux minutes.", rejeter: "Fiche abandonnée." }[etiquette]);
     if (file === "expo") afficherExpos();
   } catch (x) {
@@ -1533,12 +1568,16 @@ async function demanderSource(s, d) {
 
 
 // Rubriques de l'administration. Pour en ajouter une : une ligne ici et sa fonction d'affichage.
-// Sans « afficher », la rubrique est celle des articles, avec ses onglets.
+// Sans « afficher », la rubrique est celle des articles. Une rubrique à onglets donne l'onglet ouvert, le nombre de
+// fiches de chacun, et ce que font un clic sur un onglet et le bouton « + Ajouter ».
 let file = "trier", dernierOnglet = "trier";
 const nbFiches = e => fiches.filter(f => f.etape === e).length;
+const nbExpos = onglet => expos.filter(e => e.n !== NOUVELLE && ongletDe(e) === onglet).length;
 const RUBRIQUES = [
-  { cle: "articles", nom: "Articles", nb: () => nbFiches("trier") + nbFiches("relire"), onglets: [["trier", "À trier"], ["relire", "À relire"], ["publie", "Publiés"]] },
-  { cle: "expo", nom: "Expositions", nb: () => expos.filter(e => e.n !== NOUVELLE).length, afficher: () => afficherExpos() },
+  { cle: "articles", nom: "Articles", nb: () => nbFiches("trier") + nbFiches("relire"), onglets: [["trier", "À trier"], ["relire", "À relire"], ["publie", "Publiés"]],
+    ouvert: () => file, nbOnglet: e => nbFiches(e), ouvrir: e => { file = dernierOnglet = e; }, ajout: "un article", ajouter: () => ecranAjout() },
+  { cle: "expo", nom: "Expositions", nb: () => nbExpos("brouillon"), onglets: [["brouillon", "À compléter"], ["publie", "Publiées"], ["archive", "Archives"]],
+    ouvert: () => ongletExpo, nbOnglet: e => nbExpos(e), ouvrir: e => { ongletExpo = e; }, ajout: "une exposition", ajouter: () => ajouterExpo(), afficher: () => afficherExpos() },
   { cle: "musee", nom: "Musées", nb: () => musees.filter(m => !m.retire && !m.nouveau).length, afficher: () => afficherMusees() },
   { cle: "source", nom: "Sources", nb: () => listeSources.filter(s => s.active && !s.nouveau).length, afficher: () => afficherSources() },
 ];
@@ -1547,8 +1586,8 @@ function onglets() {
   const active = rubrique();
   $("#rubriques").innerHTML = RUBRIQUES.map(r => `<button data-r="${r.cle}" ${r === active ? 'aria-current="page"' : ""}>${r.nom} (${r.nb()})</button>`).join("")
     + `<button id="b-maj" aria-label="Recharger les fiches" title="Recharger les fiches">↻</button>`;
-  $("#compte").innerHTML = !active.onglets ? "" : active.onglets.map(([e, nom]) => `<button class="onglet" data-e="${e}" ${file === e ? 'aria-current="true"' : ""}>${nom} (${nbFiches(e)})</button>`).join("")
-    + `<button class="onglet" id="b-ajout">+ Ajouter<span class="pc"> un article</span></button>`;
+  $("#compte").innerHTML = !active.onglets ? "" : active.onglets.map(([e, nom]) => `<button class="onglet" data-e="${e}" ${active.ouvert() === e ? 'aria-current="true"' : ""}>${nom} (${active.nbOnglet(e)})</button>`).join("")
+    + `<button class="onglet" id="b-ajout">+ Ajouter<span class="pc"> ${active.ajout}</span></button>`;
   $("#rubriques").onclick = async e => {
     const b = e.target.closest("button"); if (!b) return;
     garderMusee(); garderSource();
@@ -1557,8 +1596,8 @@ function onglets() {
   };
   $("#compte").onclick = e => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.id === "b-ajout") { ecranAjout(); return; }
-    file = dernierOnglet = b.dataset.e; courante = null; afficher();
+    if (b.id === "b-ajout") { active.ajouter(); return; }
+    active.ouvrir(b.dataset.e); courante = null; afficher();
   };
 }
 async function recharger() {
