@@ -179,6 +179,7 @@ CSS_ARTICLE = """
 .lecture{max-width:1240px;margin-inline:auto;padding-inline:32px max(32px,calc(100% - 792px))}.lecture.large{padding-inline:32px}
 .ciel .titre{margin:.5rem 0 .9rem;max-width:18em}.chapo{font-size:1.25rem;line-height:1.45}.ciel{padding-bottom:40px}
 .corps{padding-block:36px 84px}.corps h2{font-size:27px;line-height:1.15;margin:2rem 0 .6rem;color:var(--accent)}.corps p{margin:0 0 .9rem}
+.encart{background:var(--ciel);padding:26px 28px 28px;margin-top:2.6rem}.corps .encart h2{margin:0 0 .5rem;color:inherit}.corps .encart p{margin-bottom:1.1rem}
 .illus{margin:0 0 1.6rem}.une{width:100%;max-height:460px;object-fit:cover}
 .fiche{list-style:none;padding:0;margin:1.4rem 0;font-size:16px}.fiche li{display:flex;gap:12px;padding:10px 0;border-top:1px solid currentColor}
 .fiche b{flex:none;width:8.6rem;font-weight:600}.fiche span{white-space:pre-line}.fiche li>*{overflow-wrap:anywhere}.avert{font-size:14px}
