@@ -24,6 +24,7 @@ RE_MUSEE = re.compile(r"<!-- arkeosena:musee (\{.*?\}) -->", re.S)
 LIENS = ["site", "facebook", "instagram", "actualites", "expositions", "agenda", "infos_pratiques", "rss", "reference"]
 CHAMPS = ["nom", "ville", "departement", "region", "type", "adresse", "telephone", *LIENS, "horaires", "note",
           "facebook_titulaire", "facebook_source", "instagram_titulaire", "instagram_source",
+          "image", "credit",  # photo du musée, dans data/images, et son auteur
           "valide"]  # valide : date à laquelle l'éditeur a validé la fiche, vide si elle reste à valider
 OBLIGATOIRES = ["nom", "ville", "region", "type"]
 TYPES = ["Musée d'archéologie", "Site archéologique ou centre d'interprétation",
@@ -78,12 +79,26 @@ def erreur(m: dict) -> str:
         return "type inconnu"
     if m.get("valide") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", m["valide"]):
         return "date de validation invalide"
+    if m.get("image") and not re.fullmatch(rf"images/{m['id']}-[0-9a-z]+\.jpg", m["image"]):
+        return "nom de photo inattendu"
+    if m.get("image") and not m.get("credit"):
+        return "crédit de la photo manquant"
     mauvais = [c for c in LIENS if m.get(c) and not re.fullmatch(r"https?://[^\s<>\"]+", m[c])]
     return "adresse invalide : " + ", ".join(mauvais) if mauvais else ""
 
 
-def corriger(mid: str, champs: dict) -> str:
-    """Enregistre les champs modifiés ; rend l'erreur, ou une chaîne vide."""
+def oublier_photos(mid: str, gardee: str) -> None:
+    """Efface les photos que la fiche n'utilise plus : elles ne doivent pas rester en ligne."""
+    for chemin in (collect.BASE / "data" / "images").glob(f"{mid}-*.jpg"):
+        if f"images/{chemin.name}" != gardee:
+            chemin.unlink()
+
+
+def corriger(mid: str, champs: dict, recuperer=None) -> str:
+    """Enregistre les champs modifiés ; rend l'erreur, ou une chaîne vide.
+
+    `recuperer` range dans data/images la photo reçue ; appelé une fois la fiche vérifiée.
+    """
     corrections = _json(CORRECTIONS, {})
     origine = next((m for m in _json(RELEVE, []) if m["id"] == mid), None)
     if origine is None and not mid.startswith("E"):
@@ -91,9 +106,15 @@ def corriger(mid: str, champs: dict) -> str:
     nouvelles = {**corrections.get(mid, {}), **champs}
     if not nouvelles.get("retire"):
         nouvelles.pop("retire", None)
-        probleme = erreur({**(origine or {}), **nouvelles})
+        probleme = erreur({**(origine or {}), **nouvelles, "id": mid})
         if probleme:
             return probleme
+    if recuperer and champs.get("image"):
+        try:
+            recuperer(champs["image"])
+        except ValueError as exc:
+            return str(exc)
+    photo = nouvelles.get("image", (origine or {}).get("image", ""))
     if origine:  # une valeur identique au relevé n'est plus une correction
         nouvelles = {k: v for k, v in nouvelles.items() if k == "retire" or v != origine.get(k, "")}
     corrections.pop(mid, None)
@@ -101,6 +122,7 @@ def corriger(mid: str, champs: dict) -> str:
         corrections[mid] = nouvelles
     CORRECTIONS.write_text(json.dumps(dict(sorted(corrections.items())), ensure_ascii=False, indent=1) + "\n",
                            encoding="utf-8")
+    oublier_photos(mid, photo)
     return ""
 
 
@@ -113,7 +135,11 @@ def traiter(etiquette: str, issue: dict) -> bool:
     if not lue:
         print("Fiche de musée illisible pour l'issue", issue["number"], file=sys.stderr)
         return False
-    probleme = corriger(*lue)
+
+    def recuperer(url: str) -> None:
+        issues.recuperer_image({"id": lue[0], "redaction": {"image": {"url": url}}}, issue["number"])
+
+    probleme = corriger(*lue, recuperer if issues.actif() else None)
     if issues.actif():
         s, depot = issues._session()
         adresse = f"{issues.API}/repos/{depot}/issues/{issue['number']}"

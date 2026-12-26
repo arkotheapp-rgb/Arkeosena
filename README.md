@@ -117,7 +117,9 @@ permet de chercher, filtrer, corriger, ajouter ou retirer un musée, et de confi
 Dans la liste, un « V » sur fond vert signale une fiche validée, un « x » sur fond orange une fiche qui reste à valider ; les filtres
 « À valider » et « Validés » les isolent. **Valider la fiche** enregistre vos corrections et pose le tag « Validé » ; **Enregistrer sans
 valider** garde la fiche à valider. Une fiche validée se corrige sans perdre son tag ; **Remettre à valider** le retire.
-Cette base n'est pas affichée sur le site public. Le relevé est dans `data/musees.json` et peut être remplacé en entier par un relevé plus
+Le cadre **Photo** enregistre une photo du musée, depuis l'ordinateur ou le téléphone, avec son crédit obligatoire. Elle est réduite à
+1 400 pixels au plus et rangée dans `data/images` ; une photo remplacée ou retirée en est effacée.
+Cette base n'est pas affichée sur le site public, mais ses photos, comme tout le dépôt, sont accessibles à qui en connaît l'adresse. Le relevé est dans `data/musees.json` et peut être remplacé en entier par un relevé plus
 récent ; vos modifications sont à part, dans `data/musees_corrections.json`, et l'emportent toujours. `musees.charger()`
 rend la base corrigée.
 
