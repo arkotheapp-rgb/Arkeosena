@@ -98,6 +98,7 @@ vides et propose un résumé de cinq lignes, à relire avant de publier. Vous po
 Une illustration peut être ajoutée avec son crédit : elle s'affiche en vignette dans la liste et en grand sur la page de l'exposition.
 Dès sa publication, l'exposition est aussi annoncée parmi les actualités (accueil, rubrique du pays et flux RSS), avec un lien vers
 sa page. L'annonce suit les corrections de la fiche et disparaît à la fin de l'exposition.
+Elle est classée à la date de début de l'exposition ; avant l'ouverture, elle reste à sa date de publication.
 Sur le site, l'onglet « Expositions » montre celles en cours, puis celles à venir ; une exposition terminée quitte
 l'onglet la nuit suivante. Sa page reste en ligne à la même adresse, sans les informations de visite, et rejoint la page
 « Archives des expositions », accessible en bas de l'onglet. Toutes les pages sont listées pour les moteurs de recherche
