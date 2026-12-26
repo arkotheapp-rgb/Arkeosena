@@ -98,6 +98,10 @@ header .onglet[aria-current]{background:#1f4e9c;color:#fff;border-color:#1f4e9c}
 .lien{display:flex;gap:8px;align-items:center}.lien a{flex:none;color:var(--bleu);font-size:14px}
 fieldset.champs>label:not(.coche){display:block;margin:12px 0 4px;font-size:12px;font-weight:600;color:var(--doux)}
 fieldset.champs input:not([type=checkbox]){width:100%;margin:0}
+.contact{border-top:1px solid var(--ligne);margin-top:12px;padding-bottom:4px}.contact:first-child{border-top:0;margin-top:0}
+fieldset .contact label{display:block;margin:10px 0 4px;min-height:0;font-size:12px;font-weight:600;color:var(--doux)}
+.contact .retirer{border:0;background:none;color:var(--non);font:inherit;font-size:13px;cursor:pointer;padding:8px 0}
+#contacts .secondaire{margin:10px 0 6px}
 .tel{display:none}
 @media(max-width:1100px){main{grid-template-columns:220px minmax(0,1fr)}#cadre{display:none}}
 /* Téléphone : la liste ou la fiche en plein écran. Même condition que TELEPHONE dans le script. */
@@ -110,6 +114,7 @@ header .compte{display:grid;grid-template-columns:repeat(4,auto);gap:6px}
 header .onglet{margin:0;min-height:44px;padding:4px;font-size:14px}
 .filtres{position:static}.filtres select,.filtres input{font-size:16px}.lien a{padding:12px 0;font-size:16px}
 fieldset.champs>label:not(.coche){min-height:0;font-size:14px;margin:12px 0 4px}
+fieldset .contact label:not(.photo){font-size:14px;margin:12px 0 4px;min-height:0}.contact .retirer{min-height:44px;font-size:15px}#contacts .secondaire{width:100%}
 main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 #liste,#fiche{grid-area:1/1;border-right:0;overscroll-behavior:contain}
 /* visibility plutôt que display : la liste garde sa position de défilement */
@@ -311,11 +316,11 @@ function ecranCle() {
   <p>Cette page agit sur les fiches du dépôt GitHub. Elle a besoin d'une clé d'accès personnelle, créée une seule fois :</p>
   <ol><li>Ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">la création de clé sur GitHub</a>.</li>
   <li>Nom : « Arkeosena administration ». Expiration : 1 an.</li>
-  <li><b>Repository access</b> : « Only select repositories », puis choisissez <b>Arkeosena</b>.</li>
+  <li><b>Repository access</b> : « Only select repositories », puis choisissez <b>Arkeosena</b> et <b>arkeosena-contacts</b> (le dépôt privé des contacts des musées).</li>
   <li><b>Permissions → Issues</b> : « Read and write ». Rien d'autre.</li>
   <li>Cliquez sur « Generate token », copiez la clé et collez-la ici.</li></ol>
   <label for="champ-cle">Clé d'accès</label><input id="champ-cle" type="password" autocomplete="off" placeholder="github_pat_…">
-  <p style="font-size:13px;color:var(--doux)">La clé reste dans ce navigateur. Elle ne donne accès qu'aux fiches de ce dépôt.</p>
+  <p style="font-size:13px;color:var(--doux)">La clé reste dans ce navigateur. Elle ne donne accès qu'aux fiches de ces dépôts.</p>
   <button id="valider-cle">Se connecter</button></div>`;
   $("#valider-cle").onclick = async () => {
     cle = $("#champ-cle").value.trim();
@@ -947,6 +952,90 @@ const ETATS_MUSEE = [
   ["Retirés de la base", m => m.retire],
 ];
 let musees = [], erreurMusees = "";
+// Contacts des musées : des données personnelles, qui ne doivent jamais entrer dans ce dépôt, public. Elles sont dans
+// les issues d'un dépôt privé, une par musée. Supprimer l'issue sur GitHub efface aussi l'historique des contacts.
+const API_CONTACTS = "https://api.github.com/repos/arkotheapp-rgb/arkeosena-contacts";
+const RE_CONTACTS = /<!-- arkeosena:contacts (\{[\s\S]*?\}) -->/;
+const CHAMPS_CONTACT = [["email", "Email *"], ["service", "Service *"], ["prenom", "Prénom"], ["nom", "Nom"], ["fonction", "Fonction"]];
+const SERVICES = ["Accueil", "Direction", "Conservation", "Collections", "Communication", "Presse", "Médiation et publics", "Réservations", "Documentation"];
+let contacts = new Map(), etatContacts = "";  // identifiant du musée -> { n, liste } ; état : "" (lus), "absent" ou l'erreur
+const brouillonsContacts = new Map();
+async function ghContacts(chemin, options = {}) {
+  const r = await fetch(API_CONTACTS + chemin, { cache: "no-store", ...options, headers: { Authorization: "Bearer " + cle, Accept: "application/vnd.github+json", "Content-Type": "application/json" } });
+  if (!r.ok) throw Object.assign(new Error(r.status + " " + (await r.text()).slice(0, 200)), { statut: r.status });
+  return r.json();
+}
+function lireContacts(issue) {
+  try { const d = JSON.parse(issue.body.match(RE_CONTACTS)[1]); return Array.isArray(d.contacts) ? d : null; } catch (e) { return null; }
+}
+async function listerContacts() {
+  if ((await ghContacts("")).private !== true) throw new Error("le dépôt des contacts n'est pas privé");
+  const lus = new Map();
+  for (let page = 1; ; page++) {
+    const lot = await ghContacts(`/issues?state=open&per_page=100&direction=asc&page=${page}`);
+    for (const i of lot) { const d = !i.pull_request && lireContacts(i); if (d && !lus.has(d.id)) lus.set(d.id, { n: i.number, liste: d.contacts }); }
+    if (lot.length < 100) return lus;
+  }
+}
+async function chargerContacts() {
+  try { contacts = await listerContacts(); etatContacts = ""; }
+  catch (e) { contacts = new Map(); etatContacts = [403, 404].includes(e.statut) ? "absent" : e.message; }
+}
+const listeContacts = id => brouillonsContacts.get(id) || contacts.get(id)?.liste || [];
+const memesContacts = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+function formContacts(liste) {
+  return liste.map((c, i) => {
+    const champ = ([k, nom]) => `<div><label for="c-${i}-${k}">${nom}</label><input id="c-${i}-${k}" data-k="${k}" value="${esc(c[k])}" autocomplete="off" ${k === "email" ? 'type="email" placeholder="presse@musee.fr"' : k === "service" ? 'list="services"' : ""}></div>`;
+    const [email, service, prenom, nom, fonction] = CHAMPS_CONTACT.map(champ);
+    return `<div class="contact">${email}<div class="deux">${service}${fonction}</div><div class="deux">${prenom}${nom}</div>
+      <button type="button" class="retirer" data-i="${i}" aria-label="Retirer le contact ${esc(c.email || i + 1)}">Retirer ce contact</button></div>`;
+  }).join("");
+}
+function blocContacts(m) {
+  const aide = etatContacts === "absent" ? `<p class="note">Votre clé d'accès n'ouvre pas encore le dépôt privé des contacts. Dans <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">vos clés GitHub</a>, ouvrez celle d'Arkeosena, ajoutez <b>arkeosena-contacts</b> aux dépôts choisis, enregistrez, puis cliquez sur ↻ ici.</p>`
+    : etatContacts ? `<p class="note">Les contacts n'ont pas pu être lus : ${esc(etatContacts)}. Cliquez sur ↻ pour réessayer.</p>` : "";
+  return `<fieldset class="champs" id="contacts"><legend>Contacts</legend>${aide || `<div id="liste-contacts">${formContacts(listeContacts(m.id))}</div>
+    <datalist id="services">${SERVICES.map(s => `<option value="${s}">`).join("")}</datalist>
+    <button type="button" class="secondaire" id="b-contact">+ Ajouter un contact</button>
+    <p class="note" style="margin:4px 0">Enregistrés dans un dépôt privé, avec le reste de la fiche. Ils n'apparaissent ni sur le site ni dans le dépôt public.</p>`}</fieldset>`;
+}
+// Les contacts affichés, lignes vides comprises ; null si le bloc n'est pas modifiable.
+function saisirContacts() {
+  const bloc = $("#liste-contacts"); if (!bloc) return null;
+  return [...bloc.querySelectorAll(".contact")].map(c => Object.fromEntries([...c.querySelectorAll("[data-k]")].map(e => [e.dataset.k, e.value.trim()])));
+}
+const contactVide = c => !CHAMPS_CONTACT.some(([k]) => c[k]);
+function brancherContacts() {
+  const bloc = $("#liste-contacts"); if (!bloc) return;
+  $("#b-contact").onclick = () => {
+    const liste = [...saisirContacts(), {}];
+    bloc.innerHTML = formContacts(liste); $(`#c-${liste.length - 1}-email`).focus();
+  };
+  bloc.onclick = ev => {
+    const b = ev.target.closest(".retirer"); if (!b) return;
+    bloc.innerHTML = formContacts(saisirContacts().filter((_, i) => i !== +b.dataset.i)); $("#b-contact").focus();
+  };
+}
+// Premier champ de contact à corriger : [identifiant du champ, message].
+function erreurContacts(liste) {
+  for (const [i, c] of liste.entries()) {
+    if (contactVide(c)) continue;
+    if (!/^[^\s@<>",;:]+@[^\s@<>",;:]+\.[^\s@<>",;:.]+$/.test(c.email)) return [`c-${i}-email`, "Contact : indiquez une adresse email complète."];
+    if (!c.service) return [`c-${i}-service`, "Contact : indiquez le service."];
+  }
+  return null;
+}
+async function enregistrerContacts(m, liste) {
+  const connu = contacts.get(m.id);
+  // Un autre appareil a pu enregistrer entre-temps : ne pas effacer ses contacts.
+  const actuel = connu ? lireContacts(await ghContacts(`/issues/${connu.n}`))?.contacts : (await listerContacts()).get(m.id)?.liste;
+  if (!memesContacts(actuel || [], connu?.liste || [])) throw new Error("les contacts ont changé sur un autre appareil. Cliquez sur ↻ puis reprenez votre saisie");
+  const contenu = { title: `[Contacts] ${m.nom}, ${m.ville}`.slice(0, 250),
+    body: `<!-- arkeosena:contacts ${JSON.stringify({ id: m.id, contacts: liste }).replace(/--/g, "-\\u002d")} -->\nFiche ${m.id} : ${liste.length} contact(s). À modifier depuis la page d'administration.\n` };
+  const issue = await ghContacts(connu ? `/issues/${connu.n}` : "/issues", { method: connu ? "PATCH" : "POST", body: JSON.stringify(contenu) });
+  contacts.set(m.id, { n: issue.number, liste });
+  brouillonsContacts.delete(m.id);
+}
 const filtres = { texte: "", region: "", type: "", etat: 0 };
 const brouillons = new Map();  // identifiant -> champs modifiés, pas encore enregistrés
 const nouvelId = () => "E" + [...crypto.getRandomValues(new Uint8Array(5))].map(o => o.toString(16).padStart(2, "0")).join("");
@@ -990,8 +1079,9 @@ async function chargerMusees() {
     musees = [...parId.values()];
     if (enAjout && !parId.has(enAjout.id)) musees.push(enAjout);
   } catch (e) { erreurMusees = e.message; }
+  await chargerContacts();
 }
-const mots = m => sansAccent([m.nom, m.ville, m.departement, m.region, m.id].join(" "));
+const mots = m => sansAccent([m.nom, m.ville, m.departement, m.region, m.id, ...listeContacts(m.id).flatMap(c => Object.values(c))].join(" "));
 function museesFiltres() {
   const cherches = sansAccent(filtres.texte).split(/\s+/).filter(Boolean);
   return musees.filter(m => m.nouveau || (ETATS_MUSEE[filtres.etat][1](m) && (!filtres.region || m.region === filtres.region)
@@ -999,7 +1089,7 @@ function museesFiltres() {
     .sort((a, b) => !!b.nouveau - !!a.nouveau || (a.ville || "").localeCompare(b.ville || "", "fr") || (a.nom || "").localeCompare(b.nom || "", "fr"));
 }
 function etiquetteMusee(m) {
-  return m.nouveau ? "Nouvelle fiche" : m.attente === "echec" ? "Non enregistré" : brouillons.has(m.id) ? "Modifications non enregistrées"
+  return m.nouveau ? "Nouvelle fiche" : m.attente === "echec" ? "Non enregistré" : brouillons.has(m.id) || brouillonsContacts.has(m.id) ? "Modifications non enregistrées"
     : COMPTES.some(([k]) => aConfirmer(m, k)) ? "Compte à confirmer" : "";
 }
 function repereMusee(m) {
@@ -1085,8 +1175,9 @@ function ficheMusee(regions) {
     <label for="u-horaires">Horaires relevés (à revérifier avant publication)</label><textarea id="u-horaires">${esc(m.horaires)}</textarea>
     ${champ("adresse", "Adresse complète")}
     ${champ("telephone", "Téléphone", 'type="tel"')}
+    ${origine.retire ? "" : blocContacts(m)}
     <label for="u-note">À savoir</label><textarea id="u-note">${esc(m.note)}</textarea>
-    <p class="note">Cette base n'est pas affichée sur le site. Elle est enregistrée dans le dépôt GitHub, qui est public : n'y mettez rien de confidentiel.</p>
+    <p class="note">Cette base n'est pas affichée sur le site. Sauf les contacts, elle est enregistrée dans un dépôt GitHub public : n'y mettez rien de confidentiel.</p>
     ${origine.retire || origine.nouveau ? "" : `<button type="button" class="secondaire" id="b-attente">${estValide(origine) ? "Remettre à valider" : "Enregistrer sans valider"}</button>`}
     <div class="boutons">${origine.retire ? `<button class="valide" id="b-oui">Remettre dans la base</button>`
       : `<button class="valide" id="b-oui">${origine.nouveau ? "Ajouter à la base" : estValide(origine) ? "Enregistrer" : "Valider la fiche"}</button><button class="nonvalide" id="b-non">${origine.nouveau ? "Abandonner" : "Retirer de la base"}</button>`}</div>`;
@@ -1101,7 +1192,7 @@ function ficheMusee(regions) {
     // Envoyée, mais le site n'est pas encore reconstruit.
     if (url) bloc.firstChild.onerror = () => { bloc.innerHTML = `<p class="note">La photo ne s'affiche pas encore. Après un enregistrement, l'aperçu arrive en une à deux minutes.</p>`; };
   };
-  montrerPhoto();
+  montrerPhoto(); brancherContacts();
   $("#b-fichier").onclick = () => $("#r-fichier").click();
   $("#b-camera").onclick = () => $("#r-camera").click();
   $("#b-sans").onclick = () => { $("#u-image").value = $("#u-credit").value = ""; montrerPhoto(); };
@@ -1123,7 +1214,7 @@ function ficheMusee(regions) {
     const b = ev.currentTarget;
     if (!b.dataset.sur) { b.dataset.sur = "1"; b.textContent = origine.nouveau ? "Confirmer l'abandon" : "Confirmer le retrait"; return; }
     if (!origine.nouveau) { enregistrerMusee(origine, { retire: true }); return; }
-    musees = musees.filter(x => x !== origine); brouillons.delete(origine.id); courante = null;
+    musees = musees.filter(x => x !== origine); brouillons.delete(origine.id); brouillonsContacts.delete(origine.id); courante = null;
     if (document.body.classList.contains("en-fiche")) fermerFiche();
     afficherMusees();
   };
@@ -1146,6 +1237,8 @@ function garderMusee() {
   if (!m || m.retire) return;
   const champs = saisirMusee(m);
   if (Object.keys(champs).length) brouillons.set(m.id, champs); else brouillons.delete(m.id);
+  const liste = saisirContacts()?.filter(c => !contactVide(c));
+  if (liste) { if (memesContacts(liste, contacts.get(m.id)?.liste || [])) brouillonsContacts.delete(m.id); else brouillonsContacts.set(m.id, liste); }
 }
 function erreurMusee(m) {
   for (const [k, nom] of [["nom", "le nom du musée"], ["ville", "la ville"], ["region", "la région"], ["type", "le type"]]) if (!m[k]) return [k, `Indiquez ${nom}.`];
@@ -1156,12 +1249,19 @@ function erreurMusee(m) {
 async function enregistrerMusee(m, champs) {
   const retrait = "retire" in champs;
   // Une demande refusée est reprise avec les nouvelles valeurs, dans la même issue.
-  if (!retrait && !Object.keys(champs).length && m.attente !== "echec") { toast("Aucune modification à enregistrer."); return; }
+  const saisis = retrait ? null : saisirContacts(), liste = saisis?.filter(c => !contactVide(c));
+  const contactsModifies = !!liste && !memesContacts(liste, contacts.get(m.id)?.liste || []);
+  const ficheModifiee = retrait || !!Object.keys(champs).length || m.attente === "echec";
+  if (!ficheModifiee && !contactsModifies) { toast("Aucune modification à enregistrer."); return; }
   const complet = { ...m, ...champs }, erreur = retrait ? null : erreurMusee(complet);
   if (erreur) { toast(erreur[1]); $("#u-" + erreur[0]).focus(); return; }
-  const boutons = [...document.querySelectorAll(".boutons button, #b-attente")];
+  const erreurContact = contactsModifies && erreurContacts(saisis);
+  if (erreurContact) { toast(erreurContact[1]); document.getElementById(erreurContact[0]).focus(); return; }
+  const boutons = [...document.querySelectorAll(".boutons button, #b-attente, #contacts button")];
   for (const b of boutons) b.disabled = true;
   try {
+    if (contactsModifies) await enregistrerContacts({ ...complet, id: m.id }, liste);
+    if (!ficheModifiee) { toast("Contacts enregistrés."); if (file === "musee") afficherMusees(); return; }
     if (m.nouveau) champs = Object.fromEntries(CHAMPS_MUSEE.filter(k => complet[k]).map(k => [k, complet[k]]));
     const reprise = m.attente === "echec" && m.n;
     if (reprise) champs = { ...m.refuses, ...champs };

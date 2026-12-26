@@ -123,6 +123,12 @@ Cette base n'est pas affichée sur le site public, mais ses photos, comme tout l
 récent ; vos modifications sont à part, dans `data/musees_corrections.json`, et l'emportent toujours. `musees.charger()`
 rend la base corrigée.
 
+Le cadre **Contacts** d'une fiche garde autant de contacts que nécessaire : email et service, et si besoin prénom, nom et fonction.
+Ce sont des données personnelles : elles ne sont jamais écrites dans ce dépôt, qui est public, mais dans les issues du dépôt privé
+`arkeosena-contacts`, une par musée. La clé d'accès de la page doit donc aussi ouvrir ce dépôt, avec la même permission Issues.
+Un contact retiré reste dans l'historique de l'issue ; si une personne demande l'effacement de ses données, supprimez l'issue sur GitHub,
+puis ressaisissez les autres contacts.
+
 ### Sources
 
 La rubrique réunit tout ce que la collecte suit : `sources.yaml`, les pages Facebook, les pages des musées et celles que vous
