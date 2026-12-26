@@ -5,7 +5,7 @@ from html import escape
 
 EDITEUR = "Marc Gaubert"  # éditeur du site et directeur de la publication
 ADRESSE = ""  # adresse postale ; vide : non affichée
-COURRIEL = ""  # adresse de contact ; vide : non affichée
+COURRIEL = "contact@arkeosena.com"  # adresse de contact ; vide : non affichée
 # Hébergeur : ses coordonnées sont obligatoires, quel que soit l'éditeur.
 HEBERGEUR = ("GitHub, Inc. (service GitHub Pages)", "88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis", "")
 
