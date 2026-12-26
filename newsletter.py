@@ -7,7 +7,9 @@ from __future__ import annotations
 
 from html import escape
 
-FORMULAIRE = ""  # adresse du formulaire Brevo (étape « Partager » : lien direct, https://….sibforms.com/serve/…)
+# Lien direct du formulaire Brevo ; vide : l'invitation et la page d'inscription disparaissent du site.
+FORMULAIRE = ("https://daf5cf28.sibforms.com/serve/MUIFAILadMi0xQH_NiKW91dPySNtQsf1TWLODKrXQz0yQ5gup63oy8dr6xXYw6Rn"
+              "Ob4MHRJM-FWwhF1bXw21KD2Ps9pDJZexgZM7zg8VePx4Z493yKFbeOt7UgA7VxTDiV3okM85i1BYz1MCZ2hWPwHwsTq75KPDrZGlo4u6CXEOyrxAokesi8cQ7-shu4R9VIKY66ltPoeeu8iu2g==")
 JOUR = "vendredi"  # jour annoncé aux lecteurs ; à garder en accord avec .github/workflows/newsletter.yml
 
 PROMESSE = f"Chaque {JOUR}, l'essentiel des découvertes de la semaine et les expositions à voir. Gratuit, désinscription en un clic."
