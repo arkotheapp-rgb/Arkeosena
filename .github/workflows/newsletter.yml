@@ -1,5 +1,5 @@
 # Chaque vendredi matin (6 h 05 à Paris en hiver, 7 h 05 en été), prépare la newsletter en brouillon dans Brevo
-# et envoie un test à l'éditeur. L'envoi aux abonnés se fait à la main, dans Brevo.
+# et envoie un test à l'éditeur. L'envoi aux abonnés attend sa validation dans l'administration (envoi.yml).
 name: Newsletter
 on:
   schedule:
@@ -7,6 +7,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  issues: write  # l'issue qui suit la lettre
+concurrency:
+  group: newsletter  # jamais en même temps qu'un envoi
 jobs:
   preparer:
     runs-on: ubuntu-latest
@@ -22,4 +25,5 @@ jobs:
         env:
           URL_SITE: https://arkeosena.fr  # adresse des liens et des images dans les e-mails
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NEWSLETTER_TEST: ${{ secrets.NEWSLETTER_TEST }}  # adresse qui reçoit la lettre test

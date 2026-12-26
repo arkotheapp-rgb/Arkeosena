@@ -1,0 +1,27 @@
+# Envoie la newsletter aux abonnés quand l'éditeur le valide dans la page d'administration.
+# La page pose l'étiquette « envoyer » sur l'issue de la lettre ; seul le propriétaire du dépôt peut déclencher l'envoi.
+name: Envoi de la newsletter
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: newsletter  # jamais pendant que le brouillon est refait
+jobs:
+  envoyer:
+    if: github.event.label.name == 'envoyer' && github.event.sender.login == github.repository_owner && github.event.issue.user.login == 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "requests>=2.31"
+      - run: python envoi_newsletter.py --envoyer ${{ github.event.issue.number }}
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

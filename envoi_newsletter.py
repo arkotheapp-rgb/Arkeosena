@@ -1,18 +1,21 @@
 """Compose la newsletter de la semaine et la dépose en brouillon chez Brevo. Rien n'est envoyé aux abonnés.
 
-L'éditeur reçoit un e-mail de test, relit, corrige si besoin, puis envoie lui-même la campagne depuis Brevo.
+L'éditeur reçoit un e-mail de test, relit, corrige si besoin dans Brevo, puis valide l'envoi dans la page d'administration.
+Une issue GitHub par lettre relie les deux : son étiquette « envoyer » déclenche l'envoi (.github/workflows/envoi.yml).
 
     python envoi_newsletter.py --apercu lettre.html    # compose sans rien envoyer, pour voir le résultat
     python envoi_newsletter.py                         # dépose le brouillon (variable BREVO_API_KEY)
+    python envoi_newsletter.py --envoyer 230           # envoie aux abonnés la lettre suivie par l'issue 230
 """
 from __future__ import annotations
 
 import argparse
 import json
 import os
+import re
 import sys
 import textwrap
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -24,6 +27,8 @@ from build import A_VENIR, EN_COURS, NOM_SITE, URL_SITE, composer, date_fr
 
 API = "https://api.brevo.com/v3"
 LISTE = "Newsletter Arkeosena"  # nom exact de la liste d'abonnés dans Brevo
+MARQUE = re.compile(r"<!-- arkeosena:lettre (\{.*?\}) -->", re.S)  # même marque dans admin/validation.html
+SUIVI, ENVOYER = "newsletter", "envoyer"  # étiquettes de l'issue : suivi d'une lettre, envoi demandé
 PARIS = ZoneInfo("Europe/Paris")
 JOURS = 7
 AVEC_IMAGE = 3  # articles présentés avec image et chapô, après celui de tête ; les suivants n'ont que leur titre
@@ -208,8 +213,73 @@ def liste_abonnes() -> int:
     return ids[0]
 
 
-def deposer(lettre: dict[str, str], jour: date) -> None:
-    """Crée le brouillon, ou refait celui du jour s'il existe déjà, puis envoie un test à l'éditeur."""
+def github(methode: str, chemin: str, **options):
+    r = requests.request(methode, f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}{chemin}", timeout=30, **options,
+                         headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Accept": "application/vnd.github+json"})
+    r.raise_for_status()
+    return r.json() if r.content else None
+
+
+def contenu_issue(suivi: dict) -> dict[str, str]:
+    marque = "<!-- arkeosena:lettre " + json.dumps(suivi, ensure_ascii=False).replace("--", "-\\u002d") + " -->"
+    return {"title": f"[Newsletter] {suivi['objet']}",
+            "body": f"{marque}\nLettre préparée en brouillon dans Brevo (campagne {suivi['campagne']}). "
+                    "Relisez l'e-mail de test, puis validez l'envoi dans la rubrique Newsletter de l'administration."}
+
+
+def lire_suivi(issue: dict) -> dict:
+    trouve = MARQUE.search(issue.get("body") or "")
+    return json.loads(trouve[1]) if trouve else {}
+
+
+def suivre(numero: int, objet: str, titres: list[str]) -> None:
+    """Ouvre l'issue de la lettre, ou remet à jour la sienne. Celles des lettres précédentes jamais envoyées sont fermées."""
+    contenu = contenu_issue({"campagne": numero, "objet": objet, "titres": titres})
+    en_place = False
+    for i in github("GET", "/issues", params={"state": "open", "labels": SUIVI, "creator": "github-actions[bot]", "per_page": 100}):
+        if lire_suivi(i).get("campagne") == numero:
+            github("PATCH", f"/issues/{i['number']}", json=contenu)
+            en_place = True
+        else:
+            github("PATCH", f"/issues/{i['number']}", json={"state": "closed", "state_reason": "not_planned"})
+    if not en_place:
+        # Sans l'étiquette d'envoi, la page d'administration n'aurait rien à poser.
+        existantes = {e["name"] for e in github("GET", "/labels", params={"per_page": 100})}
+        for nom, couleur in ((SUIVI, "2b6f77"), (ENVOYER, "2f6d3a")):
+            if nom not in existantes:
+                github("POST", "/labels", json={"name": nom, "color": couleur})
+        github("POST", "/issues", json={**contenu, "labels": [SUIVI]})
+
+
+def envoyer(numero_issue: int) -> None:
+    """Envoie aux abonnés la campagne suivie par cette issue, telle qu'elle est dans Brevo à cet instant."""
+    issue = github("GET", f"/issues/{numero_issue}")
+    suivi = lire_suivi(issue)
+    # Une issue peut être ouverte par n'importe qui : seules comptent celles écrites par le workflow.
+    if issue["user"]["login"] != "github-actions[bot]" or not suivi:
+        sys.exit("Cette issue ne suit pas une lettre : rien n'est envoyé.")
+    try:
+        campagne = brevo("GET", f"/emailCampaigns/{suivi['campagne']}")
+        etat, partie = campagne["status"], campagne.get("sentDate")
+        if etat == "draft":
+            brevo("POST", f"/emailCampaigns/{suivi['campagne']}/sendNow")
+            print("Envoi aux abonnés lancé.")
+        elif etat == "suspended":
+            sys.exit("La campagne est suspendue dans Brevo : rien n'est envoyé.")
+        else:
+            print(f"La lettre est déjà programmée ou partie ({etat}) : elle n'est pas envoyée une seconde fois.")
+    except (SystemExit, requests.RequestException) as e:
+        erreur = str(e) if isinstance(e, SystemExit) else "Brevo n'a pas répondu : vérifiez dans Brevo si la campagne est partie."
+        github("PATCH", f"/issues/{numero_issue}", json=contenu_issue({**suivi, "echec": erreur}))
+        github("DELETE", f"/issues/{numero_issue}/labels/{ENVOYER}")
+        sys.exit(erreur)
+    suivi.pop("echec", None)
+    github("PATCH", f"/issues/{numero_issue}", json={**contenu_issue({**suivi, "envoyee": partie or datetime.now(timezone.utc).isoformat(timespec="seconds")}),
+                                                     "state": "closed", "state_reason": "completed"})
+
+
+def deposer(lettre: dict[str, str], jour: date) -> int:
+    """Crée le brouillon, ou refait celui du jour s'il existe déjà, puis envoie un test à l'éditeur. Renvoie son numéro."""
     nom = f"Newsletter du {date_fr(jour.isoformat())}"
     campagne = {"name": nom, "sender": {"name": NOM_SITE, "email": apropos.COURRIEL}, "replyTo": apropos.COURRIEL,
                 "recipients": {"listIds": [liste_abonnes()]}, "mirrorActive": True, **lettre}
@@ -224,13 +294,18 @@ def deposer(lettre: dict[str, str], jour: date) -> None:
     print(f"Brouillon « {nom} » déposé dans Brevo (campagne {numero}).")
     brevo("POST", f"/emailCampaigns/{numero}/sendTest", json={"emailTo": [os.environ.get("NEWSLETTER_TEST", "").strip() or apropos.COURRIEL]})
     print("E-mail de test envoyé à l'éditeur.")
+    return numero
 
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--apercu", type=Path, help="écrit la lettre dans ce fichier, sans rien déposer chez Brevo")
     p.add_argument("--jour", type=date.fromisoformat, default=datetime.now(PARIS).date(), help="date de la lettre, AAAA-MM-JJ")
+    p.add_argument("--envoyer", type=int, metavar="ISSUE", help="envoie aux abonnés la lettre suivie par cette issue")
     o = p.parse_args()
+    if o.envoyer:
+        envoyer(o.envoyer)
+        return
     articles = articles_de_la_semaine(charger(build.DATA), o.jour)
     if not articles:
         print("Aucun article mis en ligne cette semaine : pas de newsletter.")
@@ -242,7 +317,9 @@ def main() -> None:
     elif not os.environ.get("BREVO_API_KEY"):
         print("Newsletter pas encore reliée à Brevo : ajoutez le secret BREVO_API_KEY (voir README).")
     else:
-        deposer(lettre, o.jour)
+        numero = deposer(lettre, o.jour)
+        if os.environ.get("GITHUB_TOKEN"):
+            suivre(numero, lettre["subject"], [a["titre"] for a in articles])
 
 
 if __name__ == "__main__":
