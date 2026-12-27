@@ -268,5 +268,32 @@
     "cadre": "",
     "credit": "©  EPCC Narbo Via",
     "publiee_le": "2026-12-27T13:12:04+00:00"
+  },
+  {
+    "id": "f19065660ca7",
+    "issue": 180,
+    "titre": "L'art romain du Louvre",
+    "source": "Musée du Louvre (Paris)",
+    "lien": "https://www.louvre.fr/agenda/expositions/l-art-romain-du-louvre",
+    "lieu": "Musée de la Romanité",
+    "ville": "Nîmes",
+    "pays": "France",
+    "adresse": "16, Boulevard des Arènes",
+    "debut": "2026-06-11",
+    "fin": "2027-04-18",
+    "periode": "Antiquité",
+    "commissariat": "Commissariat général : Isabel Bonora Andujar, Manuella Lambert et Martin Szewczyk (musée du Louvre), et Nicolas de Larquier (musée de la Romanité). Commissariat exécutif : Claire Champetier (musée de la Romanité).",
+    "horaires": "Ouvert tous les jours: \nD’avril à octobre : 10h-19h\n\nTous les jours sauf le mardi:\nDe novembre à mars : 10h-18h",
+    "tarifs": "9€",
+    "acces": "",
+    "telephone": "",
+    "public": "Tout public",
+    "reservation": "https://muroma.shop.secutix.com/content",
+    "programmation": "",
+    "resume": "La plupart des objets romains, de la vaisselle en verre aux statues en marbre, avaient une fonction concrète. Le beau y joue un rôle, mais rarement pour lui-même. Ces œuvres révèlent des valeurs collectives et des pratiques sociales, dans la vie publique comme dans la sphère privée ou funéraire. L'exposition montre ainsi, à travers une sélection d'œuvres antiques, comment l'art accompagnait la vie quotidienne des Romains, surtout dans les milieux favorisés, et comment il exprimait leur idée de la civilisation.",
+    "image": "images/f19065660ca7-my5w4j29.jpg",
+    "cadre": "",
+    "credit": "© Musée de la Romanité - Musée du Louvre",
+    "publiee_le": "2026-12-27T13:36:25+00:00"
   }
 ]
