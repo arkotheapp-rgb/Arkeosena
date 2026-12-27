@@ -20,6 +20,10 @@
   "adresse": "Avenue des Hallebardes 34300 Le Cap d'Agde",
   "horaires": "Sept.-juin : mar.-dim. 10h-12h30 et 14h-18h\nJuil.-août : tous les jours, mêmes heures"
  },
+ "M0749": {
+  "horaires": "Horaires habituels : Les samedi et dimanche • 10:00-18:00\nEntre le 19 déc. et le 3 janv. (Vacances scolaires - Noël) du mardi au dimanche • 10:00-18:00\nEntre le 20 févr. et le 7 mars (Vacances scolaires - Hiver) du mardi au dimanche • 10:00-18:00\nEntre le 17 avr. et le 2 mai (Vacances scolaires - Printemps) du mardi au dimanche • 10:00-18:00\n\nFermé les 1er janv., 1er mai, 1er et 11 nov. et 25 déc.",
+  "valide": "2026-12-27"
+ },
  "M0811": {
   "site": "https://www.abbeville.fr/culture-et-patrimoine/musee-beffroi-boucher-de-perthes-manessier/",
   "nom": "Le Beffroi - Musée Boucher de Perthes – Manessier",
