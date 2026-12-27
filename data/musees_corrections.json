@@ -1,4 +1,8 @@
 {
+ "M0024": {
+  "horaires": "Mardi au vendredi de 14 h 30 à 17 h 30\nDimanche de 14 h 30 à 17 h 30\nFermeture les matins, le lundi, le samedi et pendant les jours fériés.",
+  "valide": "2026-12-27"
+ },
  "M0131": {
   "horaires": "Du 6 Février au 28 Novembre\nOuvert tous les jours, y compris les dimanches et jours fériés\nfévrier et mars: 10h-17h\navril, mai et juin: 10h-18h\njuillet et août: 9h30-18h\nseptembre et octobre: 10h-18h\nnovembre: 10h-17h",
   "note": "",
