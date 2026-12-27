@@ -322,5 +322,32 @@
     "cadre": "",
     "credit": "©  Site archéologique Lattara – musée Henri Prades",
     "publiee_le": "2026-12-27T13:50:38+00:00"
+  },
+  {
+    "id": "fa28fd230ec4",
+    "issue": 179,
+    "titre": "L'Eau primordiale - Leçons de Mésopotamie",
+    "source": "Musée du Louvre (Paris)",
+    "lien": "https://www.louvre.fr/agenda/expositions/l-eau-primordiale-0",
+    "lieu": "Musée du Louvre",
+    "ville": "Paris",
+    "pays": "France",
+    "adresse": "rue de Rivoli",
+    "debut": "2026-05-20",
+    "fin": "2027-03-15",
+    "periode": "Antiquité",
+    "commissariat": "Ariane Thomas, directrice du département des Antiquités orientales (commissaire) ; Barbara Couturaud et Grégoire Nicolet, commissaires associés",
+    "horaires": "lundi, jeudi, samedi et dimanche: 9h-18h\nmercredi et vendredi: 9h-21h",
+    "tarifs": "22€",
+    "acces": "",
+    "telephone": "",
+    "public": "Tout public",
+    "reservation": "",
+    "programmation": "Conférences",
+    "resume": "Le Tigre et l'Euphrate traversent la Mésopotamie antique, terre où les hommes ont inventé l'irrigation. Les premiers canaux, ponts et aqueducs y ont transformé le territoire et la vie de ses habitants, avec des atouts et des faiblesses visibles sur la durée. Les collections du Louvre, rassemblées dans les salles permanentes du département, permettent d'interroger ces expériences anciennes. Le parcours relie ces choix passés à nos questions actuelles sur la préservation d'une ressource vitale.",
+    "image": "images/fa28fd230ec4-my5x4lkp.jpg",
+    "cadre": "",
+    "credit": "© Musée du Louvre",
+    "publiee_le": "2026-12-27T14:03:44+00:00"
   }
 ]
