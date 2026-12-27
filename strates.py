@@ -157,6 +157,7 @@ details .articles{margin-top:24px}
 .lettre{background:var(--ciel);padding:34px 0}.lettre .colonne{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px}
 .lettre h2{font-size:28px;line-height:1.1;margin-bottom:6px}.lettre p{max-width:44rem}
 .bouton{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;background:var(--encre);color:#fff;font-weight:600;text-decoration:none}.bouton:hover{background:var(--accent)}
+button.bouton{border:0;font:inherit;font-weight:600;cursor:pointer}.bouton[hidden]{display:none}
 .formulaire{display:block;width:100%;height:620px;border:0;margin:20px 0}
 footer{background:var(--encre);color:#fff;padding:30px 0;font-size:15px}footer a{margin-left:18px}
 .titre{font-size:clamp(34px,4vw,50px);line-height:1.06}

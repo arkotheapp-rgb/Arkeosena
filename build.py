@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import apropos
+import audience
 import newsletter
 import referencement as seo
 from strates import CSS, CSS_ARTICLE, couche, police, section_strate, objet, onde, COUCHES
@@ -151,6 +152,7 @@ def page_article(a: dict, publies: list[dict], dates: tuple[str, str] = ("", "")
 {seo.balises(URL_SITE, chemin, f"{a['titre']} · {NOM_SITE}", a.get('chapo', ''), image, "article")}
 {seo.donnees_article(URL_SITE, chemin, a, image, *dates)}
 {icone('../')}
+{audience.balise('../')}
 <style>{police('../')}{CSS}{CSS_ARTICLE}</style></head><body>
 <div class="bandeau"><header>{marque('../')}</header>
 <nav>{nav}</nav></div><main><div class="ciel"><div class="lecture">
@@ -407,6 +409,7 @@ def page_expo(e: dict, etat: str = EN_COURS) -> str:
 {seo.balises(URL_SITE, chemin, f"{e['titre']} : exposition ({e['ville']}) · {NOM_SITE}", e['resume'], e['image'] if img else "")}
 {seo.donnees_expo(URL_SITE, chemin, e)}
 {icone('../')}
+{audience.balise('../')}
 <style>{police('../')}{CSS}{CSS_ARTICLE}</style></head><body>
 <div class="bandeau"><header>{marque('../')}</header>
 <nav>{nav}</nav></div><main><div class="ciel"><div class="lecture large">
@@ -472,6 +475,7 @@ def page(slug: str, corps: str) -> str:
 {entete}
 <link rel="alternate" type="application/rss+xml" href="{prefixe}rss.xml" title="{NOM_SITE}">
 {icone(prefixe)}
+{audience.balise(prefixe)}
 <style>{police(prefixe)}{CSS}</style></head><body>
 <div class="bandeau"><header>{marque(prefixe)}<p>Les découvertes et la recherche archéologiques, d'après les sources officielles</p></header>
 <nav>{nav}</nav></div><main>{h1}{corps}</main>
@@ -581,6 +585,8 @@ def construire() -> int:
     shutil.copy(BASE / "assets" / "logo-lettre.png", SORTIE)  # les messageries n'affichent pas le SVG
     shutil.copy(BASE / "assets" / seo.IMAGE_PARTAGE, SORTIE)
     shutil.copy(BASE / "assets" / "icone-512.png", SORTIE)  # logo des données structurées
+    for fichier in audience.FICHIERS if audience.DOMAINE else ():
+        shutil.copy(BASE / "assets" / fichier, SORTIE)
     shutil.copytree(BASE / "assets" / "polices", SORTIE / "polices", dirs_exist_ok=True)
     # Page de validation (protégée par la clé GitHub de l'éditeur, non indexée)
     admin = BASE / "admin" / "validation.html"
