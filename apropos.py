@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from html import escape
 
+import audience
 import newsletter
 
 EDITEUR = "Marc Gaubert"  # éditeur du site et directeur de la publication
@@ -40,9 +41,10 @@ ou dans le domaine public ; certaines illustrent un sujet proche et ne montrent 
 {_lignes(escape(nom), escape(adresse), f"Téléphone : {escape(telephone)}" if telephone else "",
          '<a href="https://support.github.com" target="_blank" rel="noopener">support.github.com</a>')}
 <h2 id="donnees-personnelles">Données personnelles</h2>
-<p>Arkeosena ne dépose pas de cookie, ne mesure pas l'audience et n'a {"pas de compte à créer" if newsletter.FORMULAIRE else "ni compte ni formulaire"}. Pour des raisons de sécurité, GitHub, qui
+<p>Arkeosena ne dépose pas de cookie{"" if audience.DOMAINE else ", ne mesure pas l'audience"} et n'a {"pas de compte à créer" if newsletter.FORMULAIRE else "ni compte ni formulaire"}. Pour des raisons de sécurité, GitHub, qui
 héberge le site, enregistre l'adresse IP des visiteurs
 (<a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">politique
 de confidentialité de GitHub</a>). Certaines photos sont chargées depuis les serveurs de Wikimedia, qui reçoivent alors aussi cette adresse.</p>
+{audience.donnees_personnelles()}
 {newsletter.donnees_personnelles() if newsletter.FORMULAIRE else ""}
 </div>"""

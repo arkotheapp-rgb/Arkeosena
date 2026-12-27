@@ -57,7 +57,17 @@ Mise en route, une seule fois :
 2. Ajoutez-la dans *Settings → Secrets and variables → Actions* du dépôt Arkeosena, sous le nom `CONTACTS_TOKEN`.
 3. Onglet *Actions* : lancez **Abonnés** une première fois. À l'expiration de la clé, refaites ces étapes.
 
+## Mesure d'audience
+Le site compte ses visites avec [Plausible](https://plausible.io) (données dans l'Union européenne, sans cookie, donc sans bandeau). Mise en route,
+une seule fois : créez un compte Plausible et ajoutez-y le site `arkeosena.fr`, fuseau Europe/Paris. Il n'y a pas de code à coller : le programme
+de mesure est déjà dans le site. Tant que ce site n'existe pas dans Plausible, rien n'est compté.
+- Les clics vers les sources, musées et expositions apparaissent dans *Goals*, sous « Outbound Link: Click ». Ils comptent dans le volume facturé.
+- La page de validation n'est pas mesurée. Pour ne pas compter vos propres visites, cliquez sur « Refuser la mesure d'audience » au bas de la page « À propos ».
+- `audience.py` règle la mesure et le texte destiné aux visiteurs, qui doit rester exact. `DOMAINE` vide coupe tout.
+- `assets/plausible.js` est une copie du paquet npm `@plausible-analytics/tracker` (version en tête du fichier).
+
 ## Fichiers
+- `audience.py` : la mesure d'audience et l'information des visiteurs.
 - `abonnes.py` : la copie des abonnés de Brevo vers le dépôt privé.
 - `newsletter.py` : l'invitation et la page d'inscription. `envoi_newsletter.py` : la composition de la lettre et son dépôt dans Brevo.
 - `sources.yaml` : les sources suivies et leurs réglages.
