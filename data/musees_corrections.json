@@ -1,4 +1,18 @@
 {
+ "E4afe376780": {
+  "nom": "Musée des Beaux-Arts",
+  "ville": "Angers",
+  "departement": "Maine-et-Loire",
+  "region": "Pays de la Loire",
+  "type": "Musée généraliste avec fonds archéologique",
+  "adresse": "14 Rue du Musée - 49100 Angers",
+  "telephone": "02 41 05 38 72",
+  "site": "https://musees.angers.fr/lieux/musee-des-beaux-arts/index.html",
+  "expositions": "https://musees.angers.fr/expositions/index.html",
+  "agenda": "https://musees.angers.fr/activites/notre-selection/index.html",
+  "horaires": "Du mardi au dimanche • 10:00-18:00\nFermé les 1er janv., 1er mai, 1er et 11 nov. et 25 déc.",
+  "valide": "2026-12-27"
+ },
  "M0024": {
   "horaires": "Mardi au vendredi de 14 h 30 à 17 h 30\nDimanche de 14 h 30 à 17 h 30\nFermeture les matins, le lundi, le samedi et pendant les jours fériés.",
   "valide": "2026-12-27"
