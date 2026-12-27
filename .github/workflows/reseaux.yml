@@ -1,0 +1,44 @@
+# Annonce les nouveaux articles sur Bluesky et Facebook : juste après une mise en ligne, puis toutes les deux heures
+# dans la journée pour ceux qui attendent leur tour. Sans les secrets d'un réseau, rien n'y est publié (voir README).
+name: Réseaux sociaux
+on:
+  workflow_run:
+    workflows: ["Validation"]
+    types: [completed]
+  schedule:
+    - cron: "40 6-18/2 * * *"  # heures UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: reseaux  # jamais deux à la fois : un article partirait en double
+jobs:
+  annoncer:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "requests>=2.31" "pillow>=11"
+      - run: python reseaux.py
+        env:
+          URL_SITE: https://arkeosena.fr
+          BLUESKY_IDENTIFIANT: ${{ secrets.BLUESKY_IDENTIFIANT }}
+          BLUESKY_MOT_DE_PASSE: ${{ secrets.BLUESKY_MOT_DE_PASSE }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_JETON: ${{ secrets.FACEBOOK_JETON }}
+      - name: Noter ce qui est publié
+        if: always()
+        run: |
+          [ -f data/reseaux.json ] || exit 0
+          git config user.name "arkeosena-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/reseaux.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Réseaux sociaux"
+          for essai in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

@@ -59,6 +59,13 @@ class Article(BaseModel):
         description="Les questions ouvertes, hypothèses et analyses en cours mentionnées par la source. "
                     "Si la source n'en mentionne aucune, écrire : « La source ne précise pas les points encore à l'étude. »")
     fouilles: str = Field(description="Qui a fouillé ou mené l'étude (organisme), d'après la source ; vide si inconnu")
+    reseau: str = Field(
+        description="Texte pour les réseaux sociaux, 210 caractères maximum, en 2 phrases. Pas un résumé du communiqué : "
+                    "d'abord le fait le plus parlant, puis ce qu'il apprend ou change, dans les limites de la source. Se comprend "
+                    "sans lire l'article ; sans hashtag, sans lien, sans question rhétorique ni « découvrez »")
+    question: str = Field(
+        description="La principale question que les archéologues n'ont pas encore résolue d'après la source, en une phrase de "
+                    "140 caractères maximum, qui se comprend seule ; vide si la source n'en mentionne aucune")
     recherche_image: str = Field(
         description="Mots pour chercher une photo du site archéologique sur Wikimedia Commons : nom du site ou du "
                     "monument et sa commune (ex. « Camp de César Orcet », « oppidum de Bibracte ») ; à défaut la commune ; "
