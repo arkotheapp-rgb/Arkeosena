@@ -214,5 +214,32 @@
     "cadre": "",
     "credit": "© Musée Saint Rémi - Ville de Reims",
     "publiee_le": "2026-12-27T11:36:46+00:00"
+  },
+  {
+    "id": "d1a9d7055d6c",
+    "issue": 178,
+    "titre": "PARIS · ROME Une amitié historique",
+    "source": "Musée Carnavalet - histoire de Paris",
+    "lien": "https://www.carnavalet.paris.fr/expositions/paris-rome",
+    "lieu": "Espace Musées, aéroport Paris-Charles de Gaulle",
+    "ville": "Roissy-en-France",
+    "pays": "France",
+    "adresse": "Terminal 2E – Hall M",
+    "debut": "2026-06-18",
+    "fin": "2027-01-24",
+    "periode": "Plusieurs périodes",
+    "commissariat": "Valérie Guillaume, directrice du musée Carnavalet (commissariat général) ; Serge Lemoine (conseil scientifique)",
+    "horaires": "L'accès à l'Espace Musées de Paris-Charles de Gaulle est réservé aux voyageurs munis d'un billet d'avion.",
+    "tarifs": "Gratuit",
+    "acces": "Terminal 2E, Hall M. Accès réservé aux voyageurs munis d'un billet d'avion et ayant passé les contrôles d'embarquement",
+    "telephone": "",
+    "public": "Tout public",
+    "reservation": "",
+    "programmation": "",
+    "resume": "Cette exposition présente plus de deux mille ans d'échanges entre Paris et Rome. Des peintures, sculptures, objets archéologiques, maquettes et affiches du musée Carnavalet suivent les liens historiques et artistiques entre les deux villes, de l'Antiquité à nos jours. Le parcours aborde Paris comme ville antique, la fête, l'influence de Rome sous le Premier Empire ou encore les artistes qui ont circulé entre les deux capitales. Il s'achève sur la réplique de la Louve capitoline, prêtée par le Petit Palais.",
+    "image": "images/d1a9d7055d6c-my5skcd3.jpg",
+    "cadre": "",
+    "credit": "© Musée Carnavalet - Aéroport Paris-Charles de Gaulle",
+    "publiee_le": "2026-12-27T11:56:21+00:00"
   }
 ]
