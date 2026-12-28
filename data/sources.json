@@ -8,7 +8,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:08+00:00",
+  "lu_le": "2026-12-28T14:26:29+00:00",
   "erreur": "le site refuse la lecture automatique (403)"
  },
  {
@@ -20,7 +20,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:08+00:00",
+  "lu_le": "2026-12-28T14:26:29+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -33,7 +33,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:09+00:00",
+  "lu_le": "2026-12-28T14:26:30+00:00",
   "nb": 5,
   "proposes": 0
  },
@@ -46,7 +46,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "oui",
-  "lu_le": "2026-12-28T02:53:10+00:00",
+  "lu_le": "2026-12-28T14:26:31+00:00",
   "nb": 12,
   "proposes": 0
  },
@@ -59,7 +59,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:12+00:00",
+  "lu_le": "2026-12-28T14:26:33+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -72,7 +72,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "oui",
-  "lu_le": "2026-12-28T02:53:13+00:00",
+  "lu_le": "2026-12-28T14:26:34+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -85,7 +85,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "oui",
-  "lu_le": "2026-12-28T02:53:13+00:00",
+  "lu_le": "2026-12-28T14:26:34+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -108,7 +108,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:14+00:00",
+  "lu_le": "2026-12-28T14:26:35+00:00",
   "nb": 3,
   "proposes": 0
  },
@@ -121,7 +121,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:15+00:00",
+  "lu_le": "2026-12-28T14:26:36+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -134,7 +134,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:17+00:00",
+  "lu_le": "2026-12-28T14:26:38+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -147,7 +147,7 @@
   "actif": true,
   "zone": "Monde",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:19+00:00",
+  "lu_le": "2026-12-28T14:26:40+00:00",
   "nb": 5,
   "proposes": 0
  },
@@ -160,7 +160,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:19+00:00",
+  "lu_le": "2026-12-28T14:26:41+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -173,7 +173,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:20+00:00",
+  "lu_le": "2026-12-28T14:26:42+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -186,7 +186,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:24+00:00",
+  "lu_le": "2026-12-28T14:26:45+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -199,7 +199,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:25+00:00",
+  "lu_le": "2026-12-28T14:26:46+00:00",
   "nb": 15,
   "proposes": 0
  },
@@ -212,7 +212,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:26+00:00",
+  "lu_le": "2026-12-28T14:26:47+00:00",
   "nb": 5,
   "proposes": 0
  },
@@ -225,7 +225,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:27+00:00",
+  "lu_le": "2026-12-28T14:26:49+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -238,7 +238,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:29+00:00",
+  "lu_le": "2026-12-28T14:26:51+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -251,7 +251,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:34+00:00",
+  "lu_le": "2026-12-28T14:26:57+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -264,7 +264,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:35+00:00",
+  "lu_le": "2026-12-28T14:26:58+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -277,7 +277,7 @@
   "actif": true,
   "zone": "Monde",
   "filtre": "non",
-  "lu_le": "2026-12-28T02:53:37+00:00",
+  "lu_le": "2026-12-28T14:27:00+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -290,7 +290,7 @@
   "actif": true,
   "zone": "Monde",
   "filtre": "oui",
-  "lu_le": "2026-12-28T02:53:38+00:00",
+  "lu_le": "2026-12-28T14:27:01+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -303,7 +303,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "oui",
-  "lu_le": "2026-12-28T02:53:39+00:00",
+  "lu_le": "2026-12-28T14:27:02+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -316,7 +316,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "oui",
-  "lu_le": "2026-12-28T02:53:40+00:00",
+  "lu_le": "2026-12-28T14:27:03+00:00",
   "nb": 13,
   "proposes": 0
  },
@@ -329,7 +329,7 @@
   "actif": true,
   "zone": "Monde",
   "filtre": "oui",
-  "lu_le": "2026-12-28T02:53:40+00:00",
+  "lu_le": "2026-12-28T14:27:04+00:00",
   "nb": 13,
   "proposes": 0
  },
@@ -342,7 +342,7 @@
   "actif": true,
   "zone": "Monde",
   "filtre": "oui",
-  "lu_le": "2026-12-28T02:53:42+00:00",
+  "lu_le": "2026-12-28T14:27:05+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -355,7 +355,7 @@
   "actif": true,
   "zone": "Europe",
   "filtre": "oui",
-  "lu_le": "2026-12-28T02:53:43+00:00",
+  "lu_le": "2026-12-28T14:27:09+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -368,7 +368,7 @@
   "actif": true,
   "zone": "Monde",
   "filtre": "oui",
-  "lu_le": "2026-12-28T02:53:44+00:00",
+  "lu_le": "2026-12-28T14:27:10+00:00",
   "nb": 12,
   "proposes": 0
  },
@@ -381,7 +381,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "oui",
-  "lu_le": "2026-12-28T02:53:45+00:00",
+  "lu_le": "2026-12-28T14:27:10+00:00",
   "erreur": "le site refuse la lecture automatique (403)"
  },
  {
@@ -393,7 +393,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "oui",
-  "lu_le": "2026-12-28T02:53:45+00:00",
+  "lu_le": "2026-12-28T14:27:11+00:00",
   "nb": 5,
   "proposes": 0
  },
@@ -406,7 +406,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "oui",
-  "lu_le": "2026-12-28T02:53:47+00:00",
+  "lu_le": "2026-12-28T14:27:13+00:00",
   "nb": 8,
   "proposes": 0
  },
@@ -419,7 +419,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "strict",
-  "lu_le": "2026-12-28T02:53:47+00:00",
+  "lu_le": "2026-12-28T14:27:13+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -432,7 +432,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "strict",
-  "lu_le": "2026-12-28T02:53:49+00:00",
+  "lu_le": "2026-12-28T14:27:16+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -445,7 +445,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "strict",
-  "lu_le": "2026-12-28T02:53:50+00:00",
+  "lu_le": "2026-12-28T14:27:16+00:00",
   "nb": 25,
   "proposes": 0
  },
@@ -458,7 +458,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "strict",
-  "lu_le": "2026-12-28T02:53:52+00:00",
+  "lu_le": "2026-12-28T14:27:18+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -471,7 +471,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "strict",
-  "lu_le": "2026-12-28T02:53:53+00:00",
+  "lu_le": "2026-12-28T14:27:19+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -484,7 +484,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "strict",
-  "lu_le": "2026-12-28T02:53:54+00:00",
+  "lu_le": "2026-12-28T14:27:21+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -497,7 +497,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "strict",
-  "lu_le": "2026-12-28T02:53:55+00:00",
+  "lu_le": "2026-12-28T14:27:22+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -510,7 +510,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "strict",
-  "lu_le": "2026-12-28T02:53:56+00:00",
+  "lu_le": "2026-12-28T14:27:23+00:00",
   "nb": 15,
   "proposes": 0
  },
@@ -523,7 +523,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "strict",
-  "lu_le": "2026-12-28T02:53:59+00:00",
+  "lu_le": "2026-12-28T14:27:26+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -536,7 +536,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "strict",
-  "lu_le": "2026-12-28T02:54:00+00:00",
+  "lu_le": "2026-12-28T14:27:27+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -549,7 +549,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "strict",
-  "lu_le": "2026-12-28T02:54:01+00:00",
+  "lu_le": "2026-12-28T14:27:28+00:00",
   "nb": 12,
   "proposes": 0
  },
@@ -562,7 +562,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "strict",
-  "lu_le": "2026-12-28T02:54:02+00:00",
+  "lu_le": "2026-12-28T14:27:29+00:00",
   "nb": 24,
   "proposes": 0
  },
@@ -575,7 +575,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "strict",
-  "lu_le": "2026-12-28T02:54:03+00:00",
+  "lu_le": "2026-12-28T14:27:30+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -588,7 +588,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "strict",
-  "lu_le": "2026-12-28T02:54:04+00:00",
+  "lu_le": "2026-12-28T14:27:31+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -601,7 +601,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "strict",
-  "lu_le": "2026-12-28T02:54:05+00:00",
+  "lu_le": "2026-12-28T14:27:32+00:00",
   "nb": 10,
   "proposes": 0
  },
@@ -614,7 +614,7 @@
   "actif": true,
   "zone": "France",
   "filtre": "oui",
-  "lu_le": "2026-12-28T02:54:05+00:00",
+  "lu_le": "2026-12-28T14:27:33+00:00",
   "nb": 11,
   "proposes": 0
  },
