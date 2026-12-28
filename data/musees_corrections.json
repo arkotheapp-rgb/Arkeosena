@@ -19,7 +19,20 @@
   "departement": "Charente",
   "region": "Nouvelle-Aquitaine",
   "type": "Musée d'archéologie",
-  "valide": "2026-12-28"
+  "valide": "2026-12-28",
+  "adresse": "Square Girard II, Rue Corneille, 16000 Angoulême",
+  "telephone": "05 45 95 79 88",
+  "site": "https://maam.angouleme.fr",
+  "facebook": "https://www.facebook.com/museeangouleme",
+  "instagram": "https://www.instagram.com/museedangouleme/",
+  "expositions": "https://maam.angouleme.fr/expositions/en-ce-moment/",
+  "agenda": "https://maam.angouleme.fr/agenda/",
+  "infos_pratiques": "https://maam.angouleme.fr/votre-visite/informations-pratiques/sites-et-horaires/",
+  "horaires": "Lundi : fermé\nMardi : 10:00–12:30, 13:45–18:00\nMercredi : 10:00–12:30, 13:45–18:00\nJeudi : 10:00–12:30, 13:45–18:00\nVendredi : 10:00–12:30, 13:45–18:00\n\nD’octobre à mai :\nSamedi : 14:00–17h:30\nDimanche : 14:00–17h:30\n\nDe juin à septembre :\nSamedi : 10:00–12h30, 13:45–18:00\nDimanche : 10:00–12h30, 13:45–18:00",
+  "facebook_titulaire": "Propre au musée",
+  "facebook_source": "Saisi par l'éditeur",
+  "instagram_titulaire": "Propre au musée",
+  "instagram_source": "Saisi par l'éditeur"
  },
  "M0024": {
   "horaires": "Mardi au vendredi de 14 h 30 à 17 h 30\nDimanche de 14 h 30 à 17 h 30\nFermeture les matins, le lundi, le samedi et pendant les jours fériés.",
