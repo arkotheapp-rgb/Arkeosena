@@ -403,5 +403,32 @@
     "cadre": "",
     "credit": "© Musée de Picardie",
     "publiee_le": "2026-12-27T17:07:58+00:00"
+  },
+  {
+    "id": "cedaa7318938",
+    "issue": 252,
+    "titre": "Sauvé des eaux - Sauvé du temps",
+    "source": "Musée gallo-romain d'Aoste",
+    "lien": "https://mairie-aoste.org/vivre-a-aoste/musee-gallo-romain/que-faire-au-musee/expositions-temporaires/",
+    "lieu": "Musée gallo-romain d'Aoste",
+    "ville": "Aoste",
+    "pays": "France",
+    "adresse": "43 place du Musée",
+    "debut": "2026-09-26",
+    "fin": "2027-03-31",
+    "periode": "Non précisée",
+    "commissariat": "",
+    "horaires": "Ouverture du mardi au samedi de 14h à 18h\nFermeture les dimanches, lundis, jours fériés et vacances de Noël",
+    "tarifs": "5€",
+    "acces": "",
+    "telephone": "04 76 32 58 27",
+    "public": "Tout public",
+    "reservation": "",
+    "programmation": "Visites flash",
+    "resume": "Immergés pendant des siècles dans l’eau, certains objets du patrimoine auraient pu disparaitre à jamais. Fragiles, menacés par les attaques biologiques, les variations climatiques ou l’usure du temps, ces témoins du passé ne doivent leur survie qu’à un patient travail d’expertise et d’innovation. Cette exposition vous dévoile les coulisses de ces sauvetages hors du commun, grâce au savoir-faire d’ARC-Nucléart.",
+    "image": "images/cedaa7318938-my7u732y.jpg",
+    "cadre": "",
+    "credit": "© Musée gallo-romain d'Aoste",
+    "publiee_le": "2026-12-28T22:17:25+00:00"
   }
 ]
