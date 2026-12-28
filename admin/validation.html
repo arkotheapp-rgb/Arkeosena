@@ -313,6 +313,8 @@ function lire(issue) {
   let red = null;
   const mr = b.match(/<!-- arkeosena:redaction (\{[\s\S]*?\}) -->/);
   if (mr) { try { red = JSON.parse(mr[1]); } catch (e) {} }
+  // Article rédigé avant l'annonce sur les réseaux : son chapô sert de texte, comme dans reseaux.py.
+  if (red && red.reseau === undefined) red.reseau = red.chapo || "";
   // La photo publiée doit toujours figurer parmi les choix, sinon elle serait perdue à l'enregistrement.
   if (red?.image?.url && !(red.images_proposees || []).some(p => p.url === red.image.url))
     red.images_proposees = [red.image, ...(red.images_proposees || [])];
@@ -381,6 +383,8 @@ const CHAMPS_RED = [
   ["interet", "Pourquoi c'est intéressant", "area"],
   ["ce_que_l_on_sait", "Ce que l'on sait", "area"],
   ["ce_que_l_on_ne_sait_pas", "Ce que l'on ne sait pas encore", "area"],
+  ["reseau", "Texte pour Bluesky et Facebook, 210 caractères au plus (videz-le pour ne pas annoncer l'article)", "area", 210],
+  ["question", "La question encore ouverte, montrée sur l'image des réseaux sociaux (facultatif)", "area", 140],
 ];
 function titreComplet(r) { return r.titre; }
 function listeComplements(f) {
@@ -444,8 +448,8 @@ function formRedaction(f) {
     </fieldset>
     <label for="r-pays">Pays</label><input id="r-pays" value="${esc(r.pays)}">
     ${champsPeriode("r", r.periode)}
-    ${CHAMPS_RED.map(([k, l, t]) => `<label for="r-${k}">${l}</label>` + (t === "input"
-      ? `<input id="r-${k}" value="${esc(r[k])}">` : `<textarea id="r-${k}" class="${k === "chapo" ? "" : "long"}">${esc(r[k])}</textarea>`)).join("")}
+    ${CHAMPS_RED.map(([k, l, t, max]) => `<label for="r-${k}">${l}</label>` + (t === "input"
+      ? `<input id="r-${k}" value="${esc(r[k])}">` : `<textarea id="r-${k}" class="${k === "chapo" || max ? "" : "long"}"${max ? ` maxlength="${max}"` : ""}>${esc(r[k])}</textarea>`)).join("")}
     <div class="deux"><div><label for="r-lieu">Où ? (lieu)</label><input id="r-lieu" value="${esc(r.lieu)}"></div>
     <div><label for="r-datation">Quand ? (datation)</label><input id="r-datation" value="${esc(r.datation)}"></div></div>
     <div class="deux"><div><label for="r-fouilles">Fouilles</label><input id="r-fouilles" value="${esc(r.fouilles)}"></div>

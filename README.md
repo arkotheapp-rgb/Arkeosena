@@ -57,6 +57,31 @@ Mise en route, une seule fois :
 2. Ajoutez-la dans *Settings → Secrets and variables → Actions* du dépôt Arkeosena, sous le nom `CONTACTS_TOKEN`.
 3. Onglet *Actions* : lancez **Abonnés** une première fois. À l'expiration de la clé, refaites ces étapes.
 
+## Réseaux sociaux
+Chaque nouvel article est annoncé sur Bluesky et sur la page Facebook d'Arkeosena par le workflow **Réseaux sociaux**, sans autre action de votre part.
+- **Le texte** se relit avec l'article, dans la page de validation : champs « Texte pour Bluesky et Facebook » et « La question encore ouverte ».
+  Videz le premier pour ne pas annoncer un article. Une fois l'annonce partie, corriger l'article ne la change pas.
+- **L'image** est dessinée par `reseaux.py` : où, quand, frise des périodes, question encore ouverte. Aucune photo n'y est reprise, donc aucun droit à demander.
+- **Le rythme** : une annonce toutes les deux heures au plus par réseau, entre 8 h et 21 h. Les autres articles attendent leur tour, cinq jours au plus.
+- **Supprimer un article** du site retire aussi ses annonces. `data/reseaux.json` garde la trace de ce qui est parti.
+- **Facebook n'a pas de lien cliquable** : Meta limite, selon les pages, le nombre de publications mensuelles contenant un lien. L'adresse du site est sur l'image ; mettez-la aussi dans les informations de la page.
+
+Chaque réseau démarre dès que ses deux secrets existent dans *Settings → Secrets and variables → Actions*. À la mise en route, les articles des cinq
+derniers jours partent aussi, un par un. Pour arrêter un réseau, supprimez un de ses secrets.
+
+Bluesky :
+1. Créez un compte, puis indiquez dans sa présentation que les annonces sont automatiques. Le nom du compte peut devenir `arkeosena.fr` (*Paramètres → Compte → Pseudo*).
+2. Dans *Paramètres → Confidentialité et sécurité → Mots de passe d'application*, créez-en un pour Arkeosena.
+3. Ajoutez les secrets `BLUESKY_IDENTIFIANT` (le nom du compte) et `BLUESKY_MOT_DE_PASSE` (le mot de passe d'application, jamais celui du compte).
+
+Facebook :
+1. Créez la page, puis une application sur [developers.facebook.com](https://developers.facebook.com/apps) avec le compte qui administre la page.
+2. Obtenez un jeton **de page** de longue durée avec les autorisations `pages_show_list`, `pages_read_engagement` et `pages_manage_posts`.
+3. Passez l'application en mode **Live** : en mode développement, ses publications ne sont visibles que de vous.
+4. Ajoutez les secrets `FACEBOOK_PAGE_ID` et `FACEBOOK_JETON`. Un changement de mot de passe Facebook peut annuler le jeton : le workflow échoue alors, et GitHub vous prévient.
+
+Pour voir les images et les textes sans rien publier : `python reseaux.py --apercu dossier` (il faut Chrome).
+
 ## Mesure d'audience
 Le site compte ses visites avec [Plausible](https://plausible.io) (données dans l'Union européenne, sans cookie, donc sans bandeau). Mise en route,
 une seule fois : créez un compte Plausible et ajoutez-y le site `arkeosena.fr`, fuseau Europe/Paris. Il n'y a pas de code à coller : le programme
@@ -70,6 +95,7 @@ de mesure est déjà dans le site. Tant que ce site n'existe pas dans Plausible,
 - `audience.py` : la mesure d'audience et l'information des visiteurs.
 - `abonnes.py` : la copie des abonnés de Brevo vers le dépôt privé.
 - `newsletter.py` : l'invitation et la page d'inscription. `envoi_newsletter.py` : la composition de la lettre et son dépôt dans Brevo.
+- `reseaux.py` : les annonces sur Bluesky et Facebook.
 - `sources.yaml` : les sources suivies et leurs réglages.
 - `collect.py` : la collecte et la préparation des fiches.
 - `veille.py` et `pages.py` : la lecture des pages sans flux, celles des musées en premier lieu.
