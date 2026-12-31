@@ -14,6 +14,14 @@ modeles:
     zone_fixe: true  # la zone se devine avec des mots français : « Perugia » ou « Francesco » la tromperaient
     # Marchés publics, agenda et vie des services : la plus grande part de ce que publient ces flux.
     exclure: "avvis[oi]\\b|\\bgar[ae]\\b|decreto|determina|\\bnomina|affidament|appalt|manifestazione di interesse|graduatori|elenco|procedura|\\bmostr[ae]\\b|esposizion|convegn|conferenz|seminari|workshop|giornat[ae]\\b|\\bge[pa]\\b|\\bnott[ei]\\b|^visit[ae]\\b|visit[ae] (?:guidat|temporane|a)|presentazione|\\bincontr[io]\\b|concert|spettacol|festival|rassegna|\\bevent[io]\\b|apertur[ae]|orari\\b|chiusur|capodanno|natal|auguri|festivit|buone feste|epifania|domenica|gratuit|bigliett|bambini|famigli|tirocini|\\bborsa\\b|\\bpremio\\b|protocollo d|newsletter|biblioteca|partecipa|calendario|\\bmusica|caccia al tesoro|appuntament|programma\\b|on the road|torna il \\d|\\btorna kéramos|comunicazione ai visitatori|guasto|sensorial|ricorda\\b|in ricordo|open day|\\bvolume\\b|a cura di|\\bvino\\b|\\bolive\\b|nuovo anno|serata|\\bponte dell|(?:luned|marted|mercoled|gioved|venerd)ì \\d|(?:sabato \\d|gennaio al|dicembre al parco)\\b|\\bdal \\d+ .* al \\d|\\d{1,2} (?:ottobre|novembre|dicembre|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre) 20\\d\\d$"
+  espagne: &espagne
+    type: rss
+    zone: Europe
+    filtre: true
+    multilingue: true
+    zone_fixe: true
+    # Aides, concours, agenda et vie des musées, en espagnol, en catalan et en galicien.
+    exclure: "licitaci|contrataci|convocatòri|convocatori|convocatoria|\\bbecas?\\b|\\bbeques?\\b|subvenci|\\bayudas\\b|\\baxudas\\b|\\bajuts?\\b|resoluci[óo]n?\\b|\\bbases\\b|\\bempleo\\b|\\bemprego\\b|oposici[óo]n|\\bplazas\\b|admitidos|presupuesto|exposici[óo]|conferenci|conferènci|seminari|congreso\\b|congrés|coloquio|col·loqui|jornadas?\\b|jornades|xornadas?\\b|\\bcursos\\b|^curso\\b|curso (?:de|sobre)\\b|m[áà]ster\\b|^tallere?s?\\b|^obradoiro|\\bcharlas?\\b|xerrada|presentaci[óo]n? (?:del?|do) (?:libro|llibre)|^visitas?\\b|^visites?\\b|visitas? (?:guiad|teatraliz|especializ|divulgativ|nocturn)|visit(?:a|es) guiad|puertas abiertas|portes obertes|concierto|concert\\b|m[úu]sica|festival|teatro cl[áa]sico|\\bcine\\b|cinema|navidad|navide[ñn]|\\bnadal|belenes|reyes magos|felicita|felices fiestas|bones festes|a[ñn]o nuevo|horarios?\\b|horaris?\\b|^cierre\\b|entrada gratuita|gratuït|en famili|^[^:]*familiar$|escolares|para niñ|pieza del mes|peça del mes|peza do mes|d[íi]a (?:de la|del|internacional|mundial|europeo)\\b|noche (?:de|europea)|nit de|programaci[óo]|agenda\\b|bolet[íi]n|newsletter|\\bpremios?\\b|\\bpremis?\\b|galer[íi]a de im[áa]genes|en record d|in memoriam|homena(?:je|tge|xe)|mesa redonda|taula rodona|despedida|jubilaci|nuev[oa] director|s['’]incorpora a|estada erasmus|nueva sesión|^investiga en |\\baviso\\b|aplazad|^\\W*(?:formaci|puerto & fiesta)|fallece|recreaci[óo]n|recreacionismo|recull bibliogr|calendario|suscr[íi]b|inscripci[óo]ns?\\b abierta|carrera (?:popular|solidaria)|\\bcross\\b"
 
 sources:
   - id: inrap
@@ -478,6 +486,36 @@ sources:
   - {<<: *italie, id: it-molise-musees, nom: "Italie : Musées du Molise et parc de Sepino", url: "https://museimolise.cultura.gov.it/feed/"}
   - {<<: *italie, id: it-villa-hadriana, nom: "Italie : Villa d'Hadrien et Villa d'Este", url: "https://villae.cultura.gov.it/feed/"}
   - {<<: *italie, id: it-univ-foggia, nom: "Italie : Université de Foggia", url: "https://www.unifg.it/it/rss.xml"}
+
+  # ---- Espagne : flux de priorité 1 (tools/monde/espagne.csv, sondage du 31/12/2026) ----
+  - {<<: *espagne, id: es-andalousie, nom: "Espagne : Junta d'Andalousie", url: "https://www.juntadeandalucia.es/presidencia/portavoz/rss?seccion=portadaprincipal"}
+  - {<<: *espagne, id: es-aragon-patrimoine, nom: "Espagne : Patrimoine culturel d'Aragon", url: "https://patrimonioculturaldearagon.es/feed/"}
+  - {<<: *espagne, id: es-aragon, nom: "Espagne : Gouvernement d'Aragon", url: "https://www.aragonhoy.es/rss.xml"}
+  - {<<: *espagne, id: es-canaries, nom: "Espagne : Gouvernement des Canaries", url: "https://www3.gobiernodecanarias.org/noticias/hemeroteca/feed/"}
+  - {<<: *espagne, id: es-el-hierro, nom: "Espagne : Conseil insulaire d'El Hierro", url: "https://www.elhierro.es/es/rss.xml"}
+  - {<<: *espagne, id: es-fuerteventura, nom: "Espagne : Conseil insulaire de Fuerteventura", url: "https://www.cabildofuer.es/cabildo/feed/"}
+  - {<<: *espagne, id: es-la-palma, nom: "Espagne : Conseil insulaire de La Palma", url: "https://www.cabildodelapalma.es/rss.xml"}
+  - {<<: *espagne, id: es-castille-la-manche, nom: "Espagne : Gouvernement de Castille-La Manche", url: "https://www.castillalamancha.es/rss.xml"}
+  - {<<: *espagne, id: es-catalogne-patrimoine, nom: "Espagne : Patrimoine culturel de Catalogne", url: "https://patrimoni.gencat.cat/rss.xml"}
+  - {<<: *espagne, id: es-catalogne-tribuna, nom: "Espagne : Service d'archéologie de Catalogne", url: "https://tribunadarqueologia.blog.gencat.cat/feed/"}
+  - {<<: *espagne, id: es-galice, nom: "Espagne : Culture de Galice", url: "https://www.cultura.gal/rss.xml"}
+  - {<<: *espagne, id: es-el-ejido, nom: "Espagne : Ville d'El Ejido", url: "https://elejido.es/feed/"}
+  - {<<: *espagne, id: es-musees-galice, nom: "Espagne : Musées de Galice", url: "https://museos.xunta.gal/gl/rss.xml"}
+  - {<<: *espagne, id: es-baelo-claudia, nom: "Espagne : Site archéologique de Baelo Claudia", url: "https://www.museosdeandalucia.es/web/conjuntoarqueologicobaeloclaudia/actualidad/-/asset_publisher/SxfJV5dJvqKr/rss?p_p_cacheability=cacheLevelFull"}
+  - {<<: *espagne, id: es-carmona, nom: "Espagne : Site archéologique de Carmona", url: "https://www.museosdeandalucia.es/web/conjuntoarqueologicodecarmona/actualidad/-/asset_publisher/SxfJV5dJvqKr/rss?p_p_cacheability=cacheLevelFull"}
+  - {<<: *espagne, id: es-castulo, nom: "Espagne : Site archéologique de Cástulo", url: "https://www.museosdeandalucia.es/web/conjuntoarqueologicodecastulo/actualidad/-/asset_publisher/SxfJV5dJvqKr/rss?p_p_cacheability=cacheLevelFull"}
+  - {<<: *espagne, id: es-italica, nom: "Espagne : Site archéologique d'Itálica", url: "https://www.museosdeandalucia.es/web/conjuntoarqueologicodeitalica/actualidad/-/asset_publisher/SxfJV5dJvqKr/rss?p_p_cacheability=cacheLevelFull"}
+  - {<<: *espagne, id: es-madinat-al-zahra, nom: "Espagne : Site archéologique de Madinat al-Zahra", url: "https://www.museosdeandalucia.es/web/conjuntoarqueologicomadinatalzahra/actualidad/-/asset_publisher/SxfJV5dJvqKr/rss?p_p_cacheability=cacheLevelFull"}
+  - {<<: *espagne, id: es-antequera, nom: "Espagne : Dolmens d'Antequera", url: "https://www.museosdeandalucia.es/web/conjuntoarqueologicodolmenesdeantequera/actualidad/-/asset_publisher/SxfJV5dJvqKr/rss?p_p_cacheability=cacheLevelFull"}
+  - {<<: *espagne, id: es-musee-alicante, nom: "Espagne : Musée archéologique d'Alicante (MARQ)", url: "https://www.marqalicante.com/es/feed/"}
+  - {<<: *espagne, id: es-musee-grenade, nom: "Espagne : Musée archéologique de Grenade", url: "https://www.museosdeandalucia.es/web/museoarqueologicodegranada/actualidad/-/asset_publisher/SxfJV5dJvqKr/rss?p_p_cacheability=cacheLevelFull"}
+  - {<<: *espagne, id: es-musee-seville, nom: "Espagne : Musée archéologique de Séville", url: "https://www.museosdeandalucia.es/web/museoarqueologicodesevilla/actualidad/-/asset_publisher/SxfJV5dJvqKr/rss?p_p_cacheability=cacheLevelFull"}
+  - {<<: *espagne, id: es-musee-ibiza, nom: "Espagne : Musée archéologique d'Ibiza et Formentera", url: "https://maef.eu/feed/"}
+  - {<<: *espagne, id: es-inaph, nom: "Espagne : Institut d'archéologie de l'Université d'Alicante (INAPH)", url: "https://inaph.ua.es/es/noticias.rss"}
+  - {<<: *espagne, id: es-icac, nom: "Espagne : Institut catalan d'archéologie classique (ICAC)", url: "https://icac.cat/feed/"}
+  - {<<: *espagne, id: es-univ-alicante, nom: "Espagne : Université d'Alicante", url: "https://web.ua.es/es/actualidad-universitaria/revista-digital-de-la-universidad-de-alicante.rss"}
+  - {<<: *espagne, id: es-univ-grenade, nom: "Espagne : Université de Grenade", url: "https://canal.ugr.es/feed/"}
+  - {<<: *espagne, id: es-univ-la-laguna, nom: "Espagne : Université de La Laguna", url: "https://www.ull.es/portal/noticias/feed/"}
 
 # À ajouter ensuite : les pages d'actualités de chaque DRAC (la page commune
 # « actualités des régions » n'est presque plus alimentée : dernière actualité en février 2026).
