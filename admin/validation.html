@@ -38,6 +38,7 @@ textarea{min-height:90px;resize:vertical}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .boutons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 8px;position:sticky;bottom:0;background:var(--carte);padding:10px 0}
 .boutons button{min-height:48px;border:0;border-radius:8px;font:600 16px inherit;font-family:inherit;color:#fff;cursor:pointer}
+.boutons.trois{grid-template-columns:repeat(3,1fr)}.boutons .agenda{background:var(--bleu)}
 .valide{background:var(--ok)}.nonvalide{background:var(--non)}
 .secondaire{min-height:40px;padding:0 14px;border:1px solid var(--bleu);border-radius:8px;background:#fff;color:var(--bleu);font:600 14px inherit;font-family:inherit;cursor:pointer}
 button:disabled{opacity:.5;cursor:wait}
@@ -354,12 +355,12 @@ async function charger() {
   fiches = [];
   for (let page = 1; page < 10; page++) {
     const lot = await gh(`/issues?state=open&labels=${encodeURIComponent("à valider")}&per_page=100&page=${page}`);
-    fiches.push(...lot.filter(i => !i.pull_request).map(lire));
+    fiches.push(...lot.filter(i => !i.pull_request && !RE_RDV.test(i.body)).map(lire));
     if (lot.length < 100) break;
   }
   for (let page = 1; page < 10; page++) {
     const lot = await gh(`/issues?state=open&labels=${encodeURIComponent("à relire")}&per_page=100&page=${page}`);
-    for (const i of lot.filter(i => !i.pull_request)) if (!fiches.find(f => f.n === i.number)) fiches.push(lire(i));
+    for (const i of lot.filter(i => !i.pull_request && !RE_RDV.test(i.body))) if (!fiches.find(f => f.n === i.number)) fiches.push(lire(i));
     if (lot.length < 100) break;
   }
   for (const f of fiches) f.etape = f.red ? "relire" : "trier";
@@ -367,11 +368,14 @@ async function charger() {
     const lot = await gh(`/issues?state=closed&labels=publier&per_page=100&page=${page}`);
     // Suppression ou rédaction déjà demandée : l'article n'est plus à modifier ici.
     const enAttente = i => i.labels.some(l => ["rejeter", "supprimer", "valide"].includes(l.name));
-    for (const i of lot.filter(i => !i.pull_request && !enAttente(i) && !RE_EXPO.test(i.body))) fiches.push({ ...lire(i), etape: "publie" });
+    for (const i of lot.filter(i => !i.pull_request && !enAttente(i) && !RE_EXPO.test(i.body) && !RE_RDV.test(i.body))) fiches.push({ ...lire(i), etape: "publie" });
     if (lot.length < 100) break;
   }
-  await Promise.all([chargerExpos(), chargerMusees(), chargerSources(), chargerAbonnes(), chargerLettre()]);
-  // Vos ajouts à la main passent en tête : sans date, ils se perdraient à la fin de la liste.
+  await Promise.all([chargerExpos(), chargerRdvs(), chargerMusees(), chargerSources(), chargerAbonnes(), chargerLettre()]);
+  trierFiches();
+}
+// Vos ajouts à la main passent en tête : sans date, ils se perdraient à la fin de la liste.
+function trierFiches() {
   const ajout = f => f.etape !== "publie" && f.corps.includes(" source=manuel -->") ? 1 : 0;
   fiches.sort((a, b) => ajout(b) - ajout(a) || (b.date || "").localeCompare(a.date || ""));
 }
@@ -1006,6 +1010,237 @@ async function deciderExpo(e, etiquette) {
     toast("Échec de l'enregistrement : " + x.message);
     for (const b of boutons) b.disabled = false;
   }
+}
+
+// Agenda : rendez-vous affichés sur le site sans article. Chaque fiche est une issue « agenda », dont le texte commence
+// par la fiche en JSON. Venue de « À trier » ou « À relire », elle garde dessous le texte de l'article, pour pouvoir y revenir.
+// agenda.py la complète d'après la source (« valide ») ou l'enregistre dans data/agenda.json.
+const RE_RDV = /^<!-- arkeosena:agenda (\{[\s\S]*?\}) -->\r?\n?/;
+const RDV_MAX = 300;  // même valeur dans agenda.py
+const CHAMPS_RDV = ["titre", "source", "lien", "debut", "fin", "horaires", "lieu", "adresse", "ville", "pays", "tarifs", "reservation", "resume", "communique"];
+let rdvs = [], ongletRdv = "brouillon";
+const rdvVide = () => ({ n: NOUVELLE, id: [...crypto.getRandomValues(new Uint8Array(6))].map(o => o.toString(16).padStart(2, "0")).join(""), suite: "", etape: "brouillon" });
+function lireRdv(issue) {
+  let d;
+  try { d = JSON.parse((issue.body || "").match(RE_RDV)[1]); } catch (e) { return null; }
+  const a = nom => (issue.labels || []).some(l => l.name === nom);
+  return { ...d, n: issue.number, suite: issue.body.replace(RE_RDV, ""), enCours: a("valide") && !tropLong(issue), panne: a("valide") && tropLong(issue),
+    etape: a("publier") || a("modifier") ? "publie" : "brouillon" };
+}
+// Même format que ecrire() dans agenda.py.
+function corpsRdv(e) {
+  const d = { id: e.id }; for (const k of CHAMPS_RDV) d[k] = e[k] || "";
+  if (e.alerte) d.alerte = e.alerte;
+  return `<!-- arkeosena:agenda ${JSON.stringify(d).replace(/--/g, "-\\u002d")} -->\n${e.suite || "Rendez-vous de l'agenda : à modifier depuis la page d'administration.\n"}`;
+}
+async function chargerRdvs() {
+  const enAjout = rdvs.find(e => e.n === NOUVELLE);
+  rdvs = enAjout ? [enAjout] : [];
+  for (let page = 1; page < 10; page++) {
+    const lot = await gh(`/issues?state=all&labels=agenda&per_page=100&page=${page}`);
+    for (const i of lot.filter(i => !i.pull_request)) {
+      const noms = i.labels.map(l => l.name), e = lireRdv(i);
+      const retire = noms.includes("supprimer") || noms.includes("rejeter") || (i.state === "closed" && !noms.includes("publier"));
+      if (e && !retire) rdvs.push(e);
+    }
+    if (lot.length < 100) break;
+  }
+}
+const rdvPasse = e => !!e.debut && (e.fin || e.debut) < maintenant().slice(0, 10);
+const ongletDuRdv = e => e.etape !== "publie" ? "brouillon" : rdvPasse(e) ? "passe" : "publie";
+const rdvsDe = onglet => rdvs.filter(e => ongletDuRdv(e) === onglet).sort((a, b) => (b.n === NOUVELLE) - (a.n === NOUVELLE)
+  || (onglet === "passe" ? -1 : 1) * (a.debut || "").localeCompare(b.debut || ""));
+const nbRdvs = onglet => rdvs.filter(e => e.n !== NOUVELLE && ongletDuRdv(e) === onglet).length;
+const VIDE_RDV = {
+  brouillon: "Aucun rendez-vous à compléter. Dans « Articles », le bouton « Agenda » d'une fiche l'envoie ici ; vous pouvez aussi en ajouter un.",
+  publie: "Aucun rendez-vous à venir sur le site pour le moment.",
+  passe: "Aucun rendez-vous passé.",
+};
+function etatRdv(e) {
+  if (e.n === NOUVELLE) return "Nouvelle fiche";
+  if (e.enCours) return "Préparation en cours";
+  return e.debut ? dateCourte(e.debut) + (e.etape === "publie" ? "" : " · à compléter") : "À compléter";
+}
+let suiviRdv = null;
+function suivreRdv(e) {
+  clearTimeout(suiviRdv);
+  if (!e.enCours) return;
+  const visible = () => file === "agenda" && courante === e.n && rdvs.includes(e) && $("#d-titre");
+  suiviRdv = setTimeout(async () => {
+    if (!visible()) return;
+    let recu = null;
+    try { recu = lireRdv(await gh(`/issues/${e.n}`)); } catch (x) {}  // réseau coupé : nouvel essai au tour suivant
+    if (!visible()) return;
+    if (!recu || recu.enCours || !e.enCours) { suivreRdv(e); return; }
+    // Ce qui a été saisi pendant la préparation l'emporte sur ce qu'elle a rempli.
+    const saisie = saisirRdv({ ...e }), gardes = {};
+    for (const k of CHAMPS_RDV) if (saisie[k] !== (e[k] || "")) gardes[k] = saisie[k];
+    Object.assign(e, recu, gardes);
+    const haut = $("#fiche").scrollTop;
+    afficherRdvs(); $("#fiche").scrollTop = haut;
+    toast(e.echec || e.panne ? "La préparation n'a pas abouti." : "La fiche est prête : relisez-la, puis publiez.");
+  }, 8000);
+}
+function ajouterRdv() {
+  if (!rdvs.some(x => x.n === NOUVELLE)) rdvs.push(rdvVide());
+  ongletRdv = "brouillon"; courante = NOUVELLE; afficherRdvs(); ouvrirFiche();
+}
+function saisirRdv(e) {
+  for (const k of CHAMPS_RDV) e[k] = $("#d-" + k).value.trim();
+  e.resume = e.resume.replace(/\s+/g, " ");
+  return e;
+}
+function afficherRdvs() {
+  onglets();
+  const liste = rdvsDe(ongletRdv);
+  if (!liste.length) { if (document.body.classList.contains("en-fiche")) fermerFiche(); $("#app").innerHTML = `<p id="message">${VIDE_RDV[ongletRdv]}</p>`; return; }
+  const e = liste.find(x => x.n === courante) || liste[0]; courante = e.n;
+  const zone = "agenda-" + ongletRdv, avant = $("#liste"), defile = avant?.dataset.file === zone ? avant.scrollTop : 0;
+  const publie = e.etape === "publie", nouvelle = e.n === NOUVELLE;
+  const champ = (k, nom, attr = "") => `<label for="d-${k}">${nom}</label><input id="d-${k}" value="${esc(e[k])}" ${attr}>`;
+  $("#app").style.cssText = "flex:1;display:flex;min-height:0";
+  $("#app").innerHTML = `<main style="flex:1">
+  <nav id="liste" data-file="${zone}" aria-label="Rendez-vous">${liste.map(x => `<button data-n="${x.n}" ${x === e ? 'aria-current="true"' : ""}><span class="s">${esc(etatRdv(x))}${x.ville ? " · " + esc(x.ville) : ""}</span><span class="t">${esc(x.titre || "Sans titre")}</span></button>`).join("")}</nav>
+  <section id="fiche" class="rdv">
+    <div class="retour tel"><button type="button" id="b-retour">‹ Liste</button><span>${esc(etatRdv(e))}</span></div>
+    <div class="entete"><div class="site">${nouvelle ? "Ajouter un rendez-vous" : esc(e.titre || "Rendez-vous sans titre")}</div><div class="domaine">${esc(etatRdv(e))}</div></div>
+    ${publie ? `<p class="note">${rdvPasse(e) ? "Ce rendez-vous est passé : il n'est plus sur le site." : "Ce rendez-vous quittera le site de lui-même, la nuit suivant sa date."}</p>` : ""}
+    ${e.enCours ? `<div class="avis oui">Arkeosena prépare la fiche. Elle s'affichera ici toute seule d'ici une à deux minutes.</div>`
+      : e.panne ? `<div class="avis non">La préparation n'a pas abouti. Relancez-la, ou complétez la fiche vous-même et publiez.</div>`
+      : e.echec ? `<div class="avis non">La source n'a pas pu être lue. Collez le texte de l'annonce, puis réessayez, ou complétez la fiche vous-même.</div>` : ""}
+    ${e.alerte && !publie ? `<div class="avis non"><b>À vérifier :</b> ${esc(e.alerte)}</div>` : ""}
+    ${champ("titre", "Titre *")}
+    <div class="deux"><div>${champ("debut", "Date *", 'type="date"')}</div><div>${champ("fin", "Dernier jour (si plusieurs)", 'type="date"')}</div></div>
+    ${champ("horaires", "Horaires", 'placeholder="ex. 9h-17h30"')}
+    ${champ("lieu", "Lieu (musée, salle, « En ligne ») *")}
+    ${champ("adresse", "Adresse (numéro et rue)")}
+    <div class="deux"><div>${champ("ville", "Ville")}</div><div>${champ("pays", "Pays (vide pour la France)")}</div></div>
+    ${champ("tarifs", "Tarif et inscription", 'placeholder="ex. Entrée libre"')}
+    <label for="d-resume">Description en une ou deux phrases * <span id="d-compte"></span></label><textarea id="d-resume">${esc(e.resume)}</textarea>
+    ${champ("reservation", "Lien d'inscription ou de réservation", 'type="url" placeholder="https://…"')}
+    <fieldset id="sources"><legend>Source</legend>
+      ${champ("lien", "Lien vers la source officielle *", 'type="url" placeholder="https://…"')}
+      ${champ("source", "Organisme qui publie la source *", 'placeholder="ex. DRAC Grand Est"')}
+      <label for="d-communique">Texte de l'annonce (facultatif)</label><textarea id="d-communique" maxlength="20000">${esc(e.communique)}</textarea>
+      ${publie ? "" : `<button type="button" class="secondaire plein" id="b-remplir">${e.enCours ? "Relancer la préparation" : "Préremplir d'après la source"}</button>
+      <p class="note">Arkeosena remplit les champs encore vides. Pour un PDF, collez son texte. Il est enregistré dans le dépôt GitHub, qui est public : n'y mettez rien de confidentiel ni sous embargo.</p>`}
+    </fieldset>
+    ${!publie && e.suite?.includes("arkeosena:id=") && !e.enCours ? `<button type="button" class="secondaire" id="b-article" style="margin-top:14px">Remettre dans « Articles »</button>` : ""}
+    <div class="boutons"><button class="valide" id="b-oui" ${e.enCours ? 'disabled style="cursor:not-allowed"' : ""}>${publie ? "Enregistrer les modifications" : "Publier"}</button>
+    <button class="nonvalide" id="b-non">${publie ? "Supprimer du site" : "Abandonner"}</button></div>
+  </section>
+  <section id="cadre"><div class="barre">Page source${e.lien ? `<a href="${esc(e.lien)}" target="_blank" rel="noopener noreferrer">Si la page reste blanche, l'ouvrir ici</a>` : ""}</div>
+    ${/^https?:\/\//.test(e.lien || "") ? `<iframe ${GRAND.matches ? "src" : "data-src"}="${esc(e.lien)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" title="Page source"></iframe>` : ""}</section>
+  </main>`;
+  $("#liste").scrollTop = defile;
+  const compter = () => { const l = $("#d-resume").value.trim().length; $("#d-compte").textContent = `(${l} / ${RDV_MAX} caractères)`; $("#d-compte").style.color = l > RDV_MAX ? "var(--non)" : ""; };
+  compter(); $("#d-resume").oninput = compter;
+  suivreRdv(e);
+  $("#liste").onclick = ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    if (!TELEPHONE.matches || +b.dataset.n !== courante) {
+      if (courante === NOUVELLE) saisirRdv(e);  // une fiche pas encore enregistrée ne se perd pas
+      courante = +b.dataset.n; afficherRdvs();
+    }
+    ouvrirFiche();
+  };
+  if (nouvelle) $("#fiche").oninput = () => saisirRdv(e);
+  $("#b-retour").onclick = fermerFiche;
+  if ($("#b-remplir")) $("#b-remplir").onclick = () => deciderRdv(e, "valide");
+  if ($("#b-article")) $("#b-article").onclick = () => rendreArticle(e);
+  $("#b-oui").onclick = () => deciderRdv(e, publie ? "modifier" : "publier");
+  $("#b-non").onclick = ev => {
+    const b = ev.currentTarget;
+    if (!b.dataset.sur) { b.dataset.sur = "1"; b.textContent = publie ? "Confirmer la suppression" : "Confirmer l'abandon"; return; }
+    if (nouvelle) { rdvs = rdvs.filter(x => x !== e); fermerFiche(); afficherRdvs(); return; }
+    deciderRdv(e, publie ? "supprimer" : "rejeter");
+  };
+}
+function erreurRdv(e, etiquette) {
+  const adresse = /^https?:\/\/[^\s<>]+$/;
+  if (e.lien && !adresse.test(e.lien)) return ["lien", "Indiquez l'adresse complète de la source (https://…)."];
+  if (etiquette === "valide") {
+    if (!e.communique && !e.lien) return ["lien", "Indiquez le lien vers la source ou collez le texte de l'annonce."];
+    if (!e.communique && /\.pdf($|[?#])/i.test(e.lien)) return ["communique", "Arkeosena ne lit pas les PDF : collez le texte de l'annonce."];
+    if (e.communique && e.communique.length < 200) return ["communique", "Collez l'annonce en entier (200 caractères au moins)."];
+    return null;
+  }
+  for (const [k, nom] of [["titre", "le titre"], ["debut", "la date"], ["lieu", "le lieu"], ["resume", "la description"], ["lien", "le lien vers la source"], ["source", "l'organisme"]])
+    if (!e[k]) return [k, `Indiquez ${nom}.`];
+  if (e.reservation && !adresse.test(e.reservation)) return ["reservation", "Indiquez l'adresse complète d'inscription (https://…)."];
+  if (e.fin && e.fin < e.debut) return ["fin", "Le dernier jour précède le premier."];
+  // Une année mal recopiée ferait disparaître le rendez-vous sans prévenir.
+  if (etiquette === "publier" && rdvPasse(e)) return ["debut", "Cette date est déjà passée : le rendez-vous n'apparaîtrait pas sur le site."];
+  if (e.resume.length > RDV_MAX) return ["resume", `Description trop longue : ${RDV_MAX} caractères au plus.`];
+  return null;
+}
+async function deciderRdv(e, etiquette) {
+  const retrait = etiquette === "supprimer" || etiquette === "rejeter";
+  const saisie = retrait ? { ...e } : saisirRdv({ ...e });
+  const erreur = retrait ? null : erreurRdv(saisie, etiquette);
+  if (erreur) { toast(erreur[1]); $("#d-" + erreur[0]).focus(); return; }
+  const boutons = [...document.querySelectorAll(".boutons button, #b-remplir, #b-article")].filter(b => !b.disabled);
+  for (const b of boutons) b.disabled = true;
+  try {
+    const contenu = { title: `[Agenda] ${saisie.titre || domaine(saisie.lien) || "à compléter"}`.slice(0, 250), body: corpsRdv(saisie) };
+    if (contenu.body.length > 65000) throw new Error("trop de texte, raccourcissez l'annonce collée");
+    if (e.n === NOUVELLE) {
+      const issue = await gh("/issues", { method: "POST", body: JSON.stringify({ ...contenu, labels: ["agenda"] }) });
+      e.n = saisie.n = courante = issue.number;  // si la suite échoue, un nouvel essai reprend la même issue
+    } else if (!retrait) await gh(`/issues/${e.n}`, { method: "PATCH", body: JSON.stringify(contenu) });
+    await poserEtiquette(e.n, etiquette);
+    // Une fiche publiée quitte « À compléter » : on enchaîne sur la suivante, à défaut la précédente.
+    if ((retrait || etiquette === "publier") && courante === e.n) {
+      const memes = rdvsDe(ongletRdv), k = memes.indexOf(e);
+      courante = (memes[k + 1] || memes[k - 1])?.n ?? null;
+    }
+    if (retrait) { rdvs = rdvs.filter(x => x !== e); if (document.body.classList.contains("en-fiche")) fermerFiche(); }
+    else Object.assign(e, saisie, { echec: false, panne: false, enCours: etiquette === "valide", etape: etiquette === "valide" ? "brouillon" : "publie" });
+    if (etiquette === "modifier" && courante === e.n) ongletRdv = ongletDuRdv(e);  // une date corrigée peut changer la fiche d'onglet
+    toast({ valide: "Préparation en cours : la fiche s'affichera d'ici une à deux minutes.", publier: "Publié : dans l'agenda du site d'ici une à deux minutes.",
+      modifier: "Modifications enregistrées : en ligne d'ici une à deux minutes.", supprimer: "Supprimé : il disparaît du site d'ici une à deux minutes.", rejeter: "Fiche abandonnée." }[etiquette]);
+    if (file === "agenda") afficherRdvs();
+  } catch (x) {
+    toast("Échec de l'enregistrement : " + x.message);
+    for (const b of boutons) b.disabled = false;
+  }
+}
+// Une étiquette déjà posée ne déclenche rien : on l'enlève d'abord pour que chaque clic compte.
+async function poserEtiquette(n, etiquette) {
+  await gh(`/issues/${n}/labels/${etiquette}`, { method: "DELETE" }).catch(x => { if (!x.message.startsWith("404")) throw x; });
+  await gh(`/issues/${n}/labels`, { method: "POST", body: JSON.stringify({ labels: [etiquette] }) });
+}
+// Une fiche d'article devient un rendez-vous : même issue, dont le texte est gardé sous la nouvelle fiche.
+async function mettreAgenda(f) {
+  const boutons = [...document.querySelectorAll(".boutons button, #sources button")].filter(b => !b.disabled);
+  for (const b of boutons) b.disabled = true;
+  try {
+    const e = { ...rdvVide(), n: f.n, id: f.id, suite: f.corps, titre: ($("#f-titre") || $("#r-titre")).value.trim() || f.titre, source: f.source, lien: f.lien };
+    const body = corpsRdv(e);
+    if (body.length > 65000) throw new Error("trop de texte dans cette fiche");
+    await gh(`/issues/${f.n}`, { method: "PATCH", body: JSON.stringify({ title: `[Agenda] ${e.titre}`.slice(0, 250), body, labels: ["agenda"] }) });
+    const memes = fiches.filter(x => x.etape === f.etape), k = memes.indexOf(f);
+    const suivante = (memes[k + 1] || memes[k - 1])?.n ?? null;
+    fiches = fiches.filter(x => x !== f); rdvs.push(e);
+    // La préparation démarre aussitôt ; si elle ne part pas, la fiche attend dans « À compléter », où on peut la relancer.
+    try { await poserEtiquette(f.n, "valide"); e.enCours = true; } catch (x) { e.panne = true; }
+    if (file === f.etape) { if (document.body.classList.contains("en-fiche")) fermerFiche(); courante = suivante; afficher(); }
+    toast("Envoyé dans la rubrique « Agenda » : Arkeosena prépare la fiche, à relire là-bas d'ici une à deux minutes.");
+  } catch (x) {
+    toast("Échec de l'enregistrement : " + x.message);
+    for (const b of boutons) b.disabled = false;
+  }
+}
+async function rendreArticle(e) {
+  const b = $("#b-article"); b.disabled = true;
+  try {
+    const f = lire({ number: e.n, body: e.suite }), etape = f.red ? "relire" : "trier";
+    await gh(`/issues/${e.n}`, { method: "PATCH", body: JSON.stringify({ title: `[${f.zone}] ${f.titre}`.slice(0, 250), body: e.suite, labels: [etape === "relire" ? "à relire" : "à valider"] }) });
+    rdvs = rdvs.filter(x => x !== e); fiches.push({ ...f, etape }); trierFiches();
+    if (document.body.classList.contains("en-fiche")) fermerFiche();
+    file = dernierOnglet = etape; courante = e.n; afficher();
+    toast(`La fiche est de retour dans « ${etape === "relire" ? "À relire" : "À trier"} ».`);
+  } catch (x) { toast("Échec de l'enregistrement : " + x.message); b.disabled = false; }
 }
 
 // Musées : data/musees.json (le relevé) et data/musees_corrections.json (vos corrections, qui l'emportent).
@@ -1683,6 +1918,8 @@ const RUBRIQUES = [
     ouvert: () => file, nbOnglet: e => nbFiches(e), ouvrir: e => { file = dernierOnglet = e; }, ajout: "un article", ajouter: () => ecranAjout() },
   { cle: "expo", nom: "Expositions", nb: () => nbExpos("brouillon"), onglets: [["brouillon", "À compléter"], ["publie", "Publiées"], ["archive", "Archives"]],
     ouvert: () => ongletExpo, nbOnglet: e => nbExpos(e), ouvrir: e => { ongletExpo = e; }, ajout: "une exposition", ajouter: () => ajouterExpo(), afficher: () => afficherExpos() },
+  { cle: "agenda", nom: "Agenda", nb: () => nbRdvs("brouillon"), onglets: [["brouillon", "À compléter"], ["publie", "À venir"], ["passe", "Passés"]],
+    ouvert: () => ongletRdv, nbOnglet: e => nbRdvs(e), ouvrir: e => { ongletRdv = e; }, ajout: "un rendez-vous", ajouter: () => ajouterRdv(), afficher: () => afficherRdvs() },
   { cle: "musee", nom: "Musées", nb: () => musees.filter(m => !m.retire && !m.nouveau).length, afficher: () => afficherMusees() },
   { cle: "source", nom: "Sources", nb: () => listeSources.filter(s => s.active && !s.nouveau).length, afficher: () => afficherSources() },
   { cle: "newsletter", nom: "Newsletter", nb: () => abonnes.length, afficher: () => afficherAbonnes() },
@@ -1752,12 +1989,13 @@ function afficher() {
     ${champsPeriode("f", f.periode)}
     ${publie ? `<p class="note">Cet article reprend le texte de la source. Arkeosena peut en rédiger une version complète : elle arrivera dans « À relire », et l'article actuel reste en ligne en attendant.</p>
     <button type="button" class="secondaire" id="b-rediger">Faire rédiger par Arkeosena</button>`
-    : `<p class="note">« Validé » demande à Arkeosena de rédiger l'article. Il arrive ensuite dans « À relire », où vous le corrigez puis le publiez.</p>`}`}
+    : `<p class="note">« Validé » demande à Arkeosena de rédiger l'article. Il arrive ensuite dans « À relire », où vous le corrigez puis le publiez. « Agenda » en fait une simple date à l'agenda du site, sans article.</p>`}`}
     <fieldset><legend>${retire ? "Si suppression" : "Si non validé"} : motifs</legend>${MOTIFS.map((m, i) => `<label><input type="checkbox" id="m${i}" value="${esc(m)}"> ${esc(m)}</label>`).join("")}</fieldset>
     <label for="f-mots">À l'avenir, écarter les titres contenant (un par ligne)</label><textarea id="f-mots" style="min-height:50px"></textarea>
     <label for="f-com">Commentaire</label><textarea id="f-com" style="min-height:60px" placeholder="Pourquoi ce choix, que faire à l'avenir…"></textarea>
     ${f.extrait ? `<div class="source-texte"><label>Texte fourni par la source</label><div class="extrait">${esc(f.extrait)}</div></div>` : ""}
-    <div class="boutons"><button class="valide" id="b-oui" ${f.enCours && f.etape === "relire" ? 'disabled style="cursor:not-allowed"' : ""}>${oui}</button><button class="nonvalide" id="b-non">${non}</button></div>
+    <div class="boutons ${retire ? "" : "trois"}"><button class="valide" id="b-oui" ${f.enCours && f.etape === "relire" ? 'disabled style="cursor:not-allowed"' : ""}>${oui}</button>${
+      retire ? "" : `<button class="agenda" id="b-agenda" title="Mettre à l'agenda du site, sans article" ${f.enCours ? "disabled" : ""}>Agenda</button>`}<button class="nonvalide" id="b-non">${non}</button></div>
   </section>
   <section id="cadre"><div class="barre">Page source<a href="${esc(f.lien)}" target="_blank" rel="noopener noreferrer">Si la page reste blanche, l'ouvrir ici</a></div>
     <iframe ${GRAND.matches ? "src" : "data-src"}="${esc(adresseCadre(f.lien))}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" title="Page source"></iframe></section>
@@ -1832,6 +2070,7 @@ function afficher() {
     decider(f, retire ? "supprimer" : "rejeter");
   };
   if ($("#b-rediger")) $("#b-rediger").onclick = () => decider(f, "valide");
+  if ($("#b-agenda")) $("#b-agenda").onclick = () => mettreAgenda(f);
 }
 
 async function decider(f, etiquette) {

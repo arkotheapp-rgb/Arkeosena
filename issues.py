@@ -18,6 +18,7 @@ import time
 
 import requests
 
+import agenda
 import collect
 import expositions
 import musees
@@ -33,6 +34,7 @@ ETIQUETTES = {
     "supprimer": ("b3261e", "Article en ligne : le retirer du site"),
     "à relire": ("8a4b2a", "Article rédigé par Arkeosena, à relire avant publication"),
     "exposition": ("6b4e9c", "Exposition saisie dans la page de validation"),
+    "agenda": ("a8452c", "Rendez-vous de l'agenda, sans article"),
     "musée": ("2b6f77", "Correction de la base des musées, saisie dans la page d'administration"),
     "source": ("7a6a1f", "Source activée, suspendue ou ajoutée dans la page d'administration"),
 }
@@ -311,6 +313,8 @@ def traiter_evenement(chemin: str) -> bool:
         r = s.get(f"{API}/repos/{depot}/issues/{issue['number']}")
         r.raise_for_status()
         issue = r.json()
+    if agenda.est_agenda(issue):
+        return agenda.traiter(etiquette, issue)
     if expositions.est_expo(issue):
         return expositions.traiter(etiquette, issue)
     if musees.est_musee(issue):
@@ -497,6 +501,8 @@ def rafraichir(relire_sources: bool = True) -> None:
         if not lot:
             break
         for issue in lot:
+            if agenda.est_agenda(issue):  # sortie des articles : rien à réécrire
+                continue
             aid, champs = lire_corps(issue.get("body", ""))
             if aid in par_id:
                 a = par_id[aid]  # garder la rédaction et les corrections déjà faites dans l'issue

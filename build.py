@@ -20,6 +20,7 @@ from strates import CSS, CSS_ARTICLE, couche, police, section_strate, objet, ond
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "data" / "articles.json"
 EXPOS = BASE / "data" / "expositions.json"
+AGENDA = BASE / "data" / "agenda.json"
 SORTIE = BASE / "public"
 DECISIONS = BASE / "data" / "decisions.json"
 NOM_SITE = seo.NOM_SITE
@@ -32,12 +33,13 @@ URL_SITE = (os.environ.get("URL_SITE") or "https://arkotheapp-rgb.github.io/Arke
 UNE_MAX = 3
 UNE_JOURS = 15
 A_LIRE_AUSSI = 3  # articles proposés au bas de chaque article
+AGENDA_ACCUEIL = 3  # prochains rendez-vous annoncés au bas des pages d'actualités
 EXPOS_ACCUEIL = 3  # expositions annoncées au bas des pages d'actualités ; toutes sont sur la page Expositions
 
 
 RUBRIQUES = [("index", "À la une", None), ("france", "France", "France"),
              ("europe", "Europe", "Europe"), ("monde", "Monde", "Monde")]
-MENU = [(s, t) for s, t, _ in RUBRIQUES] + [("expositions", "Expositions")]
+MENU = [(s, t) for s, t, _ in RUBRIQUES] + [("expositions", "Expositions"), ("agenda", "Agenda")]
 
 def icone(prefixe: str = "") -> str:
     """Logo dans l'onglet du navigateur."""
@@ -52,8 +54,10 @@ def vers(slug: str, prefixe: str = "") -> str:
 def menu(prefixe: str = "", actif: str = "") -> str:
     """Rubriques du haut de page, puis la newsletter, mise en avant comme un bouton dès que l'inscription est ouverte."""
     liens = [(s, t, "") for s, t in MENU] + ([("newsletter", "Newsletter", "abo")] if newsletter.FORMULAIRE else [])
+    # Sur téléphone, « Expositions » devient « Expos » : les rubriques tiennent sur une ligne.
+    court = {"expositions": ('<span>Expos<span class="reste">itions</span></span>', ' data-court="Expos"')}
     return "".join(f'<a href="{vers(s, prefixe)}" class="{" ".join(c for c in (genre, "actif" if s == actif else "") if c)}" '
-                   f'data-titre="{t}">{t}</a>' for s, t, genre in liens)
+                   f'data-titre="{t}"{court.get(s, ("", ""))[1]}>{court.get(s, (t, ""))[0]}</a>' for s, t, genre in liens)
 
 
 def marque(prefixe: str = "") -> str:
@@ -68,16 +72,19 @@ def pied(texte: str = "", prefixe: str = "", inviter: bool = True) -> str:
             f'<a href="{prefixe}rss.xml">Flux RSS</a></div></footer>')
 
 
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+        "septembre", "octobre", "novembre", "décembre"]
+JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+
+
 def date_fr(iso: str) -> str:
     if not iso:
         return ""
-    mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
-            "septembre", "octobre", "novembre", "décembre"]
     try:
         d = datetime.fromisoformat(iso.replace("Z", "+00:00"))
     except ValueError:
         return iso
-    return f"{'1er' if d.day == 1 else d.day} {mois[d.month - 1]} {d.year}"
+    return f"{'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]} {d.year}"
 
 
 def lien_article(a: dict, prefixe: str = "") -> str:
@@ -299,10 +306,11 @@ def carte(a: dict, tete: bool = False) -> str:
 </div></article>"""
 
 
-def corps_actus(articles: list[dict], expos: list[tuple[dict, str]]) -> str:
+def corps_actus(articles: list[dict], expos: list[tuple[dict, str]], rdvs: list[dict] = ()) -> str:
     """Page d'actualités : l'article de tête et les autres « À la Une » en surface, puis une couche par période.
 
-    articles : dans l'ordre d'affichage, les « À la Une » en premier (voir en_tete) ; expos : (exposition, état).
+    articles : dans l'ordre d'affichage, les « À la Une » en premier (voir en_tete) ; expos : (exposition, état) ;
+    rdvs : prochains rendez-vous de l'agenda.
     """
     une = [a for a in articles if a.get("en_tete")]
     # La tête de page a besoin d'une image : le dernier « À la Une » illustré, sinon le premier article.
@@ -325,6 +333,13 @@ def corps_actus(articles: list[dict], expos: list[tuple[dict, str]]) -> str:
         bas = ('<section class="colonne expos"><div class="intitule"><h2>Expositions</h2>'
                '<a href="expositions.html">Toutes les expositions</a></div><div class="grille">'
                + "".join(carte_expo(e, etat) for e, etat in expos[:EXPOS_ACCUEIL]) + "</div></section>")
+    if rdvs:
+        bas += ('<section class="colonne expos"><div class="intitule"><h2>Agenda</h2>'
+                '<a href="agenda.html">Tous les rendez-vous</a></div><div class="grille">'
+                + "".join(f'<article class="expo"><div class="texte"><div class="meta"><b>{escape(dates_rdv(e))}</b></div>'
+                          f'<h3><a href="agenda.html#rdv-{e["id"]}">{composer(e["titre"])}</a></h3>'
+                          f'<ul class="pratique"><li>{escape(lieu_rdv(e))}</li></ul></div></article>'
+                          for e in rdvs[:AGENDA_ACCUEIL]) + "</div></section>")
     return haut + strates + bas
 
 
@@ -341,14 +356,18 @@ malte moldavie monaco monténégro norvège pays-bas pologne portugal roumanie r
 suisse tchéquie ukraine vatican""".split()) | {"macédoine du nord", "pays de galles", "république tchèque", "irlande du nord", "saint-marin"}
 
 
+def zone_pays(pays: str) -> str:
+    pays = (pays or "France").strip().lower()
+    return "France" if pays == "france" else "Europe" if pays in PAYS_EUROPE else "Monde"
+
+
 def actu_expo(e: dict, etat: str) -> dict:
     """L'actualité qui annonce une exposition : même forme qu'un article, avec un lien vers la page de l'exposition.
 
     Elle est classée à la date de début de l'exposition. Avant l'ouverture, elle garde sa date de publication :
     une date future la maintiendrait en tête du site pendant des semaines.
     """
-    pays = (e.get("pays") or "France").strip().lower()
-    zone = "France" if pays == "france" else "Europe" if pays in PAYS_EUROPE else "Monde"
+    zone = zone_pays(e.get("pays"))
     return {"expo": e, "etat": etat, "id": f"expo-{e['id']}", "titre": e["titre"], "chapo": e["resume"], "zone": zone,
             "periode": e.get("periode", ""), "source": e["source"], "lien": e["lien"],
             "date": e.get("publiee_le", "") if etat == A_VENIR else e["debut"]}
@@ -450,6 +469,50 @@ def corps_archives(terminees: list[dict]) -> str:
                         + "\n".join(carte_expo(e, TERMINEE) for e in terminees if e["fin"][:4] == an) + "</div>" for an in annees))
 
 
+def rdvs_a_venir(rdvs: list[dict], jour: date | None = None) -> list[dict]:
+    """Rendez-vous d'aujourd'hui et à venir, le plus proche d'abord ; un rendez-vous passé quitte le site la nuit suivante."""
+    j = (jour or datetime.now(timezone.utc).date()).isoformat()
+    return sorted((e for e in rdvs if (e.get("fin") or e["debut"]) >= j), key=lambda e: (e["debut"], e["titre"]))
+
+
+def dates_rdv(e: dict) -> str:
+    """« Vendredi 19 février 2027 » ou « Du 19 février 2027 au 21 février 2027 »."""
+    if e.get("fin"):
+        return dates_expo(e)
+    return f"{JOURS[date.fromisoformat(e['debut']).weekday()]} {date_fr(e['debut'])}".capitalize()
+
+
+def lieu_rdv(e: dict, adresse: bool = False) -> str:
+    ville = e.get("ville", "") + (f" ({e['pays']})" if e.get("ville") and e.get("pays") not in ("", None, "France") else "")
+    return ", ".join(x for x in [e["lieu"], e.get("adresse") if adresse else "", ville] if x)
+
+
+def ligne_rdv(e: dict) -> str:
+    """Un rendez-vous de la page Agenda : tout y est, il n'a pas de page à lui."""
+    d, f = date.fromisoformat(e["debut"]), date.fromisoformat(e.get("fin") or e["debut"])
+    jours = f"{d.day}" if d == f else f"{d.day}–{f.day}"
+    lignes = "".join(f"<li><b>{k} :</b> {escape(v)}</li>" for k, v in [("Lieu", lieu_rdv(e, adresse=True)), ("Tarif", e.get("tarifs"))] if v)
+    inscription = (f'<a href="{escape(e["reservation"])}" target="_blank" rel="noopener">S\'inscrire ou réserver</a> · '
+                   if e.get("reservation") else "")
+    return f"""<article class="rdv" id="rdv-{e['id']}"><div class="jour" aria-hidden="true">{jours}</div><div class="texte">
+<div class="meta"><b>{escape(dates_rdv(e))}</b>{" · " + escape(e["horaires"]) if e.get("horaires") else ""}</div>
+<h3><a href="{escape(e['lien'])}" target="_blank" rel="noopener">{composer(e['titre'])}</a></h3>
+<p>{composer(e['resume'])}</p>
+<ul class="pratique">{lignes}</ul>
+<div class="source">{inscription}Source officielle : <a href="{escape(e['lien'])}" target="_blank" rel="noopener">{escape(e['source'])}</a></div>
+</div></article>"""
+
+
+def corps_agenda(rdvs: list[dict], jour: date | None = None) -> str:
+    """Rendez-vous à venir, mois par mois ; celui qui a déjà commencé est rangé dans le mois en cours."""
+    j = (jour or datetime.now(timezone.utc).date()).isoformat()
+    mois: dict[str, list[str]] = {}
+    for e in rdvs:
+        mois.setdefault(max(e["debut"], j)[:7], []).append(ligne_rdv(e))
+    return "".join(f'<h2 class="partie">{MOIS[int(m[5:]) - 1].capitalize()} {m[:4]}</h2><div class="rdvs">{"".join(lignes)}</div>'
+                   for m, lignes in mois.items()) or "<p>Aucun rendez-vous annoncé pour le moment.</p>"
+
+
 def page_simple(titre: str, corps: str) -> str:
     """Titre sur fond de ciel, puis le contenu."""
     return f'<div class="ciel"><h1 class="colonne titre">{escape(titre)}</h1></div><div class="colonne expos">{corps}</div>'
@@ -479,7 +542,7 @@ def page(slug: str, corps: str) -> str:
 <style>{police(prefixe)}{CSS}</style></head><body>
 <div class="bandeau"><header>{marque(prefixe)}<p>Les découvertes et la recherche archéologiques, d'après les sources officielles</p></header>
 <nav>{nav}</nav></div><main>{h1}{corps}</main>
-{pied("Vérifiez les dates et les horaires auprès du lieu avant votre visite." if slug == "expositions" else "Chaque article résume une publication officielle et renvoie vers elle.", prefixe, inviter=slug not in ("newsletter", "newsletter-confirmee"))}
+{pied("Vérifiez les dates et les horaires auprès du lieu avant votre visite." if slug in ("expositions", "agenda") else "Chaque article résume une publication officielle et renvoie vers elle.", prefixe, inviter=slug not in ("newsletter", "newsletter-confirmee"))}
 </body></html>"""
 
 
@@ -530,14 +593,17 @@ def construire() -> int:
     flux = sorted(({**a, "date": a["expo"].get("publiee_le", "")} if a.get("expo") else a for a in actus),
                   key=lambda a: a.get("date") or "", reverse=True)
     annoncees = [(e, EN_COURS) for e in en_cours] + [(e, A_VENIR) for e in a_venir]
+    rdvs = rdvs_a_venir(json.loads(AGENDA.read_text(encoding="utf-8")) if AGENDA.exists() else [])
     SORTIE.mkdir(exist_ok=True)
     for slug, _, zone in RUBRIQUES:
         liste = [{**a, "en_tete": a in tete} for a in ordre if zone is None or a["zone"] == zone]
         corps = corps_actus(liste,
-                            [(e, etat) for e, etat in annoncees if zone is None or actu_expo(e, etat)["zone"] == zone])
+                            [(e, etat) for e, etat in annoncees if zone is None or actu_expo(e, etat)["zone"] == zone],
+                            [e for e in rdvs if zone is None or zone_pays(e.get("pays")) == zone])
         (SORTIE / f"{slug}.html").write_text(page(slug, corps), encoding="utf-8")
     (SORTIE / "expositions.html").write_text(
         page("expositions", page_simple("Expositions", corps_expos(en_cours, a_venir, terminees))), encoding="utf-8")
+    (SORTIE / "agenda.html").write_text(page("agenda", page_simple("Agenda", corps_agenda(rdvs))), encoding="utf-8")
     archives = SORTIE / "archives-expositions.html"
     archives.unlink(missing_ok=True)
     if terminees:
