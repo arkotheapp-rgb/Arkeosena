@@ -1,123 +1,595 @@
-id,nom,famille,region,priorite,url,rss_connu,statut,http,cms,flux,articles,dernier,titres,note
-1,Ministère de la Culture — Archéologie,Services de l’État et opérateurs publics,National,P1,https://www.culture.gouv.fr/thematiques/archeologie,,pas de flux,200,,,,,,lien Facebook présent
-2,Inrap — actualités archéologiques,Services de l’État et opérateurs publics,National,P1,https://www.inrap.fr/,,site injoignable,403,,,,,,
-3,CNRS Le Journal — Archéologie,"Laboratoires, revues et recherche",National,P1,https://lejournal.cnrs.fr/archeologie,https://lejournal.cnrs.fr/rss/289,flux trouvé,200,Drupal 7 (http://drupal.org),https://lejournal.cnrs.fr/rss/289,10,2026-12-02,Sur les traces des orfèvres gaulois | Sur les traces de communautés juives en Arabie | Des fours connectés à l’âge du bronze,
-4,Archéologie de la France – Informations (ADLFI),"Laboratoires, revues et recherche",National,P2,https://journals.openedition.org/adlfi/,,flux trouvé,200,Lodel 1.0,https://journals.openedition.org/adlfi/backend?format=rssdocuments,10,2026-09-30,Au large de Saintes-Maries-de-la-Mer – Expertise de l’épave Est Sainte | Au large de Bonifacio – Les structures immergées de Piantarella | Au large de l’Île-d’Arz – Godec 1,
-5,Portail Archéologie en France (Culture),Services de l’État et opérateurs publics,National,P2,https://archeologie.culture.gouv.fr/fr/articles,,pas de flux,200,,,,,,
-6,École française de Rome (EFR),"Laboratoires, revues et recherche",National,P1,https://www.efrome.it/actualites/,,pas de flux,200,WordPress 7.2,,,,,
-7,École française d'Athènes (EFA),"Laboratoires, revues et recherche",National,P1,https://www.efa.gr/,,flux trouvé,200,"WPML ver:5.4.2 stt:1,4;",https://www.efa.gr/feed/,10,2026-12-17,Το έργο της Γαλλικής Σχολής Αθηνών | Voeux de l’EFA 2027 | Fermeture de fin d’année | Κλείσιμο για τις εορτές,
-8,Institut français d'archéologie orientale (IFAO),"Laboratoires, revues et recherche",National,P1,https://www.ifao.egnet.net/,,flux trouvé,200,CMS Made Simple™ - Copyright (C) 2004-20,https://www.ifao.eg/rss,13,2026-12-19,[ouvrage] Kurzbibliographie zu den übersetzten Tempeltexten der griech | [ouvrage] Gebel el-Zeit IV par Georges Castel | [ouvrage] Études de documents littéraires inédits sur ostraca par Anni,lien Facebook présent
-9,Institut français du Proche-Orient (Ifpo),"Laboratoires, revues et recherche",National,P2,https://www.ifporient.org/,,flux trouvé,200,WordPress 7.2,https://www.ifporient.org/feed/,10,2026-12-18,NOSTOI SEMINAR – Returning from the Field: Current Research in the Eas | Ifpo Meeting at the Catholic University in Erbil: Research Methodology | Built Heritage in Practice. Managing Conservation Projects: From Asses,
-10,École française d'Extrême-Orient (EFEO),"Laboratoires, revues et recherche",National,P1,https://www.efeo.fr/,,flux trouvé,200,WordPress,https://www.efeo.fr/feed/,12,2026-12-10,"CEA 35 (2026) | The Postwar Moment Through the Eyes of Trần Đức Thảo: The Case of the  | La vieillesse, le temps des célébrations ? Étude des représentations d",
-11,BAEFE — Bulletin archéologique des Écoles françaises à l'étranger,"Laboratoires, revues et recherche",National,P2,https://journals.openedition.org/baefe/,,flux trouvé,200,Lodel 1.0,https://journals.openedition.org/baefe/backend?format=rssdocuments,10,2026-12-17,Mégara Hyblaea. Études des productions céramiques d’époque classique e | Construire et reconstruire à Baelo Claudia (Espagne) | Fouilles archéologiques à Caričin Grad en Serbie,
-12,Bibracte — Centre archéologique européen,"Musées, sites et médiation",National,P1,https://www.bibracte.fr/la-gazette,,pas de flux,200,,,,,,lien Facebook présent
-13,Musée d'Archéologie nationale (MAN),"Musées, sites et médiation",National,P2,https://musee-archeologienationale.fr/actualites,,flux trouvé,200,Drupal,https://musee-archeologienationale.fr/rss.xml,2,2024-01-11,"Vercingétorix, héros de roman | D'un monde à l'autre",lien Facebook présent
-14,Musée national de Préhistoire (Les Eyzies),"Musées, sites et médiation",National,P2,https://musee-prehistoire-eyzies.fr/actualites,,pas de flux,200,Drupal,,,,,lien Facebook présent
-15,Musée départemental Arles antique,"Musées, sites et médiation",National,P1,https://www.arles-antique.departement13.fr/fr/archeologie,,site injoignable,erreur,,,,,,
-16,Lugdunum — Musée et théâtres romains,"Musées, sites et médiation",National,P2,https://lugdunum.grandlyon.com/fr/Liens-d-acces-rapide/actualites,,pas de flux,200,,,,,,lien Facebook présent
-17,Musée de la Romanité (Nîmes),"Musées, sites et médiation",National,P3,https://museedelaromanite.fr/,,flux trouvé,200,WordPress 7.2,https://museedelaromanite.fr/feed,10,2026-12-15,Virtuosité et défis techniques de l’art romain | Le Musée de la Romanité remporte le Trophée Môm’Art 2026 ! | 10 idées cadeaux de Noël à offrir à la librairie-boutique du Musée de ,lien Facebook présent
-18,MuséoParc Alésia,"Musées, sites et médiation",National,P3,https://www.alesia.com/,,pas de flux,200,webp-uploads 2.7.1,,,,,lien Facebook présent
-19,Musée archéologique de Strasbourg,"Musées, sites et médiation",National,P3,https://www.musees.strasbourg.eu/musee-archeologique,,pas de flux,200,,,,,,lien Facebook présent
-20,Pôle archéologique de la Ville de Paris (DHAAP),Collectivités territoriales,Île-de-France,P1,https://www.paris.fr/pages/l-archeologie-a-paris-2402/,,pas de flux,200,,,,,,lien Facebook présent
-21,AOROC — CNRS/ENS/EPHE,"Laboratoires, revues et recherche",National,P2,https://archeo.ens.fr/actualites/,,flux trouvé,200,WordPress 7.2,https://archeo.ens.fr/feed/,13,2026-11-24,Publication | Publication : Etnalogie | Formations en DAO et photogrammétrie,
-22,PACEA — Université de Bordeaux/CNRS,"Laboratoires, revues et recherche",National,P1,https://www.pacea.u-bordeaux.fr/category/actualite/,,flux trouvé,200,Web Pacea Divi Child v.,https://www.pacea.u-bordeaux.fr/feed/,10,2026-12-18,Évolution humaine : quand fossiles et biomolécules racontent notre his | Nature: The dynamic genomic prehistory of glacial western Europe | TEYSSANDIER Nicolas,
-23,Centre Camille Jullian (CCJ),"Musées, sites et médiation",National,P1,https://ccj.cnrs.fr/,,flux trouvé,200,,https://ccj.cnrs.fr/spip.php?page=backend,10,2027-09-11,"Le verre, à travers les mers et le long des rivages | Trois mille ans d'histoire des ports français : actualité de la recher | Damage as context : archaeological strategies in altered sites",
-24,Laboratoire ArAr — Archéologie et Archéométrie,"Laboratoires, revues et recherche",National,P2,https://www.arar.mom.fr/,,flux trouvé,200,Drupal,https://www.arar.mom.fr/rss.xml,10,2026-12-03,Prochain Jeudi Soir d'ArAr - décembre 2026 | Soutenance de la thèse d'Alexis BONNEFOY | Programme jeudi soirs d'ArAr - 2026/2027,
-25,TRACES — UMR 5608,"Laboratoires, revues et recherche",National,P2,https://traces.univ-tlse2.fr/accueil/suivre-les-actualites-de-traces,,flux trouvé,200,,https://traces.univ-tlse2.fr/adminsite/webservices/export_rss.jsp?NOMBRE=10&CODE_RUBRIQUE=TRACES&LANGUE=0,10,2026-12-12,"L’extraction minière entre Lyonnais et Beaujolais, du Moyen Âge à la p | Le fer des Rutènes et des régions voisines. Approche archéologique et  | Modélisation et simulation de la formation des sites paléolithiques",
-26,Archéorient — laboratoire CNRS,"Laboratoires, revues et recherche",National,P2,https://archeorient.hypotheses.org/,,flux trouvé,200,Wordpress 7.1.5 - https://wordpress.org,https://archeorient.hypotheses.org/feed,5,2026-12-18,Baitima : renouer avec le patrimoine archéologique de la Bekaa | La fin du monde mycénien : réactions hors des centres palatiaux | Coup de projecteur sur Kayrit Tepa (Ouzbékistan) : de la fouille à la ,
-27,DRASSM — archéologie subaquatique,Services de l’État et opérateurs publics,National,P1,https://www.culture.gouv.fr/thematiques/archeologie,,pas de flux,200,,,,,,lien Facebook présent
-28,DRAC Auvergne-Rhône-Alpes — SRA,Services de l’État et opérateurs publics,National,P1,https://www.culture.gouv.fr/regions/drac-auvergne-rhone-alpes/actualites,,pas de flux,200,,,,,,lien Facebook présent
-29,DRAC Bourgogne-Franche-Comté — SRA,Services de l’État et opérateurs publics,National,P2,https://www.culture.gouv.fr/regions/drac-bourgogne-franche-comte,,pas de flux,200,,,,,,lien Facebook présent
-30,DRAC Bretagne — SRA,Services de l’État et opérateurs publics,National,P2,https://www.culture.gouv.fr/regions/drac-bretagne,,pas de flux,200,,,,,,lien Facebook présent
-31,DRAC Centre-Val de Loire — SRA,Services de l’État et opérateurs publics,National,P2,https://www.culture.gouv.fr/regions/drac-centre-val-de-loire,,pas de flux,200,,,,,,lien Facebook présent
-32,DRAC Corse — SRA,Services de l’État et opérateurs publics,National,P2,https://www.culture.gouv.fr/regions/drac-corse,,pas de flux,200,,,,,,lien Facebook présent
-33,DRAC Grand Est — SRA,Services de l’État et opérateurs publics,National,P2,https://www.culture.gouv.fr/regions/drac-grand-est,,pas de flux,200,,,,,,lien Facebook présent
-34,DRAC Hauts-de-France — SRA,Services de l’État et opérateurs publics,National,P1,https://www.culture.gouv.fr/regions/drac-hauts-de-france,,pas de flux,200,,,,,,lien Facebook présent
-35,DRAC Île-de-France — SRA,Services de l’État et opérateurs publics,National,P1,https://www.culture.gouv.fr/regions/drac-ile-de-france/patrimoines-et-architecture/archeologie2,,pas de flux,200,,,,,,lien Facebook présent
-36,DRAC Normandie — SRA,Services de l’État et opérateurs publics,National,P2,https://www.culture.gouv.fr/regions/drac-normandie,,pas de flux,200,,,,,,lien Facebook présent
-37,DRAC Nouvelle-Aquitaine — SRA,Services de l’État et opérateurs publics,National,P2,https://www.culture.gouv.fr/regions/drac-nouvelle-aquitaine,,pas de flux,200,,,,,,lien Facebook présent
-38,DRAC Occitanie — SRA,Services de l’État et opérateurs publics,National,P2,https://www.culture.gouv.fr/regions/drac-occitanie,,pas de flux,200,,,,,,lien Facebook présent
-39,DRAC Pays de la Loire — SRA,Services de l’État et opérateurs publics,National,P2,https://www.culture.gouv.fr/regions/drac-pays-de-la-loire,,pas de flux,200,,,,,,lien Facebook présent
-40,DRAC Provence-Alpes-Côte d'Azur — SRA,Services de l’État et opérateurs publics,National,P1,https://www.culture.gouv.fr/regions/drac-provence-alpes-cote-d-azur/actualites/actualites-archeologiques-en-provence-alpes-cote-d-azur,,pas de flux,200,,,,,,lien Facebook présent
-41,Ausonius — Université Bordeaux Montaigne/CNRS,"Laboratoires, revues et recherche",National,P2,https://ausonius.u-bordeaux-montaigne.fr/,,site injoignable,erreur,,,,,,
-42,Maison de l'Orient et de la Méditerranée (MOM),"Laboratoires, revues et recherche",National,P2,https://www.mom.fr/,,flux trouvé,200,Drupal,https://www.mom.fr/rss.xml,10,2026-12-14,"Mémoire sociale et familiale en Égypte : la collection des stèles du M | Les affranchis à Rome (Ier-IIIe s. de notre ère) : des familles pas co | Les mortiers de chaux archéologiques, nouvelles méthodes de caractéris",
-43,CEPAM — CNRS / Université Côte d'Azur,"Laboratoires, revues et recherche",National,P2,https://www.cepam.cnrs.fr/,,flux trouvé,200,WordPress,https://www.cepam.cnrs.fr/feed/,1,2022-12-19,BDD – PatriMon,
-44,Musée de la Préhistoire d'Orgnac,"Musées, sites et médiation",National,P3,https://www.orgnac.com/,,pas de flux,200,,,,,,lien Facebook présent
-45,Musée gallo-romain de Saint-Romain-en-Gal,"Musées, sites et médiation",National,P3,https://musee-site.rhone.fr/,,pas de flux,200,,,,,,
-46,Service d’archéologie préventive du département de l’Allier,Collectivités territoriales,Auvergne-Rhône-Alpes,P2,https://www.allier.fr/,,pas de flux,200,,,,,,lien Facebook présent
-47,Mission archéologique du département de l’Ardèche – MuséAl,Collectivités territoriales,Auvergne-Rhône-Alpes,P2,https://museal.ardeche.fr/,,pas de flux,200,,,,,,lien Facebook présent
-48,Service Archéologie et patrimoine bâti de la Haute-Savoie,Collectivités territoriales,Auvergne-Rhône-Alpes,P2,https://hautesavoie.fr/,,flux trouvé,200,WordPress 7.1.5,https://hautesavoie.fr/feed/,15,2026-12-17,Annecy : première pierre de la piscine des marquisats | Remise d’un minibus à l’association La Farandole de Manigod | Visite de fin de chantier du pont de Chavougy sur la RD 286,lien Facebook présent
-49,Direction de l’archéologie de la ville de Lyon,Collectivités territoriales,Auvergne-Rhône-Alpes,P1,https://www.archeologie.lyon.fr/actualites,,pas de flux,200,Drupal,,,,,lien Facebook présent
-50,Service commun d’archéologie préventive de Besançon,Collectivités territoriales,Bourgogne-Franche-Comté,P2,https://www.grandbesancon.fr/,,flux trouvé,200,WP Rocket 3.24.4,https://www.grandbesancon.fr/feed/,25,2026-12-18,Modification des jours de collecte des déchets ménagers | Fin progressive du paiement par chèque | Profitez du Pass Tourisme pour visiter Besançon,
-51,Service archéologique de la ville d’Autun,Collectivités territoriales,Bourgogne-Franche-Comté,P1,https://www.autun.com/,,flux trouvé,200,WP Rocket 3.24.4,https://www.autun.com/feed/,10,2026-12-19,Thé dansant | Chasse aux oeufs | Les rendez-vous du dimanche,
-52,Centre départemental d’archéologie du Finistère,Collectivités territoriales,Bretagne,P2,https://www.finistere.fr/,,flux trouvé,200,WP Rocket 3.24.4,https://www.finistere.fr/feed/,1,2022-11-08,Bonjour tout le monde !,
-53,Service départemental d’archéologie du Morbihan,Collectivités territoriales,Bretagne,P2,https://patrimoines-archives.morbihan.fr/,,pas de flux,200,TYPO3 CMS,,,,,lien Facebook présent
-54,Service d’archéologie préventive de Bourges Plus,Collectivités territoriales,Centre-Val de Loire,P2,https://www.agglo-bourgesplus.fr/,,site injoignable,403,,,,,,
-55,Service Archéologie préventive du conseil départemental d’Eure-et-Loir,Collectivités territoriales,Centre-Val de Loire,P2,https://eurelien.fr/,,site injoignable,erreur,,,,,,
-56,C’Chartres Métropole – Direction de l’archéologie,Collectivités territoriales,Centre-Val de Loire,P1,https://archeologie.chartres.fr/,,pas de flux,200,TYPO3 CMS,,,,,lien Facebook présent
-57,Service de l’archéologie du département d’Indre-et-Loire,Collectivités territoriales,Centre-Val de Loire,P2,https://archives.touraine.fr/,,site injoignable,erreur,,,,,,
-58,Service d’archéologie préventive du Loiret,Collectivités territoriales,Centre-Val de Loire,P1,https://archeologie.loiret.fr/,,flux trouvé,200,Drupal,https://archeologie.loiret.fr/rss.xml,10,2026-12-14,"Expo « Saran, 300 000 ans d’histoire » | Rétrospective 2026 🎞️ | Immersion en images dans l'exposition 📷​",lien Facebook présent
-59,Service d’archéologie d’Orléans,Collectivités territoriales,Centre-Val de Loire,P1,https://archeologie.orleans-metropole.fr/,,pas de flux,200,,,,,,
-60,Service archéologique des Ardennes,Collectivités territoriales,Grand Est,P2,https://www.cd08.fr/,,pas de flux,200,Drupal,,,,,lien Facebook présent
-61,Service Archéologie du Grand Reims,Collectivités territoriales,Grand Est,P2,https://www.grandreims.fr/,,pas de flux,200,,,,,,
-62,Service Archéologie préventive de l’Eurométropole de Metz,Collectivités territoriales,Grand Est,P1,https://www.eurometropolemetz.eu/,,pas de flux,200,TYPO3 CMS,,,,,lien Facebook présent
-63,Archéologie Alsace,Collectivités territoriales,Grand Est,P1,https://www.archeologie.alsace/fr/actualites/,,pas de flux,200,TYPO3 CMS,,,,,lien Facebook présent
-64,Service archéologique du département de l’Aisne,Collectivités territoriales,Hauts-de-France,P1,https://archeo.aisne.com/,,flux trouvé,200,Drupal,https://aisne.com/rss.xml,10,2026-03-13,"Service archéologique du département de l'Aisne | Musée de la Résistance et de la Déportation de l’Aisne | Aisne Autonomie Handicap : aides, MDPH, APA et vie quotidienne",lien Facebook présent
-65,Unité d’archéologie de la ville de Château-Thierry,Collectivités territoriales,Hauts-de-France,P2,https://www.chateau-thierry.fr/,,flux trouvé,200,Drupal 7 (http://drupal.org),https://www.chateau-thierry.fr/rss.xml,1,2017-02-13,La fonction publique à l'honneur : deux agents de la Ville décorées de,lien Facebook présent
-66,Service Archéologie et patrimoine du département du Nord,Collectivités territoriales,Hauts-de-France,P2,https://info.lenord.fr/,,pas de flux,200,,,,,,lien Facebook présent
-67,Direction de l’archéologie préventive de Douaisis Agglo,Collectivités territoriales,Hauts-de-France,P1,https://www.douaisis-agglo.com/,,pas de flux,200,TYPO3 CMS,,,,,lien Facebook présent
-68,Centre archéologique de Seclin,Collectivités territoriales,Hauts-de-France,P2,https://www.ville-seclin.fr/,,site injoignable,erreur,,,,,,
-69,Service archéologique de Valenciennes Métropole,Collectivités territoriales,Hauts-de-France,P1,https://archeologie.valenciennes.fr/,,pas de flux,200,WordPress,,,,,lien Facebook présent
-70,Service départemental d’archéologie de l’Oise,Collectivités territoriales,Hauts-de-France,P1,https://archeologie.oise.fr/,,site injoignable,403,,,,,,
-71,Service archéologique de la communauté de communes de l’Oise Picarde,Collectivités territoriales,Hauts-de-France,P2,https://cc-oisepicarde.fr/,,pas de flux,200,,,,,,lien Facebook présent
-72,Service archéologique municipal de Beauvais,Collectivités territoriales,Hauts-de-France,P2,https://culture.beauvais.fr/,,site injoignable,erreur,,,,,,
-73,Direction de l’archéologie du Pas-de-Calais,Collectivités territoriales,Hauts-de-France,P1,https://www.archeologie.pasdecalais.fr/,,flux trouvé,200,Drupal,https://www.archeologie.pasdecalais.fr/rss.xml,10,,"La faune de Biache se dévoile en 3D ! | Café-archéo - ""Que nous raconte le cerveau des Néandertaliens ?"" | Café-archéo - ""Que nous raconte le cerveau des Néandertaliens ?""",
-74,"Direction de l’archéologie de Béthune-Bruay, Artois-Lys Romane",Collectivités territoriales,Hauts-de-France,P2,https://www.bethunebruay.fr/,,flux trouvé,200,Drupal,https://www.bethunebruay.fr/rss.xml,10,2026-12-18,L'Académie de l'Entrepreneuriat clôture sa 6e promotion : 12 projets p | Un nouveau médecin généraliste au sein des CSIPA de Labourse et Gauchi | PRÊTS À PLONGER DANS LA FÊTE ?!,lien Facebook présent
-75,Service Archéologie de Grand Calais Terres & Mers,Collectivités territoriales,Hauts-de-France,P2,https://www.grandcalais.fr/,,pas de flux,200,,,,,,
-76,Service archéologique de la ville d’Arras,Collectivités territoriales,Hauts-de-France,P2,https://www.arras.fr/,,pas de flux,200,,,,,,
-77,Service Archéologie d’Amiens Métropole,Collectivités territoriales,Hauts-de-France,P1,https://www.amiens.fr/,,pas de flux,200,,,,,,lien Facebook présent
-78,Service départemental d’archéologie de Seine-et-Marne,Collectivités territoriales,Île-de-France,P2,https://seine-et-marne.fr/,,flux trouvé,200,Drupal,https://seine-et-marne.fr/fr/rss.xml,10,2026-12-18,Retour sur la séance publique du 18 décembre 2026 | Blandy enchanté 2026 : un noël en péril | Plaquette institutionnelle,lien Facebook présent
-79,Seine et Yvelines archéologie,Collectivités territoriales,Île-de-France,P1,https://archeologie.yvelines.fr/,,site injoignable,503,,,,,,
-80,Bureau du patrimoine archéologique de la Seine-Saint-Denis,Collectivités territoriales,Île-de-France,P2,https://seinesaintdenis.fr/,,pas de flux,200,,,,,,
-81,Unité d’archéologie de la ville de Saint-Denis,Collectivités territoriales,Île-de-France,P1,https://www.saintdenis.fr/,,flux trouvé,200,Drupal,https://www.saintdenis.fr/rss.xml,10,2026-12-16,Mobilisations lycéennes : la municipalité aux côtés de sa jeunesse | Appel à participation : Nuit de la solidarité 2027 | Vie associative,lien Facebook présent
-82,Service Archéologie du Val-de-Marne,Collectivités territoriales,Île-de-France,P2,https://www.valdemarne.fr/,,site injoignable,erreur,,,,,,
-83,Service départemental d’archéologie du Val-d’Oise,Collectivités territoriales,Île-de-France,P2,https://www.valdoise.fr/,,pas de flux,200,WordPress,,,,,
-84,Service d’archéologie du département du Calvados,Collectivités territoriales,Normandie,P2,https://www.calvados.fr/,,site injoignable,erreur,,,,,,
-85,Mission archéologique départementale de l’Eure (MADE),Collectivités territoriales,Normandie,P2,https://www.gisacum-normandie.fr/,,flux trouvé,200,Glow v.4.3,https://www.gisacum-normandie.fr/feed/,5,2026-11-16,"Gisacum ferme ses portes pour la saison hivernale ! | Vacances d’automne à Gisacum : du 17 octobre au 1er novembre | Rendez-vous d’automne : Nature, bien-être et création : samedi 24 octo",
-86,Service d’archéologie départementale de Charente-Maritime,Collectivités territoriales,Nouvelle-Aquitaine,P2,https://la.charente-maritime.fr/,,pas de flux,200,Drupal,,,,,lien Facebook présent
-87,Service Archéologie de la Dordogne,Collectivités territoriales,Nouvelle-Aquitaine,P1,https://www.dordogne.fr/a-votre-service/culture-et-patrimoine/patrimoine-et-archeologie,,site injoignable,erreur,,,,,,
-88,Centre d’archéologie de Bordeaux Métropole,Collectivités territoriales,Nouvelle-Aquitaine,P1,https://www.bordeaux-metropole.fr/metropole/projets-en-cours/amenagement-territoire/archeologie-preventive,,flux trouvé,200,Drupal,https://www.bordeaux-metropole.fr/rss.xml,10,2026-12-16,"Le projet Recol’Terra obtient un financement de 8,4 M€ | Victime ou témoin ? Donnez l'alerte dans les transports | Plus de places prioritaires, plus d'information : le tram gagne en acc",lien Facebook présent
-89,Direction de l’archéologie du département de l’Aveyron,Collectivités territoriales,Occitanie,P2,https://aveyron.fr/,,pas de flux,200,,,,,,
-90,Cellule Archéologie de Toulouse Métropole,Collectivités territoriales,Occitanie,P1,https://metropole.toulouse.fr/,,site injoignable,403,,,,,,
-91,Service Archéologie préventive de Sète Agglopôle Méditerranée,Collectivités territoriales,Occitanie,P2,https://www.agglopole.fr/,,flux trouvé,200,WordPress,https://www.agglopole.fr/feed/,10,2026-12-18,"Et si votre toiture produisait de l’énergie solaire ? | Du patrimoine à la biodiversité, les décisions du Conseil communautair | Filière conchylicole : l’Agglopôle vote une motion de soutien et engag",lien Facebook présent
-92,Service archéologique municipal de Béziers,Collectivités territoriales,Occitanie,P2,https://www.ville-beziers.fr/,,pas de flux,200,TYPO3 CMS,,,,,lien Facebook présent
-93,Cellule départementale d’archéologie du Lot,Collectivités territoriales,Occitanie,P2,https://lot.fr/,,flux trouvé,200,Drupal 7 (https://www.drupal.org),https://lot.fr/rss.xml,10,,Bicentenaire de la photographie : des ateliers à travers le Lot | Une nouvelle jeunesse pour le collège de Martel | On recherche des personnes qualifiées du secteur social et médicosocia,lien Facebook présent
-94,Service archéologique départemental des Pyrénées-Orientales,Collectivités territoriales,Occitanie,P2,https://www.ledepartement66.fr/,,flux trouvé,200,WordPress,https://www.ledepartement66.fr/feed/,12,2026-12-11,Appel à projets Soutien aux initiatives locales en matière de santé | Assises Défense des Forêts Contre les Incendies 2027 | Violences psychologiques,
-95,Service Archéologie de Loire-Atlantique,Collectivités territoriales,Pays de la Loire,P1,https://archeologie.loire-atlantique.fr/,,site injoignable,erreur,,,,,,
-96,Service de recherche archéologique de Nantes Métropole,Collectivités territoriales,Pays de la Loire,P1,https://lechronographe.nantesmetropole.fr/,,site injoignable,erreur,,,,,,
-97,Pôle Archéologie de Maine-et-Loire,Collectivités territoriales,Pays de la Loire,P2,https://www.maine-et-loire.fr/,,pas de flux,200,TYPO3 CMS,,,,,lien Facebook présent
-98,Service Recherche archéologique de la Mayenne,Collectivités territoriales,Pays de la Loire,P2,https://www.lamayenne.fr/,,pas de flux,200,Drupal 8 (http://drupal.org),,,,,lien Facebook présent
-99,Service Archéologie et inventaire général de Laval,Collectivités territoriales,Pays de la Loire,P1,https://patrimoine.laval.fr/,,flux trouvé,200,WordPress 7.1.3,https://patrimoine.laval.fr/lavalpatrimoine/feed/,10,2026-12-04,« De beaux atouts » expo aux bains-douches | Archi-ludik : une expo tout en lumières | Un jeu des 7 familles pour découvrir le patrimoine,
-100,Service Patrimoine et archéologie de la Vendée,Collectivités territoriales,Pays de la Loire,P2,https://www.vendee.fr/,,pas de flux,200,TYPO3 CMS,,,,,lien Facebook présent
-101,Service départemental d’archéologie des Alpes-de-Haute-Provence,Collectivités territoriales,Provence-Alpes-Côte d’Azur,P1,https://sda04.hypotheses.org/,,flux trouvé,200,Wordpress 7.1.5 - https://wordpress.org,https://sda04.hypotheses.org/feed,15,2026-11-29,"Gréoux, Avenue des Thermes | Peyruis : des occupations du Néolithique à l’Antiquité mise au jour lo | Les Mées, Impasse des Tourelles",
-102,Service d’archéologie Nice-Côte d’Azur,Collectivités territoriales,Provence-Alpes-Côte d’Azur,P1,https://www.nice.fr/,,flux trouvé,200,WordPress,https://www.nice.fr/feed/,24,2026-12-11,Aux origines du Centre Universitaire Méditerranéen | Des ressources numériques gratuites | La Ville de Nice déploie un plan exceptionnel de protection et d’accom,
-103,Direction Archéologie et muséum de la ville d’Aix-en-Provence,Collectivités territoriales,Provence-Alpes-Côte d’Azur,P1,https://www.aixenprovence.fr/,,flux trouvé,200,SPIP,https://www.aixenprovence.fr/spip.php?page=backend,13,2026-12-19,Mouvement social du samedi 19 décembre - le fil info aixois | Élus sans groupe | Agir pour Aix,
-104,Service départemental d’archéologie du Var,Collectivités territoriales,Provence-Alpes-Côte d’Azur,P2,https://var.fr/,,pas de flux,200,,,,,,lien Facebook présent
-105,Direction de l’archéologie et du patrimoine de la ville de Fréjus,Collectivités territoriales,Provence-Alpes-Côte d’Azur,P1,https://www.ville-frejus.fr/,,flux trouvé,200,Divi Child Theme v.1.2.1,https://www.ville-frejus.fr/feed/,10,2026-12-18,Pont de la Galiote : la concertation se poursuit | Obligations légales de débroussaillement : une réunion publique organi | Noël aux Petits Centurions avec l’école de musique,
-106,Service départemental d’archéologie de Vaucluse,Collectivités territoriales,Provence-Alpes-Côte d’Azur,P2,https://www.vaucluse.fr/,,site injoignable,418,,,,,,
-107,Direction du patrimoine de L’Isle-sur-la-Sorgue,Collectivités territoriales,Provence-Alpes-Côte d’Azur,P2,https://www.islesurlasorgue.fr/,,pas de flux,200,TYPO3 CMS,,,,,lien Facebook présent
-108,Acter Archéologie,Opérateurs privés et associatifs,National,P2,https://acter-archeologie.fr/,,pas de flux,200,,,,,,
-109,Antea-Archéologie,Opérateurs privés et associatifs,National,P1,https://www.antea-archeologie.com/,,flux trouvé,200,WordPress,https://www.antea-archeologie.com/feed/,10,2026-12-16,Journées régionales de l’archéologie Bourgogne-Franche-Comté | Conférence à Hésingue | Nouvelles découvertes à Vendenheim,
-110,Archeodunum,Opérateurs privés et associatifs,National,P1,https://www.archeodunum.com/actualites-operations/,,flux trouvé,200,WordPress 6.7.12,https://www.archeodunum.com/feed/,5,2026-12-01,Pour une archéologie responsable et durable | Archeodunum recrute | Archéologie préventive : la fin de l’accueil en UMR du CNRS fragilise ,
-111,Archéopole,Opérateurs privés et associatifs,National,P1,https://www.archeopole.fr/actualit%C3%A9s,,pas de flux,200,,,,,,
-112,ArkeMine,Opérateurs privés et associatifs,National,P2,https://arkemine.fr/,,flux trouvé,200,Divi Enfant v.1.0,https://arkemine.fr/feed/,10,2026-07-30,"Mont du Lyonnais et du Beaujolais (Rhône, Loire) | Carrière Lhoist, Saint-Gaultier (Indre) | La Colombière, Bramans (Savoie)",
-113,Atelier d’archéologie alpine,Opérateurs privés et associatifs,National,P2,https://atelier-archeo-alpine.com/,,flux trouvé,200,WordPress 7.2,https://atelier-archeo-alpine.com/feed,10,2024-05-15,"Châteauneuf-en-Valromey, un grand logis polyvalent (fin XIIIe – début  | La maison forte de Montmayeur à Aime, une résidence seigneuriale emblé | Journée Archéologique de la Drôme 2024",
-114,Atemporelle,Opérateurs privés et associatifs,National,P2,https://atemporelle.org/,,flux trouvé,200,Drupal,https://atemporelle.org/rss.xml,8,2026-10-15,Samedi 24 octobre à Poitiers | Le 21 novembre à Poitiers | Les visites de carrières,lien Facebook présent
-115,Centre d’études médiévales d’Auxerre,Opérateurs privés et associatifs,National,P2,https://www.cem-auxerre.fr/,,pas de flux,200,WebAcappella Grid,,,,,lien Facebook présent
-116,Éveha,Opérateurs privés et associatifs,National,P1,https://www.eveha.fr/index.php/blog/,,flux trouvé,200,WordPress 6.3.15,https://www.eveha.fr/index.php/feed/,10,2026-12-18,Éveha recrute | SORIGNY (37) – Zone d’activité Isoparc (enclos) | COGNAC (16) – Chemin des Meuniers,
-117,Hadès Archéologie,Opérateurs privés et associatifs,National,P1,https://www.hades-archeologie.com/,,flux trouvé,200,Site Kit by Google 1.191.0,https://www.hades-archeologie.com/feed/,10,2026-09-11,"Hadès participe aux Journées européennes du patrimoine les 19 et 20 se | Á vos agendas : Hadès participe aux JEA 2026 les 12, 13 et 14 juin | Une collaboration fructueuse entre Hadès et des collégiens",
-118,Mosaïques Archéologie,Opérateurs privés et associatifs,National,P2,https://mosaiquesarcheologie.com/,,flux trouvé,200,WordPress 7.1.5,https://mosaiquesarcheologie.com/feed/,5,2020-09-14,"Aubenas (Ardèche), fouille du couvent des Cordeliers | Belleville (Rhône), ZAC Lybertec TR2 | Le Puy-Sainte-Réparade (Bouches-du-Rhône), avenue de la République",
-119,Paléotime,Opérateurs privés et associatifs,National,P1,https://www.paleotime.fr/,,flux trouvé,200,WordPress,https://www.paleotime.fr/feed/,5,2026-12-01,Actualité – Fouille préventive | Actualité – Fouille préventive | Actualité – Offre d’emploi en CDI,
-120,ANACT — Association nationale pour l’archéologie de collectivité territoriale,Réseaux professionnels,National,P2,https://www.anactarcheologie.com/,,flux trouvé,200,WordPress 7.2,https://www.anactarcheologie.com/feed/,10,2026-11-08,Animateur de l’architecture et du patrimoine | Archéologue responsable d’opération / céramologue antique (H/F) | Archéologue responsable d’opérations,
-121,Ville de Dijon — portail Patrimoine / actualités archéologiques,Collectivités – relais des découvertes,Bourgogne-Franche-Comté,P1,https://patrimoine.dijon.fr/actualites/,,flux trouvé,404,,https://patrimoine.dijon.fr/feed/,1,2023-04-17,Bonjour tout le monde !,
-122,Ville de Marseille — dépôt archéologique municipal / Musée d’histoire,Collectivités – relais des découvertes,Provence-Alpes-Côte d’Azur,P2,https://musee-histoire.marseille.fr/lieux/depot-archeologique,,site injoignable,erreur,,,,,,
+## AG | https://www.ag.ch/archaeologie ECHEC HTTPError erreur du site (473) 473 Client Error: Unknown Code for url: https://www.ag.ch/archaeologie
+## AG | https://www.ag.ch/de/themen/kultur/archaeologie ECHEC HTTPError erreur du site (473) 473 Client Error: Unknown Code for url: https://www.ag.ch/de/themen/kultur/archaeologie
+## AI | https://www.ai.ch/themen/kultur-und-geschichte | 106915o 0 contenus, 0 datés, flux=
+   . Archäologie | https://www.ai.ch/themen/kultur-und-geschichte/archaeologie
+   . Instagram Externer Link, wird in einem neuen Tab o | https://www.instagram.com/kanton_ai/
+   . Medien | https://www.ai.ch/verwaltung/ratskanzlei/kommunikationsstelle
+   . Impressum | https://www.ai.ch/impressum
+## AI | https://www.ai.ch/ | 144632o 10 contenus, 6 datés, flux=
+   - 2026-12-29 | Warum Bäume entlang von Waldwegen gefällt werden | https://www.ai.ch/organisation/land-und-forstwirtschaftsdepartement/aktuelles/warum-baeume-entlang-von-waldwegen-gefaellt-werden
+   - 2026-12-21 | Öffnungszeiten über den Jahreswechsel | https://www.ai.ch/organisation/ratskanzlei/aktuelles/oeffnungszeiten-ueber-den-jahreswechsel
+   - 2026-12-18 | Mitteilungen der Standeskommission | https://www.ai.ch/themen/staat-und-recht/politik/standeskommission/mitteilungen-der-standeskommission/aktuelles/mitteilungen-der-standeskommission-202
+   -  | Lehre bei der kantonalen Verwaltung - "E Lehr fös Lebe" | https://www.ai.ch/themen/arbeiten-bei-der-kantonalen-verwaltung/lehre-bei-der-kantonalen-verwaltung
+   - 2026-12-16 | Appenzell - Kollision in Tiefgarage | https://www.ai.ch/themen/sicherheit/kantonspolizei/polizeimeldungen/appenzell-kollision-in-tiefgarage
+   - 2026-12-14 | Oberegg - Festnahme nach versuchtem Telefonbetrug | https://www.ai.ch/themen/sicherheit/kantonspolizei/polizeimeldungen/oberegg-festnahme-nach-versuchtem-telefonbetrug
+   . Warum Bäume entlang von Waldwegen gefällt werden O | https://www.ai.ch/organisation/land-und-forstwirtschaftsdepartement/aktuelles/warum-baeume-entlang-von-waldwegen-gefaellt-werden
+   . Öffnungszeiten über den Jahreswechsel Die kantonal | https://www.ai.ch/organisation/ratskanzlei/aktuelles/oeffnungszeiten-ueber-den-jahreswechsel
+   . Mitteilungen der Standeskommission Aus den Verhand | https://www.ai.ch/themen/staat-und-recht/politik/standeskommission/mitteilungen-der-standeskommission/aktuelles/mitteilungen-der-standeskommission-20261215
+   . Alle Mitteilungen | https://www.ai.ch/startseite/medienmitteilungen
+   . RSS abonnieren | https://www.ai.ch/api/rss/startseite/medienmitteilungen?title=Medienmitteilungen+%26+Aktuelles
+   . Aktuell informiert, aus erster Hand Was gibt es Ne | https://www.ai.ch/themen/staat-und-recht/kantonale-verwaltung/kommunikation/newsletter/abonnieren
+   . RSS abonnieren | https://www.ai.ch/api/rss/startseite/polizeimeldungen?title=Polizeimeldungen
+   . Instagram Externer Link, wird in einem neuen Tab o | https://www.instagram.com/kanton_ai/
+   . Medien | https://www.ai.ch/verwaltung/ratskanzlei/kommunikationsstelle
+   . Impressum | https://www.ai.ch/impressum
+## AR | https://www.ar.ch/staatsarchiv | 113341o 2 contenus, 0 datés, flux=
+   -  | Staatsarchiv macht Baureportagen der Textilveredelungsfirma Alfred Koller + Co. in Gais zu | https://ar.ch/schnellzugriff/medienmitteilungen-der-kantonalen-verwaltung/detail/news/staatsarchiv-macht-baureportagen-der-textilveredelungsfirma-alfr
+   -  | Drei Filmbestände des Staatsarchivs Appenzell Ausserrhoden online | https://ar.ch/verwaltung/kantonskanzlei/staatsarchiv/aktuell/news-detailansicht/news/drei-filmbestaende-des-staatsarchivs-appenzell-ausserrhoden-onlin
+   . News aus der Kantonskanzlei | https://www.ar.ch/verwaltung/kantonskanzlei/news-aus-der-kantonskanzlei/
+   . News aus dem Departement | https://www.ar.ch/verwaltung/departement-finanzen/news-aus-dem-departement/
+   . News aus dem Departement | https://www.ar.ch/verwaltung/departement-bildung-und-kultur/news-aus-dem-departement/
+   . News aus dem Departement | https://www.ar.ch/verwaltung/departement-gesundheit-und-soziales/news-aus-dem-departement/
+   . News aus dem Departement | https://www.ar.ch/verwaltung/departement-bau-und-volkswirtschaft/news-aus-dem-departement/
+   . News aus dem Departement | https://www.ar.ch/verwaltung/departement-inneres-und-sicherheit/news-aus-dem-departement/
+   . Kultur und Medien | https://www.ar.ch/staatsarchiv
+   . Medien | https://www.ar.ch/spezial/lebensbereiche/medien/
+   . Aktuell | https://www.ar.ch/verwaltung/kantonskanzlei/staatsarchiv/aktuell/
+   . Mehr erfahren | https://ar.ch/schnellzugriff/medienmitteilungen-der-kantonalen-verwaltung/detail/news/staatsarchiv-macht-baureportagen-der-textilveredelungsfirma-alfred-koller-co-in-gais-zugaenglich/
+   . Mehr erfahren | https://ar.ch/verwaltung/kantonskanzlei/staatsarchiv/aktuell/news-detailansicht/news/drei-filmbestaende-des-staatsarchivs-appenzell-ausserrhoden-online/
+   .  | https://www.instagram.com/kanton.ar/
+   .  | https://www.facebook.com/profile.php?id=61571978237494
+   . Impressum / Rechtliches / Barrierefreiheit / Netiq | https://www.ar.ch/metanavigation/impressum-rechtliches/
+   . Aktuelles | https://www.ar.ch/schnellzugriff/medienmitteilungen-der-kantonalen-verwaltung/
+## AR | https://ar.ch/verwaltung/departement-bildung-und-kultur/amt-fuer-kultur/ | 116320o 4 contenus, 1 datés, flux=
+   -  | «Obacht Kultur» N° 54, 2026/2 | https://ar.ch/verwaltung/departement-bildung-und-kultur/amt-fuer-kultur/obacht-kultur/aktuelle-ausgaben/
+   - 2026-11-05 | Kulturerbestrategie | https://ar.ch/verwaltung/departement-bildung-und-kultur/amt-fuer-kultur/kulturfoerderung/kulturerbe-stammtisch/
+   -  | Zur Seite Museumskoordination | https://ar.ch/verwaltung/departement-bildung-und-kultur/amt-fuer-kultur/museumskoordination/
+   -  | Zur Seite TaDa - Textile and Design Alliance | https://ar.ch/verwaltung/departement-bildung-und-kultur/amt-fuer-kultur/kulturfoerderung/initiativen-und-kooperationen/tada/
+   . News aus der Kantonskanzlei | https://ar.ch/verwaltung/kantonskanzlei/news-aus-der-kantonskanzlei/
+   . News aus dem Departement | https://ar.ch/verwaltung/departement-finanzen/news-aus-dem-departement/
+   . News aus dem Departement | https://ar.ch/verwaltung/departement-bildung-und-kultur/news-aus-dem-departement/
+   . News aus dem Departement | https://ar.ch/verwaltung/departement-gesundheit-und-soziales/news-aus-dem-departement/
+   . News aus dem Departement | https://ar.ch/verwaltung/departement-bau-und-volkswirtschaft/news-aus-dem-departement/
+   . News aus dem Departement | https://ar.ch/verwaltung/departement-inneres-und-sicherheit/news-aus-dem-departement/
+   . Kultur und Medien | https://ar.ch/verwaltung/departement-bildung-und-kultur/amt-fuer-kultur/
+   . Medien | https://ar.ch/spezial/lebensbereiche/medien/
+   . Mehr erfahren | https://ar.ch/verwaltung/departement-bildung-und-kultur/amt-fuer-kultur/obacht-kultur/aktuelle-ausgaben/#c82758
+   .  | https://www.instagram.com/kanton.ar/
+   .  | https://www.facebook.com/profile.php?id=61571978237494
+   . Impressum / Rechtliches / Barrierefreiheit / Netiq | https://ar.ch/metanavigation/impressum-rechtliches/
+   . Aktuelles | https://ar.ch/schnellzugriff/medienmitteilungen-der-kantonalen-verwaltung/
+## BE | https://www.kultur.bkd.be.ch/fr/start/ueber-uns/archaeologischer-dienst-des-kantons-bern.html ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='www.kultur.bkd.be.ch', port=443): Max retries exceeded with url: /fr/start/ueber-uns/archaeolo
+## BE | https://www.kultur.bkd.be.ch/fr/start/themen/archaeologie.html ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='www.kultur.bkd.be.ch', port=443): Max retries exceeded with url: /fr/start/themen/archaeologie
+## BE | https://www.be.ch/archaeologie ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='www.be.ch', port=443): Max retries exceeded with url: /archaeologie (Caused by ConnectTimeoutE
+## BL | https://www.archaeologie.bl.ch | 33720o 6 contenus, 0 datés, flux=
+   -  | Ausgrabungen. | https://www.archaeologie.bl.ch/entdecken/ausgrabungen/
+   -  | Funde | https://www.archaeologie.bl.ch/entdecken/funde/
+   -  | Ausflugsziele | https://www.archaeologie.bl.ch/entdecken/ausflugsziele/
+   -  | Zeitreisen | https://www.archaeologie.bl.ch/entdecken/zeitreise/
+   -  | Bauforschung | https://www.archaeologie.bl.ch/entdecken/bauforschung/
+   -  | Publikationen | https://www.archaeologie.bl.ch/aktuell/publikationen/
+   .  | https://www.archaeologie.bl.ch/
+   . Funde Melden | https://www.archaeologie.bl.ch/kontakt/fundemelden/
+   . Funde Suchen | https://www.archaeologie.bl.ch/entdecken/
+   . Aktuell | https://www.archaeologie.bl.ch/aktuell/
+   . Lesen | https://www.archaeologie.bl.ch/lesen/
+   . Audioguides | https://www.archaeologie.bl.ch/audioguides/
+   . Infos | https://www.archaeologie.bl.ch/infos/
+   . Über uns | https://www.archaeologie.bl.ch/archaeologie/
+   . Kontakt | https://www.archaeologie.bl.ch/kontakt/
+   . Ausgrabungen. | https://www.archaeologie.bl.ch/entdecken/ausgrabungen/
+   . Funde | https://www.archaeologie.bl.ch/entdecken/funde/
+   . Ausflugsziele | https://www.archaeologie.bl.ch/entdecken/ausflugsziele/
+   . Zeitreisen | https://www.archaeologie.bl.ch/entdecken/zeitreise/
+   . Bauforschung | https://www.archaeologie.bl.ch/entdecken/bauforschung/
+   . Publikationen | https://www.archaeologie.bl.ch/aktuell/publikationen/
+   . archaeologie@bl.ch | mailto:archaeologie@bl.ch
+   . Veranstaltungen | https://www.archaeologie.bl.ch/aktuell/veranstaltungen/
+   . Ausstellungen | https://www.archaeologie.bl.ch/aktuell/ausstellungen/
+   . Lehrpersonen | https://www.archaeologie.bl.ch/infos/lehrpersonen/
+   . Bauherrschaften | https://www.archaeologie.bl.ch/infos/bauherrschaften/
+   . Archäologiebegeisterte | https://www.archaeologie.bl.ch/infos/archaeologiebegeisterte/
+   . Forscher | https://www.archaeologie.bl.ch/infos/forscher/
+   . Epochen | https://www.archaeologie.bl.ch/infos/epochen/
+   . Zeitreisen | https://www.archaeologie.bl.ch/entdecken/zeitreisen/
+   . Bücher | https://www.archaeologie.bl.ch/lesen/1/buecher/
+   . Jahresberichte | https://www.archaeologie.bl.ch/lesen/4/jahresberichte/
+   . Hörgeschichten | https://www.archaeologie.bl.ch/lesen/5/hoergeschichten/
+   . Factsheets | https://www.archaeologie.bl.ch/lesen/6/factsheets/
+   . Strategie | https://www.archaeologie.bl.ch/archaeologie/strategie/
+   . Team | https://www.archaeologie.bl.ch/archaeologie/team/
+   . Organigramm | https://www.archaeologie.bl.ch/archaeologie/organigramm/
+   . Gesetze | https://www.archaeologie.bl.ch/archaeologie/gesetze/
+   . Kontaktformular | https://www.archaeologie.bl.ch/kontakt/kontaktformular/
+   . Datenschutz | https://www.archaeologie.bl.ch/datenschutz/
+## BL | https://www.archaeologie.bl.ch/feed/ ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://www.archaeologie.bl.ch/feed/
+## BS | https://www.archaeologie.bs.ch ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='www.archaeologie.bs.ch', port=443): Max retries exceeded with url: / (Caused by ConnectTimeout
+## BS | https://www.bs.ch/pd/kultur/archaeologische-bodenforschung ECHEC HTTPError page introuvable (404) 404 Client Error: Page not found for url: https://www.bs.ch/pd/kultur/archaeologische-bodenforschung
+## FR | https://www.fr.ch/saef | 92645o 12 contenus, 2 datés, flux=
+   - 2026-12-16 | Les vœux de Noël 2026 du Service archéologique | https://www.fr.ch/dfac/saef/actualites/les-voeux-de-noel-2026-du-service-archeologique
+   - 2026-12-05 | Des sols à mieux connaître pour mieux les protéger | https://www.fr.ch/energie-agriculture-et-environnement/sol/actualites/des-sols-a-mieux-connaitre-pour-mieux-les-proteger
+   -  | Historique du Service archéologique | https://www.fr.ch/culture-et-tourisme/tradifri/historique-du-service-archeologique
+   -  | Cahiers d'Archéologie Fribourgeoise | https://www.fr.ch/culture-et-tourisme/tradifri/cahiers-darcheologie-fribourgeoise
+   -  | Monographies du Service archéologique | https://www.fr.ch/culture-et-tourisme/tradifri/monographies-du-service-archeologique
+   -  | Série Foc/kus | https://www.fr.ch/dfac/saef/serie-fockus
+   . Actualités | https://www.fr.ch/actualites
+   . Consultations cantonales et fédérales | https://www.fr.ch/cha/actualites/consultations-cantonales-en-cours
+   .  | https://www.facebook.com/share.php?u=https%3A%2F%2Fwww.fr.ch%2Ftaxonomy%2Fterm%2F92&title=Service%20arch%C3%A9ologique
+   . Image principale Les vœux de Noël 2026 du Service  | https://www.fr.ch/dfac/saef/actualites/les-voeux-de-noel-2026-du-service-archeologique
+   . Des sols à mieux connaître pour mieux les protéger | https://www.fr.ch/energie-agriculture-et-environnement/sol/actualites/des-sols-a-mieux-connaitre-pour-mieux-les-proteger
+   . Toutes les actualités | https://www.fr.ch/dfac/saef/actualites
+   . Historique du Service archéologique Chapeau Le Ser | https://www.fr.ch/culture-et-tourisme/tradifri/historique-du-service-archeologique
+   . Cahiers d'Archéologie Fribourgeoise Chapeau Les Ca | https://www.fr.ch/culture-et-tourisme/tradifri/cahiers-darcheologie-fribourgeoise
+   . Monographies du Service archéologique Chapeau Les  | https://www.fr.ch/culture-et-tourisme/tradifri/monographies-du-service-archeologique
+   . Bibliothèque du Service archéologique de l'État de | https://www.fr.ch/dfac/saef/bibliotheque-du-service-archeologique-de-letat-de-fribourg
+   . Organigramme Organigramme du Service archéologique | https://www.fr.ch/dfac/saef/organigramme-du-service-archeologique
+   . Organisation Organisation du Service archéologique | https://www.fr.ch/dfac/saef/organisation-du-service-archeologique
+   . Mission Le Service archéologique de l'Etat de Frib | https://www.fr.ch/dfac/saef/missions-du-service-archeologique
+   . Prestations les plus demandées Le Service archéolo | https://www.fr.ch/dfac/saef/prestations-du-service-archeologique
+   .  | https://www.instagram.com/saef.aafr/
+   . Impressum | https://www.fr.ch/impressum
+   .  | https://www.facebook.com/Etat.Fribourg?ref=hl
+   .  | https://www.instagram.com/etat.fribourg_staat.freiburg/?hl=fr
+   .  | https://www.fr.ch/rss
+## FR | https://www.fr.ch/dfac/saef | 92645o 13 contenus, 2 datés, flux=
+   -  | Recherche | https://www.fr.ch/search
+   - 2026-12-16 | Les vœux de Noël 2026 du Service archéologique | https://www.fr.ch/dfac/saef/actualites/les-voeux-de-noel-2026-du-service-archeologique
+   - 2026-12-05 | Des sols à mieux connaître pour mieux les protéger | https://www.fr.ch/energie-agriculture-et-environnement/sol/actualites/des-sols-a-mieux-connaitre-pour-mieux-les-proteger
+   -  | Historique du Service archéologique | https://www.fr.ch/culture-et-tourisme/tradifri/historique-du-service-archeologique
+   -  | Cahiers d'Archéologie Fribourgeoise | https://www.fr.ch/culture-et-tourisme/tradifri/cahiers-darcheologie-fribourgeoise
+   -  | Monographies du Service archéologique | https://www.fr.ch/culture-et-tourisme/tradifri/monographies-du-service-archeologique
+   . Actualités | https://www.fr.ch/actualites
+   . Consultations cantonales et fédérales | https://www.fr.ch/cha/actualites/consultations-cantonales-en-cours
+   .  | https://www.facebook.com/share.php?u=https%3A%2F%2Fwww.fr.ch%2Ftaxonomy%2Fterm%2F92&title=Service%20arch%C3%A9ologique
+   . Image principale Les vœux de Noël 2026 du Service  | https://www.fr.ch/dfac/saef/actualites/les-voeux-de-noel-2026-du-service-archeologique
+   . Des sols à mieux connaître pour mieux les protéger | https://www.fr.ch/energie-agriculture-et-environnement/sol/actualites/des-sols-a-mieux-connaitre-pour-mieux-les-proteger
+   . Toutes les actualités | https://www.fr.ch/dfac/saef/actualites
+   . Historique du Service archéologique Chapeau Le Ser | https://www.fr.ch/culture-et-tourisme/tradifri/historique-du-service-archeologique
+   . Cahiers d'Archéologie Fribourgeoise Chapeau Les Ca | https://www.fr.ch/culture-et-tourisme/tradifri/cahiers-darcheologie-fribourgeoise
+   . Monographies du Service archéologique Chapeau Les  | https://www.fr.ch/culture-et-tourisme/tradifri/monographies-du-service-archeologique
+   . Bibliothèque du Service archéologique de l'État de | https://www.fr.ch/dfac/saef/bibliotheque-du-service-archeologique-de-letat-de-fribourg
+   . Organigramme Organigramme du Service archéologique | https://www.fr.ch/dfac/saef/organigramme-du-service-archeologique
+   . Organisation Organisation du Service archéologique | https://www.fr.ch/dfac/saef/organisation-du-service-archeologique
+   . Mission Le Service archéologique de l'Etat de Frib | https://www.fr.ch/dfac/saef/missions-du-service-archeologique
+   . Prestations les plus demandées Le Service archéolo | https://www.fr.ch/dfac/saef/prestations-du-service-archeologique
+   .  | https://www.instagram.com/saef.aafr/
+   . Impressum | https://www.fr.ch/impressum
+   .  | https://www.facebook.com/Etat.Fribourg?ref=hl
+   .  | https://www.instagram.com/etat.fribourg_staat.freiburg/?hl=fr
+   .  | https://www.fr.ch/rss
+## GE | https://www.ge.ch/dossier/archeologie-genevoise ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='www.ge.ch', port=443): Max retries exceeded with url: /dossier/archeologie-genevoise (Caused b
+## GE | https://www.ge.ch/organisation/service-archeologie ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='www.ge.ch', port=443): Max retries exceeded with url: /organisation/service-archeologie (Cause
+## GL | https://www.gl.ch/verwaltung/bildung-und-kultur/kultur/archaeologie.html ECHEC HTTPError page introuvable (404) 404 Client Error:  for url: https://www.gl.ch/verwaltung/bildung-und-kultur/kultur/archaeologie.html
+## GL | https://www.gl.ch/ | 49511o 9 contenus, 1 datés, flux=
+   -  | Frohe Festtage und ein gutes Jubiläumsjahr | https://www.gl.ch/public-newsroom.html/31/newsroomnews/16722/title/frohe-festtage-und-ein-gutes-jubiläumsjahr
+   -  | Zwei neue Leitfäden für eine nachhaltige Raumentwicklung | https://www.gl.ch/public-newsroom.html/31/newsroomnews/16825/title/zwei-neue-leitfäden-für-eine-nachhaltige-raumentwicklung
+   -  | Vergaben | https://www.gl.ch/public-newsroom.html/31/newsroomnews/16817/title/vergaben
+   - 2027-01-01 | Kanton und Gemeinden vereinfachen die Zusammenarbeit in der Informatik | https://www.gl.ch/public-newsroom.html/31/newsroomnews/16788/title/kanton-und-gemeinden-vereinfachen-die-zusammenarbeit-in-der-informatik
+   -  | Personelles | https://www.gl.ch/public-newsroom.html/31/newsroomnews/16811/title/personelles
+   -  | Eidgenössische Wahlen 2027 | https://www.gl.ch/verwaltung/staatskanzlei/wahlen-und-abstimmungen/eidgenoessische-wahlen-2027.html/8850/l/de
+   . Frohe Festtage und ein gutes Jubiläumsjahr | https://www.gl.ch/public-newsroom.html/31/newsroomnews/16722/title/frohe-festtage-und-ein-gutes-jubiläumsjahr
+   . Zwei neue Leitfäden für eine nachhaltige Raumentwi | https://www.gl.ch/public-newsroom.html/31/newsroomnews/16825/title/zwei-neue-leitfäden-für-eine-nachhaltige-raumentwicklung
+   . Vergaben | https://www.gl.ch/public-newsroom.html/31/newsroomnews/16817/title/vergaben
+   . Kanton und Gemeinden vereinfachen die Zusammenarbe | https://www.gl.ch/public-newsroom.html/31/newsroomnews/16788/title/kanton-und-gemeinden-vereinfachen-die-zusammenarbeit-in-der-informatik
+   . Personelles | https://www.gl.ch/public-newsroom.html/31/newsroomnews/16811/title/personelles
+   . Alle Meldungen | https://www.gl.ch/public-newsroom.html/30
+   . Newsletter abonnieren | https://www.gl.ch/public-newsroom/newsletter-abonnieren.html/4527
+   . Facebook | https://www.facebook.com/kantonglarus
+   . Instagram | https://www.instagram.com/kantonglarus
+   . Impressum & Disclaimer | https://www.gl.ch/services/impressum.html/1675
+## GR | https://www.archaeologie.gr.ch | 54345o 0 contenus, 0 datés, flux=
+   .  | https://www.archaeologie.gr.ch/DE/institutionen/verwaltung/ekud/afk/adg/_vti_bin/spsdisco.aspx
+   . Springe zum Seiteninhalt | https://www.archaeologie.gr.ch#MainContent
+   . Springe zur Navigation | https://www.archaeologie.gr.ch#MainNavigation
+   . Archäologischer Dienst Servetsch archeologic Servi | https://www.gr.ch/DE/institutionen/verwaltung/ekud/afk/adg
+   . Deutsch | https://www.archaeologie.gr.ch
+   . Rumantsch | https://www.archaeologie.gr.ch/RM/instituziuns/administraziun/ekud/afk/adg/Seiten/welcome.aspx
+   . Italiano | https://www.archaeologie.gr.ch/IT/istituzioni/amministrazione/ekud/afk/adg/Seiten/welcome.aspx
+   .  | https://www.archaeologie.gr.ch#MobileNavigationContainer
+   . Über uns | https://www.archaeologie.gr.ch/DE/institutionen/verwaltung/ekud/afk/adg/ueberuns/Seiten/Start.aspx
+   . Aktuelles | https://www.archaeologie.gr.ch/DE/institutionen/verwaltung/ekud/afk/adg/news/Seiten/Index.aspx
+   . Dienstleistungen | https://www.archaeologie.gr.ch/DE/institutionen/verwaltung/ekud/afk/adg/dienstleistungen/Seiten/Kacheln.aspx
+   . Kooperationen | https://www.archaeologie.gr.ch/DE/institutionen/verwaltung/ekud/afk/adg/kooperationen/Seiten/start.aspx
+   . Medien | https://www.archaeologie.gr.ch/DE/institutionen/verwaltung/ekud/afk/adg/medien/Seiten/start.aspx
+   . Kontakt | https://www.archaeologie.gr.ch/DE/institutionen/verwaltung/ekud/afk/adg/Seiten/Kontakt.aspx
+   . Sitemap | https://www.archaeologie.gr.ch/DE/institutionen/verwaltung/ekud/afk/Seiten/Sitemap.aspx
+   . Stellen | https://www.archaeologie.gr.ch/stellen/
+   . Alle Webseiten | https://www.archaeologie.gr.ch/DE/institutionen/verwaltung/index
+   . Impressum | https://www.archaeologie.gr.ch/de/Seiten/Impressum.aspx
+## GR | https://www.gr.ch/DE/institutionen/verwaltung/ekud/afk/adg/Seiten/start.aspx ECHEC HTTPError le site refuse la lecture automatique (401) 401 Client Error: Unauthorized for url: https://www.gr.ch/DE/institutionen/verwaltung/ekud/afk/adg/Seiten/start.aspx
+## JU | https://www.jura.ch/DFCS/OCC/SAP.html ECHEC SSLError certificat de sécurité du site invalide HTTPSConnectionPool(host='www.jura.ch', port=443): Max retries exceeded with url: /DFCS/OCC/SAP.html (Caused by SSLError
+## JU | https://www.jura.ch/fr/Autorites/Administration/DFCS/OCC/SAP.html ECHEC SSLError certificat de sécurité du site invalide HTTPSConnectionPool(host='www.jura.ch', port=443): Max retries exceeded with url: /fr/Autorites/Administration/DFCS/OCC/
+## LU | https://da.lu.ch/archaeologie ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://da.lu.ch/notfound?item=%2farchaeologie&user=extranet%5cAnonymous&site=da-we
+## LU | https://da.lu.ch/ | 30661o 0 contenus, 0 datés, flux=
+   .  | https://archaeologie.lu.ch/
+   . Impressum | https://da.lu.ch/Impressum
+   .  | https://www.instagram.com/kantonluzern
+   .  | https://www.facebook.com/KantonLuzern
+## NE | https://www.ne.ch/autorites/DJSC/SCNE/archeologie ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='www.ne.ch', port=443): Max retries exceeded with url: /autorites/DJSC/SCNE/archeologie (Caused
+## NE | https://www.ne.ch/themes/culture-et-patrimoine/archeologie ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='www.ne.ch', port=443): Max retries exceeded with url: /themes/culture-et-patrimoine/archeologi
+## NW | https://www.nw.ch/fsarchaeologie | 165303o 4 contenus, 0 datés, flux=
+   -  | diesen Tagen | https://www.nw.ch/feiertage
+   -  | Archäologische Zonen im GIS | https://www.nw.ch/online-schalter/1127/detail
+   -  | Bauvorhaben und Archäologie | https://www.nw.ch/_rte/dienst/4205
+   -  | Webstatistik | https://www.nw.ch/_rtr/datenschutz
+   . Direkt zur Hauptnavigation | https://www.nw.ch/fsarchaeologie#icms-navbar
+   . Direkt zum Inhalt | https://www.nw.ch/fsarchaeologie#maincontent
+   . Barrierefrei Ein | https://www.nw.ch/fsarchaeologie?_display-mode=a11y
+   . Menu | https://www.nw.ch/fsarchaeologie
+   . Online-Schalter | https://www.nw.ch/fsarchaeologie#modal-quicklinks
+   . Suche | https://www.nw.ch/fsarchaeologie#modal-search
+   . Kontakt | https://www.nw.ch/fsarchaeologie#modal-contact
+   . Aktuelles | https://www.nw.ch/kommunikationmain
+   . Alle Medienmitteilungen | https://www.nw.ch/aktuellesinformationen
+   . Neuigkeiten abonnieren | https://www.nw.ch/newsabo
+   . Veranstaltungskalender | https://www.nw.ch/anlaesseaktuelles
+   . {title} | https://www.nw.ch/fsarchaeologie#link
+   . Alle Ergebnisse anzeigen... | https://www.nw.ch/fsarchaeologie#linkmore
+   . Arbeit | https://www.nw.ch/fsarchaeologie#collapseQuickLinks19442201000
+   . Bauen und Wohnen | https://www.nw.ch/fsarchaeologie#collapseQuickLinks19442201001
+   . Fachstelle Archäologie/archäologische Baubegleitun | https://www.nw.ch/_rtr/amt_1092
+   . Bildung | https://www.nw.ch/fsarchaeologie#collapseQuickLinks19442201002
+   . Landwirtschaft und Umwelt | https://www.nw.ch/fsarchaeologie#collapseQuickLinks19442201003
+   . Familie und Soziales | https://www.nw.ch/fsarchaeologie#collapseQuickLinks19442201004
+   . Newsletter Integrationsangebote | https://www.nw.ch/_rtr/publikation_32287
+   . Mobilität | https://www.nw.ch/fsarchaeologie#collapseQuickLinks6022969700
+   . Online-Services | https://www.nw.ch/fsarchaeologie#collapseQuickLinks6022969701
+   . Politik, Staat und Recht | https://www.nw.ch/fsarchaeologie#collapseQuickLinks6022969702
+   . Sicherheit und Gesundheit | https://www.nw.ch/fsarchaeologie#collapseQuickLinks6022969703
+   . Fundbüro | https://www.nw.ch/_rtr/redirect_to_route%7Bname=dienst_2426
+   . Steuern | https://www.nw.ch/fsarchaeologie#collapseQuickLinks6022969704
+   . Tourismus, Kultur, Freizeit | https://www.nw.ch/fsarchaeologie#collapseQuickLinks956492220
+   . Wirtschaft | https://www.nw.ch/fsarchaeologie#collapseQuickLinks956492221
+   . Zivilstand und Bürgerrechte | https://www.nw.ch/fsarchaeologie#collapseQuickLinks956492222
+   .  | https://www.facebook.com/kantonnw
+   .  | https://www.instagram.com/kantonnw
+   . Vorlesen | https://app-eu.readspeaker.com/cgi-bin/rsent?customerid=6577&lang=de_de&readclass=icms-i-speaker&url=https%3A%2F%2Fwww.nw.ch%2Ffsarchaeologie%2F1092
+   . Neuigkeiten | https://www.nw.ch/staatsarchivnews
+   . Neuigkeiten | https://www.nw.ch/fsarchaeologienews
+   . Mitarbeitende | https://www.nw.ch/fsarchaeologiepersonen
+   . Publikationen | https://www.nw.ch/fsarchaeologiepub
+   . Dienstleistungen | https://www.nw.ch/fsarchaeologiedienste
+   . Online-Formulare | https://www.nw.ch/fsarchaeologieonline
+   . Links | https://www.nw.ch/fsarchaeologielinks
+   . Archäologische Fundorte: Karte | https://www.nw.ch/kartefundorte
+   . Archäologische Fundorte: Liste | https://www.nw.ch/listefundorte
+   . Externer Link wird in einem neuen Fenster geöffnet | https://www.gis-daten.ch/map/nw_archaeologische_zonen
+   . Impressum | https://www.nw.ch/impressum
+## OW | https://www.denkmalpflege.ow.ch | 112353o 3 contenus, 0 datés, flux=
+   -  | LOGIN mit Benutzerkonto | https://www.denkmalpflege.ow.ch/_rtr/profile_create_profile
+   -  | Kontakt | https://www.denkmalpflege.ow.ch/_rtr/dienst_4403
+   -  | Webstatistik | https://www.denkmalpflege.ow.ch/_rtr/datenschutz
+   . Mitteilungen | https://www.denkmalpflege.ow.ch/mitteilungen-judikative
+   . News | https://www.denkmalpflege.ow.ch/berufsbildungpraktikum/6268
+   . Newsletter Bildungs- und Kulturdepartement | https://www.denkmalpflege.ow.ch/bildung/4960
+   . Denkmalpflege und Archäologie | https://www.denkmalpflege.ow.ch/sport/4817
+   . Medienstelle | https://www.denkmalpflege.ow.ch/kantonspolizei/5212
+   . Fundbüro | https://www.denkmalpflege.ow.ch/kantonspolizei/5200
+   . Aktuelles | https://www.denkmalpflege.ow.ch/aktuelles
+   . Übersicht | https://www.denkmalpflege.ow.ch/aktuellesview
+   . News | https://www.denkmalpflege.ow.ch/aktuellesinformationen
+   . Mitteilungen Kantonsrat | https://www.denkmalpflege.ow.ch/kantonsratsmitteilungen
+   . Mitteilungen Regierungsrat | https://www.denkmalpflege.ow.ch/politikinformationen
+   . Mitteilungen Ämter | https://www.denkmalpflege.ow.ch/amtsmitteilungen
+   . Mitteilungen Departemente | https://www.denkmalpflege.ow.ch/departementsmitteilungen
+   . Medienstellen | https://www.denkmalpflege.ow.ch/medienstellen
+   . News-Abo | https://www.denkmalpflege.ow.ch/profile
+   . Anlässe | https://www.denkmalpflege.ow.ch/anlaesseaktuelles
+   . Archäologie | https://www.ow.ch/_rtr/dienst_1777
+   .  | https://www.instagram.com/kanton_obwalden
+   .  | https://www.facebook.com/kantonobwalden
+   . Impressum | https://www.denkmalpflege.ow.ch/_rtr/impressum
+## OW | https://www.ow.ch/fachbereiche/1838 ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://www.ow.ch/fachbereiche/1838
+## SG | https://www.sg.ch/kultur/archaeologie.html ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='www.sg.ch', port=443): Max retries exceeded with url: /kultur/archaeologie.html (Caused by Con
+## SG | https://www.sg.ch/kultur/archaeologie/aktuell.html ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='www.sg.ch', port=443): Max retries exceeded with url: /kultur/archaeologie/aktuell.html (Cause
+## SH | https://sh.ch/CMS/Webseite/Kanton-Schaffhausen/Beh-rde/Verwaltung/Departement-des-Innern/Amt-f-r-Denkmalpflege-und-Arch-ologie-3208-DE.html ECHEC HTTPError erreur du site (500) 500 Server Error: Internal Server Error for url: https://sh.ch/CMS/Webseite/Kanton-Schaffhausen/Beh-rde/Verwaltung/Depar
+## SH | https://www.sh.ch | 486661o 0 contenus, 0 datés, flux=
+## SO | https://so.ch/verwaltung/bau-und-justizdepartement/amt-fuer-denkmalpflege-und-archaeologie/archaeologie/ ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='so.ch', port=443): Max retries exceeded with url: /verwaltung/bau-und-justizdepartement/amt-fu
+## SZ | https://www.sz.ch/kultur | 110357o 1 contenus, 0 datés, flux=
+   -  | Amt für Kultur | https://www.sz.ch/behoerden/verwaltung/bildungsdepartement/amt-fuer-kultur.html/8756-8758-8802-9466-9471/print/html
+   . Medien und Datenschutz | https://www.sz.ch/kanton/medien-und-datenschutz.html/8756-8757-8803
+   . Archäologie | https://www.sz.ch/behoerden/verwaltung/bildungsdepartement/amt-fuer-kultur/archaeologie.html/8756-8758-8802-9466-9471-9919
+   . Facebook | https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.sz.ch%2Fbehoerden%2Fverwaltung%2Fbildungsdepartement%2Famt-fuer-kultur.html%2F8756-8758-8802-9466-9471&t=Amt+f%C3%BCr+Kultur
+   . Medienmitteilungen | https://www.sz.ch/kanton/medien-und-datenschutz/medienmitteilungen.html/8756-8757-8803-10391
+   . Newsletter abonnieren | https://www.sz.ch/services/newsletter/abonnements.html/8756-8761-12315-11845
+   . Facebook | https://www.facebook.com/kantonschwyz
+   . Instagram | https://www.instagram.com/kanton_schwyz/
+   . Impressum | https://www.sz.ch/services/rechtliches/impressum.html/8756-8761-10330-10327
+## TG | https://archaeologie.tg.ch ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='archaeologie.tg.ch', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutErro
+## TG | https://archaeologie.tg.ch/aktuell.html/2835 ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='archaeologie.tg.ch', port=443): Max retries exceeded with url: /aktuell.html/2835 (Caused by C
+## TI | https://www.ti.ch/archeologia | 26107o 0 contenus, 0 datés, flux=
+   .  | https://m4.ti.ch/dt/dstm/sst/ubc/temi/archeologia/tema/tema
+   . Vai al contenuto principale | https://www.ti.ch/archeologia#maincontent
+   .  | https://www.ti.ch/archeologia
+   . www.ti.ch/archeologia | http://www.ti.ch/archeologia
+   . Archeologia | https://www.ti.ch/dt/dstm/sst/ubc/temi/archeologia
+   . Tema | https://www.ti.ch/dt/dstm/sst/ubc/temi/archeologia/tema/tema
+   . Archeologia | https://www.ti.ch/dt/dstm/sst/ubc/temi/archeologia/archeologia/archeologia-in-cantone-ticino
+   . Mappa | https://www.ti.ch/dt/dstm/sst/ubc/temi/archeologia/mappa/archeologia
+   . Sportello | https://www.ti.ch/dt/dstm/sst/ubc/temi/archeologia/sportello/procedure
+   . Basi legali | https://www.ti.ch/dt/dstm/sst/ubc/temi/archeologia/basi-legali/basi-legali
+   . Per saperne di più | https://www.ti.ch/dt/dstm/sst/ubc/temi/archeologia/per-saperne-di-piu/comunicazione-multimediale
+   . Gli scavi in Ticino | https://www.ti.ch/dt/dstm/sst/ubc/temi/archeologia/archeologia/scavi
+   . Ultime scoperte | https://www.ti.ch/dt/dstm/sst/ubc/temi/archeologia/archeologia/scavi/ultime-scoperte
+   .  | https://twitter.com/share?original_referer=https://www4.ti.ch//dt/dstm/sst/ubc/temi/archeologia/tema/tema
+   .  | https://www.facebook.com/sharer.php?u=https://www4.ti.ch//dt/dstm/sst/ubc/temi/archeologia/tema/tema
+   . Applicazione mobile | https://www.ti.ch/archeologia#apps
+   . Social media | https://www.ti.ch/archeologia#social
+   . Condividi | https://www.ti.ch/archeologia#share
+## UR | https://www.ur.ch/verwaltung/957 ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://www.ur.ch/verwaltung/957
+## UR | https://www.ur.ch/ | 118078o 20 contenus, 0 datés, flux=
+   -  | News & Medienmitteilungen | https://www.ur.ch/_rtr/aktuellesinformationen
+   -  | Eingeschränkter Newsletter-Service über die Festtage | https://www.ur.ch/_rte/information/140626
+   -  | Revision von Verordnungen des Lebensmittelrechts; Vernehmlassung | https://www.ur.ch/_rte/information/140467
+   -  | Verordnung über die Meldestelle für lebenswichtige Medizinprodukte; Vernehmlassung | https://www.ur.ch/_rte/information/140470
+   -  | Genehmigung des Dritten Zusatzprotokolls zum Europäischen Rechtshilfeübereinkommen; Verneh | https://www.ur.ch/_rte/information/140473
+   -  | Ersatzwahl in die kantonale Fischereikommission | https://www.ur.ch/_rte/information/140614
+   . Mitteilungen | https://www.ur.ch/mitteilungen-judikative
+   . Aktuelles und Publikationen | https://www.ur.ch/finanzen/1564
+   . 16 - Kultur, Medien, Informationsgesellschaft, Spo | https://www.ur.ch/finanzen/6922
+   . Aktuelle Gesundheitsthemen | https://www.ur.ch/gesundheit/2558
+   . Fundbüro | https://www.ur.ch/sicherheit/1928
+   . Medien | https://www.ur.ch/staatrecht/1184
+   . Aktuelles | https://www.ur.ch/aktuelles
+   . News | https://www.ur.ch/newsredirect
+   . Medienmitteilungen Regierungsrat | https://www.ur.ch/mmregierungsrat
+   . Medienmitteilungen Landrat | https://www.ur.ch/politikinformationen
+   . Medienmitteilungen Direktionen | https://www.ur.ch/mmdirektionen
+   . Alle News | https://www.ur.ch/aktuellesinformationen
+   . News Archiv | https://www.ur.ch/newsarchiv
+   . Aktuelle Strasseninformationen | https://www.ur.ch/strasseninfos
+   . Veranstaltungskalender | https://www.ur.ch/anlaesseaktuelles
+   . Newsletter | https://www.ur.ch/newsletterlink
+   . newsletter@ur.ch | mailto:newsletter@ur.ch
+   . News abonnieren | http://mw.weaver.ch/f/s.aspx?164412EEF52653F3FDA646546315731FB3
+   . Zu allen Neuigkeiten | https://www.ur.ch/_rtr/aktuellesinformationen
+   . Eingeschränkter Newsletter-Service über die Festta | https://www.ur.ch/_rte/information/140626
+   . Ansicht aller Mitteilungen | https://www.ur.ch/_rtr/polizeimeldungen.list
+   .  | https://www.facebook.com/kanton.uri
+   .  | https://www.ur.ch/news-ur.rss
+   .  | https://www.instagram.com/kantonurischweiz/
+   . Impressum | https://www.ur.ch/_rtm/impressum
+## VD | https://www.vd.ch/territoire-et-construction/archeologie ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://www.vd.ch/territoire-et-construction/archeologie
+## VD | https://www.vd.ch/territoire-et-construction/archeologie/communications-et-portails-archeologiques ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://www.vd.ch/territoire-et-construction/archeologie/communications-et-portails
+## VS | https://www.vs.ch/web/archeologie ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='www.vs.ch', port=443): Max retries exceeded with url: /web/archeologie (Caused by ConnectTimeo
+## VS | https://www.vs.ch/web/archeologie/actualites ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='www.vs.ch', port=443): Max retries exceeded with url: /web/archeologie/actualites (Caused by C
+## VS | https://www.vs.ch/web/archeologie/archives-actualites ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='www.vs.ch', port=443): Max retries exceeded with url: /web/archeologie/archives-actualites (Ca
+## ZG | https://www.zug.ch/ada | 449105o 3 contenus, 1 datés, flux=
+   -  | Rechtliche Grundlagen | https://www.zug.ch/de/sport-kultur/archaeologisches-kulturgut/archaeologie-was/rechtsgrundlagen
+   -  | Links | https://www.zug.ch/de/sport-kultur/denkmaeler/denkmalpflege-was/links
+   - 2026-08-18 | Alle News | https://www.zug.ch/de/news?content_category=news&taxonomy_categories=9d06c491-68b8-4f6c-9bc1-692f2f30f4b5
+   .  | https://zg.ch/de/direktion-des-innern/amt-fuer-denkmalpflege-und-archaeologie
+   .  | https://www.zug.ch/en/direktion-des-innern/amt-fuer-denkmalpflege-und-archaeologie
+   . Archäologisches Kulturgut | https://www.zug.ch/de/sport-kultur/archaeologisches-kulturgut
+   . Archäologie | https://www.zug.ch/de/planen-bauen/archaeologie
+   . Amt für Denkmalpflege und Archäologie | https://www.zug.ch/de/direktion-des-innern/amt-fuer-denkmalpflege-und-archaeologie
+   . Baubegleitung Denkmalpflege | https://www.zug.ch/de/direktion-des-innern/amt-fuer-denkmalpflege-und-archaeologie/baubegleitung-denkmalpflege
+   . Denkmalinventar und Beiträge | https://www.zug.ch/de/direktion-des-innern/amt-fuer-denkmalpflege-und-archaeologie/denkmalinventar-und-beitraege
+   . Archiv und Funde | https://www.zug.ch/de/direktion-des-innern/amt-fuer-denkmalpflege-und-archaeologie/archiv-und-funde
+   . Bauforschung und Mittelalterarchäologie | https://www.zug.ch/de/direktion-des-innern/amt-fuer-denkmalpflege-und-archaeologie/bauforschung-und-mittelalterarchaeologie
+   . Ur- und frühgeschichtliche Archäologie | https://www.zug.ch/de/direktion-des-innern/amt-fuer-denkmalpflege-und-archaeologie/ur-und-fruehgeschichtliche-archaeologie
+   . News | https://www.zug.ch/ada#newsada
+   . Archäologie verstehen | https://www.zug.ch/de/sport-kultur/archaeologisches-kulturgut/archaeologie-was
+   . Häufige Fragen Archäologie und Bauforschung | https://www.zug.ch/de/planen-bauen/archaeologie/faq-archaeologie
+   . Bauen und Archäologie | https://www.zug.ch/de/planen-bauen/archaeologie/bauen-und-archaeologie
+   . Bauten vor 1850 sanieren | https://www.zug.ch/de/planen-bauen/archaeologie/bauten-vor-1850
+   . Publikationen Archäologie | https://www.zug.ch/de/sport-kultur/archaeologisches-kulturgut/publikationen-archaeologie
+   . Veranstaltungen Archäologie | https://www.zug.ch/de/sport-kultur/archaeologisches-kulturgut/archeologie-vor-ort
+   . Instagram | https://www.instagram.com/ada_kantonzug/
+   . Facebook | https://www.facebook.com/adakantonzug
+   . Rechtsgrundlagen | https://www.zug.ch/de/sport-kultur/archaeologisches-kulturgut/archaeologie-was/rechtsgrundlagen
+   . Denkmaltage 2026: Baar im Fokus | https://zg.ch/de/news/2026/August/Denkmaltage-2026-Baar-im-Fokus
+   . Denkmal Journal Nr. 5 – Vernissage in der Shedhall | https://zg.ch/de/news/2026/March/denkmal-journal-nr-5-vernissage-in-der-shedhalle-zug
+   . Neuigkeiten aus der Zuger Archäologie und Bauforsc | https://zg.ch/de/news/2026/January/neuigkeiten-aus-der-zuger-archaeologie-und-bauforschung-oeffentlicher-vortrag
+   . Alle News | https://www.zug.ch/de/news?content_category=news&taxonomy_categories=9d06c491-68b8-4f6c-9bc1-692f2f30f4b5
+   . Medien & Publikationen | https://www.zug.ch/de/medien-news-publikationen
+   . Impressum | https://www.zug.ch/de/impressum
+   . Zur Auswahl | https://www.zug.ch/de/unsere-newsletter
+   . Instagram | https://www.instagram.com/kanton_zug
+## ZG | https://zg.ch/de/planen-bauen/denkmalpflege-und-archaeologie ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://zg.ch/de/planen-bauen/denkmalpflege-und-archaeologie
+## ZH | https://www.archaeologie.zh.ch ECHEC SSLError certificat de sécurité du site invalide HTTPSConnectionPool(host='www.archaeologie.zh.ch', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCe
+## ZH | https://www.zh.ch/de/sport-kultur/kultur/archaeologie.html ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://www.zh.ch/de/sport-kultur/kultur/archaeologie.html
+## ZH | https://www.zh.ch/de/planen-bauen/archaeologie-denkmalpflege/archaeologie.html ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://www.zh.ch/de/planen-bauen/archaeologie-denkmalpflege/archaeologie.html
+## ZH-ville | https://www.stadt-zuerich.ch/archaeologie ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='www.stadt-zuerich.ch', port=443): Max retries exceeded with url: /archaeologie (Caused by Conn
+## AS | https://www.archaeologie-schweiz.ch | 60121o 8 contenus, 0 datés, flux=
+   -  | Aktuelles | https://archaeologie-schweiz.ch/aktuelles/
+   -  | Kurator:in Archäologie | https://archaeologie-schweiz.ch/kuratorin-archaeologie/
+   -  | Aufruf für Beiträge NAS Tagung 2027 | https://archaeologie-schweiz.ch/aufruf-fuer-beitraege-nas-tagung-2027/
+   -  | Betriebsferien | https://archaeologie-schweiz.ch/betriebsferien-3/
+   -  | Mitmachen | https://archaeologie-schweiz.ch/wie-sie-aktiv-werden/
+   -  | zum AS-Portal | https://archaeologie-schweiz.ch/as-portal/
+   .  | https://archaeologie-schweiz.ch/wp-content/themes/indy-archaeologie-schweiz/humans.txt
+   .  | https://archaeologie-schweiz.ch/xmlrpc.php
+   .  | https://archaeologie-schweiz.ch/
+   .  | https://archeologie-suisse.ch/
+   .  | https://archeologia-svizzera.ch/
+   .  | https://swiss-archaeology.ch/
+   .  | https://archaeologie-schweiz.ch/wp-json/oembed/1.0/embed?url=https%3A%2F%2Farchaeologie-schweiz.ch%2F
+   .  | https://archaeologie-schweiz.ch/wp-json/oembed/1.0/embed?url=https%3A%2F%2Farchaeologie-schweiz.ch%2F&format=xml
+   .  | https://archaeologie-schweiz.ch/wp-json/
+   .  | https://archaeologie-schweiz.ch/wp-json/wp/v2/pages/10
+   . Zum Inhalt springen | https://www.archaeologie-schweiz.ch#content
+   . Spenden | https://archaeologie-schweiz.ch/spenden/
+   . Mitglied werden | https://archaeologie-schweiz.ch/mitglied-werden-2/
+   . Aktuell | https://archaeologie-schweiz.ch/category/news/
+   . Stellen | https://archaeologie-schweiz.ch/projekt-und-stellenboerse/
+   . Kontakt | https://archaeologie-schweiz.ch/kontakt/
+   .  | https://archaeologie-schweiz.ch
+   . Über Archäologie Schweiz | https://www.archaeologie-schweiz.ch
+   . Wer wir sind | https://archaeologie-schweiz.ch/wer-wir-sind/
+   . Was wir tun | https://archaeologie-schweiz.ch/was-wir-tun/
+   . Wie Sie aktiv werden | https://archaeologie-schweiz.ch/wie-sie-aktiv-werden/
+   . Politische Arbeit | https://archaeologie-schweiz.ch/politische-arbeit/
+   . Netzwerk | https://archaeologie-schweiz.ch/netzwerk/
+   . Nachwuchsförderung | https://archaeologie-schweiz.ch/nachwuchsfoerderung/
+   . Faszinierende Wissenschaft | https://archaeologie-schweiz.ch/faszinierende-wissenschaft/
+   . Archäologisches Kulturerbe | https://archaeologie-schweiz.ch/archaeologisches-kulturerbe/
+   . arCHaeo Suisse – aktuelle Ausgabe | https://archaeologie-schweiz.ch/pub/archaeo-suisse-2026-4-aktuelle-ausgabe/
+   . Veranstaltungen | https://archaeologie-schweiz.ch/as-veranstaltungen/
+   . Newsletter | https://archaeologie-schweiz.ch/newsletter/
+   . Podcast «archäo.logisch» | https://archaeologie-schweiz.ch/podcast-archaeo-logisch/
+   . FAQ – Häufig gestellte Fragen | https://archaeologie-schweiz.ch/faq-haeufig-gestellte-fragen/
+   . AS Portal | https://archaeologie-schweiz.ch/as-portal/
+   . Zeitschrift arCHaeo Suisse | https://archaeologie-schweiz.ch/archaeo/
+   . Jahrbuch Archäologie Schweiz | https://archaeologie-schweiz.ch/jahrbuch-archaeologie-schweiz/
+   . Reihe SPM | https://archaeologie-schweiz.ch/reihe-spm/
+   . Reihe Antiqua | https://archaeologie-schweiz.ch/reihe-antiqua/
+   . Alle Publikationen | https://www.archaeologie-schweiz.ch/pub
+   . Bibliothek/Archiv | https://archaeologie-schweiz.ch/bibliothek-archiv/
+   . Alle Publikationen | https://archaeologie-schweiz.ch/pub/
+   . alle Beiträge | https://archaeologie-schweiz.ch/aktuelles/
+   .  | https://archaeologie-schweiz.ch/kuratorin-archaeologie/
+   .  | https://archaeologie-schweiz.ch/aufruf-fuer-beitraege-nas-tagung-2027/
+   .  | https://archaeologie-schweiz.ch/betriebsferien-3/
+   . Alle Veranstaltungen | https://archaeologie-schweiz.ch/events/
+   . Medien | https://www.archaeologie-schweiz.ch/medien/
+## AS | https://archaeologie-schweiz.ch/ | 60136o 8 contenus, 0 datés, flux=
+   -  | Aktuelles | https://archaeologie-schweiz.ch/aktuelles/
+   -  | Kurator:in Archäologie | https://archaeologie-schweiz.ch/kuratorin-archaeologie/
+   -  | Aufruf für Beiträge NAS Tagung 2027 | https://archaeologie-schweiz.ch/aufruf-fuer-beitraege-nas-tagung-2027/
+   -  | Betriebsferien | https://archaeologie-schweiz.ch/betriebsferien-3/
+   -  | Mitmachen | https://archaeologie-schweiz.ch/wie-sie-aktiv-werden/
+   -  | zum AS-Portal | https://archaeologie-schweiz.ch/as-portal/
+   .  | https://archaeologie-schweiz.ch/wp-content/themes/indy-archaeologie-schweiz/humans.txt
+   .  | https://archaeologie-schweiz.ch/xmlrpc.php
+   .  | https://archaeologie-schweiz.ch/
+   .  | https://archeologie-suisse.ch/
+   .  | https://archeologia-svizzera.ch/
+   .  | https://swiss-archaeology.ch/
+   .  | https://archaeologie-schweiz.ch/wp-json/oembed/1.0/embed?url=https%3A%2F%2Farchaeologie-schweiz.ch%2F
+   .  | https://archaeologie-schweiz.ch/wp-json/oembed/1.0/embed?url=https%3A%2F%2Farchaeologie-schweiz.ch%2F&format=xml
+   .  | https://archaeologie-schweiz.ch/wp-json/
+   .  | https://archaeologie-schweiz.ch/wp-json/wp/v2/pages/10
+   . Zum Inhalt springen | https://archaeologie-schweiz.ch/#content
+   . Spenden | https://archaeologie-schweiz.ch/spenden/
+   . Mitglied werden | https://archaeologie-schweiz.ch/mitglied-werden-2/
+   . Aktuell | https://archaeologie-schweiz.ch/category/news/
+   . Stellen | https://archaeologie-schweiz.ch/projekt-und-stellenboerse/
+   . Kontakt | https://archaeologie-schweiz.ch/kontakt/
+   .  | https://archaeologie-schweiz.ch
+   . Wer wir sind | https://archaeologie-schweiz.ch/wer-wir-sind/
+   . Was wir tun | https://archaeologie-schweiz.ch/was-wir-tun/
+   . Wie Sie aktiv werden | https://archaeologie-schweiz.ch/wie-sie-aktiv-werden/
+   . Politische Arbeit | https://archaeologie-schweiz.ch/politische-arbeit/
+   . Netzwerk | https://archaeologie-schweiz.ch/netzwerk/
+   . Nachwuchsförderung | https://archaeologie-schweiz.ch/nachwuchsfoerderung/
+   . Faszinierende Wissenschaft | https://archaeologie-schweiz.ch/faszinierende-wissenschaft/
+   . Archäologisches Kulturerbe | https://archaeologie-schweiz.ch/archaeologisches-kulturerbe/
+   . arCHaeo Suisse – aktuelle Ausgabe | https://archaeologie-schweiz.ch/pub/archaeo-suisse-2026-4-aktuelle-ausgabe/
+   . Veranstaltungen | https://archaeologie-schweiz.ch/as-veranstaltungen/
+   . Newsletter | https://archaeologie-schweiz.ch/newsletter/
+   . Podcast «archäo.logisch» | https://archaeologie-schweiz.ch/podcast-archaeo-logisch/
+   . FAQ – Häufig gestellte Fragen | https://archaeologie-schweiz.ch/faq-haeufig-gestellte-fragen/
+   . AS Portal | https://archaeologie-schweiz.ch/as-portal/
+   . Zeitschrift arCHaeo Suisse | https://archaeologie-schweiz.ch/archaeo/
+   . Jahrbuch Archäologie Schweiz | https://archaeologie-schweiz.ch/jahrbuch-archaeologie-schweiz/
+   . Reihe SPM | https://archaeologie-schweiz.ch/reihe-spm/
+   . Reihe Antiqua | https://archaeologie-schweiz.ch/reihe-antiqua/
+   . Alle Publikationen | https://archaeologie-schweiz.ch/pub
+   . Bibliothek/Archiv | https://archaeologie-schweiz.ch/bibliothek-archiv/
+   . Alle Publikationen | https://archaeologie-schweiz.ch/pub/
+   . alle Beiträge | https://archaeologie-schweiz.ch/aktuelles/
+   .  | https://archaeologie-schweiz.ch/kuratorin-archaeologie/
+   .  | https://archaeologie-schweiz.ch/aufruf-fuer-beitraege-nas-tagung-2027/
+   .  | https://archaeologie-schweiz.ch/betriebsferien-3/
+   . Alle Veranstaltungen | https://archaeologie-schweiz.ch/events/
+   . Medien | https://archaeologie-schweiz.ch/medien/
+   .  | https://www.facebook.com/Arch%C3%A4ologie-Schweiz-Arch%C3%A9ologie-Suisse-361070463927162
+## AS | https://www.archaeologie-schweiz.ch/feed/ | 223698o 111 contenus, 111 datés, flux=https://www.archaeologie-schweiz.ch/feed/
+   - 2026-12-18 | Leiter/-in Ressort Mittelalterarchäologie und Bauforschung 80-100% | https://archaeologie-schweiz.ch/leiter-in-ressort-mittelalterarchaeologie-und-bauforschung-80-100/
+   - 2026-12-18 | Projektleiter*in Stadtarchäologie, 70 % | https://archaeologie-schweiz.ch/projektleiterin-stadtarchaeologie-70/
+   - 2026-12-18 | Kurator:in Archäologie | https://archaeologie-schweiz.ch/kuratorin-archaeologie/
+   - 2026-12-18 | Aufruf für Beiträge NAS Tagung 2027 | https://archaeologie-schweiz.ch/aufruf-fuer-beitraege-nas-tagung-2027/
+   - 2026-12-02 | Betriebsferien | https://archaeologie-schweiz.ch/betriebsferien-3/
+   - 2026-11-25 | Early Career Research Fellowships in Archaeology, Classics and Ancient History (Autumn Sem | https://archaeologie-schweiz.ch/early-career-research-fellowships-in-archaeology-classics-and-ancient-history-autumn-semester-2027/
+## AS | https://as-portal.ch | 36011o 0 contenus, 0 datés, flux=
+   .  | https://archaeologie-schweiz.ch/wp-content/themes/indy-archaeologie-schweiz/humans.txt
+   .  | https://archaeologie-schweiz.ch/xmlrpc.php
+   .  | https://archaeologie-schweiz.ch/as-portal/
+   .  | https://archeologie-suisse.ch/as-portal/
+   .  | https://archeologia-svizzera.ch/as-portal/
+   .  | https://swiss-archaeology.ch/as-portal/
+   .  | https://archaeologie-schweiz.ch/wp-json/oembed/1.0/embed?url=https%3A%2F%2Farchaeologie-schweiz.ch%2Fas-portal%2F
+   .  | https://archaeologie-schweiz.ch/wp-json/oembed/1.0/embed?url=https%3A%2F%2Farchaeologie-schweiz.ch%2Fas-portal%2F&format=xml
+   .  | https://archaeologie-schweiz.ch/wp-json/
+   .  | https://archaeologie-schweiz.ch/wp-json/wp/v2/pages/7847
+   .  | https://archaeologie-schweiz.ch/?p=7847
+   . Spenden | https://archaeologie-schweiz.ch/spenden/
+   . Mitglied werden | https://archaeologie-schweiz.ch/mitglied-werden-2/
+   . Aktuell | https://archaeologie-schweiz.ch/category/news/
+   . Stellen | https://archaeologie-schweiz.ch/projekt-und-stellenboerse/
+   . Kontakt | https://archaeologie-schweiz.ch/kontakt/
+   .  | https://archaeologie-schweiz.ch
+   . Über Archäologie Schweiz | https://as-portal.ch
+   . Wer wir sind | https://archaeologie-schweiz.ch/wer-wir-sind/
+   . Was wir tun | https://archaeologie-schweiz.ch/was-wir-tun/
+   . Wie Sie aktiv werden | https://archaeologie-schweiz.ch/wie-sie-aktiv-werden/
+   . Politische Arbeit | https://archaeologie-schweiz.ch/politische-arbeit/
+   . Netzwerk | https://archaeologie-schweiz.ch/netzwerk/
+   . Nachwuchsförderung | https://archaeologie-schweiz.ch/nachwuchsfoerderung/
+   . Faszinierende Wissenschaft | https://archaeologie-schweiz.ch/faszinierende-wissenschaft/
+   . Archäologisches Kulturerbe | https://archaeologie-schweiz.ch/archaeologisches-kulturerbe/
+   . arCHaeo Suisse – aktuelle Ausgabe | https://archaeologie-schweiz.ch/pub/archaeo-suisse-2026-4-aktuelle-ausgabe/
+   . Veranstaltungen | https://archaeologie-schweiz.ch/as-veranstaltungen/
+   . Newsletter | https://archaeologie-schweiz.ch/newsletter/
+   . Podcast «archäo.logisch» | https://archaeologie-schweiz.ch/podcast-archaeo-logisch/
+   . FAQ – Häufig gestellte Fragen | https://archaeologie-schweiz.ch/faq-haeufig-gestellte-fragen/
+   . Zeitschrift arCHaeo Suisse | https://archaeologie-schweiz.ch/archaeo/
+   . Jahrbuch Archäologie Schweiz | https://archaeologie-schweiz.ch/jahrbuch-archaeologie-schweiz/
+   . Reihe SPM | https://archaeologie-schweiz.ch/reihe-spm/
+   . Reihe Antiqua | https://archaeologie-schweiz.ch/reihe-antiqua/
+   . Bibliothek/Archiv | https://archaeologie-schweiz.ch/bibliothek-archiv/
+## AS | https://www.as-portal.ch | 36011o 0 contenus, 0 datés, flux=
+   .  | https://archaeologie-schweiz.ch/wp-content/themes/indy-archaeologie-schweiz/humans.txt
+   .  | https://archaeologie-schweiz.ch/xmlrpc.php
+   .  | https://archaeologie-schweiz.ch/as-portal/
+   .  | https://archeologie-suisse.ch/as-portal/
+   .  | https://archeologia-svizzera.ch/as-portal/
+   .  | https://swiss-archaeology.ch/as-portal/
+   .  | https://archaeologie-schweiz.ch/wp-json/oembed/1.0/embed?url=https%3A%2F%2Farchaeologie-schweiz.ch%2Fas-portal%2F
+   .  | https://archaeologie-schweiz.ch/wp-json/oembed/1.0/embed?url=https%3A%2F%2Farchaeologie-schweiz.ch%2Fas-portal%2F&format=xml
+   .  | https://archaeologie-schweiz.ch/wp-json/
+   .  | https://archaeologie-schweiz.ch/wp-json/wp/v2/pages/7847
+   .  | https://archaeologie-schweiz.ch/?p=7847
+   . Spenden | https://archaeologie-schweiz.ch/spenden/
+   . Mitglied werden | https://archaeologie-schweiz.ch/mitglied-werden-2/
+   . Aktuell | https://archaeologie-schweiz.ch/category/news/
+   . Stellen | https://archaeologie-schweiz.ch/projekt-und-stellenboerse/
+   . Kontakt | https://archaeologie-schweiz.ch/kontakt/
+   .  | https://archaeologie-schweiz.ch
+   . Über Archäologie Schweiz | https://www.as-portal.ch
+   . Wer wir sind | https://archaeologie-schweiz.ch/wer-wir-sind/
+   . Was wir tun | https://archaeologie-schweiz.ch/was-wir-tun/
+   . Wie Sie aktiv werden | https://archaeologie-schweiz.ch/wie-sie-aktiv-werden/
+   . Politische Arbeit | https://archaeologie-schweiz.ch/politische-arbeit/
+   . Netzwerk | https://archaeologie-schweiz.ch/netzwerk/
+   . Nachwuchsförderung | https://archaeologie-schweiz.ch/nachwuchsfoerderung/
+   . Faszinierende Wissenschaft | https://archaeologie-schweiz.ch/faszinierende-wissenschaft/
+   . Archäologisches Kulturerbe | https://archaeologie-schweiz.ch/archaeologisches-kulturerbe/
+   . arCHaeo Suisse – aktuelle Ausgabe | https://archaeologie-schweiz.ch/pub/archaeo-suisse-2026-4-aktuelle-ausgabe/
+   . Veranstaltungen | https://archaeologie-schweiz.ch/as-veranstaltungen/
+   . Newsletter | https://archaeologie-schweiz.ch/newsletter/
+   . Podcast «archäo.logisch» | https://archaeologie-schweiz.ch/podcast-archaeo-logisch/
+   . FAQ – Häufig gestellte Fragen | https://archaeologie-schweiz.ch/faq-haeufig-gestellte-fragen/
+   . Zeitschrift arCHaeo Suisse | https://archaeologie-schweiz.ch/archaeo/
+   . Jahrbuch Archäologie Schweiz | https://archaeologie-schweiz.ch/jahrbuch-archaeologie-schweiz/
+   . Reihe SPM | https://archaeologie-schweiz.ch/reihe-spm/
+   . Reihe Antiqua | https://archaeologie-schweiz.ch/reihe-antiqua/
+   . Bibliothek/Archiv | https://archaeologie-schweiz.ch/bibliothek-archiv/
+## AS | https://chronik.archaeologie-schweiz.ch ECHEC SSLError certificat de sécurité du site invalide HTTPSConnectionPool(host='chronik.archaeologie-schweiz.ch', port=443): Max retries exceeded with url: / (Caused by SSLEr
+## GR-min | https://www.culture.gov.gr/el/pressoffice/SitePages/press.aspx ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://www.culture.gov.gr/el/pressoffice/SitePages/press.aspx
+## GR-min | https://www.culture.gov.gr/el/ministry/SitePages/viewyphresia.aspx?iID=1661 ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://www.culture.gov.gr/el/ministry/SitePages/viewyphresia.aspx?iID=1661
+## GR-min | https://www.culture.gov.gr/el/ministry/SitePages/viewyphresia.aspx?iID=1704 ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://www.culture.gov.gr/el/ministry/SitePages/viewyphresia.aspx?iID=1704
+## GR-min | https://www.efakyk.gr/ ECHEC ConnectionError site injoignable HTTPSConnectionPool(host='www.efakyk.gr', port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HT
+## GR-min | https://www.efada.gr/ | 74628o 21 contenus, 4 datés, flux=
+   - 2026-06-27 | Κλειστός ο αρχαιολογικός χώρος των Αιγοσθένων στις 27/6/2026 | https://www.efada.gr/Νέα/%ce%ba%ce%bb%ce%b5%ce%b9%cf%83%cf%84%cf%8c%cf%82-%ce%bf-%ce%b1%cf%81%cf%87%ce%b1%ce%b9%ce%bf%ce%bb%ce%bf%ce%b3%ce%b9%ce%ba%cf
+   - 2026-05-26 | Πράσινες Πολιτιστικές Διαδρομές 2026 (21-26 Μαΐου 2026) | https://www.efada.gr/Νέα/%cf%80%cf%81%ce%ac%cf%83%ce%b9%ce%bd%ce%b5%cf%82-%cf%80%ce%bf%ce%bb%ce%b9%cf%84%ce%b9%cf%83%cf%84%ce%b9%ce%ba%ce%ad%cf%82-%ce
+   -  | Αρχαιολογικοί Χώροι και Μνημεία | https://www.efada.gr/Αρχαιολογικοί-Χώροι-Μνημεία/Κατάλογος-Χώρων-Μνημείων
+   -  | Ελευσίνα | https://www.efada.gr/Αρχαιολογικοί-Χώροι-Μνημεία/Ελευσίνα
+   -  | Μονή Δαφνίου | https://www.efada.gr/Αρχαιολογικοί-Χώροι-Μνημεία/Μονή-Δαφνίου
+   -  | Ιερά Οδός - Ένας Πανάρχαιος Δρόμος | https://www.efada.gr/Iera-Odos/Index.htm
+   . Κινηματογραφικές βραδιές στο Αρχαιολογικό Μουσείο  | http://www.efada.gr/Portals/0/Δελτίο Τύπου Κινηματογραφικές βραδιές 2026.doc
+   . Κινηματογραφικές βραδιές στο Αρχαιολογικό Μουσείο  | https://www.efada.gr/Portals/0/Δελτίο Τύπου Κινηματογραφικές βραδιές 2026.doc
+   . RSS | https://www.efada.gr/Αρχική/rss/717
+   . RSS | https://www.efada.gr/Αρχική/rss/716
+   .  | https://www.facebook.com/efadagr/?view_public_for=100596401877545&ref=page_internal
