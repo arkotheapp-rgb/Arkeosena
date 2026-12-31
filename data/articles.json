@@ -354,6 +354,23 @@
     "issue": 123
   },
   {
+    "id": "e5a8c438d62e",
+    "source_id": "culture-archeo",
+    "source": "Ministère de la Culture",
+    "titre": "Rencontres archéologiques du Grand Est – Session Lorraine 2027",
+    "chapo": "Les Rencontres archéologiques du Grand Est – Session Lorraine, auront lieu le 19 février 2026 à Nancy (Meurthe-et-Moselle). Ouvertes à tous, elles sont l’occasion d'exposer...",
+    "lien": "https://www.culture.gouv.fr/regions/drac-grand-est/actu/an/2026/rencontres-archeologiques-du-grand-est-session-lorraine-2027",
+    "date": "2026-12-22",
+    "image": "https://www.culture.gouv.fr/var/culture/storage/images/_aliases/fr_card_horizontal_50/1/2/7/1/124011721-1-fre-FR/41e8f6290f21-rencontre_archeologique_lorraine_site.jpg",
+    "contenu": "Les Rencontres archéologiques du Grand Est – Session Lorraine, auront lieu le 19 février 2026 à Nancy (Meurthe-et-Moselle). Ouvertes à tous, elles sont l’occasion d'exposer...",
+    "zone": "France",
+    "periode": "",
+    "credit_image": "",
+    "statut": "a_valider",
+    "collecte_le": "2026-12-31T03:44:11+00:00",
+    "issue": 255
+  },
+  {
     "id": "46bb82076174",
     "source_id": "sete",
     "source": "Service Archéologie préventive de Sète Agglopôle Méditerranée",
