@@ -65,6 +65,7 @@ Chaque nouvel article est annoncé sur Bluesky et sur la page Facebook d'Arkeose
   Videz le premier pour ne pas annoncer un article. Une fois l'annonce partie, corriger l'article ne la change pas.
 - **L'image** est dessinée par `reseaux.py` : où, quand, frise des périodes, question encore ouverte. Aucune photo n'y est reprise, donc aucun droit à demander.
 - **Le rythme** : une annonce toutes les deux heures au plus par réseau, entre 8 h et 21 h. Les autres articles attendent leur tour, cinq jours au plus.
+- **Annoncer un article plus ancien** : onglet *Actions*, **Réseaux sociaux**, *Run workflow*, puis collez l'adresse de sa page sur le site.
 - **Supprimer un article** du site retire aussi ses annonces. `data/reseaux.json` garde la trace de ce qui est parti.
 - **Facebook n'a pas de lien cliquable** : Meta limite, selon les pages, le nombre de publications mensuelles contenant un lien. L'adresse du site est sur l'image ; mettez-la aussi dans les informations de la page.
 

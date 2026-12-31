@@ -8,6 +8,10 @@ on:
   schedule:
     - cron: "40 6-18/2 * * *"  # heures UTC
   workflow_dispatch:
+    inputs:
+      article:
+        description: "Adresse d'un article à annoncer tout de suite, même ancien (facultatif)"
+        required: false
 permissions:
   contents: write
 concurrency:
@@ -24,8 +28,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install "requests>=2.31" "pillow>=11"
-      - run: python reseaux.py
+      - run: python reseaux.py --article "$ARTICLE"
         env:
+          ARTICLE: ${{ inputs.article }}
           URL_SITE: https://arkeosena.fr
           BLUESKY_IDENTIFIANT: ${{ secrets.BLUESKY_IDENTIFIANT }}
           BLUESKY_MOT_DE_PASSE: ${{ secrets.BLUESKY_MOT_DE_PASSE }}
