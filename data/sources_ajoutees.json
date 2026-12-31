@@ -743,5 +743,14 @@
   "filtre": "oui",
   "zone": "Europe",
   "canal": "site"
+ },
+ {
+  "id": "Sb60a097c49",
+  "nom": "Espagne : Andalucía — Instituto Andaluz del Patrimonio Histórico (IAPH)",
+  "url": "https://www.juntadeandalucia.es/organismos/iaph/servicios/actualidad/noticias.html",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe",
+  "canal": "site"
  }
 ]
