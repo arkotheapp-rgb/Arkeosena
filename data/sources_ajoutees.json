@@ -752,5 +752,14 @@
   "filtre": "oui",
   "zone": "Europe",
   "canal": "site"
+ },
+ {
+  "id": "S0d7a6d69c2",
+  "nom": "Allemagne : Archäologische Staatssammlung München",
+  "url": "https://www.archaeologie.bayern/",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe",
+  "canal": "site"
  }
 ]

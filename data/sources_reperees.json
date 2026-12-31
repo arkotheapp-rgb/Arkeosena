@@ -18868,15 +18868,16 @@
  },
  {
   "id": "S0d7a6d69c2",
+  "acces": "Page à lire",
+  "releve": "Liste Allemagne",
+  "teste_le": "2026-12-31",
   "nom": "Archäologische Staatssammlung München",
   "url": "https://www.archaeologie.bayern/",
   "pays": "Allemagne",
-  "zone": "Europe",
   "famille": "Musées et sites",
   "priorite": "1",
-  "acces": "Page à lire",
-  "releve": "Liste Allemagne",
-  "teste_le": "2026-12-31"
+  "zone": "Europe",
+  "modifie": true
  },
  {
   "id": "Sa6a7da1b1d",

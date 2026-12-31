@@ -4593,6 +4593,23 @@
   "priorite": "1"
  },
  {
+  "id": "S0d7a6d69c2",
+  "nom": "Allemagne : Archäologische Staatssammlung München",
+  "url": "https://www.archaeologie.bayern/",
+  "usage": "actualites",
+  "origine": "ajout",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S0d7a6d69c2"
+  ],
+  "pays": "Allemagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
   "id": "M0107-agenda",
   "nom": "Musée gallo-romain (Néris-les-Bains)",
   "url": "https://www.cmnc03-tourisme.com/fr/agenda/",
