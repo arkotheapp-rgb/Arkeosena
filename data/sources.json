@@ -719,8 +719,18 @@
   "zone": "Monde",
   "filtre": "oui",
   "lu_le": "2026-12-31T11:55:58+00:00",
-  "erreur": "certificat de sécurité du site invalide",
-  "proposes": 0
+  "proposes": 0,
+  "erreur": "certificat de sécurité du site invalide"
+ },
+ {
+  "id": "S831a10fc43",
+  "nom": "Ministere de la culture Albanais",
+  "url": "https://mtks.gov.al/en/newsrooms/lajme/",
+  "usage": "actualites",
+  "origine": "ajout",
+  "actif": true,
+  "zone": "Europe",
+  "filtre": "oui"
  },
  {
   "id": "M0107-agenda",

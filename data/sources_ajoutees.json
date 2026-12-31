@@ -14,5 +14,13 @@
   "usage": "actualites",
   "filtre": "oui",
   "zone": "Monde"
+ },
+ {
+  "id": "S831a10fc43",
+  "nom": "Ministere de la culture Albanais",
+  "url": "https://mtks.gov.al/en/newsrooms/lajme/",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe"
  }
 ]
