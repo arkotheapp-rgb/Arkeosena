@@ -6241,15 +6241,16 @@
  },
  {
   "id": "Se742a98467",
-  "nom": "Archäologisches Landesamt Schleswig-Holstein",
-  "url": "https://www.schleswig-holstein.de/ALSH",
-  "pays": "Allemagne",
-  "zone": "Europe",
-  "famille": "Service territorial",
   "acces": "Ne répond pas au robot",
   "releve": "Essai de la méthode, 14 pays",
   "teste_le": "2026-12-31",
-  "priorite": "1"
+  "nom": "Archäologisches Landesamt Schleswig-Holstein",
+  "url": "https://www.schleswig-holstein.de/ALSH",
+  "pays": "Allemagne",
+  "famille": "Service territorial",
+  "priorite": "1",
+  "zone": "Europe",
+  "modifie": true
  },
  {
   "id": "S178782ddb2",

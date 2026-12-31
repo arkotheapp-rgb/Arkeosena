@@ -4644,6 +4644,23 @@
   "priorite": "1"
  },
  {
+  "id": "Se742a98467",
+  "nom": "Allemagne : Archäologisches Landesamt Schleswig-Holstein",
+  "url": "https://www.schleswig-holstein.de/ALSH",
+  "usage": "actualites",
+  "origine": "ajout",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Se742a98467"
+  ],
+  "pays": "Allemagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
   "id": "M0107-agenda",
   "nom": "Musée gallo-romain (Néris-les-Bains)",
   "url": "https://www.cmnc03-tourisme.com/fr/agenda/",
