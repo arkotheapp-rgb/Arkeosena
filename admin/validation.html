@@ -314,6 +314,8 @@ function lire(issue) {
   let red = null;
   const mr = b.match(/<!-- arkeosena:redaction (\{[\s\S]*?\}) -->/);
   if (mr) { try { red = JSON.parse(mr[1]); } catch (e) {} }
+  let trad = null;
+  try { trad = JSON.parse((b.match(/<!-- arkeosena:traduction (\{[\s\S]*?\}) -->/) || [, "null"])[1]); } catch (e) {}
   // Article rédigé avant l'annonce sur les réseaux : son chapô sert de texte, comme dans reseaux.py.
   if (red && red.reseau === undefined) red.reseau = red.chapo || "";
   // La photo publiée doit toujours figurer parmi les choix, sinon elle serait perdue à l'enregistrement.
@@ -322,7 +324,7 @@ function lire(issue) {
   return { n: issue.number, id: (b.match(/arkeosena:id=([0-9a-f]+)/) || [])[1] || "", enLigne: b.includes("<!-- arkeosena:en-ligne -->"), corps: entier, complements, une: (b.match(RE_UNE) || [])[1] || "",
            enCours: (issue.labels || []).some(l => l.name === "valide"), echec: entier.includes(ECHEC), source: src[1] || "Source inconnue", lien: src[2] || "", date: (src[3] || "").trim(),
            titre: red?.titre || section(b, "Titre"), chapo: section(b, "Chapô"), zone: section(b, "Zone"), periode: section(b, "Période"),
-           extrait, img, red };
+           extrait, img, red, trad };
 }
 
 function dateLisible(d) {
@@ -1984,6 +1986,7 @@ function afficher() {
     ${blocUne(f)}
     ${f.red ? formRedaction(f) : `
     <label for="f-titre">Titre</label><input id="f-titre" value="${esc(f.titre)}">
+    ${f.trad ? `<p class="note">Titre et chapô traduits automatiquement (langue d'origine : ${esc(f.trad.langue)}). Titre d'origine : <i>${esc(f.trad.titre)}</i></p>` : ""}
     <label for="f-chapo">Chapô (texte affiché sur Arkeosena)</label><textarea id="f-chapo">${esc(f.chapo)}</textarea>
     <label for="f-zone">Zone</label><select id="f-zone">${ZONES.map(z => `<option${z === f.zone ? " selected" : ""}>${z}</option>`).join("")}</select>
     ${champsPeriode("f", f.periode)}

@@ -459,6 +459,13 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
                 w.writerows(pages["rapport"])
         print(f"Essai : {len(a_valider)} fiche(s) et {len(pages['expos']) if pages else 0} exposition(s) seraient proposées -> {essai}")
         return a_valider
+    import traduction
+    traduction.traduire_toutes(a_valider)
+    for f in a_valider:
+        # Les mots à écarter sont surtout notés en français : on les cherche aussi dans le titre traduit.
+        if f.get("langue") and exclu_par_regles(regles, f["source_id"], f["titre"]):
+            f["statut"] = "rejete"
+    a_valider = [f for f in a_valider if f["statut"] == "a_valider"]
     issues.ouvrir(a_valider)
     if pages:
         for e in issues.ouvrir_expositions(pages["expos"]):
