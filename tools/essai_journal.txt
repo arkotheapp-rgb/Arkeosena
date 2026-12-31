@@ -39,6 +39,8 @@ However, if you want to parse some data that happens to look like a URL, then no
 [S831a10fc43] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 [Sa0c2ca79d4] 0 lus, 0 proposé(s) : site injoignable
 [S8af0fe45db] 0 lus, 0 proposé(s) : site injoignable
+[Seaade8f0de] 0 lus, 0 proposé(s) : le site ne répond pas
+[Sf452ae9260] 0 lus, 0 proposé(s) : le site ne répond pas
 [M1174-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M1174-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0980-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
@@ -49,6 +51,13 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M0131-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M1199-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M1200-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0252-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0259-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0287-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0015-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0790-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0696-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M0074-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [eveha] 10 lus
 [archeodunum] 5 lus
 [autun] 12 lus
@@ -56,7 +65,7 @@ However, if you want to parse some data that happens to look like a URL, then no
 [cnrs-journal-tout] 10 lus
 [cnrs-inshs] 10 lus
 [culture-archeo] 3 lus
-[ccj] saturé (429), relu dans 300 s
+[ccj] 10 lus
 [pacea] 10 lus
 [archeorient] 5 lus
 [antea] 10 lus
@@ -167,31 +176,6 @@ However, if you want to parse some data that happens to look like a URL, then no
 [es-univ-alicante] 30 lus
 [es-univ-grenade] 40 lus
 [es-univ-la-laguna] 10 lus
-[de-berlin] 8 lus
-[de-brandebourg] 10 lus
-[de-schaumburg] 10 lus
-[de-brunswick] 30 lus
-[de-cologne] 15 lus
-[de-einbeck] 10 lus
-[de-goettingen] 10 lus
-[de-hildesheim] 10 lus
-[de-luebeck] 50 lus
-[de-stade] 10 lus
-[de-rotenburg] 10 lus
-[de-goeppingen] 8 lus
-[de-landshut] 873 lus
-[de-deggendorf] 841 lus
-[de-univ-mayence] 20 lus
-[de-univ-tuebingen] 7 lus
-[de-kiel-prehistoire] 15 lus
-[de-palafittes] 10 lus
-[de-musee-hambourg] 12 lus
-[de-saalburg] 10 lus
-[de-glauberg] 10 lus
-[de-villa-borg] 10 lus
-[de-musee-weimar] 10 lus
-[de-oerlinghausen] 10 lus
-[ccj] 10 lus
 [M0987-expositions] 5 lus, 0 proposé(s)
 [M0123-expositions] 2 lus, 0 proposé(s)
 [M1036-expositions] 8 lus, 3 proposé(s)
@@ -292,11 +276,9 @@ However, if you want to parse some data that happens to look like a URL, then no
 [Sb089ae0f95] 25 lus, 1 proposé(s)
 [Sb7b5d1d650] 47 lus, 1 proposé(s)
 [S064cb81dd3] 31 lus, 0 proposé(s)
-[Seaade8f0de] 6 lus, 0 proposé(s)
 [S175f118ad5] 60 lus, 0 proposé(s)
 [Se96a626d6e] 60 lus, 0 proposé(s)
 [S8de43c5fa2] 21 lus, 0 proposé(s)
-[Sf452ae9260] 13 lus, 0 proposé(s)
 [Sbdbf04e11b] 10 lus, 0 proposé(s)
 [Sd108e75abe] 10 lus, 0 proposé(s)
 [S0df8722e8e] 8 lus, 0 proposé(s)
@@ -322,14 +304,24 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M0180-agenda] 1 lus, 0 proposé(s)
 [A038-actualites] 60 lus, 0 proposé(s)
 [A038-agenda] 13 lus, 0 proposé(s)
-[M0221-actualites] 48 lus, 0 proposé(s)[M0252-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0259-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0287-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0015-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0790-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0696-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M0074-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[A036-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0221-actualites] 48 lus, 0 proposé(s)
+[M0221-agenda] 1 lus, 0 proposé(s)
+[M0259-actualites] 3 lus, 0 proposé(s)
+[M0327-actualites] 4 lus, 0 proposé(s)
+[M0327-agenda] 4 lus, 0 proposé(s)
+[M0015-agenda] 13 lus, 0 proposé(s)
+[M0025-actualites] 60 lus, 0 proposé(s)
+[M0025-agenda] 7 lus, 0 proposé(s)
+[M0790-actualites] 12 lus, 0 proposé(s)
+[A025-actualites] 10 lus, 0 proposé(s)
+[M0612-agenda] 4 lus, 0 proposé(s)
+[M0800-agenda] 10 lus, 0 proposé(s)
+[M0733-actualites] 2 lus, 0 proposé(s)
+[M0733-agenda] 10 lus, 0 proposé(s)
+[M0839-agenda] 1 lus, 0 proposé(s)
+[M0074-actualites] 24 lus, 0 proposé(s)
+[M0504-agenda] 3 lus, 0 proposé(s)
+[A036-actualites] 3 lus, 0 proposé(s)[A036-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0848-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0545-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0545-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
@@ -376,23 +368,6 @@ However, if you want to parse some data that happens to look like a URL, then no
 [A001-actualites] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 [A001-agenda] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 
-[M0221-agenda] 1 lus, 0 proposé(s)
-[M0259-actualites] 3 lus, 0 proposé(s)
-[M0327-actualites] 4 lus, 0 proposé(s)
-[M0327-agenda] 4 lus, 0 proposé(s)
-[M0015-agenda] 13 lus, 0 proposé(s)
-[M0025-actualites] 60 lus, 0 proposé(s)
-[M0025-agenda] 7 lus, 0 proposé(s)
-[M0790-actualites] 12 lus, 0 proposé(s)
-[A025-actualites] 10 lus, 0 proposé(s)
-[M0612-agenda] 4 lus, 0 proposé(s)
-[M0800-agenda] 10 lus, 0 proposé(s)
-[M0733-actualites] 2 lus, 0 proposé(s)
-[M0733-agenda] 10 lus, 0 proposé(s)
-[M0839-agenda] 1 lus, 0 proposé(s)
-[M0074-actualites] 24 lus, 0 proposé(s)
-[M0504-agenda] 3 lus, 0 proposé(s)
-[A036-actualites] 3 lus, 0 proposé(s)
 [M1097-actualites] 2 lus, 0 proposé(s)
 [M0544-actualites] 10 lus, 0 proposé(s)
 [M0544-agenda] 2 lus, 0 proposé(s)
@@ -532,4 +507,4 @@ However, if you want to parse some data that happens to look like a URL, then no
 [A006-agenda] 1 lus, 0 proposé(s)
 [A046-agenda] 3 lus, 1 proposé(s)
 [E89908aeb76-agenda] 6 lus, 0 proposé(s)
-Essai : 103 fiche(s) et 9 exposition(s) seraient proposées -> tools/essai_collecte.csv
+Essai : 87 fiche(s) et 9 exposition(s) seraient proposées -> tools/essai_collecte.csv

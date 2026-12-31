@@ -29,7 +29,7 @@ modeles:
     multilingue: true
     zone_fixe: true
     # Expositions, agenda, vie des services et des musées, en allemand.
-    exclure: "sonderausstellung|\\bausstellung|\\bschau\\b|vernissage|finissage|\\bvortrag|vorträge|\\bführung(?:en)?\\b|rundgang|workshop|\\bseminar|tagung\\b|kolloquium|kongress|symposium|lesung|konzert|festival|\\bfest\\b|markt\\b|theater|\\bkino|\\bfilm|\\bmusik|ferienprogramm|\\bferien|\\bkinder|familien|mitmach|museumsnacht|museumstag|aktionstag|tag der offenen|tag des offenen|veranstaltung|\\btermine?\\b|programm\\b|kalender|öffnungszeiten|geöffnet|geschlossen|schließ(?:t|ung|zeit)|winterpause|eintritt|weihnacht|advent|ostern|silvester|neujahr|jahreswechsel|feiertag|frohe|stellenangebot|stellenausschreib|ausbildung\\b|praktik|\\bfsj\\b|freiwillig|ehrenamt|förderung\\b|förderpreis|zuschuss|zuschüss|ausschreibung|vergabe|bekanntmachung|satzung|haushalt\\b|ratssitzung|ausschuss|wahl\\b|preisträger|preisverleihung|auszeichnung|ausgezeichnet|ernannt|berufen|verabschied|nachruf|trauer|gedenk|jubiläum|jahre museum|spende|sponsor|newsletter|podcast|\\bbuch\\b|neuerscheinung|\\bband \\d|jahrbuch|kurs\\b|kurse\\b|studiengang|studienangebot|lehrveranstaltung|semester|baustelle|straßensperrung|sperrung|verkehr|parken|\\babfall|müll"
+    exclure: "sonderausstellung|\\bausstellung|\\bschau\\b|vernissage|finissage|\\bvortrag|vorträge|\\bführung(?:en)?\\b|rundgang|workshop|\\bseminar|tagung\\b|kolloquium|kongress|symposium|lesung|konzert|festival|\\bfest\\b|markt\\b|theater|\\bkino|\\bfilm|\\bmusik|ferienprogramm|\\bferien|\\bkinder|familien|mitmach|museumsnacht|museumstag|aktionstag|tag der offenen|tag des offenen|veranstaltung|\\btermine?\\b|programm\\b|kalender|öffnungszeiten|geöffnet|geschlossen|schließ(?:t|ung|zeit)|winterpause|eintritt|weihnacht|advent|ostern|silvester|neujahr|jahreswechsel|feiertag|frohe|stellenangebot|stellenausschreib|ausbildung\\b|praktik|\\bfsj\\b|freiwillig|ehrenamt|förderung\\b|förderpreis|zuschuss|zuschüss|ausschreibung|vergabe|bekanntmachung|satzung|haushalt\\b|ratssitzung|ausschuss|wahl\\b|preisträger|preisverleihung|auszeichnung|ausgezeichnet|ernannt|berufen|verabschied|nachruf|trauer|gedenk|jubiläum|jahre museum|spende|sponsor|newsletter|podcast|\\bbuch\\b|neuerscheinung|\\bband \\d|jahrbuch|kurs\\b|kurse\\b|studiengang|studienangebot|lehrveranstaltung|semester|baustelle|straßensperrung|sperrung|verkehr|parken|\\babfall|müll|preis(?: \\d{4})?$|schulklasse|\\btour\\b|\\broman\\b|kulturgeschichten|zu schade für die schublade|heisse katzen|endkampf"
 
 sources:
   - id: inrap
@@ -527,7 +527,7 @@ sources:
   - {<<: *espagne, id: es-univ-la-laguna, nom: "Espagne : Université de La Laguna", url: "https://www.ull.es/portal/noticias/feed/"}
 
   # ---- Allemagne : flux de priorité 1 (tools/monde/allemagne.csv, sondage du 31/12/2026) ----
-  - {<<: *allemagne, id: de-berlin, nom: "Allemagne : Office des monuments de Berlin", url: "https://www.berlin.de/landesdenkmalamt/index.php/rss"}
+  # Berlin : son flux ne liste que les rubriques du site, sa page de presse reste à lire.
   - {<<: *allemagne, id: de-brandebourg, nom: "Allemagne : Office du patrimoine du Brandebourg", url: "https://bldam-brandenburg.de/feed/"}
   - {<<: *allemagne, id: de-schaumburg, nom: "Allemagne : Archéologie du pays de Schaumbourg", url: "https://www.schaumburgerlandschaft.de/feed/"}
   - {<<: *allemagne, id: de-brunswick, nom: "Allemagne : Ville de Brunswick", url: "https://www.braunschweig.de/politik_verwaltung/nachrichten/index.php?sp%3Aout=rss"}
