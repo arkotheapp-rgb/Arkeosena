@@ -5,6 +5,7 @@ aucune photo n'est reprise. Les textes sont ceux que l'éditeur a relus avant de
 Un réseau sans ses secrets est ignoré ; rien n'est publié tant qu'aucun n'est réglé (voir README).
 
     python reseaux.py --apercu dossier    # écrit les images et les textes, sans rien publier
+    python reseaux.py --article ADRESSE   # annonce cet article tout de suite, même ancien
     python reseaux.py                     # publie ce qui est en attente (lancé par .github/workflows/reseaux.yml)
 """
 from __future__ import annotations
@@ -243,13 +244,27 @@ def en_ligne(a: dict) -> bool:
     return requests.get(adresse(a), timeout=30).ok
 
 
-def traiter(reseau, articles: list[dict], suivi: dict, maintenant: datetime) -> None:
-    """Retire les annonces des articles supprimés du site, puis publie au plus un article."""
+def demande(articles: list[dict], adresse_article: str) -> dict:
+    """L'article désigné par son adresse sur le site (ou son seul identifiant)."""
+    trouve = re.search(r"([0-9a-f]{12})(\.html)?/?$", adresse_article.strip())
+    a = next((a for a in articles if trouve and a["id"] == trouve[1] and a["statut"] == "publie" and a.get("redaction")), None)
+    if not a:
+        sys.exit("Aucun article en ligne à cette adresse : copiez celle de sa page sur le site.")
+    return a
+
+
+def traiter(reseau, articles: list[dict], suivi: dict, maintenant: datetime, voulu: dict | None = None) -> None:
+    """Retire les annonces des articles supprimés du site, puis publie au plus un article (`voulu` s'il est donné)."""
     retires = [a["id"] for a in articles if a["statut"] != "publie" and reseau.nom in suivi.get(a["id"], {})]
-    a = next(filter(en_ligne, en_attente(articles, suivi, reseau.nom, maintenant)), None)
-    if not retires and not a:
-        return
-    reseau.ouvrir()
+    if voulu and reseau.nom in suivi.get(voulu["id"], {}):
+        print(f"{reseau.nom} : cet article a déjà été annoncé")
+        choix = []
+    else:
+        choix = [voulu] if voulu else en_attente(articles, suivi, reseau.nom, maintenant)
+    a = next(filter(en_ligne, choix), None)
+    reseau.ouvrir()  # même sans rien à annoncer : un mot de passe refusé se voit tout de suite
+    if not a:
+        print(f"{reseau.nom} : connexion réussie, rien à annoncer pour l'instant")
     for i in retires:
         ref = suivi[i][reseau.nom]["ref"]
         if ref:
@@ -279,8 +294,10 @@ def traiter(reseau, articles: list[dict], suivi: dict, maintenant: datetime) -> 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--apercu", type=Path, help="écrit dans ce dossier l'image et les textes de chaque article en ligne, sans rien publier")
+    p.add_argument("--article", default="", help="adresse de l'article à annoncer tout de suite")
     o = p.parse_args()
     articles = json.loads(build.DATA.read_text(encoding="utf-8"))
+    voulu = demande(articles, o.article) if o.article.strip() else None
     if o.apercu:
         o.apercu.mkdir(parents=True, exist_ok=True)
         for a in articles:
@@ -296,7 +313,7 @@ def main() -> None:
             print(f"{reseau.nom} : pas encore relié (secrets {' et '.join(reseau.secrets)})")
             continue
         try:
-            traiter(reseau, articles, suivi, datetime.now(timezone.utc))
+            traiter(reseau, articles, suivi, datetime.now(timezone.utc), voulu)
         except (Refus, requests.RequestException, subprocess.SubprocessError) as e:  # l'autre réseau est servi quand même
             erreurs.append(f"{reseau.nom} : {e}")
     if erreurs:
