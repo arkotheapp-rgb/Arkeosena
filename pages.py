@@ -150,14 +150,19 @@ def cle_lien(lien: str) -> str:
 
 
 def _titre(carte: Tag, ancres: list[Tag]) -> str:
-    candidats = carte.find_all(re.compile(r"^h[1-6]$")) + carte.find_all(class_=re.compile(r"titre|title", re.I))
+    candidats = carte.find_all(re.compile(r"^h[1-6]$")) + carte.find_all(class_=re.compile(r"titre|title|nadpis", re.I))
     candidats += sorted(ancres, key=lambda a: -len(a.get_text(" ")))
     for c in candidats:
         t = _propre(c.get_text(" "))
         if 5 <= len(t) <= 220 and not _GENERIQUE.match(t) and re.search(r"[A-Za-zÀ-ÿ]{3}", t) \
                 and not (dates_exposition(t)[1] and len(t) < 60) and not re.fullmatch(rf"{_JOUR}\d{{1,2}}\s+{_M}(\s+\d{{4}})?", t, re.I):
             return t
-    return ""
+    # Titre hors du lien : « Mehr erfahren über: Weihnachten damals und heute », ou légende de l'image.
+    for a in ancres:
+        t = _propre((a.get("aria-label") or "").partition(": ")[2])
+        if len(t) > 10:
+            return t[:220]
+    return next((t for i in carte.find_all("img", alt=True) if 25 <= len(t := _propre(i["alt"])) <= 220), "")
 
 
 def _image(carte: Tag, page: str) -> str:
@@ -181,7 +186,9 @@ def flux_declare(contenu: bytes, page: str) -> str:
 def _corps(soup: BeautifulSoup) -> Tag:
     """La page sans menus, pied de page ni autres parties communes à tout le site."""
     for e in soup(["script", "style", "noscript", "template", "iframe", "svg", "nav", "footer"]):
-        e.decompose()
+        # Certains sites balisent en « nav » la liste même des actualités.
+        if not e.decomposed and not (e.name == "nav" and e.find_parent("main") and len(e.find_all(["h2", "h3"])) >= 3):
+            e.decompose()
     corps = soup.body or soup
     for e in corps.find_all("form"):  # certains sites mettent toute la page dans un formulaire
         if not e.decomposed and len(e.get_text()) < .3 * len(corps.get_text()):
@@ -266,6 +273,10 @@ def _dates_json(soup: BeautifulSoup) -> dict:
     return d
 
 
+RE_PARUTION = re.compile(r"\b(?:publié|pubblicat|publicad|publicat|published|veröffentlicht|objavljeno|zverejnen|zveřejněn|publicerad|offentliggjort)"
+                         r"\w*\W+(.{6,40})", re.I)
+
+
 def detail(contenu: bytes) -> dict:
     """Ce que la page d'un contenu ajoute à sa carte : date de parution, période, description, texte principal."""
     import trafilatura
@@ -280,6 +291,9 @@ def detail(contenu: bytes) -> dict:
     h1 = soup.find("h1")
     # Le titre et les premières lignes portent la période ; plus loin, une page parle souvent d'autres rendez-vous.
     visible = _propre((soup.find("main") or soup.body or soup).get_text(" "))
+    if not parution:
+        m = RE_PARUTION.search(visible)
+        parution = date_seule(m.group(1)) if m else ""
     if h1 and _propre(h1.get_text(" ")) in visible:
         visible = visible[visible.index(_propre(h1.get_text(" "))):]
     debut, fin = dates_exposition(visible[:2500])
