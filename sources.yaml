@@ -373,7 +373,7 @@ sources:
     zone: France
     filtre: true
     facebook: true
-    exclure: "recrute|recrutement|offre d.emploi|offre de stage|\\bposte\\b|conférence|participera|rendez-vous|représentera|formation|invitation|exposition|vacances|atelier|journées régionales|retour sur 20|fêté ses|soutenait|marché d.artisans"
+    exclure: "recrute|recrutement|offre d.emploi|offre de stage|\\bposte\\b|conférence|participera|rendez-vous|représentera|formation|invitation|exposition|vacances|atelier|journées régionales|retour sur 20|fêté ses|soutenait|marché d.artisans|visite guidée|vortrag|\\bführung|ausstellung|vernissage|\\bstelle\\b|workshop|έκθεση|εκδήλωση|εκδηλώσεις|ξεναγ|διάλεξη|ημερίδα|συνέδριο|πρόσκληση|εκπαιδευτικ|ωράριο|κλειστ|συναυλία|παράσταση|χρόνια πολλά|προκήρυξη"
     pages:
       InrapOfficiel: {nom: "Inrap", site: inrap.fr}
       EvehaArcheo: {nom: "Éveha", site: eveha.fr}
@@ -383,55 +383,42 @@ sources:
       archeonationale: {nom: "Musée d'Archéologie nationale", site: musee-archeologienationale.fr}
       BibracteMusee: {nom: "Bibracte", site: bibracte.fr}
       service.archeo.autun: {nom: "Service archéologique de la Ville d'Autun", site: autun.com}
-
-  # Suisse et Grèce : même principe, dans un second flux groupé. En attente de son adresse RSS.app : la mettre dans url
-  # et retirer actif: false. multilingue: true -> tri par sujet dans la langue de la publication (veille.RE_ARCHEO).
-  - id: facebook-europe
-    nom: "Pages Facebook : Suisse et Grèce"
-    type: rss
-    url: ""
-    actif: false
-    zone: Europe
-    filtre: true
-    multilingue: true
-    facebook: true
-    exclure: "recrute|conférence|exposition|visite guidée|atelier|vortrag|führung|ausstellung|vernissage|stelle\\b|workshop|έκθεση|εκδήλωση|εκδηλώσεις|ξεναγ|διάλεξη|ημερίδα|συνέδριο|πρόσκληση|εκπαιδευτικ|ωράριο|κλειστ|συναυλία|παράσταση|χρόνια πολλά|προκήρυξη"
-    pages:
-      "100064564787366": {nom: "Archäologie Schweiz (Archéologie Suisse)", site: archaeologie-schweiz.ch}
-      archaeologie.bs: {nom: "Suisse, Bâle-Ville : Archäologische Bodenforschung", site: bs.ch}
-      archeofribourgfreiburg: {nom: "Suisse, Fribourg : Service archéologique", site: fr.ch}
-      archeovs: {nom: "Suisse, Valais : Office cantonal d'archéologie", site: vs.ch}
-      adakantonzug: {nom: "Suisse, Zoug : Denkmalpflege und Archäologie", site: zg.ch}
-      archaeologiezuerich: {nom: "Suisse, Ville de Zurich : service archéologique", site: stadt-zuerich.ch}
-      culturegr: {nom: "Grèce : Ministère de la Culture", site: culture.gov.gr}
-      "100066520371886": {nom: "Grèce : Éphorie des antiquités, antiquités sous-marines", site: culture.gov.gr}
-      "61566883615726": {nom: "Grèce : Éphorie des antiquités, ville d'Athènes", site: efaathculture.gr}
-      efaanat: {nom: "Grèce : Éphorie des antiquités, Attique orientale", site: culture.gov.gr}
-      efadagr: {nom: "Grèce : Éphorie des antiquités, Attique occidentale", site: efada.gr}
-      efapn: {nom: "Grèce : Éphorie des antiquités, Le Pirée et îles", site: culture.gov.gr}
-      "100017134577304": {nom: "Grèce : Éphorie des antiquités, Corinthie", site: culture.gov.gr}
-      "100080674175470": {nom: "Grèce : Éphorie des antiquités, Laconie", site: culture.gov.gr}
-      efamess.gr: {nom: "Grèce : Éphorie des antiquités, Messénie", site: culture.gov.gr}
-      efaIlias: {nom: "Grèce : Éphorie des antiquités, Élide", site: culture.gov.gr}
-      efaaitl: {nom: "Grèce : Éphorie des antiquités, Étolie-Acarnanie et Leucade", site: culture.gov.gr}
-      efakef: {nom: "Grèce : Éphorie des antiquités, Céphalonie et Ithaque", site: culture.gov.gr}
-      efazakynthos: {nom: "Grèce : Éphorie des antiquités, Zante", site: culture.gov.gr}
-      efafeu: {nom: "Grèce : Éphorie des antiquités, Phthiotide et Eurytanie", site: culture.gov.gr}
-      AntiquitiesEphorateLarissa: {nom: "Grèce : Éphorie des antiquités, Larissa", site: culture.gov.gr}
-      "100082002069386": {nom: "Grèce : Éphorie des antiquités, Magnésie", site: culture.gov.gr}
-      "100069143381687": {nom: "Grèce : Éphorie des antiquités, Trikala", site: culture.gov.gr}
-      "100017404214946": {nom: "Grèce : Éphorie des antiquités, Kastoria", site: culture.gov.gr}
-      "100068773424009": {nom: "Grèce : Éphorie des antiquités, ville de Thessalonique", site: culture.gov.gr}
-      "100064810026685": {nom: "Grèce : Éphorie des antiquités, région de Thessalonique", site: culture.gov.gr}
-      efachagor: {nom: "Grèce : Éphorie des antiquités, Chalcidique et mont Athos", site: culture.gov.gr}
-      EforeiaArxaiotitonPierias: {nom: "Grèce : Éphorie des antiquités, Piérie", site: culture.gov.gr}
-      mouseiodramas: {nom: "Grèce : Éphorie des antiquités, Drama", site: culture.gov.gr}
-      ArchaelogicalMuseumKomotini: {nom: "Grèce : Éphorie des antiquités, Rhodope", site: culture.gov.gr}
-      EvrosEphorateAntiquities: {nom: "Grèce : Éphorie des antiquités, Évros", site: culture.gov.gr}
-      efalesvou: {nom: "Grèce : Éphorie des antiquités, Lesbos", site: culture.gov.gr}
-      efakyk: {nom: "Grèce : Éphorie des antiquités, Cyclades", site: culture.gov.gr}
-      Efadod: {nom: "Grèce : Éphorie des antiquités, Dodécanèse", site: culture.gov.gr}
-      efachanion: {nom: "Grèce : Éphorie des antiquités, La Canée", site: culture.gov.gr}
+      # Suisse et Grèce. zone: Europe -> tri par sujet dans la langue de la publication (veille.RE_ARCHEO).
+      "100064564787366": {nom: "Archäologie Schweiz (Archéologie Suisse)", site: archaeologie-schweiz.ch, zone: Europe}
+      archaeologie.bs: {nom: "Suisse, Bâle-Ville : Archäologische Bodenforschung", site: bs.ch, zone: Europe}
+      archeofribourgfreiburg: {nom: "Suisse, Fribourg : Service archéologique", site: fr.ch, zone: Europe}
+      archeovs: {nom: "Suisse, Valais : Office cantonal d'archéologie", site: vs.ch, zone: Europe}
+      adakantonzug: {nom: "Suisse, Zoug : Denkmalpflege und Archäologie", site: zg.ch, zone: Europe}
+      archaeologiezuerich: {nom: "Suisse, Ville de Zurich : service archéologique", site: stadt-zuerich.ch, zone: Europe}
+      culturegr: {nom: "Grèce : Ministère de la Culture", site: culture.gov.gr, zone: Europe}
+      "100066520371886": {nom: "Grèce : Éphorie des antiquités, antiquités sous-marines", site: culture.gov.gr, zone: Europe}
+      "61566883615726": {nom: "Grèce : Éphorie des antiquités, ville d'Athènes", site: efaathculture.gr, zone: Europe}
+      efaanat: {nom: "Grèce : Éphorie des antiquités, Attique orientale", site: culture.gov.gr, zone: Europe}
+      efadagr: {nom: "Grèce : Éphorie des antiquités, Attique occidentale", site: efada.gr, zone: Europe}
+      efapn: {nom: "Grèce : Éphorie des antiquités, Le Pirée et îles", site: culture.gov.gr, zone: Europe}
+      "100017134577304": {nom: "Grèce : Éphorie des antiquités, Corinthie", site: culture.gov.gr, zone: Europe}
+      "100080674175470": {nom: "Grèce : Éphorie des antiquités, Laconie", site: culture.gov.gr, zone: Europe}
+      efamess.gr: {nom: "Grèce : Éphorie des antiquités, Messénie", site: culture.gov.gr, zone: Europe}
+      efaIlias: {nom: "Grèce : Éphorie des antiquités, Élide", site: culture.gov.gr, zone: Europe}
+      efaaitl: {nom: "Grèce : Éphorie des antiquités, Étolie-Acarnanie et Leucade", site: culture.gov.gr, zone: Europe}
+      efakef: {nom: "Grèce : Éphorie des antiquités, Céphalonie et Ithaque", site: culture.gov.gr, zone: Europe}
+      efazakynthos: {nom: "Grèce : Éphorie des antiquités, Zante", site: culture.gov.gr, zone: Europe}
+      efafeu: {nom: "Grèce : Éphorie des antiquités, Phthiotide et Eurytanie", site: culture.gov.gr, zone: Europe}
+      AntiquitiesEphorateLarissa: {nom: "Grèce : Éphorie des antiquités, Larissa", site: culture.gov.gr, zone: Europe}
+      "100082002069386": {nom: "Grèce : Éphorie des antiquités, Magnésie", site: culture.gov.gr, zone: Europe}
+      "100069143381687": {nom: "Grèce : Éphorie des antiquités, Trikala", site: culture.gov.gr, zone: Europe}
+      "100017404214946": {nom: "Grèce : Éphorie des antiquités, Kastoria", site: culture.gov.gr, zone: Europe}
+      "100068773424009": {nom: "Grèce : Éphorie des antiquités, ville de Thessalonique", site: culture.gov.gr, zone: Europe}
+      "100064810026685": {nom: "Grèce : Éphorie des antiquités, région de Thessalonique", site: culture.gov.gr, zone: Europe}
+      efachagor: {nom: "Grèce : Éphorie des antiquités, Chalcidique et mont Athos", site: culture.gov.gr, zone: Europe}
+      EforeiaArxaiotitonPierias: {nom: "Grèce : Éphorie des antiquités, Piérie", site: culture.gov.gr, zone: Europe}
+      mouseiodramas: {nom: "Grèce : Éphorie des antiquités, Drama", site: culture.gov.gr, zone: Europe}
+      ArchaelogicalMuseumKomotini: {nom: "Grèce : Éphorie des antiquités, Rhodope", site: culture.gov.gr, zone: Europe}
+      EvrosEphorateAntiquities: {nom: "Grèce : Éphorie des antiquités, Évros", site: culture.gov.gr, zone: Europe}
+      efalesvou: {nom: "Grèce : Éphorie des antiquités, Lesbos", site: culture.gov.gr, zone: Europe}
+      efakyk: {nom: "Grèce : Éphorie des antiquités, Cyclades", site: culture.gov.gr, zone: Europe}
+      Efadod: {nom: "Grèce : Éphorie des antiquités, Dodécanèse", site: culture.gov.gr, zone: Europe}
+      efachanion: {nom: "Grèce : Éphorie des antiquités, La Canée", site: culture.gov.gr, zone: Europe}
 
 # À ajouter ensuite : les pages d'actualités de chaque DRAC (la page commune
 # « actualités des régions » n'est presque plus alimentée : dernière actualité en février 2026).

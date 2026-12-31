@@ -224,7 +224,7 @@ def adapter_facebook(source: dict, it: dict) -> dict | None:
     lien = it["lien"].replace("://m.facebook.com/", "://www.facebook.com/")
     brut, chapo, contenu = (lettres_simples(it[c]) for c in ("titre", "chapo", "contenu"))
     # Un flux groupé réunit plusieurs pages : chaque publication est attribuée à son organisme par son adresse.
-    m = re.search(r"facebook\.com/(?:people/[^/]+/|profile\.php\?id=)?([^/?&]+)", lien)
+    m = re.search(r"facebook\.com/(?:people/[^/]+/|(?:profile|permalink)\.php\?(?:[^#]*&)?id=)?([^/?&]+)", lien)
     cle = m.group(1).lower() if m else ""
     page = {str(k).lower(): v for k, v in source["pages"].items()}.get(cle)
     if not page:
@@ -234,7 +234,7 @@ def adapter_facebook(source: dict, it: dict) -> dict | None:
     if source.get("exclure") and re.search(source["exclure"], sans_emoji(brut), re.I):
         return None
     titre = re.sub(r"^(?:\[[^\]]*\]\s*|//[^/]*//\s*)+", "", sans_emoji(brut)).strip()
-    if len(re.findall(r"\w", titre)) < 15:
+    if len(re.findall(r"\w", titre)) < 15 or titre.endswith(" Posted"):  # « Nom de la page Posted » : photo sans texte
         return None
     # Si la publication cite une page du site de l'organisme, la rédaction lira cette page.
     # Facebook abrège souvent ces adresses avec « … » : elles sont alors inutilisables.
@@ -246,7 +246,8 @@ def adapter_facebook(source: dict, it: dict) -> dict | None:
     return {**it, "titre": titre, "chapo": sans_emoji(chapo), "contenu": contenu, "lien": lien,
             "image": "",  # les adresses d'images de Facebook expirent, et ses photos sont protégées
             "lien_officiel": officiel,
-            "source_id": f"fb-{cle}", "source": f"{page['nom']} (page Facebook)"}
+            "source_id": f"fb-{cle}", "source": f"{page['nom']} (page Facebook)",
+            **({"zone": page["zone"]} if page.get("zone") else {})}
 
 
 def deja_sur_le_site(it: dict, liens: list[str]) -> bool:
@@ -407,7 +408,7 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
                 continue  # offres d'emploi, pages administratives…
             if s.get("filtre") == "strict" and not contient(texte.lower(), MOTS_STRICTS):
                 continue
-            if s.get("filtre") is True and not (veille.RE_ARCHEO.search(texte) if s.get("multilingue") else est_archeo(texte)):
+            if s.get("filtre") is True and not (veille.RE_ARCHEO.search(texte) if it.get("zone") == "Europe" else est_archeo(texte)):
                 continue
             aid = identifiant(it["lien"])
             if aid in connus or (s.get("facebook") and deja_sur_le_site(it, liens_site)):
@@ -422,7 +423,7 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
                 "source_id": sid,
                 "source": s["nom"],
                 **it,
-                "zone": detecter_zone(texte, s.get("zone", "France")),
+                "zone": detecter_zone(texte, it.get("zone") or s.get("zone", "France")),
                 "periode": detecter_periode(texte),
                 # Crédit à afficher si la source autorise la reprise de ses photos (sources.yaml).
                 "credit_image": s.get("images_autorisees", ""),
