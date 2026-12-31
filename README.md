@@ -249,6 +249,7 @@ revient dans « À brancher » si elle est au registre. Ce registre est `data/so
 pays par pays. Une source y est reconnue comme déjà suivie à son adresse, à celle de son site ou de son flux.
 Pour y verser un nouveau tableau (.xlsx ou .csv), sans doublon et sans toucher à vos corrections :
 `python tools/importer_sources.py tableau.xlsx --pays Portugal --releve "Liste Portugal"`. Ne tenez plus de liste à part.
+Avec `--teste-le 2026-12-31`, les essais d'accès du tableau remplacent ceux du registre s'ils sont au moins aussi récents.
 
 Les ministères de la Culture européens (ou l'organisme équivalent) sont parmi les sources « Ajoutées par vous ». Leurs titres sont triés
 dans leur langue : `RE_ARCHEO`, dans `veille.py`, contient les mots de l'archéologie, et `pages.py` les noms de mois. Les fiches retenues

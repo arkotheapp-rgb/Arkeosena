@@ -3,7 +3,8 @@
 Usage : python tools/importer_sources.py tableau.xlsx [--feuille "Sources classées"] [--pays Espagne] [--releve "Liste Espagne"]
 
 Le registre alimente les onglets « À brancher » et « Écartées » de la rubrique Sources. Les colonnes sont reconnues à leur
-nom (voir COLONNES). Une source déjà au registre, même adresse ou même nom dans le même pays, est complétée et non doublée.
+nom (voir COLONNES). Une source déjà au registre, même adresse ou même nom dans le même pays, est complétée et non doublée ;
+un essai d'accès au moins aussi récent (--teste-le) y remplace l'ancien.
 Ce que l'éditeur a saisi dans la page d'administration l'emporte toujours. Il faut openpyxl pour lire un .xlsx.
 """
 from __future__ import annotations
@@ -108,6 +109,10 @@ def verser(registre: list[dict], nouvelles: list[dict]) -> tuple[int, int]:
             s, ajoutees = n, ajoutees + 1
         else:
             completees += 1
+            if not s.get("modifie") and n.get("teste_le", "") >= s.get("teste_le", "0"):
+                if "flux" not in n:
+                    s.pop("flux", None)
+                s.update({k: n[k] for k in ("acces", "teste_le", "flux") if k in n})
             for k, x in n.items():
                 if k != "id" and k not in s and not s.get("modifie"):
                     s[k] = x
