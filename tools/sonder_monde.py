@@ -11,6 +11,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
+from time import monotonic
 from urllib.parse import urljoin, urlparse
 
 import requests
@@ -21,21 +22,23 @@ from sonder import ESSAIS, lire, tester_flux  # noqa: E402
 
 ARCHEO = re.compile(
     r"archaeolog|archeolog|archéolog|archäolog|arqueol[oó]g|arkeolog|excavat|fouille|ausgrabung|scav[oi]\b|"
-    r"excavaci|escava|ekskavasi|antiquit|آثار|أثري|تنقيب|遺跡|発掘|考古|埋蔵文化財", re.I)
+    r"excavaci|escava|xacement|yacimient|jaciment|ekskavasi|antiquit|آثار|أثري|تنقيب|遺跡|発掘|考古|埋蔵文化財", re.I)
 NEWS = re.compile(
     r"news|actualit|noticia|notizie|comunicat|aktuell|presse|press|media|berita|أخبار|اخبار|お知らせ|報道|ニュース|新着",
     re.I)
 
 
 MOIS = {m: i for i, l in enumerate((
-    "january janvier gennaio enero janeiro januar", "february février febbraio febrero fevereiro februar",
-    "march mars marzo março märz", "april avril aprile abril", "may mai maggio mayo maio",
-    "june juin giugno junio junho juni", "july juillet luglio julio julho juli", "august août agosto",
-    "september septembre settembre septiembre setembro", "october octobre ottobre octubre outubro oktober",
-    "november novembre noviembre novembro", "december décembre dicembre diciembre dezembro dezember"), 1)
+    "january janvier gennaio enero janeiro januar gener xaneiro",
+    "february février febbraio febrero fevereiro februar febrer febreiro",
+    "march mars marzo março märz març", "april avril aprile abril", "may mai maggio mayo maio maig",
+    "june juin giugno junio junho juni juny xuño", "july juillet luglio julio julho juli juliol xullo",
+    "august août agosto agost", "september septembre settembre septiembre setembro setembre",
+    "october octobre ottobre octubre outubro oktober", "november novembre noviembre novembro",
+    "december décembre dicembre diciembre dezembro dezember desembre decembro"), 1)
     for m in l.split()}
-DATE = re.compile(r"\b(20\d\d)-(\d\d)-(\d\d)|\b(\d{1,2})[./-](\d{1,2})[./-](20\d\d)\b|"
-                  r"\b(\d{1,2})[.º°]?\s+(?:de\s+)?([a-zà-ÿ]{3,10})\.?,?\s+(?:de\s+)?(20\d\d)\b", re.I)
+DATE = re.compile(r"\b(20\d\d)[-/](\d\d)[-/](\d\d)|\b(\d{1,2})[./-](\d{1,2})[./-](20\d\d)\b|"
+                  r"\b(\d{1,2})[.º°]?\s+(?:de\s+|d['’]\s*)?([a-zà-ÿ]{3,10})\.?,?\s+(?:de\s+|del\s+)?(20\d\d)\b", re.I)
 
 
 def variantes(url: str) -> list[str]:
@@ -61,7 +64,11 @@ def date_recente(soup) -> str:
     return max(passees).isoformat() if passees else ""
 
 
+DUREE_MAX = 90  # secondes par site : un site très lent ne doit pas bloquer tout le sondage
+
+
 def sonder(l: dict) -> dict:
+    debut = monotonic()
     s = requests.Session()
     r = dict(l, http="", url_finale="", flux="", articles_flux="", dernier="", mots_archeo="", pages_actualites="",
              titres="", date_page="", titre_page="", erreur="")
@@ -99,8 +106,12 @@ def sonder(l: dict) -> dict:
                 dates.append(date_recente(BeautifulSoup(x2, "html.parser")))
         r["date_page"] = max(dates)
     base = "{0.scheme}://{0.netloc}".format(urlparse(final))
-    candidats += [base + e if e.startswith("/") else final.split("?")[0].rstrip("/") + "/" + e for e in ESSAIS]
+    candidats += [base + e if e.startswith("/") else final.split("?")[0].rstrip("/") + "/" + e
+                  for e in ESSAIS + ["/es/rss.xml", "/ca/rss.xml", "/gl/rss.xml", "/es/feed/", "/ca/feed/"]]
     for c in dict.fromkeys(candidats):
+        if monotonic() - debut > DUREE_MAX:
+            r["erreur"] = "site lent, recherche du flux interrompue"
+            break
         t = None if "comments" in c else tester_flux(s, c)
         if t:
             r.update(flux=t["flux"], articles_flux=t["articles"], dernier=t["dernier"], titres=t["titres"])

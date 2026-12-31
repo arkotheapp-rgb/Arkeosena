@@ -1,0 +1,187 @@
+pays,famille,nom,langue,url,origine
+Espagne,A,Ministerio de Cultura — actualité,es,https://www.cultura.gob.es/actualidad.html,liste initiale
+Espagne,A,Ministerio de Cultura — patrimoine,es,https://www.cultura.gob.es/cultura/patrimonio/portada.html,liste initiale
+Espagne,A,Instituto del Patrimonio Cultural de España (IPCE),es,https://ipce.cultura.gob.es/inicio.html,liste initiale
+Espagne,A,Museo Nacional de Arqueología Subacuática (ARQVA),es,https://www.cultura.gob.es/mnarqua/home.html,liste initiale
+Espagne,B,Andalucía — Consejería de Cultura y Deporte,es,https://www.juntadeandalucia.es/organismos/culturaydeporte.html,liste initiale
+Espagne,B,Andalucía — porte-parole de la Junta,es,https://www.juntadeandalucia.es/presidencia/portavoz/cultura,liste initiale
+Espagne,B,Andalucía — Instituto Andaluz del Patrimonio Histórico (IAPH),es,https://www.juntadeandalucia.es/organismos/iaph.html,liste initiale
+Espagne,B,Aragón — archéologie et paléontologie,es,https://www.aragon.es/temas/cultura-turismo-deportes-ocio/cultura/arqueologia-paleontologia,liste initiale
+Espagne,B,Aragón — Patrimonio Cultural de Aragón,es,https://patrimonioculturaldearagon.es/,liste initiale
+Espagne,B,Aragón — service de presse (Aragón Hoy),es,https://www.aragonhoy.es/,liste initiale
+Espagne,B,Asturias — actualités du gouvernement,es,https://actualidad.asturias.es/,liste initiale
+Espagne,B,Asturias — Consejería de Cultura,es,https://www.asturias.es/general/-/categories/573405,liste initiale
+Espagne,B,"Illes Balears — Govern, actualités",ca,https://www.caib.es/pidip2front/jsp/es/index,liste initiale
+Espagne,B,Illes Balears — Direcció General de Cultura,ca,https://www.caib.es/sites/patrimonihistoric/ca/portada/,liste initiale
+Espagne,B,Consell de Mallorca,ca,https://web.conselldemallorca.cat/ca/noticies,liste initiale
+Espagne,B,Consell Insular de Menorca,ca,https://www.cime.es/,liste initiale
+Espagne,B,Consell d'Eivissa,ca,https://www.conselldeivissa.es/,liste initiale
+Espagne,B,Consell Insular de Formentera,ca,https://www.consellinsulardeformentera.cat/,liste initiale
+Espagne,B,"Canarias — patrimoine culturel, actualités",es,https://www3.gobiernodecanarias.org/noticias/hemeroteca/tag/patrimonio-cultural/,liste initiale
+Espagne,B,Cabildo de Gran Canaria,es,https://cabildo.grancanaria.com/noticias,liste initiale
+Espagne,B,Cabildo de Tenerife,es,https://www.tenerife.es/portalcabtfe/es/,liste initiale
+Espagne,B,Cabildo de La Palma,es,https://www.cabildodelapalma.es/es/noticias,liste initiale
+Espagne,B,Cabildo de Fuerteventura,es,https://www.cabildofuer.es/cabildo/,liste initiale
+Espagne,B,Cabildo de Lanzarote,es,https://www.cabildodelanzarote.com/,liste initiale
+Espagne,B,Cabildo de La Gomera,es,https://www.lagomera.es/,liste initiale
+Espagne,B,Cabildo de El Hierro,es,https://www.elhierro.es/,liste initiale
+Espagne,B,"Cantabria — gouvernement, actualités",es,https://www.cantabria.es/web/comunicados,liste initiale
+Espagne,B,Cantabria — Cultura de Cantabria,es,https://cultura.cantabria.es/,liste initiale
+Espagne,B,Castilla-La Mancha — actualités du gouvernement,es,https://www.castillalamancha.es/actualidad/notasdeprensa,liste initiale
+Espagne,B,Castilla-La Mancha — Patrimonio (Cultura),es,https://cultura.castillalamancha.es/patrimonio,liste initiale
+Espagne,B,Castilla y León — Patrimonio Cultural,es,https://patrimoniocultural.jcyl.es/web/es/patrimonio-cultural-castilla-leon.html,liste initiale
+Espagne,B,Castilla y León — service de presse,es,https://comunicacion.jcyl.es/web/es/comunicacion.html,liste initiale
+Espagne,B,Catalunya — Servei d'Arqueologia i Paleontologia,ca,https://patrimoni.gencat.cat/arqueologia,liste initiale
+Espagne,B,Catalunya — Tribuna d'Arqueologia,ca,https://tribunadarqueologia.blog.gencat.cat/,liste initiale
+Espagne,B,"Catalunya — Departament de Cultura, presse",ca,https://govern.cat/salapremsa/notes-premsa,liste initiale
+Espagne,B,"Extremadura — Junta, actualités",es,https://www.juntaex.es/w/sala-de-prensa,liste initiale
+Espagne,B,Extremadura — patrimoine culturel,es,https://patrimonio.juntaex.es/,liste initiale
+Espagne,B,"Galicia — Xunta, notes de presse",gl,https://www.xunta.gal/notas-de-prensa,liste initiale
+Espagne,B,Galicia — Cultura de Galicia,gl,https://www.cultura.gal/gl/novas,liste initiale
+Espagne,B,Comunidad de Madrid — patrimoine culturel,es,https://www.comunidad.madrid/cultura/patrimonio-cultural,liste initiale
+Espagne,B,Comunidad de Madrid — actualités,es,https://www.comunidad.madrid/noticias,liste initiale
+Espagne,B,Región de Murcia — patrimoine culturel,es,https://patrimoniocultural.carm.es/,liste initiale
+Espagne,B,Región de Murcia — actualités,es,https://www.carm.es/web/pagina?IDCONTENIDO=1&IDTIPO=9&RASTRO=c$m,liste initiale
+Espagne,B,"Navarra — gouvernement, notes de presse",es,https://www.navarra.es/es/noticias,liste initiale
+Espagne,B,Navarra — Cultura Navarra,es,https://www.culturanavarra.es/es/,liste initiale
+Espagne,B,"País Vasco — Gobierno Vasco, patrimoine culturel",es,https://www.euskadi.eus/patrimonio-cultural/web01-a2kultur/es/,liste initiale
+Espagne,B,"País Vasco — Irekia, actualités du gouvernement",es,https://www.irekia.euskadi.eus/es,liste initiale
+Espagne,B,Diputación Foral de Álava,es,https://web.araba.eus/es/,liste initiale
+Espagne,B,Diputación Foral de Bizkaia,es,https://www.bizkaia.eus/es/web/comunicacion/noticias,liste initiale
+Espagne,B,Diputación Foral de Gipuzkoa,es,https://www.gipuzkoa.eus/es/prensa,liste initiale
+Espagne,B,"La Rioja — gouvernement, actualités",es,https://actualidad.larioja.org/,liste initiale
+Espagne,B,La Rioja — patrimoine historique,es,https://www.larioja.org/cultura/es/patrimonio-historico,liste initiale
+Espagne,B,Comunitat Valenciana — patrimoine culturel et musées,es,https://cultura.gva.es/es/web/patrimonio-cultural-y-museos,liste initiale
+Espagne,B,"Comunitat Valenciana — Generalitat, presse",es,https://comunica.gva.es/es/,liste initiale
+Espagne,B,Comunitat Valenciana — IVCR+i,es,https://www.ivcri.es/,liste initiale
+Espagne,B,Diputació de València,es,https://www.dival.es/es/sala-prensa,liste initiale
+Espagne,B,Diputación de Castellón,es,https://www.dipcas.es/es/actualidad.html,liste initiale
+Espagne,B,Diputación de Alicante,es,https://www.diputacionalicante.es/actualidad/,liste initiale
+Espagne,B,Ceuta — ville autonome,es,https://www.ceuta.es/ceuta/,liste initiale
+Espagne,B,Melilla — ville autonome,es,https://www.melilla.es/,liste initiale
+Espagne,B,Barcelona — Servei d'Arqueologia,ca,https://ajuntament.barcelona.cat/arqueologiabarcelona/ca,liste initiale
+Espagne,B,Zaragoza — actualités de la ville,es,https://www.zaragoza.es/sede/servicio/noticia/,liste initiale
+Espagne,B,València — actualités de la ville (SIAM),es,https://www.valencia.es/cas/actualidad,liste initiale
+Espagne,B,Pamplona — actualités de la ville,es,https://www.pamplona.es/actualidad/noticias,liste initiale
+Espagne,D,CSIC — actualité,es,https://www.csic.es/es/actualidad-del-csic,liste initiale
+Espagne,D,"Instituto de Arqueología de Mérida (IAM, CSIC)",es,https://www.iam.csic.es/,liste initiale
+Espagne,D,"Instituto de Ciencias del Patrimonio (INCIPIT, CSIC)",es,https://www.incipit.csic.es/,liste initiale
+Espagne,D,Instituto de Historia (CSIC),es,https://ih.csic.es/,liste initiale
+Espagne,D,"Institució Milà i Fontanals (IMF, CSIC)",es,https://www.imf.csic.es/,liste initiale
+Espagne,D,Institut Català d'Arqueologia Clàssica (ICAC),ca,https://icac.cat/,liste initiale
+Espagne,D,Institut Català de Paleoecologia Humana i Evolució Social (IPHES),ca,https://www.iphes.cat/,liste initiale
+Espagne,D,Institut Català de Recerca en Patrimoni Cultural (ICRPC),ca,https://www.icrpc.cat/,liste initiale
+Espagne,D,"CENIEH, Burgos",es,https://www.cenieh.es/,liste initiale
+Espagne,D,Fundación Atapuerca,es,https://www.fundacionatapuerca.es/,liste initiale
+Espagne,D,Instituto Internacional de Investigaciones Prehistóricas de Cantabria (IIIPC),es,https://www.iiipc.unican.es/,liste initiale
+Espagne,D,Institut d'Arqueologia de la Universitat de Barcelona,ca,https://ia.ub.edu/,liste initiale
+Espagne,D,Instituto Universitario de Investigación en Arqueología Ibérica (Jaén),es,https://caai.ujaen.es/,liste initiale
+Espagne,D,"INAPH, Universidad de Alicante",es,https://inaph.ua.es/,liste initiale
+Espagne,D,Sociedad de Ciencias Aranzadi,es,https://www.aranzadi.eus/es/,liste initiale
+Espagne,D,Universitat de Barcelona,ca,https://web.ub.edu/web/actualitat,liste initiale
+Espagne,D,Universitat Autònoma de Barcelona,ca,https://www.uab.cat/web/sala-de-premsa-1345830290069.html,liste initiale
+Espagne,D,Universidad Complutense de Madrid,es,https://www.ucm.es/ucc/noticias,liste initiale
+Espagne,D,Universidad Autónoma de Madrid,es,https://www.uam.es/uam/actualidad,liste initiale
+Espagne,D,Universidad de Alcalá,es,https://portalcomunicacion.uah.es/,liste initiale
+Espagne,D,UNED,es,https://www.uned.es/,liste initiale
+Espagne,D,Universidad de Granada,es,https://canal.ugr.es/,liste initiale
+Espagne,D,Universidad de Sevilla,es,https://www.us.es/actualidad-de-la-us,liste initiale
+Espagne,D,Universidad de Jaén,es,https://diariodigital.ujaen.es/,liste initiale
+Espagne,D,Universidad de Málaga,es,https://www.uma.es/sala-de-prensa/,liste initiale
+Espagne,D,Universidad de Cádiz,es,https://www.uca.es/noticias/,liste initiale
+Espagne,D,Universidad de Córdoba,es,https://www.uco.es/servicios/actualidad/,liste initiale
+Espagne,D,Universidad de Huelva,es,https://www.uhu.es/noticias,liste initiale
+Espagne,D,Universidad de Almería,es,https://news.ual.es/,liste initiale
+Espagne,D,Universidad Pablo de Olavide,es,https://www.upo.es/diario/,liste initiale
+Espagne,D,Universidad de Zaragoza,es,https://www.unizar.es/noticias,liste initiale
+Espagne,D,Universidad de Oviedo,es,https://www.uniovi.es/actualidad/noticias,liste initiale
+Espagne,D,Universidad de Cantabria,es,https://web.unican.es/noticias,liste initiale
+Espagne,D,Universidad de Salamanca,es,https://saladeprensa.usal.es/,liste initiale
+Espagne,D,Universidad de Valladolid,es,https://comunicacion.uva.es/,liste initiale
+Espagne,D,Universidad de León,es,https://www.unileon.es/noticias,liste initiale
+Espagne,D,Universidad de Burgos,es,https://www.ubu.es/noticias,liste initiale
+Espagne,D,Universidad de Castilla-La Mancha,es,https://www.uclm.es/noticias,liste initiale
+Espagne,D,Universidad de Extremadura,es,https://www.unex.es/,liste initiale
+Espagne,D,Universidade de Santiago de Compostela,gl,https://www.usc.gal/gl/xornal,liste initiale
+Espagne,D,Universidade de Vigo,gl,https://www.uvigo.gal/universidade/comunicacion/duvi,liste initiale
+Espagne,D,Universidade da Coruña,gl,https://www.udc.es/gl/novas/,liste initiale
+Espagne,D,Universidad del País Vasco (EHU),es,https://www.ehu.eus/es/campusa-magazine,liste initiale
+Espagne,D,Universidad Pública de Navarra,es,https://www.unavarra.es/actualidad,liste initiale
+Espagne,D,Universidad de La Rioja,es,https://www.unirioja.es/noticias/,liste initiale
+Espagne,D,Universidad de Murcia,es,https://www.um.es/web/sala-prensa/,liste initiale
+Espagne,D,Universidad de Alicante,es,https://web.ua.es/es/actualidad-universitaria/,liste initiale
+Espagne,D,Universitat de València,es,https://www.uv.es/uvweb/uv-noticias/es/uv-noticias-1285973304159.html,liste initiale
+Espagne,D,Universitat Jaume I de Castelló,es,https://www.uji.es/com/,liste initiale
+Espagne,D,Universitat Rovira i Virgili,ca,https://diaridigital.urv.cat/,liste initiale
+Espagne,D,Universitat de Girona,ca,https://www.udg.edu/ca/noticies,liste initiale
+Espagne,D,Universitat de Lleida,ca,https://www.udl.cat/ca/serveis/oficina/,liste initiale
+Espagne,D,Universitat Pompeu Fabra,ca,https://www.upf.edu/web/e-noticies,liste initiale
+Espagne,D,Universitat de les Illes Balears,ca,https://diari.uib.cat/,liste initiale
+Espagne,D,Universidad de La Laguna,es,https://www.ull.es/portal/noticias/,liste initiale
+Espagne,D,Universidad de Las Palmas de Gran Canaria,es,https://www.ulpgc.es/noticias,liste initiale
+Espagne,E,Museo Arqueológico Nacional,es,https://www.man.es/man/home.html,liste initiale
+Espagne,E,"Museo Nacional de Arte Romano, Mérida",es,https://www.cultura.gob.es/mnromano/home.html,liste initiale
+Espagne,E,Museo Nacional y Centro de Investigación de Altamira,es,https://www.cultura.gob.es/mnaltamira/home.html,liste initiale
+Espagne,E,Consorcio de la Ciudad Monumental de Mérida,es,https://www.consorciomerida.org/,liste initiale
+Espagne,E,Museu d'Arqueologia de Catalunya,ca,https://www.mac.cat/,liste initiale
+Espagne,E,Museu Nacional Arqueològic de Tarragona,ca,https://www.mnat.cat/,liste initiale
+Espagne,E,Museu d'Història de Barcelona (MUHBA),ca,https://www.barcelona.cat/museuhistoria/ca,liste initiale
+Espagne,E,Museu de Badalona,ca,https://museudebadalona.cat/,liste initiale
+Espagne,E,"MARQ, Museo Arqueológico de Alicante",es,https://www.marqalicante.com/,liste initiale
+Espagne,E,Museu de Prehistòria de València,es,https://mupreva.org/,liste initiale
+Espagne,E,Museo Arqueológico Regional de la Comunidad de Madrid,es,https://www.comunidad.madrid/centros/museo-arqueologico-paleontologico-comunidad-madrid,liste initiale
+Espagne,E,"Museo de la Evolución Humana, Burgos",es,https://www.museoevolucionhumana.com/,liste initiale
+Espagne,E,Musées d'Andalousie (portail),es,https://www.museosdeandalucia.es/,liste initiale
+Espagne,E,Conjunto Arqueológico Madinat al-Zahra,es,https://www.museosdeandalucia.es/web/conjuntoarqueologicomadinatalzahra,liste initiale
+Espagne,E,Conjunto Arqueológico de Itálica,es,https://www.museosdeandalucia.es/web/conjuntoarqueologicodeitalica,liste initiale
+Espagne,E,Conjunto Arqueológico Baelo Claudia,es,https://www.museosdeandalucia.es/web/conjuntoarqueologicobaeloclaudia,liste initiale
+Espagne,E,Conjunto Arqueológico de Carmona,es,https://www.museosdeandalucia.es/web/conjuntoarqueologicodecarmona,liste initiale
+Espagne,E,Conjunto Arqueológico de Cástulo,es,https://www.museosdeandalucia.es/web/conjuntoarqueologicodecastulo,liste initiale
+Espagne,E,Conjunto de los Dólmenes de Antequera,es,https://www.museosdeandalucia.es/web/conjuntoarqueologicodolmenesdeantequera,liste initiale
+Espagne,E,Patronato de la Alhambra y Generalife,es,https://www.alhambra-patronato.es/,liste initiale
+Espagne,E,Teatro Romano de Cartagena,es,https://teatroromanocartagena.org/,liste initiale
+Espagne,E,Cartagena Puerto de Culturas,es,https://puertodeculturas.cartagena.es/,liste initiale
+Espagne,E,Museo Arqueológico Municipal de Cartagena,es,https://museoarqueologicocartagena.es/,liste initiale
+Espagne,E,Museo de Zaragoza,es,https://www.museodezaragoza.es/,liste initiale
+Espagne,E,Museo de Teruel,es,https://museo.deteruel.es/,liste initiale
+Espagne,E,Museo de Huesca,es,https://museodehuesca.es/,liste initiale
+Espagne,E,Musées de Castille-et-León (portail),es,https://museoscastillayleon.jcyl.es/,liste initiale
+Espagne,E,Numancia,es,https://www.numanciasoria.es/,liste initiale
+Espagne,E,Pintia (Centro de Estudios Vacceos),es,https://pintiavaccea.es/,liste initiale
+Espagne,E,Museo Arqueológico de Asturias,es,https://www.museoarqueologicodeasturias.com/,liste initiale
+Espagne,E,Centro de Arte Rupestre de Tito Bustillo,es,https://www.centrotitobustillo.com/,liste initiale
+Espagne,E,Museo de Prehistoria y Arqueología de Cantabria (MUPAC),es,https://museosdecantabria.es/prehistoria,liste initiale
+Espagne,E,Cuevas Prehistóricas de Cantabria,es,https://cuevas.culturadecantabria.com/,liste initiale
+Espagne,E,"Castro de Santa Trega (MASAT), A Guarda",gl,https://www.museos.xunta.gal/gl/masat,liste initiale
+Espagne,E,Musées de Galice (portail),gl,https://museos.xunta.gal/gl,liste initiale
+Espagne,E,"BIBAT, Museo de Arqueología de Álava",es,https://bibat.araba.eus/,liste initiale
+Espagne,E,"Arkeologi Museoa, Bilbao",es,https://www.bizkaikoa.bizkaia.eus/arkeologimuseoa,liste initiale
+Espagne,E,"Museo Oiasso, Irun",es,https://www.oiasso.com/,liste initiale
+Espagne,E,Museo de Navarra,es,https://www.museodenavarra.navarra.es/,liste initiale
+Espagne,E,Museo de La Rioja,es,https://www.museodelarioja.es/,liste initiale
+Espagne,E,"Cueva Pintada, Gáldar",es,https://www.cuevapintada.com/,liste initiale
+Espagne,E,El Museo Canario,es,https://www.elmuseocanario.com/,liste initiale
+Espagne,E,Museos de Tenerife,es,https://www.museosdetenerife.org/,liste initiale
+Espagne,E,Museu de Menorca,ca,https://www.museudemenorca.com/,liste initiale
+Espagne,E,Museu Arqueològic d'Eivissa i Formentera,ca,https://maef.eu/,liste initiale
+Espagne,E,Museu de Mallorca,ca,https://museudemallorca.caib.es/,liste initiale
+Espagne,E,Musées et parcs archéologiques de Castille-La Manche,es,https://cultura.castillalamancha.es/museos,liste initiale
+Espagne,E,Museo de Málaga,es,https://www.museosdeandalucia.es/web/museodemalaga,liste initiale
+Espagne,E,Museu d'Arqueologia de Catalunya — Empúries,ca,https://www.macempuries.cat/,liste initiale
+Espagne,E,Parc Arqueològic Mines de Gavà,ca,https://www.parcarqueologic.cat/,liste initiale
+Espagne,F,Casa de Velázquez,fr,https://www.casadevelazquez.org/,liste initiale
+Espagne,F,DAI Madrid,de,https://www.dainst.org/standort/madrid,liste initiale
+Espagne,F,Madrid Institute for Advanced Study,es,https://www.madrid-ias.eu/,liste initiale
+Espagne,H,Sociedad Española de Estudios Clásicos,es,https://www.estudiosclasicos.org/,liste initiale
+Espagne,H,Real Academia de la Historia,es,https://www.rah.es/,liste initiale
+Espagne,H,Archivo Español de Arqueología (CSIC),es,https://aespa.revistas.csic.es/index.php/aespa,liste initiale
+Espagne,H,Trabajos de Prehistoria (CSIC),es,https://tp.revistas.csic.es/index.php/tp,liste initiale
+Espagne,H,Fundación Palarq,es,https://fundacionpalarq.com/,liste initiale
+Espagne,H,Asociación Española de Amigos de la Arqueología,es,https://www.aeaa.es/,liste initiale
+Espagne,H,Societat Catalana d'Arqueologia,ca,https://www.scarqueologia.com/,liste initiale
+Espagne,G,La Moncloa — notes de presse Culture,es,https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/cultura/paginas/index.aspx,liste initiale
+Espagne,G,"SINC, agence de science (FECYT)",es,https://www.agenciasinc.es/,liste initiale
+Espagne,G,RTVE — archéologie,es,https://www.rtve.es/temas/arqueologia/1050/,liste initiale
+Espagne,G,Guardia Civil — presse,es,https://web.guardiacivil.es/es/destacados/noticias/,liste initiale
+Espagne,G,Policía Nacional — presse,es,https://www.policia.es/_es/comunicacion_salaprensa.php,liste initiale
+Espagne,G,Fundación Descubre (Andalousie),es,https://idescubre.fundaciondescubre.es/,liste initiale
