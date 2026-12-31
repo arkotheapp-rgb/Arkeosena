@@ -30,5 +30,13 @@
   "usage": "actualites",
   "filtre": "oui",
   "zone": "Europe"
+ },
+ {
+  "id": "S5b45a0a352",
+  "nom": "Gouvernement Andore",
+  "url": "https://www.govern.ad/ca/actualitat?category=2704230",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe"
  }
 ]

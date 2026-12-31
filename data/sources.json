@@ -743,6 +743,16 @@
   "filtre": "oui"
  },
  {
+  "id": "S5b45a0a352",
+  "nom": "Gouvernement Andore",
+  "url": "https://www.govern.ad/ca/actualitat?category=2704230",
+  "usage": "actualites",
+  "origine": "ajout",
+  "actif": true,
+  "zone": "Europe",
+  "filtre": "oui"
+ },
+ {
   "id": "M0107-agenda",
   "nom": "Musée gallo-romain (Néris-les-Bains)",
   "url": "https://www.cmnc03-tourisme.com/fr/agenda/",
