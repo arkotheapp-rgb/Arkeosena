@@ -45,7 +45,7 @@ RE_ARCHEO = re.compile(
     r"fornlämning|fornminne|fortidsminne|fortidsminde|oldtid|muinais|gërmime|antik kent|höyük|tümülüs|kazılar|"
     r"gräberfeld|pfahlbau|steinzeit|\bkelt(?:en|isch)|νεκροταφ|νεκρόπολ|\bτάφ(?:ος|οι|ου|ων)\b|ψηφιδωτ|μυκηνα|μινωικ|νεολιθ|προϊστορ|"
     r"ανασκαφ|раскоп|розкоп|разкоп|ископав|"
-    r"\bscavo\b|\betrusc|\bnuragh|\bnuragic|\bmosaic[oi]\b|\banfiteatro|\btomba\b|\brelitto\b|\breperti\b|\bmessapic|\bsannitic|"
+    r"\bscavo\b|\bcolombari|\bmausole[io]\b|\bmansio\b|\betrusc|\bnuragh|\bnuragic|\bmosaic[oi]\b|\banfiteatro|\btomba\b|\brelitto\b|\breperti\b|\bmessapic|\bsannitic|"
     r"\b(?:età|epoca|villa|città|strada|domus|fonderia|terme|via \w+) (?:romane?|romana|greca|imperiale|repubblicana)\b", re.I)
 # Le nom d'un musée ou d'un service ne dit rien du sujet de la page.
 RE_ENSEIGNE = re.compile(r"(?:musées?|site|parc|service|centre|crypte|beaux-arts et|histoire et|art et)\s+(?:\w+\s+)?(?:d.|de (?:la )?)?"
