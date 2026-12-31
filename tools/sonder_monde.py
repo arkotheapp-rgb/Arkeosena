@@ -38,6 +38,13 @@ DATE = re.compile(r"\b(20\d\d)-(\d\d)-(\d\d)|\b(\d{1,2})[./-](\d{1,2})[./-](20\d
                   r"\b(\d{1,2})[.º°]?\s+(?:de\s+)?([a-zà-ÿ]{3,10})\.?,?\s+(?:de\s+)?(20\d\d)\b", re.I)
 
 
+def variantes(url: str) -> list[str]:
+    """Autres adresses plausibles d'un même site : sans « www. », ancien domaine de la culture italienne."""
+    sans = re.sub(r"^(https?://)www\.", r"\1", url)
+    autres = [sans, sans.replace(".beniculturali.it", ".cultura.gov.it")]
+    return [u for u in dict.fromkeys(autres) if u != url]
+
+
 def date_recente(soup) -> str:
     """Date passée la plus récente affichée sur la page (ISO), ou vide."""
     texte = soup.get_text(" ") + " " + " ".join(t["datetime"] for t in soup.find_all("time", datetime=True))
@@ -56,17 +63,24 @@ def date_recente(soup) -> str:
 def sonder(l: dict) -> dict:
     s = requests.Session()
     r = dict(l, http="", url_finale="", flux="", articles_flux="", dernier="", mots_archeo="", pages_actualites="",
-             titres="", date_page="", erreur="")
+             titres="", date_page="", titre_page="", erreur="")
     code, ctype, contenu, final = lire(s, l["url"])
+    if not code:  # beaucoup de sites publics ont perdu leur « www. » ou changé de domaine
+        for autre in variantes(l["url"]):
+            essai = lire(s, autre)
+            if essai[0] == 200:
+                code, ctype, contenu, final = essai
+                break
     r.update(http=code or "injoignable", url_finale=final if code else "")
     if not code:
-        r["erreur"] = contenu.decode("utf-8", "ignore")[:120]
+        r["erreur"] = contenu.decode("utf-8", "ignore")[:200]
         return r
     if code != 200:
         return r
     candidats = []
     if "html" in ctype:
         soup = BeautifulSoup(contenu, "html.parser")
+        r["titre_page"] = soup.title.get_text(" ", strip=True)[:120] if soup.title else ""
         r["mots_archeo"] = len(ARCHEO.findall(soup.get_text(" ")))
         candidats = [urljoin(final, x["href"]) for x in soup.find_all("link", type=re.compile("rss|atom", re.I))
                      if x.get("href")]

@@ -62,7 +62,7 @@ Italie,D,Università di Bologna,it,https://magazine.unibo.it/,liste initiale
 Italie,D,Università di Firenze,it,https://www.unifimagazine.it/,liste initiale
 Italie,D,Università di Napoli L'Orientale,it,https://www.unior.it/,liste initiale
 Italie,D,Università di Pisa,it,https://www.unipi.it/,liste initiale
-Italie,D,Università Ca' Foscari Venezia,it,https://www.unive.it/pag/16584,liste initiale
+Italie,D,Università Ca' Foscari Venezia,it,https://www.unive.it/,liste initiale
 Italie,D,Università di Milano,it,https://lastatalenews.unimi.it/,liste initiale
 Italie,D,Università di Udine,it,https://www.uniud.it/,liste initiale
 Italie,D,Università di Macerata,it,https://www.unimc.it/,liste initiale
@@ -87,7 +87,7 @@ Italie,D,Università della Tuscia,it,https://www.unitus.it/,liste initiale
 Italie,D,Università di Salerno,it,https://web.unisa.it/,liste initiale
 Italie,D,Università Cattolica del Sacro Cuore,it,https://www.cattolicanews.it/,liste initiale
 Italie,D,Scuola Normale Superiore,it,https://www.sns.it/it,liste initiale
-Italie,D,Scuola IMT / SAIA Atene,it,https://www.scuoladiatene.it/,liste initiale
+Italie,D,Scuola Archeologica Italiana di Atene (SAIA),it,https://www.scuoladiatene.it/,liste initiale
 Italie,E,Parco archeologico di Pompei,it,https://pompeiisites.org/,liste initiale
 Italie,E,Parco archeologico di Ercolano,it,https://ercolano.cultura.gov.it/,liste initiale
 Italie,E,Parco archeologico del Colosseo,it,https://colosseo.it/,liste initiale
@@ -102,9 +102,9 @@ Italie,E,Villa Adriana e Villa d'Este,it,https://villae.cultura.gov.it/,liste in
 Italie,E,Museo Archeologico Nazionale di Napoli,it,https://mann-napoli.it/,liste initiale
 Italie,E,Museo Archeologico Nazionale di Taranto,it,https://museotaranto.cultura.gov.it/,liste initiale
 Italie,E,Museo Archeologico Nazionale di Reggio Calabria,it,https://www.museoarcheologicoreggiocalabria.it/,liste initiale
-Italie,E,Museo Archeologico Nazionale di Cagliari,it,https://museoarcheocagliari.cultura.gov.it/,liste initiale
+Italie,E,Museo Archeologico Nazionale di Cagliari,it,https://museoarcheocagliari.beniculturali.it/,liste initiale
 Italie,E,Museo Nazionale Etrusco di Villa Giulia,it,https://www.museoetru.it/,liste initiale
-Italie,E,Museo Nazionale Romano,it,https://museonazionaleromano.cultura.gov.it/,liste initiale
+Italie,E,Museo Nazionale Romano,it,https://museonazionaleromano.beniculturali.it/,liste initiale
 Italie,E,Museo delle Civiltà,it,https://www.museodellecivilta.it/,liste initiale
 Italie,E,Museo Egizio di Torino,it,https://museoegizio.it/,liste initiale
 Italie,E,Musei Reali di Torino,it,https://museireali.cultura.gov.it/,liste initiale
@@ -129,7 +129,7 @@ Italie,F,Pontificio Istituto di Archeologia Cristiana,it,https://www.piac.it/,li
 Italie,F,Pontificia Accademia Romana di Archeologia,it,https://www.pont-ara.org/,liste initiale
 Italie,G,Carabinieri — tutela patrimonio culturale,it,https://www.carabinieri.it/,liste initiale
 Italie,G,Guardia di Finanza,it,https://www.gdf.gov.it/,liste initiale
-Italie,G,Rai Cultura — archeologia,it,https://www.raicultura.it/archeologia/,liste initiale
+Italie,G,Rai Cultura — archeologia,it,https://www.raicultura.it/,liste initiale
 Italie,H,FASTI Online / AIAC,it,https://www.fastionline.org/,liste initiale
 Italie,H,Associazione Internazionale di Archeologia Classica,it,https://www.aiac.org/,liste initiale
 Italie,H,Bollettino di Archeologia online,it,https://bollettinodiarcheologiaonline.beniculturali.it/,liste initiale
@@ -137,3 +137,24 @@ Italie,H,Istituto Italiano di Preistoria e Protostoria,it,https://www.iipp.it/,l
 Italie,H,Istituto Nazionale di Studi Etruschi ed Italici,it,https://www.studietruschi.org/,liste initiale
 Italie,H,Archeologia e Calcolatori (CNR),it,https://www.archcalc.cnr.it/,liste initiale
 Italie,H,Associazione Nazionale Archeologi,it,https://www.archeologi.org/,liste initiale
+Italie,D,Università della Calabria,it,https://www.unical.it/,ajoutée après contrôle
+Italie,D,Università per Stranieri di Siena,it,https://www.unistrasi.it/,ajoutée après contrôle
+Italie,D,Università di Chieti-Pescara,it,https://www.unich.it/,ajoutée après contrôle
+Italie,D,Università di Roma Tre,it,https://www.uniroma3.it/,ajoutée après contrôle
+Italie,D,Università di Roma Tor Vergata,it,https://web.uniroma2.it/,ajoutée après contrôle
+Italie,D,Università di Pavia,it,https://www.unipv.news/,ajoutée après contrôle
+Italie,D,Università di Genova,it,https://life.unige.it/,ajoutée après contrôle
+Italie,D,Università di Perugia,it,https://www.unipg.it/,ajoutée après contrôle
+Italie,D,Università di Parma,it,https://www.unipr.it/,ajoutée après contrôle
+Italie,D,Università di Urbino,it,https://www.uniurb.it/,ajoutée après contrôle
+Italie,D,Università del Molise,it,https://www.unimol.it/,ajoutée après contrôle
+Italie,D,Università Suor Orsola Benincasa,it,https://www.unisob.na.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Lazio,it,https://direzioneregionalemuseilazio.cultura.gov.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Calabria,it,https://musei.calabria.beniculturali.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Puglia,it,https://musei.puglia.beniculturali.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Campania,it,https://musei.campania.beniculturali.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Toscana,it,https://museitoscana.cultura.gov.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Sardegna,it,https://musei.sardegna.beniculturali.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Veneto,it,https://polomusealeveneto.beniculturali.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Lombardia,it,https://museilombardia.cultura.gov.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Abruzzo,it,https://museiabruzzo.cultura.gov.it/,ajoutée après contrôle
