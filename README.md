@@ -102,8 +102,9 @@ de mesure est déjà dans le site. Tant que ce site n'existe pas dans Plausible,
 - `sources.py` : la liste de toutes les sources, avec vos réglages.
 - `issues.py` : la validation par issues GitHub.
 - `expositions.py` : les fiches d'exposition.
+- `agenda.py` : les rendez-vous de l'agenda.
 - `musees.py` : la base des musées et ses corrections.
-- `build.py` : la génération du site (accueil, France, Europe, Monde, Expositions, flux RSS).
+- `build.py` : la génération du site (accueil, France, Europe, Monde, Expositions, Agenda, flux RSS).
 - `referencement.py` : les titres, descriptions et données lus par les moteurs de recherche et les réseaux sociaux.
 - `apropos.py` : la page « À propos et mentions légales » (éditeur, contact, hébergeur).
 - `strates.py` : l'habillage du site (couleurs, police, couches de terre par période). Un article va dans la couche de sa période ; « Non précisée » et « Plusieurs périodes » vont dans « Toutes époques ». La période se corrige dans l'onglet « Publiés » de la page de validation.
@@ -191,10 +192,20 @@ l'onglet la nuit suivante. Sa page reste en ligne à la même adresse, sans les 
 « Archives des expositions », accessible en bas de l'onglet. Toutes les pages sont listées pour les moteurs de recherche
 dans `sitemap.xml`. Les fiches publiées sont dans `data/expositions.json`.
 
+## Mettre un rendez-vous à l'agenda
+
+Une annonce qui ne mérite pas un article (rencontre, conférence, colloque, portes ouvertes) peut rejoindre l'agenda du site.
+Dans « À trier » ou « À relire », le bouton **Agenda** envoie la fiche dans la rubrique **Agenda** de l'administration, où Arkeosena
+la complète d'après la source : date, horaires, lieu, tarif et courte description. Relisez-la, surtout la date, puis publiez. Si la source se
+contredit, la fiche le signale. **Remettre dans « Articles »** annule ce choix, et **+ Ajouter un rendez-vous** en crée un à la main.
+Sur le site, l'onglet « Agenda » liste les rendez-vous par mois, chacun avec un lien vers sa source ; les trois prochains sont aussi
+annoncés au bas de l'accueil et de la rubrique du pays. Un rendez-vous passé quitte le site la nuit suivante et rejoint l'onglet
+« Passés » de l'administration. Les rendez-vous publiés sont dans `data/agenda.json`. Ils n'entrent ni dans le flux RSS, ni dans la newsletter.
+
 ## Administration du site
 
 La page `validation.html` (`admin/validation.html` dans le dépôt) est l'outil d'administration du site. Elle est organisée en
-rubriques : **Articles** (la validation : « À trier », « À relire », « Publiés »), **Expositions**, **Musées** et **Sources**. Pour ajouter
+rubriques : **Articles** (la validation : « À trier », « À relire », « Publiés »), **Expositions**, **Agenda**, **Musées** et **Sources**. Pour ajouter
 une rubrique, complétez la liste `RUBRIQUES` de la page. L'adresse et la clé d'accès sont celles de la page de validation.
 
 ### Musées

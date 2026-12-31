@@ -150,6 +150,10 @@ details .articles{margin-top:24px}
 /* Une affiche d'exposition, souvent verticale, se montre en entier. */
 .affiche img{width:auto;aspect-ratio:auto;height:300px;object-fit:contain;object-position:left bottom}.affiche .recadre img{height:auto}
 .pratique{list-style:none;padding:0;margin:0;font-size:16px}
+/* Agenda : une ligne par rendez-vous, le jour en grand à gauche. */
+.rdvs{max-width:900px}.rdv{display:grid;grid-template-columns:112px minmax(0,1fr);gap:28px;border-top:2px solid var(--encre);padding:20px 0 30px;scroll-margin-top:7rem}
+.rdv .jour{font-size:44px;font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--accent);white-space:nowrap}.rdv h3{font-size:25px;line-height:1.15}
+.rdvs+.partie{margin-top:36px}.expos+.expos{padding-top:0}
 /* Page « À propos ». */
 .mentions{max-width:728px}.mentions h2{font-size:27px;line-height:1.15;margin:2.2rem 0 .6rem;color:var(--accent)}.mentions h2:first-child{margin-top:0}
 .mentions h3{font-size:19px;margin:1.2rem 0 .3rem}.mentions p{margin:0 0 .9rem}
@@ -161,16 +165,17 @@ button.bouton{border:0;font:inherit;font-weight:600;cursor:pointer}.bouton[hidde
 .formulaire{display:block;width:100%;height:620px;border:0;margin:20px 0}
 footer{background:var(--encre);color:#fff;padding:30px 0;font-size:15px}footer a{margin-left:18px}
 .titre{font-size:clamp(34px,4vw,50px);line-height:1.06}
-@media(max-width:1160px){header p{display:none}}
+@media(max-width:1260px){header p{display:none}}
 @media(max-width:1000px){.strate>.colonne{grid-template-columns:minmax(0,1fr);gap:28px}
 .epoque{display:flex;align-items:center;gap:18px}.epoque h2{margin:0 0 2px;font-size:32px}.objet{width:60px;height:66px;flex:none}.grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){html{scroll-padding-top:8rem}.colonne{padding-inline:20px}.bandeau{padding:8px 20px 0}.marque{font-size:1.45rem}header .logo{height:2.3rem}
-nav{gap:0 clamp(10px,4vw,18px);font-size:15px}.ciel{padding:14px 0 66px}
+nav{gap:0 clamp(7px,2.7vw,18px);font-size:clamp(12.5px,3.9vw,15px)}nav .reste{display:none}nav a[data-court]::after{content:attr(data-court)}.ciel{padding:14px 0 66px}
 /* Sur téléphone, le bouton Newsletter se place à droite du logo : les rubriques tiennent toujours sur une ligne. */
 nav .abo{position:absolute;top:9px;right:20px}
 .tete .avec-image,.autres,.articles,.articles .avec-image:first-child,.grille{grid-template-columns:minmax(0,1fr)}.tete article{gap:22px}.tete .image{order:0}.tete .texte{gap:12px}.tete .texte>p{font-size:18px}
 .articles .avec-image:first-child{gap:14px}.articles .avec-image:first-child h3,.seule h3{font-size:25px}.autres .avec-image{grid-template-columns:104px minmax(0,1fr);gap:16px}.autres h3{font-size:21px}
-.autres .image img{aspect-ratio:1}.affiche img{height:auto;max-height:300px}.strate{padding:28px 0 76px}.expos{padding-block:36px 44px}footer a{margin-left:0;display:block;margin-top:8px}}
+.autres .image img{aspect-ratio:1}.affiche img{height:auto;max-height:300px}.strate{padding:28px 0 76px}.expos{padding-block:36px 44px}footer a{margin-left:0;display:block;margin-top:8px}
+.rdv{grid-template-columns:66px minmax(0,1fr);gap:14px;scroll-margin-top:8rem}.rdv .jour{font-size:24px}.rdv h3{font-size:22px}}
 /* Téléphone tenu à l'horizontale : le bandeau prendrait trop de place, il défile avec la page. */
 @media(max-height:480px){html{scroll-padding-top:0}.bandeau{position:relative}}
 """

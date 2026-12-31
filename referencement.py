@@ -26,6 +26,8 @@ PAGES = {
               "Actualités de l'archéologie dans le monde"),
     "expositions": (f"Expositions d'archéologie en cours et à venir · {NOM_SITE}",
                     "Les expositions d'archéologie à voir en ce moment et à venir : dates, lieux, horaires et tarifs.", ""),
+    "agenda": (f"Agenda de l'archéologie : rencontres et conférences · {NOM_SITE}",
+               "Les prochains rendez-vous de l'archéologie ouverts au public : rencontres, conférences, colloques et portes ouvertes.", ""),
     "a-propos": (f"À propos et mentions légales · {NOM_SITE}",
                  "Qui publie Arkeosena, d'après quelles sources et comment les articles sont préparés, relus et validés.", ""),
     "newsletter": (f"Newsletter : l'archéologie chaque semaine · {NOM_SITE}",
