@@ -14,6 +14,7 @@ import html
 import json
 import re
 import sys
+import time
 import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -26,6 +27,7 @@ from bs4 import BeautifulSoup
 
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "data" / "articles.json"
+ATTENTE_MAX = 300  # secondes ; un site qui demande plus attend la collecte suivante
 UA = "ActuArcheoBot/0.1 (collecte d'actualites officielles)"
 
 MOTS_ARCHEO = [
@@ -186,6 +188,15 @@ def recent(date: str, jours: int) -> bool:
 
 def identifiant(lien: str) -> str:
     return hashlib.sha1(lien.strip().encode()).hexdigest()[:12]
+
+
+def attente_demandee(exc: Exception) -> int:
+    """Secondes à attendre avant de relire un site saturé (429 ou 503) ; 0 si réessayer ne sert à rien."""
+    if not isinstance(exc, requests.HTTPError) or exc.response.status_code not in (429, 503):
+        return 0
+    delai = exc.response.headers.get("Retry-After", "")
+    secondes = max(int(delai), 1) if delai.isdigit() else 60
+    return secondes if secondes <= ATTENTE_MAX else 0
 
 
 def lire(source: dict, fixtures: Path | None) -> bytes:
@@ -385,15 +396,23 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
                 if f"fb-{str(p).lower()}" not in regles.get("sources_ignorees", [])}
     etats: dict[str, dict] = {}  # résultat de chaque lecture, affiché dans la page d'administration
     deja_suivies = {a["source_id"] for a in articles}
-    for s in sources:
-        if s["id"] not in actives:
-            continue
+    a_lire = [s for s in sources if s["id"] in actives]
+    relire: dict[str, float] = {}  # sites saturés, relus une seule fois, après les autres : heure à partir de laquelle
+    for s in a_lire:  # la liste s'allonge des sites à relire
         premiere_fois = s["id"] not in deja_suivies
+        if s["id"] in relire:
+            time.sleep(max(0, relire[s["id"]] - time.monotonic()))
         etats[s["id"]] = etat = {"lu_le": datetime.now(timezone.utc).isoformat(timespec="seconds")}
         try:
             brut = lire(s, fixtures)
             items = depuis_rss(s, brut) if s["type"] == "rss" else depuis_html(s, brut)
         except Exception as exc:  # une source en panne ne bloque pas les autres
+            attente = attente_demandee(exc) if s["id"] not in relire else 0
+            if attente:
+                print(f"[{s['id']}] saturé ({exc.response.status_code}), relu dans {attente} s")
+                relire[s["id"]] = time.monotonic() + attente
+                a_lire.append(s)
+                continue
             print(f"[{s['id']}] échec : {exc}", file=sys.stderr)
             etat["erreur"] = veille.message(exc)
             continue
