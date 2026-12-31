@@ -6253,11 +6253,11 @@
   "pays": "Allemagne",
   "zone": "Europe",
   "famille": "Service territorial",
-  "acces": "Flux actif",
+  "acces": "Page à lire",
   "releve": "Essai de la méthode, 14 pays",
   "teste_le": "2026-12-31",
-  "flux": "https://www.berlin.de/landesdenkmalamt/index.php/rss",
-  "priorite": "1"
+  "priorite": "1",
+  "note": "Le flux ne liste que les rubriques du site ; actualités dans la page Presse."
  },
  {
   "id": "S4e9eded1f5",

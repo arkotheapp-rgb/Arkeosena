@@ -22,6 +22,14 @@ modeles:
     zone_fixe: true
     # Aides, concours, agenda et vie des musées, en espagnol, en catalan et en galicien.
     exclure: "licitaci|contrataci|convocatòri|convocatori|convocatoria|\\bbecas?\\b|\\bbeques?\\b|subvenci|\\bayudas\\b|\\baxudas\\b|\\bajuts?\\b|resoluci[óo]n?\\b|\\bbases\\b|\\bempleo\\b|\\bemprego\\b|oposici[óo]n|\\bplazas\\b|admitidos|presupuesto|exposici[óo]|conferenci|conferènci|seminari|congreso\\b|congrés|coloquio|col·loqui|jornadas?\\b|jornades|xornadas?\\b|\\bcursos\\b|^curso\\b|curso (?:de|sobre)\\b|m[áà]ster\\b|^tallere?s?\\b|^obradoiro|\\bcharlas?\\b|xerrada|presentaci[óo]n? (?:del?|do) (?:libro|llibre)|^visitas?\\b|^visites?\\b|visitas? (?:guiad|teatraliz|especializ|divulgativ|nocturn)|visit(?:a|es) guiad|puertas abiertas|portes obertes|concierto|concert\\b|m[úu]sica|festival|teatro cl[áa]sico|\\bcine\\b|cinema|navidad|navide[ñn]|\\bnadal|belenes|reyes magos|felicita|felices fiestas|bones festes|a[ñn]o nuevo|horarios?\\b|horaris?\\b|^cierre\\b|entrada gratuita|gratuït|en famili|^[^:]*familiar$|escolares|para niñ|pieza del mes|peça del mes|peza do mes|d[íi]a (?:de la|del|internacional|mundial|europeo)\\b|noche (?:de|europea)|nit de|programaci[óo]|agenda\\b|bolet[íi]n|newsletter|\\bpremios?\\b|\\bpremis?\\b|galer[íi]a de im[áa]genes|en record d|in memoriam|homena(?:je|tge|xe)|mesa redonda|taula rodona|despedida|jubilaci|nuev[oa] director|s['’]incorpora a|estada erasmus|nueva sesión|^investiga en |\\baviso\\b|aplazad|^\\W*(?:formaci|puerto & fiesta)|fallece|recreaci[óo]n|recreacionismo|recull bibliogr|calendario|suscr[íi]b|inscripci[óo]ns?\\b abierta|carrera (?:popular|solidaria)|\\bcross\\b"
+  allemagne: &allemagne
+    type: rss
+    zone: Europe
+    filtre: true
+    multilingue: true
+    zone_fixe: true
+    # Expositions, agenda, vie des services et des musées, en allemand.
+    exclure: "sonderausstellung|\\bausstellung|\\bschau\\b|vernissage|finissage|\\bvortrag|vorträge|\\bführung(?:en)?\\b|rundgang|workshop|\\bseminar|tagung\\b|kolloquium|kongress|symposium|lesung|konzert|festival|\\bfest\\b|markt\\b|theater|\\bkino|\\bfilm|\\bmusik|ferienprogramm|\\bferien|\\bkinder|familien|mitmach|museumsnacht|museumstag|aktionstag|tag der offenen|tag des offenen|veranstaltung|\\btermine?\\b|programm\\b|kalender|öffnungszeiten|geöffnet|geschlossen|schließ(?:t|ung|zeit)|winterpause|eintritt|weihnacht|advent|ostern|silvester|neujahr|jahreswechsel|feiertag|frohe|stellenangebot|stellenausschreib|ausbildung\\b|praktik|\\bfsj\\b|freiwillig|ehrenamt|förderung\\b|förderpreis|zuschuss|zuschüss|ausschreibung|vergabe|bekanntmachung|satzung|haushalt\\b|ratssitzung|ausschuss|wahl\\b|preisträger|preisverleihung|auszeichnung|ausgezeichnet|ernannt|berufen|verabschied|nachruf|trauer|gedenk|jubiläum|jahre museum|spende|sponsor|newsletter|podcast|\\bbuch\\b|neuerscheinung|\\bband \\d|jahrbuch|kurs\\b|kurse\\b|studiengang|studienangebot|lehrveranstaltung|semester|baustelle|straßensperrung|sperrung|verkehr|parken|\\babfall|müll|preis(?: \\d{4})?$|schulklasse|\\btour\\b|\\broman\\b|kulturgeschichten|zu schade für die schublade|heisse katzen|endkampf"
 
 sources:
   - id: inrap
@@ -517,6 +525,32 @@ sources:
   - {<<: *espagne, id: es-univ-alicante, nom: "Espagne : Université d'Alicante", url: "https://web.ua.es/es/actualidad-universitaria/revista-digital-de-la-universidad-de-alicante.rss"}
   - {<<: *espagne, id: es-univ-grenade, nom: "Espagne : Université de Grenade", url: "https://canal.ugr.es/feed/"}
   - {<<: *espagne, id: es-univ-la-laguna, nom: "Espagne : Université de La Laguna", url: "https://www.ull.es/portal/noticias/feed/"}
+
+  # ---- Allemagne : flux de priorité 1 (tools/monde/allemagne.csv, sondage du 31/12/2026) ----
+  # Berlin : son flux ne liste que les rubriques du site, sa page de presse reste à lire.
+  - {<<: *allemagne, id: de-brandebourg, nom: "Allemagne : Office du patrimoine du Brandebourg", url: "https://bldam-brandenburg.de/feed/"}
+  - {<<: *allemagne, id: de-schaumburg, nom: "Allemagne : Archéologie du pays de Schaumbourg", url: "https://www.schaumburgerlandschaft.de/feed/"}
+  - {<<: *allemagne, id: de-brunswick, nom: "Allemagne : Ville de Brunswick", url: "https://www.braunschweig.de/politik_verwaltung/nachrichten/index.php?sp%3Aout=rss"}
+  - {<<: *allemagne, id: de-cologne, nom: "Allemagne : Ville de Cologne", url: "https://www.stadt-koeln.de/externe-dienste/rss/pressemeldungen.xml"}
+  - {<<: *allemagne, id: de-einbeck, nom: "Allemagne : Ville d'Einbeck", url: "https://www.einbeck.de/portal/rss.xml"}
+  - {<<: *allemagne, id: de-goettingen, nom: "Allemagne : Ville de Göttingen", url: "https://www.goettingen.de/portal/rss.xml"}
+  - {<<: *allemagne, id: de-hildesheim, nom: "Allemagne : Ville d'Hildesheim", url: "https://www.stadt-hildesheim.de/portal/rss.xml"}
+  - {<<: *allemagne, id: de-luebeck, nom: "Allemagne : Ville de Lübeck", url: "https://www.luebeck.de/de/admin?route=feed.press"}
+  - {<<: *allemagne, id: de-stade, nom: "Allemagne : Ville de Stade", url: "https://www.stadt-stade.info/portal/rss.xml"}
+  - {<<: *allemagne, id: de-rotenburg, nom: "Allemagne : District de Rotenburg (Wümme)", url: "https://www.lk-row.de/portal/rss.xml"}
+  - {<<: *allemagne, id: de-goeppingen, nom: "Allemagne : District de Göppingen", url: "https://www.landkreis-goeppingen.de/site/LRA-GP-Internet-2024/pmrss/22006897/feed.xml"}
+  - {<<: *allemagne, id: de-landshut, nom: "Allemagne : District de Landshut", url: "https://www.landkreis-landshut.de/aktuelles/aktuelle-meldungen/newsrss/"}
+  - {<<: *allemagne, id: de-deggendorf, nom: "Allemagne : District de Deggendorf", url: "https://www.landkreis-deggendorf.de/aktuelles/aus-dem-landkreis/newsrss/"}
+  - {<<: *allemagne, id: de-univ-mayence, nom: "Allemagne : Université de Mayence", url: "https://presse.uni-mainz.de/feed/"}
+  - {<<: *allemagne, id: de-univ-tuebingen, nom: "Allemagne : Université de Tübingen", url: "https://uni-tuebingen.de/universitaet/aktuelles-und-publikationen/pressemitteilungen/feed.xml"}
+  - {<<: *allemagne, id: de-kiel-prehistoire, nom: "Allemagne : Institut de pré- et protohistoire de Kiel", url: "https://www.ufg.uni-kiel.de/rss.xml"}
+  - {<<: *allemagne, id: de-palafittes, nom: "Allemagne : Palafittes d'Unteruhldingen", url: "https://www.pfahlbauten.de/feed/"}
+  - {<<: *allemagne, id: de-musee-hambourg, nom: "Allemagne : Musée archéologique de Hambourg", url: "https://amh.de/feed/"}
+  - {<<: *allemagne, id: de-saalburg, nom: "Allemagne : Fort romain de la Saalburg", url: "https://www.saalburgmuseum.de/feed/"}
+  - {<<: *allemagne, id: de-glauberg, nom: "Allemagne : Monde des Celtes du Glauberg", url: "https://www.keltenwelt-glauberg.de/feed/"}
+  - {<<: *allemagne, id: de-villa-borg, nom: "Allemagne : Villa romaine de Borg", url: "https://www.villa-borg.de/feed/"}
+  - {<<: *allemagne, id: de-musee-weimar, nom: "Allemagne : Musée de pré- et protohistoire de Weimar", url: "https://alt-thueringen.de/feed/"}
+  - {<<: *allemagne, id: de-oerlinghausen, nom: "Allemagne : Musée de plein air d'Oerlinghausen", url: "https://www.afm-oerlinghausen.de/feed/"}
 
 # À ajouter ensuite : les pages d'actualités de chaque DRAC (la page commune
 # « actualités des régions » n'est presque plus alimentée : dernière actualité en février 2026).
