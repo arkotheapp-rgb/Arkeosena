@@ -162,7 +162,8 @@ def _titre(carte: Tag, ancres: list[Tag]) -> str:
         t = _propre((a.get("aria-label") or "").partition(": ")[2])
         if len(t) > 10:
             return t[:220]
-    return next((t for i in carte.find_all("img", alt=True) if 25 <= len(t := _propre(i["alt"])) <= 220), "")
+    return next((t for i in carte.find_all("img", alt=True) if 25 <= len(t := _propre(i["alt"])) <= 220
+                 and not re.search(r"_|\.(?:png|jpe?g|webp|gif|svg)\b", t, re.I)), "")
 
 
 def _image(carte: Tag, page: str) -> str:
