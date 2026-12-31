@@ -4,6 +4,17 @@
 # filtre: true -> ne garder que les articles qui parlent d'archéologie (source généraliste)
 # zone: zone par défaut (France, Europe, Monde) ; le collecteur l'affine avec les mots-clés.
 
+# Réglages communs à plusieurs sources : « <<: *italie » les reprend.
+modeles:
+  italie: &italie
+    type: rss
+    zone: Europe
+    filtre: true
+    multilingue: true  # tri par sujet dans la langue de la publication (veille.RE_ARCHEO)
+    zone_fixe: true  # la zone se devine avec des mots français : « Perugia » ou « Francesco » la tromperaient
+    # Marchés publics, agenda et vie des services : la plus grande part de ce que publient ces flux.
+    exclure: "avvis[oi]\\b|\\bgar[ae]\\b|decreto|determina|\\bnomina|affidament|appalt|manifestazione di interesse|graduatori|elenco|procedura|\\bmostr[ae]\\b|esposizion|convegn|conferenz|seminari|workshop|giornat[ae]\\b|\\bge[pa]\\b|\\bnott[ei]\\b|^visit[ae]\\b|visit[ae] (?:guidat|temporane|a)|presentazione|\\bincontr[io]\\b|concert|spettacol|festival|rassegna|\\bevent[io]\\b|apertur[ae]|orari\\b|chiusur|capodanno|natal|auguri|festivit|buone feste|epifania|domenica|gratuit|bigliett|bambini|famigli|tirocini|\\bborsa\\b|\\bpremio\\b|protocollo d|newsletter|biblioteca|partecipa|calendario|\\bmusica|caccia al tesoro|appuntament|programma\\b|on the road|torna il \\d|\\btorna kéramos|comunicazione ai visitatori|guasto|sensorial|ricorda\\b|in ricordo|open day|\\bvolume\\b|a cura di|\\bvino\\b|\\bolive\\b|nuovo anno|serata|\\bponte dell|(?:luned|marted|mercoled|gioved|venerd)ì \\d|(?:sabato \\d|gennaio al|dicembre al parco)\\b|\\bdal \\d+ .* al \\d|\\d{1,2} (?:ottobre|novembre|dicembre|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre) 20\\d\\d$"
+
 sources:
   - id: inrap
     nom: Inrap
@@ -419,6 +430,54 @@ sources:
       efakyk: {nom: "Grèce : Éphorie des antiquités, Cyclades", site: culture.gov.gr, zone: Europe}
       Efadod: {nom: "Grèce : Éphorie des antiquités, Dodécanèse", site: culture.gov.gr, zone: Europe}
       efachanion: {nom: "Grèce : Éphorie des antiquités, La Canée", site: culture.gov.gr, zone: Europe}
+
+  # ---- Italie : flux de priorité 1 (tools/monde/italie.csv, sondage du 31/12/2026) ----
+  # Le ministère et sa direction de l'Archéologie sont déjà suivis dans data/sources_ajoutees.json.
+  - {<<: *italie, id: it-musees, nom: "Italie : Direction générale des musées", url: "https://musei.cultura.gov.it/feed"}
+  - {<<: *italie, id: it-subaquatique, nom: "Italie : Soprintendance nationale du patrimoine subaquatique", url: "https://patrimoniosubacqueo.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sicile, nom: "Italie : Région Sicile", url: "https://www.regione.sicilia.it/feed"}
+  - {<<: *italie, id: it-sabap-ancone, nom: "Italie, Ancône et Pesaro-Urbino : Soprintendance", url: "https://sabapancona.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-naples-metropole, nom: "Italie, métropole de Naples : Soprintendance", url: "https://sabapmetna.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-ascoli, nom: "Italie, Ascoli Piceno, Fermo et Macerata : Soprintendance", url: "https://sabapascoli.cultura.gov.it/?feed=rss2"}
+  - {<<: *italie, id: it-sabap-foggia, nom: "Italie, Foggia et Barletta-Andria-Trani : Soprintendance", url: "https://sabapfoggia.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-padoue, nom: "Italie, Padoue, Trévise et Belluno : Soprintendance", url: "https://sabappdtvbl.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-brescia, nom: "Italie, Bergame et Brescia : Soprintendance", url: "https://soprintendenzabrescia.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-lecce, nom: "Italie, Lecce, Brindisi et Tarente : Soprintendance", url: "https://sabap-le.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-caserte, nom: "Italie, Caserte et Bénévent : Soprintendance", url: "https://sabapce-bn.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-catanzaro, nom: "Italie, Catanzaro et Crotone : Soprintendance", url: "https://sabap-cz-kr.cultura.gov.it/?feed=rss2"}
+  - {<<: *italie, id: it-sabap-chieti, nom: "Italie, Chieti et Pescara : Soprintendance", url: "https://sabapchpe.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-come, nom: "Italie, Côme, Lecco, Sondrio et Varèse : Soprintendance", url: "https://sabapcolc.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-naples, nom: "Italie, ville de Naples : Soprintendance", url: "https://sabap.na.it/feed/"}
+  - {<<: *italie, id: it-sabap-cosenza, nom: "Italie, Cosenza : Soprintendance", url: "https://sabapcs.cultura.gov.it/?feed=rss2"}
+  - {<<: *italie, id: it-sabap-cremone, nom: "Italie, Crémone, Mantoue et Lodi : Soprintendance", url: "https://sabapcrmnlo.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-florence, nom: "Italie, Florence et Prato : Soprintendance", url: "https://soprintendenzafirenze.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-frioul, nom: "Italie, Frioul-Vénétie Julienne : Soprintendance", url: "https://sabapfvg.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-frosinone, nom: "Italie, Frosinone et Latina : Soprintendance", url: "https://sabapfrlt.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-aquila, nom: "Italie, L'Aquila et Teramo : Soprintendance", url: "https://sabapaqte.cultura.gov.it/?feed=rss2"}
+  - {<<: *italie, id: it-sabap-ligurie, nom: "Italie, Ligurie : Soprintendance", url: "https://soprintendenzaliguria.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-milan, nom: "Italie, Milan : Soprintendance", url: "https://sabapmilano.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-molise, nom: "Italie, Molise : Soprintendance", url: "https://sabapmolise.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-pavie, nom: "Italie, Pavie et Monza-Brianza : Soprintendance", url: "https://sabapmbpv.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-parme, nom: "Italie, Parme et Plaisance : Soprintendance", url: "https://sabap-pr.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-pise, nom: "Italie, Pise et Livourne : Soprintendance", url: "https://sabappisalivorno.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-ravenne, nom: "Italie, Ravenne, Forlì-Cesena et Rimini : Soprintendance", url: "https://soprintendenzaravenna.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-reggio-calabre, nom: "Italie, Reggio de Calabre et Vibo Valentia : Soprintendance", url: "https://sabap-rc.cultura.gov.it/?feed=rss2"}
+  - {<<: *italie, id: it-sabap-rome-metropole, nom: "Italie, métropole de Rome et Rieti : Soprintendance", url: "https://sabap-met-rm.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-salerne, nom: "Italie, Salerne et Avellino : Soprintendance", url: "https://sabap-saav.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-verone, nom: "Italie, Vérone, Rovigo et Vicence : Soprintendance", url: "https://sabap-vr.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-sabap-viterbe, nom: "Italie, Viterbe et Étrurie méridionale : Soprintendance", url: "https://sabapviterboetruria.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-musee-cagliari, nom: "Italie : Musées nationaux de Cagliari", url: "https://museinazionalicagliari.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-musee-reggio, nom: "Italie : Musée archéologique national de Reggio de Calabre", url: "https://museoarcheologicoreggiocalabria.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-paestum, nom: "Italie : Parcs archéologiques de Paestum et Velia", url: "https://parchipaestumvelia.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-champs-phlegreens, nom: "Italie : Parc archéologique des champs Phlégréens", url: "https://pafleg.cultura.gov.it/?feed=rss2"}
+  - {<<: *italie, id: it-colisee, nom: "Italie : Parc archéologique du Colisée", url: "https://colosseo.it/feed/"}
+  - {<<: *italie, id: it-via-appia, nom: "Italie : Parc archéologique de la via Appia", url: "https://www.parcoarcheologicoappiaantica.it/feed/"}
+  - {<<: *italie, id: it-cerveteri, nom: "Italie : Parc archéologique de Cerveteri et Tarquinia", url: "https://pact.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-herculanum, nom: "Italie : Parc archéologique d'Herculanum", url: "https://ercolano.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-ostie, nom: "Italie : Parc archéologique d'Ostie", url: "https://ostiaantica.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-molise-musees, nom: "Italie : Musées du Molise et parc de Sepino", url: "https://museimolise.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-villa-hadriana, nom: "Italie : Villa d'Hadrien et Villa d'Este", url: "https://villae.cultura.gov.it/feed/"}
+  - {<<: *italie, id: it-univ-foggia, nom: "Italie : Université de Foggia", url: "https://www.unifg.it/it/rss.xml"}
 
 # À ajouter ensuite : les pages d'actualités de chaque DRAC (la page commune
 # « actualités des régions » n'est presque plus alimentée : dernière actualité en février 2026).

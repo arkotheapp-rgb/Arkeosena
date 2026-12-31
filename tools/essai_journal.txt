@@ -1,4 +1,5 @@
 [inrap] échec : 403 Client Error: Forbidden for url: https://www.inrap.fr/rss.xml?modele=kml2.xml&output=stdout
+[ccj] échec : 429 Client Error: Too Many Requests for url: https://ccj.cnrs.fr/spip.php?page=backend
 /home/runner/work/Arkeosena/Arkeosena/collect.py:95: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a URL than HTML or XML.
 
 If you meant to use Beautiful Soup to parse the web page found at a certain URL, then something has gone wrong. You should use an Python package like 'requests' to fetch the content behind the URL. Once you have the content as a string, you can feed that string into Beautiful Soup.
@@ -12,6 +13,13 @@ However, if you want to parse some data that happens to look like a URL, then no
     
   s = BeautifulSoup(s, "html.parser").get_text(" ")
 [romanite] échec : 403 Client Error: Forbidden for url: https://museedelaromanite.fr/feed
+[facebook] page non répertoriée dans sources.yaml : https://www.facebook.com/adakantonzug/posts/pfbid02o27mwEbu3cBgj6PztsFy5B6HXkn9z
+[facebook] page non répertoriée dans sources.yaml : https://www.facebook.com/archeovs/posts/pfbid02rns9hBLUa7GTzXuEBsHimvwcLRcKsXXb3
+[facebook] page non répertoriée dans sources.yaml : https://www.facebook.com/adakantonzug/posts/pfbid0rM6NFokvkFxSippHxGf6ExzrY4t3ti
+[facebook] page non répertoriée dans sources.yaml : https://www.facebook.com/adakantonzug/posts/pfbid0vXRvhXWpoFHXt3ARXr3Z2oE7P8TT98
+[facebook] page non répertoriée dans sources.yaml : https://www.facebook.com/permalink.php?id=100066520371886&story_fbid=pfbid0xYWB4
+[facebook] page non répertoriée dans sources.yaml : https://www.facebook.com/adakantonzug/posts/pfbid0vdscrFQRjPFj9PxoREKhrazgXtDKd7
+[facebook] page non répertoriée dans sources.yaml : https://www.facebook.com/adakantonzug/posts/pfbid0AjkRaV9sZmsiAnkjFRHCf3k98eEXWa
 [M1174-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M1156-expositions] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
 [M0346-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
@@ -27,7 +35,7 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M5001-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0116-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M1052-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0357-expositions] 0 lus, 0 proposé(s) : trop de demandes, à réessayer (429)
+[M0357-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0233-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0321-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0515-expositions] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
@@ -64,14 +72,8 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M0455-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
 [M0560-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0560-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1210-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M1210-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M0765-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0874-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0883-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M5003-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M5003-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M5001-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0465-actualites] 0 lus, 0 proposé(s) : le site ne répond pas
+[M0465-agenda] 0 lus, 0 proposé(s) : le site ne répond pas
 [eveha] 10 lus
 [archeodunum] 5 lus
 [autun] 12 lus
@@ -79,7 +81,6 @@ However, if you want to parse some data that happens to look like a URL, then no
 [cnrs-journal-tout] 10 lus
 [cnrs-inshs] 10 lus
 [culture-archeo] 3 lus
-[ccj] 10 lus
 [pacea] 10 lus
 [archeorient] 5 lus
 [antea] 10 lus
@@ -102,7 +103,7 @@ However, if you want to parse some data that happens to look like a URL, then no
 [gisacum] 5 lus
 [atemporelle] 8 lus
 [autun-ville] 10 lus
-[aix] 27 lus
+[aix] 24 lus
 [besancon] 25 lus
 [bethune] 10 lus
 [seine-et-marne] 10 lus
@@ -116,7 +117,52 @@ However, if you want to parse some data that happens to look like a URL, then no
 [laval] 10 lus
 [aisne] 10 lus
 [lot] 10 lus
-[facebook] 9 lus
+[facebook] 5 lus
+[it-musees] 10 lus
+[it-subaquatique] 10 lus
+[it-sicile] 50 lus
+[it-sabap-ancone] 9 lus
+[it-sabap-naples-metropole] 10 lus
+[it-sabap-ascoli] 10 lus
+[it-sabap-foggia] 10 lus
+[it-sabap-padoue] 10 lus
+[it-sabap-brescia] 10 lus
+[it-sabap-lecce] 10 lus
+[it-sabap-caserte] 10 lus
+[it-sabap-catanzaro] 10 lus
+[it-sabap-chieti] 10 lus
+[it-sabap-come] 10 lus
+[it-sabap-naples] 12 lus
+[it-sabap-cosenza] 10 lus
+[it-sabap-cremone] 10 lus
+[it-sabap-florence] 10 lus
+[it-sabap-frioul] 10 lus
+[it-sabap-frosinone] 12 lus
+[it-sabap-aquila] 10 lus
+[it-sabap-ligurie] 10 lus
+[it-sabap-milan] 5 lus
+[it-sabap-molise] 6 lus
+[it-sabap-pavie] 10 lus
+[it-sabap-parme] 12 lus
+[it-sabap-pise] 10 lus
+[it-sabap-ravenne] 10 lus
+[it-sabap-reggio-calabre] 10 lus
+[it-sabap-rome-metropole] 10 lus
+[it-sabap-salerne] 10 lus
+[it-sabap-verone] 10 lus
+[it-sabap-viterbe] 10 lus
+[it-musee-cagliari] 10 lus
+[it-musee-reggio] 9 lus
+[it-paestum] 100 lus
+[it-champs-phlegreens] 4 lus
+[it-colisee] 10 lus
+[it-via-appia] 9 lus
+[it-cerveteri] 10 lus
+[it-herculanum] 10 lus
+[it-ostie] 10 lus
+[it-molise-musees] 10 lus
+[it-villa-hadriana] 10 lus
+[it-univ-foggia] 10 lus
 [M0987-expositions] 5 lus, 0 proposé(s)
 [M0123-expositions] 2 lus, 0 proposé(s)
 [M1036-expositions] 8 lus, 3 proposé(s)
@@ -192,7 +238,7 @@ However, if you want to parse some data that happens to look like a URL, then no
 [S38bc73e3f6] 17 lus, 0 proposé(s)
 [S7660fa91f4] 6 lus, 0 proposé(s)
 [S0bc6ff5fd0] 30 lus, 0 proposé(s)
-[Sa706d71040] 10 lus, 5 proposé(s)
+[Sa706d71040] 10 lus, 4 proposé(s)
 [S8710545ff7] 10 lus, 0 proposé(s)
 [S33ced2e63d] 49 lus, 0 proposé(s)
 [S4d258cf56a] 50 lus, 1 proposé(s)
@@ -273,8 +319,6 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M1214-agenda] 3 lus, 0 proposé(s)
 [M0556-actualites] 10 lus, 1 proposé(s)
 [M0556-agenda] 3 lus, 0 proposé(s)
-[M0465-actualites] 12 lus, 0 proposé(s)
-[M0465-agenda] 1 lus, 0 proposé(s)
 [M0472-agenda] 10 lus, 0 proposé(s)
 [M0475-agenda] 15 lus, 0 proposé(s)
 [M0483-agenda] 2 lus, 0 proposé(s)
@@ -282,34 +326,15 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M0580-actualites] 14 lus, 0 proposé(s)
 [M0581-agenda] 4 lus, 0 proposé(s)
 [M0585-actualites] 9 lus, 0 proposé(s)
-[M0585-agenda] 2 lus, 0 proposé(s)
-[M0493-actualites] 6 lus, 0 proposé(s)
-[M0498-actualites] 1 lus, 0 proposé(s)
-[M0498-agenda] 7 lus, 0 proposé(s)
-[A045-actualites] 4 lus, 0 proposé(s)
-[A045-agenda] 1 lus, 0 proposé(s)
-[M0868-agenda] 6 lus, 0 proposé(s)
-[M0874-actualites] 17 lus, 0 proposé(s)
-[M0883-actualites] 1 lus, 0 proposé(s)
-[M0885-actualites] 9 lus, 0 proposé(s)
-[M0891-agenda] 2 lus, 0 proposé(s)
-[M0919-agenda] 4 lus, 0 proposé(s)
-[M0918-actualites] 8 lus, 0 proposé(s)
-[M0918-agenda] 19 lus, 0 proposé(s)
-[M0936-actualites] 10 lus, 0 proposé(s)
-[M0936-agenda] 3 lus, 0 proposé(s)
-[M0382-actualites] 29 lus, 0 proposé(s)
-[M0382-agenda] 8 lus, 0 proposé(s)
-[M0436-actualites] 1 lus, 0 proposé(s)
-[M5001-agenda] 4 lus, 0 proposé(s)
-[M0977-actualites] 9 lus, 0 proposé(s)
-[M0977-agenda] 3 lus, 0 proposé(s)
-[M0110-actualites] 10 lus, 0 proposé(s)
-[M0110-agenda] 3 lus, 0 proposé(s)
-[M0988-actualites] 18 lus, 0 proposé(s)
-[M0988-agenda] 7 lus, 0 proposé(s)
-[M0116-agenda] 23 lus, 0 proposé(s)
-[M1057-actualites] 6 lus, 0 proposé(s)[M1051-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0585-agenda] 2 lus, 0 proposé(s)[M1210-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M1210-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M0765-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0874-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0883-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M5003-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M5003-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M5001-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1051-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0357-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0186-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0200-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
@@ -340,6 +365,33 @@ However, if you want to parse some data that happens to look like a URL, then no
 [A001-actualites] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 [A001-agenda] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 
+[M0493-actualites] 6 lus, 0 proposé(s)
+[M0498-actualites] 1 lus, 0 proposé(s)
+[M0498-agenda] 7 lus, 0 proposé(s)
+[A045-actualites] 4 lus, 0 proposé(s)
+[A045-agenda] 1 lus, 0 proposé(s)
+[M0868-agenda] 6 lus, 0 proposé(s)
+[M0874-actualites] 17 lus, 0 proposé(s)
+[M0883-actualites] 1 lus, 0 proposé(s)
+[M0885-actualites] 9 lus, 0 proposé(s)
+[M0891-agenda] 2 lus, 0 proposé(s)
+[M0919-agenda] 4 lus, 0 proposé(s)
+[M0918-actualites] 8 lus, 0 proposé(s)
+[M0918-agenda] 19 lus, 0 proposé(s)
+[M0936-actualites] 10 lus, 0 proposé(s)
+[M0936-agenda] 3 lus, 0 proposé(s)
+[M0382-actualites] 29 lus, 0 proposé(s)
+[M0382-agenda] 8 lus, 0 proposé(s)
+[M0436-actualites] 1 lus, 0 proposé(s)
+[M5001-agenda] 4 lus, 0 proposé(s)
+[M0977-actualites] 9 lus, 0 proposé(s)
+[M0977-agenda] 3 lus, 0 proposé(s)
+[M0110-actualites] 10 lus, 0 proposé(s)
+[M0110-agenda] 3 lus, 0 proposé(s)
+[M0988-actualites] 18 lus, 0 proposé(s)
+[M0988-agenda] 7 lus, 0 proposé(s)
+[M0116-agenda] 23 lus, 0 proposé(s)
+[M1057-actualites] 6 lus, 0 proposé(s)
 [M1057-agenda] 21 lus, 0 proposé(s)
 [M1014-actualites] 10 lus, 0 proposé(s)
 [M1014-agenda] 2 lus, 0 proposé(s)
@@ -353,13 +405,13 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M0337-agenda] 54 lus, 0 proposé(s)
 [M0358-actualites] 3 lus, 0 proposé(s)
 [M0358-agenda] 3 lus, 0 proposé(s)
-[M0347-agenda] 2 lus, 0 proposé(s)
+[M0347-agenda] 1 lus, 0 proposé(s)
 [M0165-actualites] 19 lus, 0 proposé(s)
 [M0184-agenda] 8 lus, 0 proposé(s)
 [M0189-actualites] 10 lus, 0 proposé(s)
 [M0189-agenda] 4 lus, 0 proposé(s)
 [M0208-agenda] 3 lus, 0 proposé(s)
-[M0211-agenda] 8 lus, 0 proposé(s)
+[M0211-agenda] 7 lus, 0 proposé(s)
 [M0301-actualites] 21 lus, 0 proposé(s)
 [M0301-agenda] 11 lus, 0 proposé(s)
 [M0303-actualites] 3 lus, 0 proposé(s)
@@ -408,7 +460,7 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M0745-agenda] 5 lus, 0 proposé(s)
 [M0749-agenda] 5 lus, 0 proposé(s)
 [M7041-agenda] 12 lus, 0 proposé(s)
-[M0767-actualites] 2 lus, 1 proposé(s)
+[M0767-actualites] 1 lus, 0 proposé(s)
 [M1121-actualites] 1 lus, 0 proposé(s)
 [M1121-agenda] 7 lus, 0 proposé(s)
 [M0894-agenda] 9 lus, 0 proposé(s)
@@ -434,4 +486,4 @@ However, if you want to parse some data that happens to look like a URL, then no
 [A006-agenda] 1 lus, 0 proposé(s)
 [A046-agenda] 3 lus, 1 proposé(s)
 [E89908aeb76-agenda] 6 lus, 0 proposé(s)
-Essai : 19 fiche(s) et 10 exposition(s) seraient proposées -> tools/essai_collecte.csv
+Essai : 65 fiche(s) et 9 exposition(s) seraient proposées -> tools/essai_collecte.csv
