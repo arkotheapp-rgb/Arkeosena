@@ -15,7 +15,7 @@ def un(x):
     for u in urls:
         try:
             its,flux=veille._items({"url":u,"usage":"actualites","id":"x","nom":"x"},l)
-            out.append(f"## {pays} | {u}\n   {len(its)} contenus, {sum(bool(i['date']) for i in its)} datés, flux={flux}\n"+"\n".join(f"   - {i['date']} | {i['titre'][:90]} | {i['lien'][:140]}" for i in its[:4]))
+            out.append(f"## {pays} | {u}\n   {len(its)} contenus, {sum(bool(i['date']) for i in its)} datés, flux={flux}\n"+"\n".join(f"   - {i['date']} | {i['titre'][:90]} | {i['lien'][:140]}" for i in its[:3]))
         except Exception as e: out.append(f"## {pays} | {u}\n   ECHEC {type(e).__name__} {veille.message(e)} {str(e)[:120]}")
     for u in maisons:
         try:
