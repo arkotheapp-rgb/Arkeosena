@@ -44,10 +44,13 @@ RE_ARCHEO = re.compile(
     r"excavati|excavaci|escavaç|ausgrabung|opgraving|\bscavi\b|yacimiento|jaciment|wykopalisk|vykopáv|ásatás|săpătur|"
     r"fornlämning|fornminne|fortidsminne|fortidsminde|oldtid|muinais|gërmime|antik kent|höyük|tümülüs|kazılar|"
     r"gräberfeld|pfahlbau|steinzeit|\bkelt(?:en|isch)|νεκροταφ|νεκρόπολ|\bτάφ(?:ος|οι|ου|ων)\b|ψηφιδωτ|μυκηνα|μινωικ|νεολιθ|προϊστορ|"
-    r"ανασκαφ|раскоп|розкоп|разкоп|ископав", re.I)
+    r"ανασκαφ|раскоп|розкоп|разкоп|ископав|"
+    r"\bscavo\b|\betrusc|\bnuragh|\bnuragic|\bmosaic[oi]\b|\banfiteatro|\btomba\b|\brelitto\b|\breperti\b|\bmessapic|\bsannitic|"
+    r"\b(?:età|epoca|villa|città|strada|domus|fonderia|terme|via \w+) (?:romane?|romana|greca|imperiale|repubblicana)\b", re.I)
 # Le nom d'un musée ou d'un service ne dit rien du sujet de la page.
 RE_ENSEIGNE = re.compile(r"(?:musées?|site|parc|service|centre|crypte|beaux-arts et|histoire et|art et)\s+(?:\w+\s+)?(?:d.|de (?:la )?)?"
-                         r"(?:archéo\w*|préhist\w*|gallo-romaine?|antiques?|antiquités?)", re.I)
+                         r"(?:archéo\w*|préhist\w*|gallo-romaine?|antiques?|antiquités?)|"
+                         r"archeologia,? belle arti(?: e|,) paesaggio|(?:parc(?:o|hi)|muse[oi]) archeologic[oi]", re.I)
 RE_EXPO = re.compile(r"\bexpo(?:sition)?s?\b", re.I)
 RE_PAS_EXPO = re.compile(
     r"\bvisites?\b|atelier|conférence|vernissage|finissage|\bstages?\b|animation|spectacle|concert|permanente|appel à|concours|"

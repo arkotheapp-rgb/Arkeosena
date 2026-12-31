@@ -279,8 +279,8 @@ def depuis_rss(source: dict, contenu: bytes) -> list[dict]:
                 image = enc.get("href", "")
         corps = (e.get("content") or [{}])[0].get("value") or e.get("summary") or e.get("description")
         sortie.append({
-            "titre": texte_propre(e.get("title"), 200),
-            "chapo": texte_propre(e.get("summary") or e.get("description")),
+            "titre": lettres_simples(texte_propre(e.get("title"), 200)),
+            "chapo": lettres_simples(texte_propre(e.get("summary") or e.get("description"))),
             "lien": lien_propre(e.get("link", "")),
             "date": date,
             "image": image or premiere_image(corps),
@@ -376,6 +376,7 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
     # L'adresse d'une publication Facebook peut changer d'une lecture à l'autre : on la reconnaît à sa date exacte.
     facebook_vues = {(a["source_id"], a.get("date")) for a in articles if "facebook.com/" in a["lien"]}
     nouveaux = []
+    examines = []  # essai seulement : ce que publient les flux en langue étrangère, avec la raison de chaque choix
     regles = charger_regles()
     actives = {s["id"] for s in sources if registre.suivie(s["id"], s.get("actif", True), regles)}
     # Dans un flux Facebook groupé, chaque page est une source à part entière.
@@ -400,6 +401,8 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
             if not it["lien"] or not it["titre"]:
                 continue
             texte = f"{it['titre']} {it['chapo']}"
+            if essai and s.get("multilingue"):
+                examines.append({"source": s["nom"], "raison": "écarté", **{k: it[k] for k in ("titre", "date", "chapo", "lien")}})
             sid = it.get("source_id", s["id"])
             if sid not in actives or exclu_par_regles(regles, sid, it["titre"]):
                 continue
@@ -407,7 +410,10 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
                 continue  # offres d'emploi, pages administratives…
             if s.get("filtre") == "strict" and not contient(texte.lower(), MOTS_STRICTS):
                 continue
-            if s.get("filtre") is True and not (veille.RE_ARCHEO.search(texte) if s.get("multilingue") else est_archeo(texte)):
+            if s.get("filtre") is True and not (veille._archeo(it["titre"], it["chapo"], it["contenu"]) if s.get("multilingue")
+                                                 else est_archeo(texte)):
+                if examines and examines[-1]["lien"] == it["lien"]:
+                    examines[-1]["raison"] = "hors archéologie"
                 continue
             aid = identifiant(it["lien"])
             if aid in connus or (s.get("facebook") and deja_sur_le_site(it, liens_site)):
@@ -422,8 +428,9 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
                 "source_id": sid,
                 "source": s["nom"],
                 **it,
-                "zone": detecter_zone(texte, s.get("zone", "France")),
-                "periode": detecter_periode(texte),
+                "zone": s["zone"] if s.get("zone_fixe") else detecter_zone(texte, s.get("zone", "France")),
+                # Les mots des périodes sont français et anglais : une autre langue attend d'être traduite.
+                "periode": "" if s.get("multilingue") else detecter_periode(texte),
                 # Crédit à afficher si la source autorise la reprise de ses photos (sources.yaml).
                 "credit_image": s.get("images_autorisees", ""),
                 # Un article sans date vu lors de la toute première lecture d'une source
@@ -433,6 +440,8 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
                 "collecte_le": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             }
             nouveaux.append(fiche)
+            if examines and examines[-1]["lien"] == it["lien"]:
+                examines[-1]["raison"] = "proposé" if fiche["statut"] == "a_valider" else "trop ancien"
             if "facebook.com/" not in it["lien"]:
                 liens_site.append(it["lien"])
         print(f"[{s['id']}] {len(items)} lus")
@@ -455,6 +464,10 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
             w.writerow(["source", "date", "zone", "periode", "titre", "lien"])
             for a in sorted(a_valider, key=lambda a: (a["source_id"], a.get("date") or "")):
                 w.writerow([a["source"], (a.get("date") or "")[:10], a["zone"], a["periode"], a["titre"], a["lien"]])
+        with open(essai.with_name("essai_flux.csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, ["source", "raison", "titre", "date", "chapo", "lien"])
+            w.writeheader()
+            w.writerows(examines)
         if pages:  # tout ce que la veille des pages a examiné, avec la raison de chaque choix
             with open(essai.with_name("essai_pages.csv"), "w", newline="", encoding="utf-8") as f:
                 w = csv.DictWriter(f, ["source", "nom", "filtre", "genre", "raison", "titre", "date", "debut", "fin", "lien"])
@@ -465,6 +478,8 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
     import traduction
     traduction.traduire_toutes(a_valider)
     for f in a_valider:
+        if f.get("langue") and not f["periode"]:
+            f["periode"] = detecter_periode(f"{f['titre']} {f['chapo']}")
         # Les mots à écarter sont surtout notés en français : on les cherche aussi dans le titre traduit.
         if f.get("langue") and exclu_par_regles(regles, f["source_id"], f["titre"]):
             f["statut"] = "rejete"
