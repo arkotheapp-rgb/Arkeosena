@@ -761,5 +761,14 @@
   "filtre": "oui",
   "zone": "Europe",
   "canal": "site"
+ },
+ {
+  "id": "S15fff54446",
+  "nom": "Allemagne : Archäologischer Park Cambodunum, Kempten",
+  "url": "https://www.apc-kempten.de/",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe",
+  "canal": "site"
  }
 ]
