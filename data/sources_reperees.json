@@ -2828,15 +2828,17 @@
  },
  {
   "id": "S112440e18a",
+  "acces": "Page à lire",
+  "releve": "Liste Espagne",
+  "teste_le": "2026-12-31",
   "nom": "Andalucía — Consejería de Cultura y Deporte",
   "url": "https://www.juntadeandalucia.es/organismos/culturaydeporte.html",
   "pays": "Espagne",
-  "zone": "Europe",
   "famille": "Service territorial",
   "priorite": "1",
-  "acces": "Page à lire",
-  "releve": "Liste Espagne",
-  "teste_le": "2026-12-31"
+  "etat": "ecartee",
+  "zone": "Europe",
+  "modifie": true
  },
  {
   "id": "Sb60a097c49",
