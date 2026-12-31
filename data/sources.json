@@ -10,7 +10,13 @@
   "canal": "site",
   "filtre": "non",
   "lu_le": "2026-12-31T13:12:42+00:00",
-  "erreur": "le site refuse la lecture automatique (403)"
+  "erreur": "le site refuse la lecture automatique (403)",
+  "reperees": [
+   "Se67bf6e9a4"
+  ],
+  "pays": "France",
+  "famille": "Autorité nationale",
+  "priorite": "1"
  },
  {
   "id": "eveha",
@@ -24,7 +30,13 @@
   "filtre": "non",
   "lu_le": "2026-12-31T13:12:43+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Sd117002d75"
+  ],
+  "pays": "France",
+  "famille": "Opérateurs de fouilles",
+  "priorite": "1"
  },
  {
   "id": "archeodunum",
@@ -38,7 +50,13 @@
   "filtre": "non",
   "lu_le": "2026-12-31T13:12:44+00:00",
   "nb": 5,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S30a097fd95"
+  ],
+  "pays": "France",
+  "famille": "Opérateurs de fouilles",
+  "priorite": "1"
  },
  {
   "id": "autun",
@@ -52,7 +70,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-31T13:12:45+00:00",
   "nb": 12,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "cnrs-journal",
@@ -66,7 +85,13 @@
   "filtre": "non",
   "lu_le": "2026-12-31T13:12:47+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S7d6020c92f"
+  ],
+  "pays": "France",
+  "famille": "Recherche et universités",
+  "priorite": "1"
  },
  {
   "id": "cnrs-journal-tout",
@@ -80,7 +105,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-31T13:12:47+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "cnrs-inshs",
@@ -94,7 +120,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-31T13:12:48+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "nature",
@@ -119,7 +146,14 @@
   "filtre": "non",
   "lu_le": "2026-12-31T13:12:49+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Sd1084dd01c",
+   "S772f685e02"
+  ],
+  "pays": "France",
+  "famille": "Autorité nationale",
+  "priorite": "1"
  },
  {
   "id": "ccj",
@@ -132,7 +166,13 @@
   "canal": "site",
   "filtre": "non",
   "lu_le": "2026-12-31T13:12:49+00:00",
-  "erreur": "trop de demandes, à réessayer (429)"
+  "erreur": "trop de demandes, à réessayer (429)",
+  "reperees": [
+   "Sc965971926"
+  ],
+  "pays": "France",
+  "famille": "Musées et sites",
+  "priorite": "1"
  },
  {
   "id": "pacea",
@@ -146,7 +186,13 @@
   "filtre": "non",
   "lu_le": "2026-12-31T13:13:14+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S8d6d5e29db"
+  ],
+  "pays": "France",
+  "famille": "Recherche et universités",
+  "priorite": "1"
  },
  {
   "id": "archeorient",
@@ -160,7 +206,13 @@
   "filtre": "non",
   "lu_le": "2026-12-31T13:13:16+00:00",
   "nb": 5,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S6f918067f1"
+  ],
+  "pays": "France",
+  "famille": "Recherche et universités",
+  "priorite": "2"
  },
  {
   "id": "antea",
@@ -174,7 +226,13 @@
   "filtre": "non",
   "lu_le": "2026-12-31T13:13:16+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S9650c6c47f"
+  ],
+  "pays": "France",
+  "famille": "Opérateurs de fouilles",
+  "priorite": "1"
  },
  {
   "id": "loiret",
@@ -188,7 +246,13 @@
   "filtre": "non",
   "lu_le": "2026-12-31T13:13:18+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Sba34eb5e05"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "1"
  },
  {
   "id": "traces",
@@ -202,7 +266,13 @@
   "filtre": "non",
   "lu_le": "2026-12-31T13:13:21+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Sbf55d03874"
+  ],
+  "pays": "France",
+  "famille": "Recherche et universités",
+  "priorite": "2"
  },
  {
   "id": "sda04",
@@ -216,7 +286,13 @@
   "filtre": "non",
   "lu_le": "2026-12-31T13:13:22+00:00",
   "nb": 15,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S5184d6a20c"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "1"
  },
  {
   "id": "paleotime",
@@ -230,7 +306,13 @@
   "filtre": "non",
   "lu_le": "2026-12-31T13:13:23+00:00",
   "nb": 5,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Se6f9efe5c5"
+  ],
+  "pays": "France",
+  "famille": "Opérateurs de fouilles",
+  "priorite": "1"
  },
  {
   "id": "hades",
@@ -244,7 +326,13 @@
   "filtre": "non",
   "lu_le": "2026-12-31T13:13:24+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S5aa81078d1"
+  ],
+  "pays": "France",
+  "famille": "Opérateurs de fouilles",
+  "priorite": "1"
  },
  {
   "id": "arkemine",
@@ -258,7 +346,13 @@
   "filtre": "non",
   "lu_le": "2026-12-31T13:13:25+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Se5ac790515"
+  ],
+  "pays": "France",
+  "famille": "Opérateurs de fouilles",
+  "priorite": "2"
  },
  {
   "id": "pasdecalais",
@@ -272,7 +366,13 @@
   "filtre": "non",
   "lu_le": "2026-12-31T13:13:30+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Sd33cbcef8b"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "1"
  },
  {
   "id": "adlfi",
@@ -286,7 +386,13 @@
   "filtre": "non",
   "lu_le": "2026-12-31T13:13:31+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Seff2040692"
+  ],
+  "pays": "France",
+  "famille": "Recherche et universités",
+  "priorite": "2"
  },
  {
   "id": "baefe",
@@ -300,7 +406,13 @@
   "filtre": "non",
   "lu_le": "2026-12-31T13:13:33+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S7d72d52c23"
+  ],
+  "pays": "France",
+  "famille": "Recherche et universités",
+  "priorite": "2"
  },
  {
   "id": "mom",
@@ -314,7 +426,13 @@
   "filtre": "oui",
   "lu_le": "2026-12-31T13:13:33+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S0072b8457e"
+  ],
+  "pays": "France",
+  "famille": "Recherche et universités",
+  "priorite": "2"
  },
  {
   "id": "arar",
@@ -328,7 +446,13 @@
   "filtre": "oui",
   "lu_le": "2026-12-31T13:13:34+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S4b270cc6b2"
+  ],
+  "pays": "France",
+  "famille": "Recherche et universités",
+  "priorite": "2"
  },
  {
   "id": "aoroc",
@@ -342,7 +466,13 @@
   "filtre": "oui",
   "lu_le": "2026-12-31T13:13:35+00:00",
   "nb": 13,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Sa86606665a"
+  ],
+  "pays": "France",
+  "famille": "Recherche et universités",
+  "priorite": "2"
  },
  {
   "id": "ifao",
@@ -356,7 +486,13 @@
   "filtre": "oui",
   "lu_le": "2026-12-31T13:13:36+00:00",
   "nb": 13,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S98a9843361"
+  ],
+  "pays": "France",
+  "famille": "Recherche et universités",
+  "priorite": "1"
  },
  {
   "id": "ifpo",
@@ -370,7 +506,13 @@
   "filtre": "oui",
   "lu_le": "2026-12-31T13:13:37+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Sbda88e5e39"
+  ],
+  "pays": "France",
+  "famille": "Recherche et universités",
+  "priorite": "2"
  },
  {
   "id": "efa",
@@ -384,7 +526,13 @@
   "filtre": "oui",
   "lu_le": "2026-12-31T13:14:04+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Se0ce475897"
+  ],
+  "pays": "France",
+  "famille": "Recherche et universités",
+  "priorite": "1"
  },
  {
   "id": "efeo",
@@ -398,7 +546,13 @@
   "filtre": "oui",
   "lu_le": "2026-12-31T13:14:05+00:00",
   "nb": 12,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Saad86f23a3"
+  ],
+  "pays": "France",
+  "famille": "Recherche et universités",
+  "priorite": "1"
  },
  {
   "id": "romanite",
@@ -411,7 +565,13 @@
   "canal": "site",
   "filtre": "oui",
   "lu_le": "2026-12-31T13:14:07+00:00",
-  "erreur": "le site refuse la lecture automatique (403)"
+  "erreur": "le site refuse la lecture automatique (403)",
+  "reperees": [
+   "Sdc4de9f604"
+  ],
+  "pays": "France",
+  "famille": "Musées et sites",
+  "priorite": "3"
  },
  {
   "id": "gisacum",
@@ -425,7 +585,13 @@
   "filtre": "oui",
   "lu_le": "2026-12-31T13:14:08+00:00",
   "nb": 5,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S19cf035b62"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "2"
  },
  {
   "id": "atemporelle",
@@ -439,7 +605,13 @@
   "filtre": "oui",
   "lu_le": "2026-12-31T13:14:09+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Sc3d6d57401"
+  ],
+  "pays": "France",
+  "famille": "Opérateurs de fouilles",
+  "priorite": "2"
  },
  {
   "id": "autun-ville",
@@ -453,7 +625,13 @@
   "filtre": "strict",
   "lu_le": "2026-12-31T13:14:09+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Sa3e781f608"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "1"
  },
  {
   "id": "aix",
@@ -467,7 +645,13 @@
   "filtre": "strict",
   "lu_le": "2026-12-31T13:14:12+00:00",
   "nb": 27,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Sb7e0fc4f2b"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "1"
  },
  {
   "id": "besancon",
@@ -481,7 +665,13 @@
   "filtre": "strict",
   "lu_le": "2026-12-31T13:14:13+00:00",
   "nb": 25,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S5ef4fb9ae9"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "2"
  },
  {
   "id": "bethune",
@@ -495,7 +685,13 @@
   "filtre": "strict",
   "lu_le": "2026-12-31T13:14:14+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S2a2a15874b"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "2"
  },
  {
   "id": "seine-et-marne",
@@ -509,7 +705,13 @@
   "filtre": "strict",
   "lu_le": "2026-12-31T13:14:15+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S8e2507e49a"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "2"
  },
  {
   "id": "sete",
@@ -523,7 +725,13 @@
   "filtre": "strict",
   "lu_le": "2026-12-31T13:14:16+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S1d638c41e1"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "2"
  },
  {
   "id": "frejus",
@@ -537,7 +745,13 @@
   "filtre": "strict",
   "lu_le": "2026-12-31T13:14:17+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Se4d8e1842d"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "1"
  },
  {
   "id": "haute-savoie",
@@ -551,7 +765,13 @@
   "filtre": "strict",
   "lu_le": "2026-12-31T13:14:18+00:00",
   "nb": 15,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S358d8ada79"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "2"
  },
  {
   "id": "saint-denis",
@@ -565,7 +785,13 @@
   "filtre": "strict",
   "lu_le": "2026-12-31T13:14:21+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Sa80480f239"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "1"
  },
  {
   "id": "bordeaux-metropole",
@@ -579,7 +805,13 @@
   "filtre": "strict",
   "lu_le": "2026-12-31T13:14:22+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S1b0cbc7b19"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "1"
  },
  {
   "id": "pyrenees-orientales",
@@ -593,7 +825,13 @@
   "filtre": "strict",
   "lu_le": "2026-12-31T13:14:23+00:00",
   "nb": 12,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S0747200e55"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "2"
  },
  {
   "id": "nice",
@@ -607,7 +845,13 @@
   "filtre": "strict",
   "lu_le": "2026-12-31T13:14:24+00:00",
   "nb": 24,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Scf3ffa1424"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "1"
  },
  {
   "id": "laval",
@@ -621,7 +865,13 @@
   "filtre": "strict",
   "lu_le": "2026-12-31T13:14:26+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S3c91fc3f16"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "1"
  },
  {
   "id": "aisne",
@@ -635,7 +885,13 @@
   "filtre": "strict",
   "lu_le": "2026-12-31T13:14:26+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S30f4c8615e"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "1"
  },
  {
   "id": "lot",
@@ -649,7 +905,13 @@
   "filtre": "strict",
   "lu_le": "2026-12-31T13:14:27+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S39b32affde"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "2"
  },
  {
   "id": "facebook",
@@ -663,7 +925,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-31T13:14:28+00:00",
   "nb": 11,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "fb-inrapofficiel",
@@ -673,8 +936,10 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "France",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "France"
  },
  {
   "id": "fb-evehaarcheo",
@@ -684,8 +949,10 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "France",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "France"
  },
  {
   "id": "fb-archeodunum",
@@ -695,8 +962,10 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "France",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "France"
  },
  {
   "id": "fb-arkemine",
@@ -706,8 +975,10 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "France",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "France"
  },
  {
   "id": "fb-paleotime",
@@ -717,8 +988,10 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "France",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "France"
  },
  {
   "id": "fb-archeonationale",
@@ -728,8 +1001,10 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "France",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "France"
  },
  {
   "id": "fb-bibractemusee",
@@ -739,8 +1014,23 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "France",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "France"
+ },
+ {
+  "id": "fb-museeromanitenimes",
+  "nom": "Musée de la Romanité (Nîmes)",
+  "url": "https://www.facebook.com/museeromanitenimes",
+  "usage": "actualites",
+  "origine": "facebook",
+  "actif": true,
+  "flux_groupe": "facebook",
+  "zone": "France",
+  "canal": "facebook",
+  "filtre": "oui",
+  "pays": "France"
  },
  {
   "id": "fb-service.archeo.autun",
@@ -750,8 +1040,10 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "France",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "France"
  },
  {
   "id": "fb-100064564787366",
@@ -761,8 +1053,13 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sdd137f418b"
+  ],
+  "priorite": "1"
  },
  {
   "id": "fb-archaeologie.bs",
@@ -772,8 +1069,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S4b611d67ff"
+  ],
+  "pays": "Suisse",
+  "priorite": "1"
  },
  {
   "id": "fb-archeofribourgfreiburg",
@@ -783,8 +1086,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sa01d885901"
+  ],
+  "pays": "Suisse",
+  "priorite": "1"
  },
  {
   "id": "fb-archeovs",
@@ -794,8 +1103,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Se0058b057f"
+  ],
+  "pays": "Suisse",
+  "priorite": "1"
  },
  {
   "id": "fb-adakantonzug",
@@ -805,8 +1120,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S931df62f68"
+  ],
+  "pays": "Suisse",
+  "priorite": "1"
  },
  {
   "id": "fb-archaeologiezuerich",
@@ -816,8 +1137,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sb20d4917e6"
+  ],
+  "pays": "Suisse",
+  "priorite": "2"
  },
  {
   "id": "fb-culturegr",
@@ -827,8 +1154,16 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S9c09d8985e",
+   "S1058ef39b3"
+  ],
+  "pays": "Grèce",
+  "famille": "Autorité nationale",
+  "priorite": "1"
  },
  {
   "id": "fb-100066520371886",
@@ -838,8 +1173,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sd26ceeaa98"
+  ],
+  "pays": "Grèce",
+  "priorite": "1"
  },
  {
   "id": "fb-61566883615726",
@@ -849,8 +1190,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sbfd1e51e02"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-efaanat",
@@ -860,8 +1207,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S60574e7a1a"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-efadagr",
@@ -871,8 +1224,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S9760ad5f2b"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-efapn",
@@ -882,8 +1241,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sbb50b1f25e"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-100017134577304",
@@ -893,8 +1258,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S8f8a8975ba"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-100080674175470",
@@ -904,8 +1275,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sede7bcda13"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-efamess.gr",
@@ -915,8 +1292,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S840245b304"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-efailias",
@@ -926,8 +1309,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S1d2da27d9c"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-efaaitl",
@@ -937,8 +1326,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S772694a7a4"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-efakef",
@@ -948,8 +1343,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S31bd9d8bad"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-efazakynthos",
@@ -959,8 +1360,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sd9d3ed535d"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-efafeu",
@@ -970,8 +1377,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sd9ea31bb87"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-antiquitiesephoratelarissa",
@@ -981,8 +1394,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S9fe5a8733e"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-100082002069386",
@@ -992,8 +1411,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Scc0089fd76"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-100069143381687",
@@ -1003,8 +1428,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S63e110abed"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-100017404214946",
@@ -1014,8 +1445,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S987ee11fc0"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-100068773424009",
@@ -1025,8 +1462,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sc8fd95aacd"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-100064810026685",
@@ -1036,8 +1479,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S7cefb08a29"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-efachagor",
@@ -1047,8 +1496,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Saeb8287dca"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-eforeiaarxaiotitonpierias",
@@ -1058,8 +1513,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S1cb343d265"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-mouseiodramas",
@@ -1069,8 +1530,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S0ba0f8f019"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-archaelogicalmuseumkomotini",
@@ -1080,8 +1547,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S8e63c624d3"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-evrosephorateantiquities",
@@ -1091,8 +1564,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S7eec34c9bc"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-efalesvou",
@@ -1102,8 +1581,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S1b7bef0820"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-efakyk",
@@ -1113,8 +1598,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S10cf9bc8b0"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-efadod",
@@ -1124,8 +1615,14 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S42b13d9214"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
  },
  {
   "id": "fb-efachanion",
@@ -1135,8 +1632,1263 @@
   "origine": "facebook",
   "actif": true,
   "flux_groupe": "facebook",
+  "zone": "Europe",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S13768b19ed"
+  ],
+  "pays": "Grèce",
+  "priorite": "2"
+ },
+ {
+  "id": "it-musees",
+  "nom": "Italie : Direction générale des musées",
+  "url": "https://musei.cultura.gov.it/feed",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S18756522fb"
+  ],
+  "pays": "Italie",
+  "famille": "Autorité nationale",
+  "priorite": "1"
+ },
+ {
+  "id": "it-subaquatique",
+  "nom": "Italie : Soprintendance nationale du patrimoine subaquatique",
+  "url": "https://patrimoniosubacqueo.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S069000e0ee"
+  ],
+  "pays": "Italie",
+  "famille": "Autorité nationale",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sicile",
+  "nom": "Italie : Région Sicile",
+  "url": "https://www.regione.sicilia.it/feed",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S1b17910ee9"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-ancone",
+  "nom": "Italie, Ancône et Pesaro-Urbino : Soprintendance",
+  "url": "https://sabapancona.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sc5ae9be391"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-naples-metropole",
+  "nom": "Italie, métropole de Naples : Soprintendance",
+  "url": "https://sabapmetna.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S42a10c61de"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-ascoli",
+  "nom": "Italie, Ascoli Piceno, Fermo et Macerata : Soprintendance",
+  "url": "https://sabapascoli.cultura.gov.it/?feed=rss2",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sfa3a818551"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-foggia",
+  "nom": "Italie, Foggia et Barletta-Andria-Trani : Soprintendance",
+  "url": "https://sabapfoggia.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S5cf1f7e147"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-padoue",
+  "nom": "Italie, Padoue, Trévise et Belluno : Soprintendance",
+  "url": "https://sabappdtvbl.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S7f1c9811e4"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-brescia",
+  "nom": "Italie, Bergame et Brescia : Soprintendance",
+  "url": "https://soprintendenzabrescia.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Se0f39a223a"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-lecce",
+  "nom": "Italie, Lecce, Brindisi et Tarente : Soprintendance",
+  "url": "https://sabap-le.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sbc91144c2c"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-caserte",
+  "nom": "Italie, Caserte et Bénévent : Soprintendance",
+  "url": "https://sabapce-bn.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S2d8c0e86ad"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-catanzaro",
+  "nom": "Italie, Catanzaro et Crotone : Soprintendance",
+  "url": "https://sabap-cz-kr.cultura.gov.it/?feed=rss2",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sdfddb544cc"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-chieti",
+  "nom": "Italie, Chieti et Pescara : Soprintendance",
+  "url": "https://sabapchpe.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S3caecfca1b"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-come",
+  "nom": "Italie, Côme, Lecco, Sondrio et Varèse : Soprintendance",
+  "url": "https://sabapcolc.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S2248ead634"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-naples",
+  "nom": "Italie, ville de Naples : Soprintendance",
+  "url": "https://sabap.na.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S6a7d2db13c"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-cosenza",
+  "nom": "Italie, Cosenza : Soprintendance",
+  "url": "https://sabapcs.cultura.gov.it/?feed=rss2",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S6b749a338d"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-cremone",
+  "nom": "Italie, Crémone, Mantoue et Lodi : Soprintendance",
+  "url": "https://sabapcrmnlo.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sd5d212b21a"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-florence",
+  "nom": "Italie, Florence et Prato : Soprintendance",
+  "url": "https://soprintendenzafirenze.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S9d769f26b2"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-frioul",
+  "nom": "Italie, Frioul-Vénétie Julienne : Soprintendance",
+  "url": "https://sabapfvg.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S722a5a6ce7"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-frosinone",
+  "nom": "Italie, Frosinone et Latina : Soprintendance",
+  "url": "https://sabapfrlt.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S042526c0e7"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-aquila",
+  "nom": "Italie, L'Aquila et Teramo : Soprintendance",
+  "url": "https://sabapaqte.cultura.gov.it/?feed=rss2",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sb60f1ce2b1"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-ligurie",
+  "nom": "Italie, Ligurie : Soprintendance",
+  "url": "https://soprintendenzaliguria.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S41616970c9"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-milan",
+  "nom": "Italie, Milan : Soprintendance",
+  "url": "https://sabapmilano.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S9f30d34397"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-molise",
+  "nom": "Italie, Molise : Soprintendance",
+  "url": "https://sabapmolise.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S5089aef461"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-pavie",
+  "nom": "Italie, Pavie et Monza-Brianza : Soprintendance",
+  "url": "https://sabapmbpv.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S0124acc178"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-parme",
+  "nom": "Italie, Parme et Plaisance : Soprintendance",
+  "url": "https://sabap-pr.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S84bba49aa0"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-pise",
+  "nom": "Italie, Pise et Livourne : Soprintendance",
+  "url": "https://sabappisalivorno.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sc10444d6b0"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-ravenne",
+  "nom": "Italie, Ravenne, Forlì-Cesena et Rimini : Soprintendance",
+  "url": "https://soprintendenzaravenna.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S76e8c4caa0"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-reggio-calabre",
+  "nom": "Italie, Reggio de Calabre et Vibo Valentia : Soprintendance",
+  "url": "https://sabap-rc.cultura.gov.it/?feed=rss2",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S5cd9b809cc"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-rome-metropole",
+  "nom": "Italie, métropole de Rome et Rieti : Soprintendance",
+  "url": "https://sabap-met-rm.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S2256ed0205"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-salerne",
+  "nom": "Italie, Salerne et Avellino : Soprintendance",
+  "url": "https://sabap-saav.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S4a1cc3ecde"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-verone",
+  "nom": "Italie, Vérone, Rovigo et Vicence : Soprintendance",
+  "url": "https://sabap-vr.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sbbb772c15e"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-sabap-viterbe",
+  "nom": "Italie, Viterbe et Étrurie méridionale : Soprintendance",
+  "url": "https://sabapviterboetruria.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S7dc534db0f"
+  ],
+  "pays": "Italie",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "it-musee-cagliari",
+  "nom": "Italie : Musées nationaux de Cagliari",
+  "url": "https://museinazionalicagliari.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sd1462f6b9d"
+  ],
+  "pays": "Italie",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "it-musee-reggio",
+  "nom": "Italie : Musée archéologique national de Reggio de Calabre",
+  "url": "https://museoarcheologicoreggiocalabria.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sc6e51438d0"
+  ],
+  "pays": "Italie",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "it-paestum",
+  "nom": "Italie : Parcs archéologiques de Paestum et Velia",
+  "url": "https://parchipaestumvelia.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S1880feb2e3"
+  ],
+  "pays": "Italie",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "it-champs-phlegreens",
+  "nom": "Italie : Parc archéologique des champs Phlégréens",
+  "url": "https://pafleg.cultura.gov.it/?feed=rss2",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S56d5913341"
+  ],
+  "pays": "Italie",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "it-colisee",
+  "nom": "Italie : Parc archéologique du Colisée",
+  "url": "https://colosseo.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S63d5663911"
+  ],
+  "pays": "Italie",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "it-via-appia",
+  "nom": "Italie : Parc archéologique de la via Appia",
+  "url": "https://www.parcoarcheologicoappiaantica.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sd7a87ed9ca"
+  ],
+  "pays": "Italie",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "it-cerveteri",
+  "nom": "Italie : Parc archéologique de Cerveteri et Tarquinia",
+  "url": "https://pact.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sa1da28e178"
+  ],
+  "pays": "Italie",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "it-herculanum",
+  "nom": "Italie : Parc archéologique d'Herculanum",
+  "url": "https://ercolano.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S5dbe429cfe"
+  ],
+  "pays": "Italie",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "it-ostie",
+  "nom": "Italie : Parc archéologique d'Ostie",
+  "url": "https://ostiaantica.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Se9fbce0458"
+  ],
+  "pays": "Italie",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "it-molise-musees",
+  "nom": "Italie : Musées du Molise et parc de Sepino",
+  "url": "https://museimolise.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S237e5279c4"
+  ],
+  "pays": "Italie",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "it-villa-hadriana",
+  "nom": "Italie : Villa d'Hadrien et Villa d'Este",
+  "url": "https://villae.cultura.gov.it/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S695b579213"
+  ],
+  "pays": "Italie",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "it-univ-foggia",
+  "nom": "Italie : Université de Foggia",
+  "url": "https://www.unifg.it/it/rss.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S5a00f5b560"
+  ],
+  "pays": "Italie",
+  "famille": "Recherche et universités",
+  "priorite": "1"
+ },
+ {
+  "id": "es-andalousie",
+  "nom": "Espagne : Junta d'Andalousie",
+  "url": "https://www.juntadeandalucia.es/presidencia/portavoz/rss?seccion=portadaprincipal",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sf0d158aa5a"
+  ],
+  "pays": "Espagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "es-aragon-patrimoine",
+  "nom": "Espagne : Patrimoine culturel d'Aragon",
+  "url": "https://patrimonioculturaldearagon.es/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S2b0998df3d"
+  ],
+  "pays": "Espagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "es-aragon",
+  "nom": "Espagne : Gouvernement d'Aragon",
+  "url": "https://www.aragonhoy.es/rss.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S6ef2a10fed"
+  ],
+  "pays": "Espagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "es-canaries",
+  "nom": "Espagne : Gouvernement des Canaries",
+  "url": "https://www3.gobiernodecanarias.org/noticias/hemeroteca/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S111f05a213"
+  ],
+  "pays": "Espagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "es-el-hierro",
+  "nom": "Espagne : Conseil insulaire d'El Hierro",
+  "url": "https://www.elhierro.es/es/rss.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S799e8a9d06"
+  ],
+  "pays": "Espagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "es-fuerteventura",
+  "nom": "Espagne : Conseil insulaire de Fuerteventura",
+  "url": "https://www.cabildofuer.es/cabildo/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S9dc55b0a22"
+  ],
+  "pays": "Espagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "es-la-palma",
+  "nom": "Espagne : Conseil insulaire de La Palma",
+  "url": "https://www.cabildodelapalma.es/rss.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S6ddc12bdc1"
+  ],
+  "pays": "Espagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "es-castille-la-manche",
+  "nom": "Espagne : Gouvernement de Castille-La Manche",
+  "url": "https://www.castillalamancha.es/rss.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S33293d7600"
+  ],
+  "pays": "Espagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "es-catalogne-patrimoine",
+  "nom": "Espagne : Patrimoine culturel de Catalogne",
+  "url": "https://patrimoni.gencat.cat/rss.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S4044447931"
+  ],
+  "pays": "Espagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "es-catalogne-tribuna",
+  "nom": "Espagne : Service d'archéologie de Catalogne",
+  "url": "https://tribunadarqueologia.blog.gencat.cat/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S2ceee78280"
+  ],
+  "pays": "Espagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "es-galice",
+  "nom": "Espagne : Culture de Galice",
+  "url": "https://www.cultura.gal/rss.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S442ea2f342"
+  ],
+  "pays": "Espagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "es-el-ejido",
+  "nom": "Espagne : Ville d'El Ejido",
+  "url": "https://elejido.es/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Seb979c0ed9"
+  ],
+  "pays": "Espagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "es-musees-galice",
+  "nom": "Espagne : Musées de Galice",
+  "url": "https://museos.xunta.gal/gl/rss.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sce89874d0e"
+  ],
+  "pays": "Espagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "es-baelo-claudia",
+  "nom": "Espagne : Site archéologique de Baelo Claudia",
+  "url": "https://www.museosdeandalucia.es/web/conjuntoarqueologicobaeloclaudia/actualidad/-/asset_publisher/SxfJV5dJvqKr/rss?p_p_cacheability=cacheLevelFull",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S9d253c426c",
+   "Sde6d0e9365"
+  ],
+  "pays": "Espagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "es-carmona",
+  "nom": "Espagne : Site archéologique de Carmona",
+  "url": "https://www.museosdeandalucia.es/web/conjuntoarqueologicodecarmona/actualidad/-/asset_publisher/SxfJV5dJvqKr/rss?p_p_cacheability=cacheLevelFull",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Scbc15f6918",
+   "Sde6d0e9365"
+  ],
+  "pays": "Espagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "es-castulo",
+  "nom": "Espagne : Site archéologique de Cástulo",
+  "url": "https://www.museosdeandalucia.es/web/conjuntoarqueologicodecastulo/actualidad/-/asset_publisher/SxfJV5dJvqKr/rss?p_p_cacheability=cacheLevelFull",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S7fe8a9fee5",
+   "Sde6d0e9365"
+  ],
+  "pays": "Espagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "es-italica",
+  "nom": "Espagne : Site archéologique d'Itálica",
+  "url": "https://www.museosdeandalucia.es/web/conjuntoarqueologicodeitalica/actualidad/-/asset_publisher/SxfJV5dJvqKr/rss?p_p_cacheability=cacheLevelFull",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sf5ae81b3b1",
+   "Sde6d0e9365"
+  ],
+  "pays": "Espagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "es-madinat-al-zahra",
+  "nom": "Espagne : Site archéologique de Madinat al-Zahra",
+  "url": "https://www.museosdeandalucia.es/web/conjuntoarqueologicomadinatalzahra/actualidad/-/asset_publisher/SxfJV5dJvqKr/rss?p_p_cacheability=cacheLevelFull",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S6d55e7c92a",
+   "Sde6d0e9365"
+  ],
+  "pays": "Espagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "es-antequera",
+  "nom": "Espagne : Dolmens d'Antequera",
+  "url": "https://www.museosdeandalucia.es/web/conjuntoarqueologicodolmenesdeantequera/actualidad/-/asset_publisher/SxfJV5dJvqKr/rss?p_p_cacheability=cacheLevelFull",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S5ec6bda2bc",
+   "Sde6d0e9365"
+  ],
+  "pays": "Espagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "es-musee-alicante",
+  "nom": "Espagne : Musée archéologique d'Alicante (MARQ)",
+  "url": "https://www.marqalicante.com/es/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S3123912889"
+  ],
+  "pays": "Espagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "es-musee-grenade",
+  "nom": "Espagne : Musée archéologique de Grenade",
+  "url": "https://www.museosdeandalucia.es/web/museoarqueologicodegranada/actualidad/-/asset_publisher/SxfJV5dJvqKr/rss?p_p_cacheability=cacheLevelFull",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S66e43dea0b",
+   "Sde6d0e9365"
+  ],
+  "pays": "Espagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "es-musee-seville",
+  "nom": "Espagne : Musée archéologique de Séville",
+  "url": "https://www.museosdeandalucia.es/web/museoarqueologicodesevilla/actualidad/-/asset_publisher/SxfJV5dJvqKr/rss?p_p_cacheability=cacheLevelFull",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S2c6b3e062e",
+   "Sde6d0e9365"
+  ],
+  "pays": "Espagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "es-musee-ibiza",
+  "nom": "Espagne : Musée archéologique d'Ibiza et Formentera",
+  "url": "https://maef.eu/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S5e6ff9b597"
+  ],
+  "pays": "Espagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "es-inaph",
+  "nom": "Espagne : Institut d'archéologie de l'Université d'Alicante (INAPH)",
+  "url": "https://inaph.ua.es/es/noticias.rss",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S4c0551ed91"
+  ],
+  "pays": "Espagne",
+  "famille": "Recherche et universités",
+  "priorite": "1"
+ },
+ {
+  "id": "es-icac",
+  "nom": "Espagne : Institut catalan d'archéologie classique (ICAC)",
+  "url": "https://icac.cat/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S83bbbe8e2a"
+  ],
+  "pays": "Espagne",
+  "famille": "Recherche et universités",
+  "priorite": "1"
+ },
+ {
+  "id": "es-univ-alicante",
+  "nom": "Espagne : Université d'Alicante",
+  "url": "https://web.ua.es/es/actualidad-universitaria/revista-digital-de-la-universidad-de-alicante.rss",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S584c0a5461"
+  ],
+  "pays": "Espagne",
+  "famille": "Recherche et universités",
+  "priorite": "1"
+ },
+ {
+  "id": "es-univ-grenade",
+  "nom": "Espagne : Université de Grenade",
+  "url": "https://canal.ugr.es/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Se8ab47aefe"
+  ],
+  "pays": "Espagne",
+  "famille": "Recherche et universités",
+  "priorite": "1"
+ },
+ {
+  "id": "es-univ-la-laguna",
+  "nom": "Espagne : Université de La Laguna",
+  "url": "https://www.ull.es/portal/noticias/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S4256a663af"
+  ],
+  "pays": "Espagne",
+  "famille": "Recherche et universités",
+  "priorite": "1"
  },
  {
   "id": "S085849efe9",
@@ -1164,7 +2916,12 @@
   "filtre": "oui",
   "lu_le": "2026-12-31T11:55:58+00:00",
   "proposes": 0,
-  "erreur": "certificat de sécurité du site invalide"
+  "erreur": "certificat de sécurité du site invalide",
+  "reperees": [
+   "S833e9d9112"
+  ],
+  "pays": "Égypte",
+  "famille": "Relais public"
  },
  {
   "id": "S831a10fc43",
@@ -1178,7 +2935,11 @@
   "filtre": "oui",
   "lu_le": "2026-12-31T13:14:29+00:00",
   "proposes": 0,
-  "erreur": "certificat de sécurité du site invalide"
+  "erreur": "certificat de sécurité du site invalide",
+  "reperees": [
+   "S9b34fc280b"
+  ],
+  "pays": "Albanie"
  },
  {
   "id": "S1e9c461523",
@@ -1192,7 +2953,11 @@
   "filtre": "oui",
   "lu_le": "2026-12-31T13:14:29+00:00",
   "nb": 9,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S06dfbf38a2"
+  ],
+  "pays": "Allemagne"
  },
  {
   "id": "S5b45a0a352",
@@ -1206,7 +2971,12 @@
   "filtre": "oui",
   "lu_le": "2026-12-31T13:14:29+00:00",
   "nb": 19,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S4f4b1f2475"
+  ],
+  "pays": "Andorre",
+  "famille": "Autorité nationale"
  },
  {
   "id": "S7a2d6fc343",
@@ -1217,7 +2987,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S8eea37b5d4"
+  ],
+  "pays": "Arménie"
  },
  {
   "id": "Sb8e2803bac",
@@ -1228,7 +3002,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S50d688ca8a"
+  ],
+  "pays": "Autriche"
  },
  {
   "id": "Seab5946acf",
@@ -1239,7 +3017,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S4dc03490cd"
+  ],
+  "pays": "Azerbaïdjan"
  },
  {
   "id": "Sa0c2ca79d4",
@@ -1250,7 +3032,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S630be24fa2"
+  ],
+  "pays": "Belgique"
  },
  {
   "id": "S9559a31c67",
@@ -1261,7 +3047,8 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "Belgique"
  },
  {
   "id": "S9bde66425f",
@@ -1272,7 +3059,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sde9cccafb3"
+  ],
+  "pays": "Belgique"
  },
  {
   "id": "S0b11f6b005",
@@ -1283,7 +3074,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S0a971719d8"
+  ],
+  "pays": "Biélorussie"
  },
  {
   "id": "Se29e4dd35f",
@@ -1294,7 +3089,12 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S21d61fd345"
+  ],
+  "pays": "Bosnie-Herzégovine",
+  "famille": "Autorité nationale"
  },
  {
   "id": "Sc2c88d8d9a",
@@ -1305,7 +3105,8 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "Bosnie-Herzégovine"
  },
  {
   "id": "Sbea7547c77",
@@ -1316,7 +3117,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S17c009ad76"
+  ],
+  "pays": "Bulgarie"
  },
  {
   "id": "S0429b5f340",
@@ -1327,7 +3132,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sc15147cf97"
+  ],
+  "pays": "Chypre"
  },
  {
   "id": "S209bd3d3b0",
@@ -1338,7 +3147,12 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sc8be9844bf"
+  ],
+  "pays": "Croatie",
+  "famille": "Autorité nationale"
  },
  {
   "id": "S66b713ad21",
@@ -1349,7 +3163,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sbcbfc6db44"
+  ],
+  "pays": "Danemark"
  },
  {
   "id": "S543a18dc6d",
@@ -1360,7 +3178,14 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S87ad68617a",
+   "S9ec4574927"
+  ],
+  "pays": "Espagne",
+  "famille": "Autorité nationale",
+  "priorite": "1"
  },
  {
   "id": "Se3dcbc4c6e",
@@ -1371,7 +3196,12 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sefa1f32398"
+  ],
+  "pays": "Estonie",
+  "famille": "Autorité nationale"
  },
  {
   "id": "S033b4a5cef",
@@ -1382,7 +3212,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S560b227b75"
+  ],
+  "pays": "Finlande"
  },
  {
   "id": "S0e8f81e064",
@@ -1393,7 +3227,11 @@
   "actif": true,
   "zone": "France",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S772f685e02"
+  ],
+  "pays": "France"
  },
  {
   "id": "Sceae97a3c9",
@@ -1404,7 +3242,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S81092319c0"
+  ],
+  "pays": "Géorgie"
  },
  {
   "id": "Sb86582e5d7",
@@ -1416,7 +3258,12 @@
   "zone": "Europe",
   "note": "Son site refuse la lecture automatique, mais il publie bien ses communiqués. Sa page Facebook est dans la liste suivie par RSS.app.",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S1058ef39b3"
+  ],
+  "pays": "Grèce",
+  "famille": "Autorité nationale"
  },
  {
   "id": "S38bc73e3f6",
@@ -1427,7 +3274,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sbe8d16946b"
+  ],
+  "pays": "Hongrie"
  },
  {
   "id": "S0c2c282166",
@@ -1438,7 +3289,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S744b20bd44"
+  ],
+  "pays": "Irlande"
  },
  {
   "id": "S7660fa91f4",
@@ -1449,7 +3304,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Scad43d5358"
+  ],
+  "pays": "Islande"
  },
  {
   "id": "S0bc6ff5fd0",
@@ -1460,7 +3319,12 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sc33b9521c2"
+  ],
+  "pays": "Italie",
+  "famille": "Autorité nationale"
  },
  {
   "id": "Sa706d71040",
@@ -1471,7 +3335,13 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S91ba8dc86f"
+  ],
+  "pays": "Italie",
+  "famille": "Autorité nationale",
+  "priorite": "1"
  },
  {
   "id": "Scb780f0b36",
@@ -1482,7 +3352,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S011cbe072a"
+  ],
+  "pays": "Kosovo"
  },
  {
   "id": "S8710545ff7",
@@ -1493,7 +3367,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sa126245a46"
+  ],
+  "pays": "Lettonie"
  },
  {
   "id": "S33ced2e63d",
@@ -1504,7 +3382,8 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "Liechtenstein"
  },
  {
   "id": "Sa46a62f1a6",
@@ -1515,7 +3394,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sa4a05f212e"
+  ],
+  "pays": "Lituanie"
  },
  {
   "id": "S4d258cf56a",
@@ -1526,7 +3409,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S9e9eb798dc"
+  ],
+  "pays": "Luxembourg"
  },
  {
   "id": "Sa1d95d415d",
@@ -1537,7 +3424,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S7bfa6e34d2"
+  ],
+  "pays": "Macédoine du Nord"
  },
  {
   "id": "S5ad2527afc",
@@ -1548,7 +3439,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S6cc025337b"
+  ],
+  "pays": "Malte"
  },
  {
   "id": "S91560f1eff",
@@ -1559,7 +3454,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sd3edf6f8c8"
+  ],
+  "pays": "Moldavie"
  },
  {
   "id": "S17435cf779",
@@ -1570,7 +3469,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S5f3dc44f27"
+  ],
+  "pays": "Monaco"
  },
  {
   "id": "S3c79991b44",
@@ -1581,7 +3484,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Se4dc749640"
+  ],
+  "pays": "Monténégro"
  },
  {
   "id": "S8a7dfbb068",
@@ -1592,7 +3499,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S8f7b45dbd1"
+  ],
+  "pays": "Norvège"
  },
  {
   "id": "S8a50886812",
@@ -1603,7 +3514,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S6f714e093c"
+  ],
+  "pays": "Pays-Bas"
  },
  {
   "id": "S8af0fe45db",
@@ -1614,7 +3529,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S75b5af0136"
+  ],
+  "pays": "Pologne"
  },
  {
   "id": "S52a7cb1acb",
@@ -1625,7 +3544,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sb7d79b7e3c"
+  ],
+  "pays": "Portugal"
  },
  {
   "id": "S6fe5d97f13",
@@ -1636,7 +3559,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Scf1051013d"
+  ],
+  "pays": "Roumanie"
  },
  {
   "id": "S2472125c75",
@@ -1647,7 +3574,8 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "Royaume-Uni"
  },
  {
   "id": "Seb2535f0cf",
@@ -1658,7 +3586,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sa4187a9766"
+  ],
+  "pays": "Russie"
  },
  {
   "id": "S77abf279ff",
@@ -1669,7 +3601,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S1f2f5639e6"
+  ],
+  "pays": "Saint-Marin"
  },
  {
   "id": "S2d28fc9758",
@@ -1680,7 +3616,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S2983b820ec"
+  ],
+  "pays": "Serbie"
  },
  {
   "id": "S4d6adcbf2e",
@@ -1691,7 +3631,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S7546e9725b"
+  ],
+  "pays": "Slovaquie"
  },
  {
   "id": "S8048416b0b",
@@ -1702,7 +3646,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S141522beda"
+  ],
+  "pays": "Slovénie"
  },
  {
   "id": "Sb39069ea4c",
@@ -1713,7 +3661,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sebc42deed8"
+  ],
+  "pays": "Suède"
  },
  {
   "id": "S618152269a",
@@ -1724,7 +3676,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S815aaf891c"
+  ],
+  "pays": "Suisse"
  },
  {
   "id": "Sea1fc85abf",
@@ -1735,7 +3691,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Secb2684498"
+  ],
+  "pays": "Tchéquie"
  },
  {
   "id": "S440fe2d27e",
@@ -1746,7 +3706,12 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sb81767bb7d"
+  ],
+  "pays": "Turquie",
+  "famille": "Autorité nationale"
  },
  {
   "id": "S460bf4c86f",
@@ -1757,7 +3722,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "Sf9ede747c6"
+  ],
+  "pays": "Ukraine"
  },
  {
   "id": "S325de863ed",
@@ -1768,7 +3737,11 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S78123dff9d"
+  ],
+  "pays": "Vatican"
  },
  {
   "id": "Sd39465d5bb",
@@ -1780,7 +3753,8 @@
   "zone": "Europe",
   "note": "Son site refuse la lecture automatique.",
   "canal": "site",
-  "filtre": "non"
+  "filtre": "non",
+  "pays": "Suisse"
  },
  {
   "id": "S05925b2862",
@@ -1792,7 +3766,12 @@
   "zone": "Europe",
   "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés.",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S2e05b1395f"
+  ],
+  "pays": "Suisse",
+  "famille": "Service territorial"
  },
  {
   "id": "S9848100d5e",
@@ -1804,7 +3783,8 @@
   "zone": "Europe",
   "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés.",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "Suisse"
  },
  {
   "id": "S2657fb7ad3",
@@ -1816,7 +3796,12 @@
   "zone": "Europe",
   "note": "Son site ne répond pas à la collecte.",
   "canal": "site",
-  "filtre": "non"
+  "filtre": "non",
+  "reperees": [
+   "S64a83416d6"
+  ],
+  "pays": "Suisse",
+  "famille": "Service territorial"
  },
  {
   "id": "S6d0a39cb05",
@@ -1828,7 +3813,12 @@
   "zone": "Europe",
   "note": "Son site affiche ses nouvelles par un programme que la collecte n'exécute pas.",
   "canal": "site",
-  "filtre": "non"
+  "filtre": "non",
+  "reperees": [
+   "Sa3a6d93eef"
+  ],
+  "pays": "Suisse",
+  "famille": "Service territorial"
  },
  {
   "id": "S3704216a11",
@@ -1840,7 +3830,8 @@
   "zone": "Europe",
   "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés. Le site du service archéologique (archaeologie.bs.ch) ne répond pas à la collecte. Sa page Facebook est dans la liste suivie par RSS.app.",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "Suisse"
  },
  {
   "id": "Sb089ae0f95",
@@ -1851,7 +3842,8 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "non"
+  "filtre": "non",
+  "pays": "Suisse"
  },
  {
   "id": "S5f2b434e18",
@@ -1863,7 +3855,12 @@
   "zone": "Europe",
   "note": "Son site ne répond pas à la collecte.",
   "canal": "site",
-  "filtre": "non"
+  "filtre": "non",
+  "reperees": [
+   "S7df0f202d4"
+  ],
+  "pays": "Suisse",
+  "famille": "Service territorial"
  },
  {
   "id": "Sb7b5d1d650",
@@ -1875,7 +3872,12 @@
   "zone": "Europe",
   "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés.",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "See3b5da469"
+  ],
+  "pays": "Suisse",
+  "famille": "Service territorial"
  },
  {
   "id": "S064cb81dd3",
@@ -1886,7 +3888,8 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "non"
+  "filtre": "non",
+  "pays": "Suisse"
  },
  {
   "id": "Sb45c1dfb06",
@@ -1898,7 +3901,12 @@
   "zone": "Europe",
   "note": "Le certificat de sécurité de son site est mal installé : la collecte ne peut pas le lire.",
   "canal": "site",
-  "filtre": "non"
+  "filtre": "non",
+  "reperees": [
+   "S42eb39c7f4"
+  ],
+  "pays": "Suisse",
+  "famille": "Service territorial"
  },
  {
   "id": "Seaade8f0de",
@@ -1910,7 +3918,8 @@
   "zone": "Europe",
   "note": "Cette page ne date pas ses nouvelles : seules celles ajoutées après la première lecture sont proposées.",
   "canal": "site",
-  "filtre": "non"
+  "filtre": "non",
+  "pays": "Suisse"
  },
  {
   "id": "Sc59a323819",
@@ -1922,7 +3931,12 @@
   "zone": "Europe",
   "note": "Son site ne répond pas à la collecte.",
   "canal": "site",
-  "filtre": "non"
+  "filtre": "non",
+  "reperees": [
+   "Sba5c34a18c"
+  ],
+  "pays": "Suisse",
+  "famille": "Service territorial"
  },
  {
   "id": "S175f118ad5",
@@ -1934,7 +3948,8 @@
   "zone": "Europe",
   "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés.",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "Suisse"
  },
  {
   "id": "Se96a626d6e",
@@ -1946,7 +3961,8 @@
   "zone": "Europe",
   "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés.",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "Suisse"
  },
  {
   "id": "S15932eb712",
@@ -1958,7 +3974,12 @@
   "zone": "Europe",
   "note": "Son site ne répond pas à la collecte.",
   "canal": "site",
-  "filtre": "non"
+  "filtre": "non",
+  "reperees": [
+   "Sf57617e011"
+  ],
+  "pays": "Suisse",
+  "famille": "Service territorial"
  },
  {
   "id": "S37d270b023",
@@ -1970,7 +3991,8 @@
   "zone": "Europe",
   "note": "Son site affiche ses nouvelles par un programme que la collecte n'exécute pas.",
   "canal": "site",
-  "filtre": "non"
+  "filtre": "non",
+  "pays": "Suisse"
  },
  {
   "id": "S6f1cb5aaa7",
@@ -1982,7 +4004,12 @@
   "zone": "Europe",
   "note": "Son site ne répond pas à la collecte.",
   "canal": "site",
-  "filtre": "non"
+  "filtre": "non",
+  "reperees": [
+   "S368ca6f86c"
+  ],
+  "pays": "Suisse",
+  "famille": "Service territorial"
  },
  {
   "id": "S8de43c5fa2",
@@ -1994,7 +4021,8 @@
   "zone": "Europe",
   "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés.",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "Suisse"
  },
  {
   "id": "S0099ee6c16",
@@ -2006,7 +4034,12 @@
   "zone": "Europe",
   "note": "Son site ne répond pas à la collecte.",
   "canal": "site",
-  "filtre": "non"
+  "filtre": "non",
+  "reperees": [
+   "S63226ad7c2"
+  ],
+  "pays": "Suisse",
+  "famille": "Service territorial"
  },
  {
   "id": "Sf452ae9260",
@@ -2018,7 +4051,8 @@
   "zone": "Europe",
   "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés.",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "Suisse"
  },
  {
   "id": "Sbdbf04e11b",
@@ -2030,7 +4064,12 @@
   "zone": "Europe",
   "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés.",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "reperees": [
+   "S75d03bd833"
+  ],
+  "pays": "Suisse",
+  "famille": "Service territorial"
  },
  {
   "id": "S61090bfd2d",
@@ -2042,7 +4081,12 @@
   "zone": "Europe",
   "note": "Son site refuse la lecture automatique.",
   "canal": "site",
-  "filtre": "non"
+  "filtre": "non",
+  "reperees": [
+   "Sb73423b024"
+  ],
+  "pays": "Suisse",
+  "famille": "Service territorial"
  },
  {
   "id": "Sf81d9c4f2f",
@@ -2054,7 +4098,8 @@
   "zone": "Europe",
   "note": "Son site ne répond pas à la collecte. Sa page Facebook est dans la liste suivie par RSS.app.",
   "canal": "facebook",
-  "filtre": "non"
+  "filtre": "non",
+  "pays": "Suisse"
  },
  {
   "id": "Sd108e75abe",
@@ -2065,7 +4110,8 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "Suisse"
  },
  {
   "id": "S0df8722e8e",
@@ -2077,7 +4123,8 @@
   "zone": "Europe",
   "note": "Le service publie surtout sur Instagram (@adzuerich).",
   "canal": "instagram",
-  "filtre": "non"
+  "filtre": "non",
+  "pays": "Suisse"
  },
  {
   "id": "S43ca4518aa",
@@ -2089,7 +4136,8 @@
   "zone": "Europe",
   "note": "Son site annonce surtout la vie de l'association. Ses nouvelles des fouilles passent par Facebook. Sa page Facebook est dans la liste suivie par RSS.app.",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "Suisse"
  },
  {
   "id": "S7a704238bb",
@@ -2101,7 +4149,8 @@
   "zone": "Europe",
   "note": "Le site annonce surtout des horaires et des visites. Sa page Facebook est dans la liste suivie par RSS.app.",
   "canal": "facebook",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "Grèce"
  },
  {
   "id": "Sff64001583",
@@ -2112,7 +4161,8 @@
   "actif": true,
   "zone": "Europe",
   "canal": "site",
-  "filtre": "oui"
+  "filtre": "oui",
+  "pays": "Grèce"
  },
  {
   "id": "M0107-agenda",
@@ -2127,7 +4177,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:05+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1174-actualites",
@@ -2143,7 +4194,8 @@
   "lu_le": "2026-12-30T23:26:05+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M1174-expositions",
@@ -2159,7 +4211,8 @@
   "lu_le": "2026-12-30T23:26:07+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M1174-agenda",
@@ -2175,7 +4228,8 @@
   "lu_le": "2026-12-30T23:26:08+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0978-agenda",
@@ -2190,7 +4244,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:05+00:00",
   "nb": 56,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0980-agenda",
@@ -2206,7 +4261,8 @@
   "lu_le": "2026-12-30T23:26:05+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0982-agenda",
@@ -2221,7 +4277,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:05+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0987-actualites",
@@ -2236,7 +4293,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:05+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0987-expositions",
@@ -2251,7 +4309,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:07+00:00",
   "nb": 5,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0989-actualites",
@@ -2266,7 +4325,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:05+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0989-agenda",
@@ -2281,7 +4341,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:08+00:00",
   "nb": 7,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0990-agenda",
@@ -2297,7 +4358,8 @@
   "lu_le": "2026-12-30T23:26:05+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M1000-agenda",
@@ -2312,7 +4374,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:05+00:00",
   "nb": 5,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A004-actualites",
@@ -2327,7 +4390,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:05+00:00",
   "nb": 9,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A004-agenda",
@@ -2342,7 +4406,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:08+00:00",
   "nb": 60,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0123-actualites",
@@ -2357,7 +4422,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:05+00:00",
   "nb": 33,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0123-expositions",
@@ -2372,7 +4438,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:08+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0123-agenda",
@@ -2388,7 +4455,8 @@
   "lu_le": "2026-12-30T23:26:10+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M1036-actualites",
@@ -2403,7 +4471,13 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:05+00:00",
   "nb": 7,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S36643dbc4f"
+  ],
+  "pays": "France",
+  "famille": "Musées et sites",
+  "priorite": "2"
  },
  {
   "id": "M1036-expositions",
@@ -2418,7 +4492,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:07+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1036-agenda",
@@ -2433,7 +4508,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:08+00:00",
   "nb": 5,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1156-actualites",
@@ -2448,7 +4524,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:06+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique"
+  "erreur": "le site refuse la lecture automatique",
+  "pays": "France"
  },
  {
   "id": "M1156-expositions",
@@ -2463,7 +4540,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:07+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique"
+  "erreur": "le site refuse la lecture automatique",
+  "pays": "France"
  },
  {
   "id": "M1156-agenda",
@@ -2478,7 +4556,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:08+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique"
+  "erreur": "le site refuse la lecture automatique",
+  "pays": "France"
  },
  {
   "id": "M1043-agenda",
@@ -2493,7 +4572,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:06+00:00",
   "nb": 15,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0131-agenda",
@@ -2509,7 +4589,8 @@
   "lu_le": "2026-12-30T23:26:07+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0138-actualites",
@@ -2524,7 +4605,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:07+00:00",
   "nb": 12,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0138-expositions",
@@ -2539,7 +4621,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:09+00:00",
   "nb": 9,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0138-agenda",
@@ -2554,7 +4637,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:10+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0346-expositions",
@@ -2570,7 +4654,8 @@
   "lu_le": "2026-12-30T23:26:08+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0346-agenda",
@@ -2585,7 +4670,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:10+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1199-actualites",
@@ -2601,7 +4687,13 @@
   "lu_le": "2026-12-30T23:26:08+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "reperees": [
+   "S1c2216a043"
+  ],
+  "pays": "France",
+  "famille": "Musées et sites",
+  "priorite": "1"
  },
  {
   "id": "M0180-expositions",
@@ -2616,7 +4708,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:08+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0180-agenda",
@@ -2631,7 +4724,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:10+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1200-expositions",
@@ -2646,7 +4740,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:08+00:00",
   "proposes": 0,
-  "erreur": "page introuvable (404)"
+  "erreur": "page introuvable (404)",
+  "pays": "France"
  },
  {
   "id": "M1200-agenda",
@@ -2662,7 +4757,8 @@
   "lu_le": "2026-12-30T23:26:10+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "A038-actualites",
@@ -2677,7 +4773,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:09+00:00",
   "nb": 60,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A038-agenda",
@@ -2692,7 +4789,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:12+00:00",
   "nb": 12,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0221-actualites",
@@ -2707,7 +4805,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:09+00:00",
   "nb": 48,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0221-expositions",
@@ -2723,7 +4822,8 @@
   "lu_le": "2026-12-30T23:26:11+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0221-agenda",
@@ -2738,7 +4838,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:12+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0252-expositions",
@@ -2754,7 +4855,8 @@
   "lu_le": "2026-12-30T23:26:09+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0252-agenda",
@@ -2770,7 +4872,8 @@
   "lu_le": "2026-12-30T23:26:11+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0259-actualites",
@@ -2785,7 +4888,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:09+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0259-expositions",
@@ -2800,7 +4904,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:11+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0259-agenda",
@@ -2816,7 +4921,8 @@
   "lu_le": "2026-12-30T23:26:12+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0287-agenda",
@@ -2832,7 +4938,8 @@
   "lu_le": "2026-12-30T23:26:09+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0327-actualites",
@@ -2847,7 +4954,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:09+00:00",
   "nb": 4,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0327-expositions",
@@ -2862,7 +4970,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:11+00:00",
   "nb": 24,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0327-agenda",
@@ -2877,7 +4986,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:12+00:00",
   "nb": 4,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0015-actualites",
@@ -2893,7 +5003,8 @@
   "lu_le": "2026-12-30T23:26:10+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0015-agenda",
@@ -2908,7 +5019,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:12+00:00",
   "nb": 11,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0025-actualites",
@@ -2923,7 +5035,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:10+00:00",
   "nb": 60,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0025-agenda",
@@ -2938,7 +5051,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:13+00:00",
   "nb": 7,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0790-actualites",
@@ -2953,7 +5067,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:11+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0790-expositions",
@@ -2969,7 +5084,8 @@
   "lu_le": "2026-12-30T23:26:14+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0790-agenda",
@@ -2985,7 +5101,8 @@
   "lu_le": "2026-12-30T23:26:17+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "A025-actualites",
@@ -3000,7 +5117,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:11+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0612-agenda",
@@ -3015,7 +5133,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:11+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0800-expositions",
@@ -3031,7 +5150,8 @@
   "lu_le": "2026-12-30T23:26:11+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0800-agenda",
@@ -3046,7 +5166,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:13+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0696-actualites",
@@ -3061,7 +5182,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:11+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique"
+  "erreur": "le site refuse la lecture automatique",
+  "pays": "France"
  },
  {
   "id": "M0733-actualites",
@@ -3076,7 +5198,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:11+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0733-expositions",
@@ -3091,7 +5214,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:14+00:00",
   "nb": 6,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0733-agenda",
@@ -3106,7 +5230,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:15+00:00",
   "nb": 11,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0839-expositions",
@@ -3121,7 +5246,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:12+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0839-agenda",
@@ -3136,7 +5262,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:21+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0074-actualites",
@@ -3151,7 +5278,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:12+00:00",
   "nb": 24,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0074-agenda",
@@ -3167,7 +5295,8 @@
   "lu_le": "2026-12-30T23:26:17+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0504-agenda",
@@ -3182,7 +5311,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:13+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A036-actualites",
@@ -3197,7 +5327,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:13+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A036-agenda",
@@ -3213,7 +5344,8 @@
   "lu_le": "2026-12-30T23:26:16+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0848-agenda",
@@ -3229,7 +5361,8 @@
   "lu_le": "2026-12-30T23:26:13+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M1097-actualites",
@@ -3244,7 +5377,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:13+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1097-expositions",
@@ -3259,7 +5393,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:14+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0544-actualites",
@@ -3274,7 +5409,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:13+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0544-agenda",
@@ -3289,7 +5425,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:15+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0545-actualites",
@@ -3305,7 +5442,8 @@
   "lu_le": "2026-12-30T23:26:13+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0545-agenda",
@@ -3321,7 +5459,8 @@
   "lu_le": "2026-12-30T23:26:16+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M1176-actualites",
@@ -3337,7 +5476,8 @@
   "lu_le": "2026-12-30T23:26:13+00:00",
   "nb": 10,
   "proposes": 0,
-  "flux": "https://www.villedebram.fr/category/actualite/feed/"
+  "flux": "https://www.villedebram.fr/category/actualite/feed/",
+  "pays": "France"
  },
  {
   "id": "M0441-expositions",
@@ -3352,7 +5492,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:14+00:00",
   "nb": 7,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0441-agenda",
@@ -3367,7 +5508,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:16+00:00",
   "nb": 5,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1214-expositions",
@@ -3382,7 +5524,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:14+00:00",
   "nb": 7,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1214-agenda",
@@ -3397,7 +5540,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:17+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0455-actualites",
@@ -3412,7 +5556,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:14+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique (403)"
+  "erreur": "le site refuse la lecture automatique (403)",
+  "pays": "France"
  },
  {
   "id": "M0455-expositions",
@@ -3427,7 +5572,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:16+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique (403)"
+  "erreur": "le site refuse la lecture automatique (403)",
+  "pays": "France"
  },
  {
   "id": "M0455-agenda",
@@ -3442,7 +5588,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:17+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique (403)"
+  "erreur": "le site refuse la lecture automatique (403)",
+  "pays": "France"
  },
  {
   "id": "M0556-actualites",
@@ -3457,7 +5604,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:15+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0556-agenda",
@@ -3472,7 +5620,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:16+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A011-expositions",
@@ -3487,7 +5636,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:16+00:00",
   "nb": 1,
-  "proposes": 1
+  "proposes": 1,
+  "pays": "France"
  },
  {
   "id": "M0560-actualites",
@@ -3503,7 +5653,8 @@
   "lu_le": "2026-12-30T23:26:16+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0560-agenda",
@@ -3519,7 +5670,8 @@
   "lu_le": "2026-12-30T23:26:17+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0465-actualites",
@@ -3534,7 +5686,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:17+00:00",
   "proposes": 0,
-  "erreur": "le site ne répond pas"
+  "erreur": "le site ne répond pas",
+  "pays": "France"
  },
  {
   "id": "M0465-agenda",
@@ -3549,7 +5702,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:58+00:00",
   "proposes": 0,
-  "erreur": "le site ne répond pas"
+  "erreur": "le site ne répond pas",
+  "pays": "France"
  },
  {
   "id": "M0472-expositions",
@@ -3564,7 +5718,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:17+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0472-agenda",
@@ -3579,7 +5734,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:19+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0475-agenda",
@@ -3594,7 +5750,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:18+00:00",
   "nb": 15,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0483-agenda",
@@ -3609,7 +5766,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:18+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0575-actualites",
@@ -3624,7 +5782,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:18+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0580-actualites",
@@ -3639,7 +5798,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:18+00:00",
   "nb": 14,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0581-agenda",
@@ -3654,7 +5814,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:19+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0585-actualites",
@@ -3669,7 +5830,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:19+00:00",
   "nb": 9,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0585-agenda",
@@ -3684,7 +5846,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:21+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0493-actualites",
@@ -3699,7 +5862,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:19+00:00",
   "nb": 5,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0498-actualites",
@@ -3714,7 +5878,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:19+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0498-agenda",
@@ -3729,7 +5894,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:21+00:00",
   "nb": 7,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1210-actualites",
@@ -3744,7 +5910,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:19+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique"
+  "erreur": "le site refuse la lecture automatique",
+  "pays": "France"
  },
  {
   "id": "M1210-agenda",
@@ -3759,7 +5926,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:20+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique"
+  "erreur": "le site refuse la lecture automatique",
+  "pays": "France"
  },
  {
   "id": "M0765-expositions",
@@ -3774,7 +5942,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:19+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique (403)"
+  "erreur": "le site refuse la lecture automatique (403)",
+  "pays": "France"
  },
  {
   "id": "M0765-agenda",
@@ -3789,7 +5958,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:20+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique (403)"
+  "erreur": "le site refuse la lecture automatique (403)",
+  "pays": "France"
  },
  {
   "id": "A045-actualites",
@@ -3804,7 +5974,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:20+00:00",
   "nb": 4,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A045-agenda",
@@ -3819,7 +5990,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:22+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0868-agenda",
@@ -3834,7 +6006,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:20+00:00",
   "nb": 7,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0874-actualites",
@@ -3849,7 +6022,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:20+00:00",
   "nb": 16,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0874-expositions",
@@ -3864,7 +6038,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:21+00:00",
   "nb": 14,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0874-agenda",
@@ -3880,7 +6055,8 @@
   "lu_le": "2026-12-30T23:26:22+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0883-actualites",
@@ -3895,7 +6071,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:20+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0883-agenda",
@@ -3911,7 +6088,8 @@
   "lu_le": "2026-12-30T23:26:21+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0885-actualites",
@@ -3926,7 +6104,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:21+00:00",
   "nb": 9,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0885-expositions",
@@ -3941,7 +6120,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:24+00:00",
   "nb": 14,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0891-expositions",
@@ -3956,7 +6136,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:21+00:00",
   "proposes": 0,
-  "erreur": "le site ne répond pas"
+  "erreur": "le site ne répond pas",
+  "pays": "France"
  },
  {
   "id": "M0891-agenda",
@@ -3971,7 +6152,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:47+00:00",
   "proposes": 0,
-  "erreur": "erreur du site (502)"
+  "erreur": "erreur du site (502)",
+  "pays": "France"
  },
  {
   "id": "M0919-expositions",
@@ -3986,7 +6168,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:21+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0919-agenda",
@@ -4001,7 +6184,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:23+00:00",
   "nb": 4,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0918-actualites",
@@ -4016,7 +6200,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:22+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0918-expositions",
@@ -4031,7 +6216,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:23+00:00",
   "nb": 16,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0918-agenda",
@@ -4046,7 +6232,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:24+00:00",
   "nb": 19,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0936-actualites",
@@ -4061,7 +6248,13 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:22+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "Se4d8e1842d"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "1"
  },
  {
   "id": "M0936-expositions",
@@ -4077,7 +6270,8 @@
   "lu_le": "2026-12-30T23:26:24+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0936-agenda",
@@ -4092,7 +6286,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:27+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M5003-actualites",
@@ -4107,7 +6302,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:22+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique"
+  "erreur": "le site refuse la lecture automatique",
+  "pays": "France"
  },
  {
   "id": "M5003-expositions",
@@ -4122,7 +6318,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:23+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique"
+  "erreur": "le site refuse la lecture automatique",
+  "pays": "France"
  },
  {
   "id": "M5003-agenda",
@@ -4137,7 +6334,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:24+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique"
+  "erreur": "le site refuse la lecture automatique",
+  "pays": "France"
  },
  {
   "id": "M0382-actualites",
@@ -4152,7 +6350,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:22+00:00",
   "nb": 29,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0382-expositions",
@@ -4167,7 +6366,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:24+00:00",
   "nb": 14,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0382-agenda",
@@ -4182,7 +6382,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:26+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0436-actualites",
@@ -4197,7 +6398,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:22+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0436-expositions",
@@ -4212,7 +6414,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:24+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M5001-actualites",
@@ -4228,7 +6431,13 @@
   "lu_le": "2026-12-30T23:26:23+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "reperees": [
+   "Saab94b66a1"
+  ],
+  "pays": "France",
+  "famille": "Musées et sites",
+  "priorite": "2"
  },
  {
   "id": "M5001-expositions",
@@ -4244,7 +6453,8 @@
   "lu_le": "2026-12-30T23:26:24+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M5001-agenda",
@@ -4259,7 +6469,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:25+00:00",
   "nb": 4,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0977-actualites",
@@ -4274,7 +6485,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:23+00:00",
   "nb": 7,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0977-agenda",
@@ -4289,7 +6501,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:25+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0110-actualites",
@@ -4304,7 +6517,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:23+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0110-expositions",
@@ -4319,7 +6533,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:26+00:00",
   "nb": 7,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0110-agenda",
@@ -4334,7 +6549,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:28+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0988-actualites",
@@ -4349,7 +6565,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:25+00:00",
   "nb": 18,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0988-agenda",
@@ -4364,7 +6581,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:27+00:00",
   "nb": 9,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0116-expositions",
@@ -4380,7 +6598,8 @@
   "lu_le": "2026-12-30T23:26:25+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0116-agenda",
@@ -4395,7 +6614,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:27+00:00",
   "nb": 23,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1052-expositions",
@@ -4411,7 +6631,8 @@
   "lu_le": "2026-12-30T23:26:25+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M1057-actualites",
@@ -4426,7 +6647,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:25+00:00",
   "nb": 6,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1057-expositions",
@@ -4441,7 +6663,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:27+00:00",
   "nb": 22,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1057-agenda",
@@ -4456,7 +6679,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:28+00:00",
   "nb": 12,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1014-actualites",
@@ -4471,7 +6695,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:26+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1014-agenda",
@@ -4486,7 +6711,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:28+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1017-actualites",
@@ -4501,7 +6727,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:26+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0120-actualites",
@@ -4516,7 +6743,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:26+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M7042-actualites",
@@ -4531,7 +6759,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:26+00:00",
   "nb": 20,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M7042-expositions",
@@ -4546,7 +6775,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:28+00:00",
   "nb": 4,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M7042-agenda",
@@ -4561,7 +6791,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:29+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1051-actualites",
@@ -4577,7 +6808,8 @@
   "lu_le": "2026-12-30T23:26:27+00:00",
   "nb": 10,
   "proposes": 0,
-  "flux": "https://academiedelavaldisere.fr/category/actualites/feed/"
+  "flux": "https://academiedelavaldisere.fr/category/actualites/feed/",
+  "pays": "France"
  },
  {
   "id": "M1051-agenda",
@@ -4593,7 +6825,8 @@
   "lu_le": "2026-12-30T23:26:32+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0134-agenda",
@@ -4608,7 +6841,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:27+00:00",
   "nb": 9,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0136-agenda",
@@ -4623,7 +6857,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:28+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0337-expositions",
@@ -4638,7 +6873,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:29+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0337-agenda",
@@ -4653,7 +6889,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:30+00:00",
   "nb": 54,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0357-expositions",
@@ -4669,7 +6906,8 @@
   "lu_le": "2026-12-30T23:26:29+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0357-agenda",
@@ -4685,7 +6923,8 @@
   "lu_le": "2026-12-30T23:26:30+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0358-actualites",
@@ -4700,7 +6939,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:29+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0358-agenda",
@@ -4715,7 +6955,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:34+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0347-agenda",
@@ -4731,7 +6972,8 @@
   "lu_le": "2026-12-30T23:26:29+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0165-actualites",
@@ -4746,7 +6988,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:29+00:00",
   "nb": 19,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0165-expositions",
@@ -4761,7 +7004,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:34+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0184-agenda",
@@ -4776,7 +7020,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:30+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0186-expositions",
@@ -4791,7 +7036,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:30+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0186-agenda",
@@ -4807,7 +7053,8 @@
   "lu_le": "2026-12-30T23:26:33+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0189-actualites",
@@ -4822,7 +7069,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:30+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0189-agenda",
@@ -4837,7 +7085,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:33+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0200-expositions",
@@ -4852,7 +7101,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:31+00:00",
   "nb": 28,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0200-agenda",
@@ -4868,7 +7118,8 @@
   "lu_le": "2026-12-30T23:26:34+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0208-expositions",
@@ -4883,7 +7134,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:31+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0208-agenda",
@@ -4898,7 +7150,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:33+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0211-actualites",
@@ -4914,7 +7167,8 @@
   "lu_le": "2026-12-30T23:26:32+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0211-expositions",
@@ -4929,7 +7183,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:34+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0211-agenda",
@@ -4944,7 +7199,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:35+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0233-actualites",
@@ -4960,7 +7216,8 @@
   "lu_le": "2026-12-30T23:26:32+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0233-expositions",
@@ -4976,7 +7233,8 @@
   "lu_le": "2026-12-30T23:26:37+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0233-agenda",
@@ -4992,7 +7250,8 @@
   "lu_le": "2026-12-30T23:26:39+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0281-actualites",
@@ -5008,7 +7267,8 @@
   "lu_le": "2026-12-30T23:26:33+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0301-actualites",
@@ -5023,7 +7283,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:34+00:00",
   "nb": 23,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0301-expositions",
@@ -5038,7 +7299,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:35+00:00",
   "nb": 15,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0301-agenda",
@@ -5053,7 +7315,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:36+00:00",
   "nb": 11,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0303-actualites",
@@ -5068,7 +7331,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:34+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0303-expositions",
@@ -5083,7 +7347,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:37+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0303-agenda",
@@ -5098,7 +7363,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:38+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0024-agenda",
@@ -5113,7 +7379,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:34+00:00",
   "nb": 15,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0028-actualites",
@@ -5128,7 +7395,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:36+00:00",
   "nb": 11,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0028-expositions",
@@ -5143,7 +7411,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:40+00:00",
   "nb": 11,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0028-agenda",
@@ -5158,7 +7427,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:43+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0317-actualites",
@@ -5173,7 +7443,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:36+00:00",
   "nb": 6,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0321-actualites",
@@ -5188,7 +7459,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:36+00:00",
   "nb": 60,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0321-expositions",
@@ -5204,7 +7476,8 @@
   "lu_le": "2026-12-30T23:26:40+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0321-agenda",
@@ -5220,7 +7493,8 @@
   "lu_le": "2026-12-30T23:26:41+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0323-actualites",
@@ -5235,7 +7509,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:36+00:00",
   "nb": 12,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0309-expositions",
@@ -5250,7 +7525,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:37+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0309-agenda",
@@ -5265,7 +7541,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:40+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0312-actualites",
@@ -5280,7 +7557,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:37+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0312-expositions",
@@ -5295,7 +7573,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:40+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0312-agenda",
@@ -5310,7 +7589,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:43+00:00",
   "nb": 6,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0514-agenda",
@@ -5326,7 +7606,8 @@
   "lu_le": "2026-12-30T23:26:37+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0515-actualites",
@@ -5341,7 +7622,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:39+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique (403)"
+  "erreur": "le site refuse la lecture automatique (403)",
+  "pays": "France"
  },
  {
   "id": "M0515-expositions",
@@ -5356,7 +7638,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:40+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique (403)"
+  "erreur": "le site refuse la lecture automatique (403)",
+  "pays": "France"
  },
  {
   "id": "M0515-agenda",
@@ -5371,7 +7654,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:41+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique (403)"
+  "erreur": "le site refuse la lecture automatique (403)",
+  "pays": "France"
  },
  {
   "id": "M0517-agenda",
@@ -5386,7 +7670,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:39+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0525-agenda",
@@ -5402,7 +7687,8 @@
   "lu_le": "2026-12-30T23:26:39+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0527-agenda",
@@ -5417,7 +7703,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:39+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0534-agenda",
@@ -5433,7 +7720,8 @@
   "lu_le": "2026-12-30T23:26:40+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0794-agenda",
@@ -5448,7 +7736,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:40+00:00",
   "nb": 38,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0615-agenda",
@@ -5463,7 +7752,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:41+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0633-actualites",
@@ -5478,7 +7768,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:41+00:00",
   "nb": 12,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0633-agenda",
@@ -5493,7 +7784,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:43+00:00",
   "nb": 12,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0798-actualites",
@@ -5508,7 +7800,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:41+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique (403)"
+  "erreur": "le site refuse la lecture automatique (403)",
+  "pays": "France"
  },
  {
   "id": "M0798-expositions",
@@ -5523,7 +7816,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:42+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique (403)"
+  "erreur": "le site refuse la lecture automatique (403)",
+  "pays": "France"
  },
  {
   "id": "M0798-agenda",
@@ -5538,7 +7832,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:43+00:00",
   "proposes": 0,
-  "erreur": "le site refuse la lecture automatique (403)"
+  "erreur": "le site refuse la lecture automatique (403)",
+  "pays": "France"
  },
  {
   "id": "M0803-expositions",
@@ -5553,7 +7848,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:42+00:00",
   "nb": 14,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0803-agenda",
@@ -5568,7 +7864,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:44+00:00",
   "nb": 20,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0809-actualites",
@@ -5583,7 +7880,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:42+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0809-expositions",
@@ -5598,7 +7896,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:44+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0809-agenda",
@@ -5613,7 +7912,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:45+00:00",
   "nb": 7,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0646-agenda",
@@ -5628,7 +7928,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:42+00:00",
   "nb": 9,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0812-actualites",
@@ -5644,7 +7945,8 @@
   "lu_le": "2026-12-30T23:26:42+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0812-expositions",
@@ -5659,7 +7961,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:56+00:00",
   "nb": 7,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0812-agenda",
@@ -5674,7 +7977,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:27:13+00:00",
   "proposes": 0,
-  "erreur": "le site ne répond pas"
+  "erreur": "le site ne répond pas",
+  "pays": "France"
  },
  {
   "id": "M0815-actualites",
@@ -5689,7 +7993,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:43+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0815-agenda",
@@ -5704,7 +8009,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:45+00:00",
   "nb": 9,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0655-actualites",
@@ -5719,7 +8025,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:44+00:00",
   "nb": 12,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0658-expositions",
@@ -5734,7 +8041,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:44+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0658-agenda",
@@ -5749,7 +8057,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:46+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0703-agenda",
@@ -5764,7 +8073,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:44+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0064-expositions",
@@ -5779,7 +8089,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:45+00:00",
   "nb": 4,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0064-agenda",
@@ -5794,7 +8105,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:47+00:00",
   "nb": 6,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0506-expositions",
@@ -5810,7 +8122,8 @@
   "lu_le": "2026-12-30T23:26:45+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0506-agenda",
@@ -5825,7 +8138,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:47+00:00",
   "nb": 6,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0084-actualites",
@@ -5840,7 +8154,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:45+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0090-agenda",
@@ -5855,7 +8170,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:46+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0852-actualites",
@@ -5870,7 +8186,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:46+00:00",
   "nb": 6,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0852-expositions",
@@ -5885,7 +8202,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:49+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0447-actualites",
@@ -5900,7 +8218,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:46+00:00",
   "nb": 7,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0447-agenda",
@@ -5916,7 +8235,8 @@
   "lu_le": "2026-12-30T23:26:48+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0549-actualites",
@@ -5931,7 +8251,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:46+00:00",
   "nb": 5,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0551-expositions",
@@ -5946,7 +8267,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:46+00:00",
   "nb": 18,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0551-agenda",
@@ -5961,7 +8283,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:48+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M7051-actualites",
@@ -5977,7 +8300,8 @@
   "lu_le": "2026-12-30T23:26:47+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M7051-agenda",
@@ -5992,7 +8316,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:49+00:00",
   "nb": 7,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0463-actualites",
@@ -6007,7 +8332,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:47+00:00",
   "nb": 25,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0463-expositions",
@@ -6023,7 +8349,8 @@
   "lu_le": "2026-12-30T23:26:49+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0569-actualites",
@@ -6038,7 +8365,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:48+00:00",
   "nb": 7,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0569-expositions",
@@ -6053,7 +8381,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:48+00:00",
   "nb": 7,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0569-agenda",
@@ -6068,7 +8397,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:49+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0586-actualites",
@@ -6083,7 +8413,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:48+00:00",
   "nb": 200,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0586-agenda",
@@ -6098,7 +8429,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:51+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0576-expositions",
@@ -6113,7 +8445,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:48+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0576-agenda",
@@ -6128,7 +8461,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:50+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0578-actualites",
@@ -6143,7 +8477,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:48+00:00",
   "nb": 6,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0578-expositions",
@@ -6158,7 +8493,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:52+00:00",
   "nb": 5,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0578-agenda",
@@ -6173,7 +8509,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:54+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0745-agenda",
@@ -6188,7 +8525,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:48+00:00",
   "nb": 5,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0749-agenda",
@@ -6203,7 +8541,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:49+00:00",
   "nb": 5,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M7041-expositions",
@@ -6218,7 +8557,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:49+00:00",
   "nb": 11,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M7041-agenda",
@@ -6233,7 +8573,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:51+00:00",
   "nb": 11,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0767-actualites",
@@ -6248,7 +8589,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:50+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0773-actualites",
@@ -6264,7 +8606,8 @@
   "lu_le": "2026-12-30T23:26:50+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0773-agenda",
@@ -6280,7 +8623,8 @@
   "lu_le": "2026-12-30T23:26:51+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M1121-actualites",
@@ -6295,7 +8639,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:50+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1121-expositions",
@@ -6310,7 +8655,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:52+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1121-agenda",
@@ -6325,7 +8671,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:52+00:00",
   "nb": 7,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0894-expositions",
@@ -6340,7 +8687,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:50+00:00",
   "nb": 9,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0894-agenda",
@@ -6355,7 +8703,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:52+00:00",
   "nb": 9,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0952-agenda",
@@ -6371,7 +8720,8 @@
   "lu_le": "2026-12-30T23:26:51+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0405-agenda",
@@ -6387,7 +8737,8 @@
   "lu_le": "2026-12-30T23:26:51+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M1104-expositions",
@@ -6402,7 +8753,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:52+00:00",
   "nb": 12,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M1104-agenda",
@@ -6417,7 +8769,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:54+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M5031-actualites",
@@ -6432,7 +8785,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:52+00:00",
   "nb": 9,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M5031-expositions",
@@ -6447,7 +8801,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:53+00:00",
   "nb": 8,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M5031-agenda",
@@ -6462,7 +8817,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:54+00:00",
   "nb": 13,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A048-actualites",
@@ -6477,7 +8833,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:52+00:00",
   "nb": 9,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A048-expositions",
@@ -6492,7 +8849,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:53+00:00",
   "nb": 5,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A048-agenda",
@@ -6507,7 +8865,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:54+00:00",
   "nb": 20,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0422-expositions",
@@ -6522,7 +8881,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:52+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0422-agenda",
@@ -6537,7 +8897,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:27:01+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "M0379-agenda",
@@ -6553,7 +8914,8 @@
   "lu_le": "2026-12-30T23:26:53+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "M0383-agenda",
@@ -6568,7 +8930,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:53+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A022-actualites",
@@ -6583,7 +8946,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:54+00:00",
   "nb": 9,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A008-agenda",
@@ -6598,7 +8962,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:54+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A007-expositions",
@@ -6613,7 +8978,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:54+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A009-agenda",
@@ -6628,7 +8994,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:55+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A024-agenda",
@@ -6643,7 +9010,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:55+00:00",
   "nb": 10,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A010-actualites",
@@ -6658,7 +9026,13 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:55+00:00",
   "nb": 5,
-  "proposes": 0
+  "proposes": 0,
+  "reperees": [
+   "S19cf035b62"
+  ],
+  "pays": "France",
+  "famille": "Service territorial",
+  "priorite": "2"
  },
  {
   "id": "A010-agenda",
@@ -6674,7 +9048,8 @@
   "lu_le": "2026-12-30T23:26:58+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "A018-agenda",
@@ -6690,7 +9065,8 @@
   "lu_le": "2026-12-30T23:26:56+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "A003-expositions",
@@ -6705,7 +9081,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:56+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A003-agenda",
@@ -6720,7 +9097,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:26:57+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A019-agenda",
@@ -6735,7 +9113,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:56+00:00",
   "nb": 4,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A021-actualites",
@@ -6750,7 +9129,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:57+00:00",
   "nb": 11,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A021-expositions",
@@ -6765,7 +9145,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:59+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A021-agenda",
@@ -6780,7 +9161,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:59+00:00",
   "nb": 6,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A016-actualites",
@@ -6795,7 +9177,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:57+00:00",
   "nb": 5,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A016-agenda",
@@ -6811,7 +9194,8 @@
   "lu_le": "2026-12-30T23:26:59+00:00",
   "nb": 0,
   "proposes": 0,
-  "erreur": "aucun contenu reconnu sur cette page"
+  "erreur": "aucun contenu reconnu sur cette page",
+  "pays": "France"
  },
  {
   "id": "A005-agenda",
@@ -6826,7 +9210,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:58+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A002-agenda",
@@ -6841,7 +9226,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:26:59+00:00",
   "nb": 2,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A001-actualites",
@@ -6856,7 +9242,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:59+00:00",
   "proposes": 0,
-  "erreur": "certificat de sécurité du site invalide"
+  "erreur": "certificat de sécurité du site invalide",
+  "pays": "France"
  },
  {
   "id": "A001-expositions",
@@ -6871,7 +9258,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:27:01+00:00",
   "proposes": 0,
-  "erreur": "certificat de sécurité du site invalide"
+  "erreur": "certificat de sécurité du site invalide",
+  "pays": "France"
  },
  {
   "id": "A001-agenda",
@@ -6886,7 +9274,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:27:02+00:00",
   "proposes": 0,
-  "erreur": "certificat de sécurité du site invalide"
+  "erreur": "certificat de sécurité du site invalide",
+  "pays": "France"
  },
  {
   "id": "A006-agenda",
@@ -6901,7 +9290,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:27:00+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A046-expositions",
@@ -6916,7 +9306,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:27:00+00:00",
   "nb": 1,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "A046-agenda",
@@ -6931,7 +9322,8 @@
   "filtre": "non",
   "lu_le": "2026-12-30T23:27:02+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "E4afe376780-expositions",
@@ -6946,7 +9338,8 @@
   "filtre": "oui",
   "lu_le": "2026-12-30T23:26:51+00:00",
   "nb": 4,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "E89908aeb76-expositions",
@@ -6961,7 +9354,8 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:27:01+00:00",
   "nb": 3,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  },
  {
   "id": "E89908aeb76-agenda",
@@ -6976,6 +9370,7 @@
   "filtre": "strict",
   "lu_le": "2026-12-30T23:27:04+00:00",
   "nb": 6,
-  "proposes": 0
+  "proposes": 0,
+  "pays": "France"
  }
 ]

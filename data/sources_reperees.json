@@ -2814,15 +2814,17 @@
  },
  {
   "id": "S018b1ca5e8",
+  "acces": "Page à lire",
+  "releve": "Liste Espagne",
+  "teste_le": "2026-12-31",
   "nom": "Alhama de Murcia — actualités de la ville",
   "url": "https://www.alhamademurcia.es/",
   "pays": "Espagne",
-  "zone": "Europe",
   "famille": "Service territorial",
   "priorite": "1",
-  "acces": "Page à lire",
-  "releve": "Liste Espagne",
-  "teste_le": "2026-12-31"
+  "etat": "ecartee",
+  "zone": "Europe",
+  "modifie": true
  },
  {
   "id": "S112440e18a",
