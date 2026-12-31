@@ -18,7 +18,7 @@ import time
 import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 import feedparser
 import requests
@@ -396,6 +396,7 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
                 if f"fb-{str(p).lower()}" not in regles.get("sources_ignorees", [])}
     etats: dict[str, dict] = {}  # résultat de chaque lecture, affiché dans la page d'administration
     deja_suivies = {a["source_id"] for a in articles}
+    muets: dict[str, int] = {}  # délais dépassés de suite, par hébergeur (« cultura.gov.it » porte 40 sites italiens)
     a_lire = [s for s in sources if s["id"] in actives]
     relire: dict[str, float] = {}  # sites saturés, relus une seule fois, après les autres : heure à partir de laquelle
     for s in a_lire:  # la liste s'allonge des sites à relire
@@ -403,7 +404,10 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
         if s["id"] in relire:
             time.sleep(max(0, relire[s["id"]] - time.monotonic()))
         etats[s["id"]] = etat = {"lu_le": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        hebergeur = ".".join(urlparse(s["url"]).netloc.split(".")[-3:])
         try:
+            if muets.get(hebergeur, 0) >= 3:  # inutile d'attendre 30 secondes de plus pour chacun de ses sites
+                raise requests.Timeout(f"{hebergeur} ne répond pas, site non essayé")
             brut = lire(s, fixtures)
             items = depuis_rss(s, brut) if s["type"] == "rss" else depuis_html(s, brut)
         except Exception as exc:  # une source en panne ne bloque pas les autres
@@ -415,7 +419,9 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
                 continue
             print(f"[{s['id']}] échec : {exc}", file=sys.stderr)
             etat["erreur"] = veille.message(exc)
+            muets[hebergeur] = muets.get(hebergeur, 0) + 1 if isinstance(exc, requests.Timeout) else 0
             continue
+        muets[hebergeur] = 0
         avant = len(nouveaux)
         for it in items:
             if not it["lien"] or not it["titre"]:
