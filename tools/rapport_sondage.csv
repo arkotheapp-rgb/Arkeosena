@@ -1,433 +1,311 @@
-## Albanie | https://mtks.gov.al/en/newsrooms/lajme/
-   ECHEC SSLError certificat de sécurité du site invalide HTTPSConnectionPool(host='mtks.gov.al', port=443): Max retries exceeded with url: /en/newsrooms/lajme/ (Caused by SSLErr
-## Albanie | https://mtks.gov.al/feed/
-   ECHEC SSLError certificat de sécurité du site invalide HTTPSConnectionPool(host='mtks.gov.al', port=443): Max retries exceeded with url: /feed/ (Caused by SSLError(SSLCertVeri
-## Allemagne | https://kulturstaatsminister.de/service/aktuelles
-   9 contenus, 0 datés, flux=
-   -  | „Gauckeltasche“ ausgezeichnet | https://kulturstaatsminister.de/gauckeltasche-ausgezeichnet
-   -  | „Gauckeltasche“ ist das Literarische Wort des Jahres 2026 — Neue Auszeichnung soll Wahrneh | https://kulturstaatsminister.de/presse/gauckeltasche-ist-das-literarische-wort-des-jahres-2026-neue-auszeichnung-soll-wahrnehmung-von-litera
-   -  | Liebeserklärung an die Kirchen | https://kulturstaatsminister.de/presse/liebeserklaerung-an-die-kirchen
-   -  | Jahresrückblick 2026 | https://kulturstaatsminister.de/service/mediathek/jahresrueckblick-2026
-@@ Allemagne | https://kulturstaatsminister.de/ -> 200 https://kulturstaatsminister.de/ 228580o
-   . Investitionen in national bedeutsame Kultureinrich | https://kulturstaatsminister.de/kunst-und-kulturfoerderung/kultureinrichtungen/national-bedeutsame-kultureinrichtungen
-   . Investitionsprogramm Industriekultur | https://kulturstaatsminister.de/denkmal-und-kulturgutschutz/denkmalschutz/investitionsprogramm-industriekultur
-   . Förderentscheidungen bis Ende 2024 | https://kulturstaatsminister.de/film-und-medien/kulturelle-filmfoerderung/aktuelle-foerderentscheidungen
-   . Mediathek | https://kulturstaatsminister.de/service/mediathek
-   . Presse | https://kulturstaatsminister.de/presse
-   . Kultur- und Medienpolitik des Bundes Jahresrückbli | https://kulturstaatsminister.de/service/mediathek/jahresrueckblick-2026
-   . MedienInvestVG Bundestag beschließt Investitionsve | https://kulturstaatsminister.de/bundestag-beschliesst-investitionsverpflichtung
-   . Gastbeitrag in der Augsburger Allgemeinen Liebeser | https://kulturstaatsminister.de/presse/liebeserklaerung-an-die-kirchen
-   . Denkmalschutz-Sonderprogramm 50 Millionen Euro für | https://kulturstaatsminister.de/presse/kulturbauten-initiative-50-millionen-euro-fuer-den-erhalt-des-kulturellen-erbes-staatsminister-weimer-denkmaeler-sind-das-gedaechtnis-unserer-nation
-   . Eine Million Euro für Buchhandlungen Deutscher Buc | https://kulturstaatsminister.de/presse/deutscher-buchhandlungspreis-geht-in-eine-neue-runde-eine-million-euro-fuer-unabhaengige-buchhandlungen-in-deutschland
-   . Alle Beiträge | https://kulturstaatsminister.de/service/aktuelles
-   . Impressum | https://kulturstaatsminister.de/impressum
-## Andorre | https://www.govern.ad/ca/actualitat?category=2704230
-   19 contenus, 0 datés, flux=
-   -  | Rècord d’inscrits als exàmens oficials de català del gener amb més de 1.670 persones | https://www.govern.ad/ca/w/record-d-inscrits-als-examens-oficials-de-catala-del-gener-amb-mes-de-1-670-persones
-   -  | Els XIV Premis Internacionals Ramon Llull distingeixen la promoció de la llengua i la cult | https://www.govern.ad/ca/w/els-xiv-premis-internacionals-ramon-llull-distingeixen-la-promocio-de-la-llengua-i-la-cultura-en-catala-arreu-del
-   -  | El Consell Nacional per la Llengua fa balanç del primer any del Pla d’acció 2026-2028 | https://www.govern.ad/ca/w/el-consell-nacional-per-la-llengua-fa-balanc-del-primer-any-del-pla-d-accio-2026-2028
-   -  | El Servei de Política Lingüística distribueix un vocabulari d’especialitats mèdiques entre | https://www.govern.ad/ca/w/el-servei-de-pol%C3%ADtica-ling%C3%BC%C3%ADstica-distribueix-un-vocabulari-d-especialitats-m%C3%A8diques-entre-el
-## Armenie | https://escs.gov.am/en/news-1
-   12 contenus, 0 datés, flux=
-   -  | Permanent Exhibition of Armenia’s Spiritual and Historical Heritage to Open at the Museum  | https://escs.gov.am/en/articles/news/permanent-exhibition-of-armenias-spiritual-and-historical-heritage-to-open-at-the-museum-of-the-bible-i
-   -  | Yerevan 2027: Countdown to the 10th Francophone Games Officially Begins | https://escs.gov.am/en/articles/news/yerevan-2027-countdown-to-the-10th-francophone-games-officially-begins
-   -  | Meeting with the Head of the EBRD Armenia Resident Office | https://escs.gov.am/en/articles/news/meeting-with-the-head-of-the-ebrd-armenia-resident-office
-   -  | Preparations for the 10th Francophone Games Discussed | https://escs.gov.am/en/articles/news/preparations-for-the-10th-francophone-games-discussed
-## Autriche | https://www.bmwkms.gv.at/themen/kunst-und-kultur/aktuelle-meldungen.html
+## Autriche | https://www.bmwkms.gv.at/themen/aktuell.html
    1 contenus, 0 datés, flux=
    -  | Gebärdensprache | https://www.bmwkms.gv.at/service/gebaerdensprache.html
-## Autriche | https://www.bmwkms.gv.at/service/presseservice/pressemeldungen.html
-   1 contenus, 0 datés, flux=
-   -  | Gebärdensprache | https://www.bmwkms.gv.at/service/gebaerdensprache.html
-@@ Azerbaidjan | https://culture.gov.az/ -> 200 https://culture.gov.az/ 989o
-
-@@ Azerbaidjan | https://culture.gov.az/en -> 200 https://culture.gov.az/en 989o
-
-## Belgique FR | https://www.culture.be/feed/
-   ECHEC ConnectionError site injoignable HTTPSConnectionPool(host='www.culture.be', port=443): Max retries exceeded with url: /feed/ (Caused by NameResolutionErr
-## Belgique FR | https://www.culture.be/actualites/
-   ECHEC ConnectionError site injoignable HTTPSConnectionPool(host='www.culture.be', port=443): Max retries exceeded with url: /actualites/ (Caused by NameResolut
-@@ Belgique FR | https://www.culture.be/ ECHEC ConnectionError HTTPSConnectionPool(host='www.culture.be', port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host='www.cultu
-## Belgique NL | https://www.vlaanderen.be/cjm/en/news
+## Autriche | https://www.bda.gv.at/themen/aktuelles.html
    0 contenus, 0 datés, flux=
 
-## Belgique NL | https://www.vlaanderen.be/cjm/nl/nieuws
-   10 contenus, 0 datés, flux=
-   -  | Bijna 1,38 miljoen euro voor 25 experimentele jeugdprojecten | https://www.vlaanderen.be/cjm/nl/nieuws/bijna-138-miljoen-euro-voor-25-experimentele-jeugdprojecten
-   -  | Departement gesloten tijdens de eindejaarsperiode | https://www.vlaanderen.be/cjm/nl/nieuws/departement-gesloten-tijdens-de-eindejaarsperiode-2
-   -  | 20 kleinschalige bovenlokale cultuurprojecten ondersteund in laatste subsidieronde | https://www.vlaanderen.be/cjm/nl/nieuws/20-kleinschalige-bovenlokale-cultuurprojecten-ondersteund-laatste-subsidieronde
-   -  | 93 netwerken krijgen steun om drempels voor vrijetijdsparticipatie weg te nemen | https://www.vlaanderen.be/cjm/nl/nieuws/93-netwerken-krijgen-steun-om-drempels-voor-vrijetijdsparticipatie-weg-te-nemen
-@@ Belgique DE | https://ostbelgienlive.be/ -> 200 https://ostbelgienlive.be/ 199120o
-   . Aktuelles | http://www.ostbelgienlive.be/desktopdefault.aspx/tabid-8510/
-   . Aktuelle Daten | http://www.ostbelgienlive.be/desktopdefault.aspx/tabid-7831/
-   . Aktuelle Daten | https://ostbelgienlive.be/desktopdefault.aspx/tabid-7831/
-   . Newsletter | https://ostbelgienlive.be/desktopdefault.aspx/tabid-8493/
-   . Aktuelles | https://ostbelgienlive.be/desktopdefault.aspx/tabid-8510/
-   . Impressum | https://ostbelgienlive.be/desktopdefault.aspx/tabid-435/
-## Bielorussie | https://kultura.gov.by/en/news/
-   9 contenus, 9 datés, flux=
-   - 2026-12-29 | The staff of the State Museum of the History of Belarusian Literature was introduced to th | https://kultura.gov.by/en/news/the-staff-of-the-state-museum-of-the-history-of-belarusian-literature-was-introduced-to-the-new-head/
-   - 2026-12-24 | "A Legendary Figure": New Exhibition Opens at the Museum of the History of the Great Patri | https://kultura.gov.by/en/news/a-legendary-figure-new-exhibition-opens-at-the-museum-of-the-history-of-the-great-patriotic-war/
-   - 2026-12-23 | The solemn ceremony and the gala concert are a vibrant finale to the republican campaign “ | https://kultura.gov.by/en/news/the-solemn-ceremony-and-the-gala-concert-are-a-vibrant-finale-to-the-republican-campaign-postavy-the/
-   - 2026-12-23 | “My Belarus” at BELEXPO | https://kultura.gov.by/en/news/my-belarus-at-belexpo/
-## Bosnie | https://fmks.gov.ba/bs/vijesti/
-   16 contenus, 1 datés, flux=
-   -  | Istaknuto | https://fmks.gov.ba/bs/zahvalnica-undp-a-zaposlenici-ministarstva-edni-sunjic-za-ucesce-u-konferenciji-transformativna-moc-sporta-inkluzija-
-   -  | Ministrica Vlaisavljević prisustvovala II. Humanitarnom diplomatskom gastro marketu u Novo | https://fmks.gov.ba/bs/ministrica-vlaisavljevic-prisustvovala-ii-humanitarnom-diplomatskom-gastro-marketu-u-novom-travniku/
-   -  | Ministrica Vlaisavljević prisustvovala programu Adventa u Kiseljaku | https://fmks.gov.ba/bs/ministrica-vlaisavljevic-prisustvovala-programu-adventa-u-kiseljaku/
-   -  | Predstavljanje podkasta „Koraci naslijeđa“ u srijedu, 2.12. 2026. godine u 11 sati na Yout | https://fmks.gov.ba/bs/predstavljanje-podkasta-koraci-naslijedja-u-srijedu-2-12-2026-godine-u-11-sati-na-youtube-kanalu-federalnog-ministars
-## Bosnie | https://fmks.gov.ba/feed/
-   10 contenus, 10 datés, flux=https://fmks.gov.ba/feed/
-   - 2026-12-31 | Zahvalnica UNDP-a zaposlenici Ministarstva, Edni Šunjić, za učešće u konferenciji „Transfo | https://fmks.gov.ba/bs/zahvalnica-undp-a-zaposlenici-ministarstva-edni-sunjic-za-ucesce-u-konferenciji-transformativna-moc-sporta-inkluzija-
-   - 2026-12-31 | Zahvalnica Udruženja „Optimizirani sportsko-rekreacijski centar“ | https://fmks.gov.ba/bs/zahvalnica-udruzenja-optimizirani-sportsko-rekreacijski-centar/
-   - 2026-12-31 | Zahvalnica Udruženja „Optimizirani športsko-rekreacijski centar“ | https://fmks.gov.ba/bs/zahvalnica-udruzenja-optimizirani-sportsko-rekreacijski-centar-2/
-   - 2026-12-31 | Otvoren javni poziv za podršku međunarodnim umjetničkim izložbama na kojima učestvuju japa | https://fmks.gov.ba/bs/otvoren-javni-poziv-za-podrsku-medjunarodnim-umjetnickim-izlozbama-na-kojima-ucestvuju-japanski-umjetnici/
-@@ Bosnie | https://mcp.gov.ba/en/ ECHEC ConnectTimeout HTTPSConnectionPool(host='mcp.gov.ba', port=443): Max retries exceeded with url: /en/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='mcp.gov.ba
-## Bulgarie | https://mc.government.bg/вид-новина/новини/
-   2 contenus, 0 datés, flux=
-   -  | Министерството на културата ще бъде домакин на церемония по връчването на международната н | https://mc.government.bg/новини/%d0%bc%d0%b8%d0%bd%d0%b8%d1%81%d1%82%d0%b5%d1%80%d1%81%d1%82%d0%b2%d0%be%d1%82%d0%be-%d0%bd%d0%b0-%d0%ba%d1%
-   -  | Министерството на културата съдейства за връщането в България на открадната мощехранителни | https://mc.government.bg/новини/%d0%bc%d0%b8%d0%bd%d0%b8%d1%81%d1%82%d0%b5%d1%80%d1%81%d1%82%d0%b2%d0%be%d1%82%d0%be-%d0%bd%d0%b0-%d0%ba%d1%
-## Bulgarie | https://mc.government.bg/новини/
+## Autriche | https://www.bda.gv.at/presse/pressemeldungen/medieninformationen.html
    0 contenus, 0 datés, flux=
 
-## Bulgarie | https://mc.government.bg/feed/
+@@ Autriche | https://www.bmwkms.gv.at/themen/kunst-und-kultur/aktuelle-meldungen.html -> 200 https://www.bmwkms.gv.at/themen/aktuell.html?categories=Kunst-und-Kultur 172607o
+   . Zum Inhalt Accesskey [1] | https://www.bmwkms.gv.at/themen/aktuell.html?categories=Kunst-und-Kultur#content
+   . Zum Hauptmenü Accesskey [2] | https://www.bmwkms.gv.at/themen/aktuell.html?categories=Kunst-und-Kultur#topnavigation
+   . Zum Untermenü Accesskey [3] | https://www.bmwkms.gv.at/themen/aktuell.html?categories=Kunst-und-Kultur#subnavigation
+   . Zur Suche Accesskey [4] | https://www.bmwkms.gv.at/themen/aktuell.html?categories=Kunst-und-Kultur#search
+   . Presseservice | https://www.bmwkms.gv.at/service/presseservice.html
+   . Aktuell | https://www.bmwkms.gv.at/themen/aktuell.html
+   . 23. Dezember 2026 Christoph Ladstätter zum kaufmän | https://www.bmwkms.gv.at/themen/aktuell/volksoper-wien-gf.html
+   . 21. Dezember 2026 110. Sitzung des Kunstrückgabebe | https://www.bmwkms.gv.at/themen/aktuell/kunstrueckgabe_110.html
+   . 21. Dezember 2026 Vizekanzler und Kunst- und Kultu | https://www.bmwkms.gv.at/themen/aktuell/pk-musikstrategie2026.html
+   . 15. Dezember 2026 Josef Dabernig bespielt Österrei | https://www.bmwkms.gv.at/themen/aktuell/biennale-2028-aktuell.html
+   . 10. Dezember 2026 Konferenz stellte Fragen zur Geg | https://www.bmwkms.gv.at/themen/aktuell/challenges-in-provenance-research.html
+   . 10. Dezember 2026 Provenienzforschung: Sechs europ | https://www.bmwkms.gv.at/themen/aktuell/treffen-restitutionskomitees.html
+   . 3. Dezember 2026 Denkmalschutzmedaille 2026 vergeb | https://www.bmwkms.gv.at/themen/aktuell/denkmalschutzmedaille-2026-preistraegerinnen.html
+   . 30. November 2026 Öffentliche Kulturförderung und  | https://www.bmwkms.gv.at/themen/aktuell/strategiegespraech-kulturfinanzierung.html
+   . 26. November 2026 Verleihung Österreichischer Kuns | https://www.bmwkms.gv.at/themen/aktuell/verleihung-oe-kunstpreis-ooa-2026.html
+   . 26. November 2026 Renate Landstetter als wirtschaf | https://www.bmwkms.gv.at/themen/aktuell/albertina-geschaeftsfuehrung.html
+   . Seite 1 (aktuell) | https://www.bmwkms.gv.at/themen/aktuell.html?categories=Kunst-und-Kultur&page=1
+   . Seite 2 | https://www.bmwkms.gv.at/themen/aktuell.html?categories=Kunst-und-Kultur&page=2
+   . Seite 3 | https://www.bmwkms.gv.at/themen/aktuell.html?categories=Kunst-und-Kultur&page=3
+   . Seite 10 | https://www.bmwkms.gv.at/themen/aktuell.html?categories=Kunst-und-Kultur&page=10
+   . Impressum | https://www.bmwkms.gv.at/impressum.html
+   . Social Media | https://www.bmwkms.gv.at/service/social-media.html
+   . Pressekontakte | https://www.bmwkms.gv.at/service/presseservice/pressekontakte.html
+   . Pressemeldungen | https://www.bmwkms.gv.at/service/presseservice/pressemeldungen.html
+   . Pressefotos und -videos | https://www.bmwkms.gv.at/service/presseservice/pressefotos.html
+   . Nutzungsbedingungen Foto- und Videoservice | https://www.bmwkms.gv.at/service/presseservice/pressefotos/nutzungsbedingungen-fotoservice.html
+   . Presseunterlagen | https://www.bmwkms.gv.at/service/presseservice/presseunterlagen.html
+   . Aktuelle Meldungen | https://www.bmwkms.gv.at/themen/kunst-und-kultur/aktuelle-meldungen.html
+   . Aktuelles und Kontakt | https://www.bmwkms.gv.at/themen/kunst-und-kultur/schwerpunkte/musikstrategie/aktuelles-und-kontakt.html
+   . Aktuelle Meldungen | https://www.bmwkms.gv.at/themen/medienrecht/aktuelle-meldungen-medien.html
+## Azerbaidjan | https://culture.gov.az/az/news
    ECHEC PermissionError le site refuse la lecture automatique le site refuse la lecture automatique
-## Chypre | http://www.culture.gov.cy/dmculture/culture.nsf/announcements_el/announcements_el?OpenDocument
+## Azerbaidjan | https://culture.gov.az/rss
    ECHEC PermissionError le site refuse la lecture automatique le site refuse la lecture automatique
-@@ Chypre | https://www.gov.cy/culture -> 403 https://www.gov.cy/culture 7945o
-
-@@ Chypre | http://www.culture.gov.cy/ -> 403 https://www.gov.cy/culture 7978o
-
-## Croatie | https://min-kulture.gov.hr/vijesti-8/8
+## Belgique FR | https://culture.be/
+   ECHEC ConnectionError site injoignable HTTPSConnectionPool(host='culture.be', port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPS
+## Belgique FR | http://www.culture.be/
+   ECHEC ConnectionError site injoignable HTTPConnectionPool(host='www.culture.be', port=80): Max retries exceeded with url: / (Caused by NameResolutionError("HTT
+## Belgique FR | https://www.federation-wallonie-bruxelles.be/actualites/
+   ECHEC ConnectionError site injoignable HTTPSConnectionPool(host='www.federation-wallonie-bruxelles.be', port=443): Max retries exceeded with url: /actualites/ 
+## Belgique FR | https://actualites.cfwb.be/
+   ECHEC ConnectionError site injoignable HTTPSConnectionPool(host='actualites.cfwb.be', port=443): Max retries exceeded with url: / (Caused by NameResolutionErro
+## Belgique DE | https://ostbelgienlive.be/desktopdefault.aspx/tabid-8510/
+   7 contenus, 0 datés, flux=
+   -  | Wertschätzung von Ehrenamtlichen | https://ostbelgienlive.be/desktopdefault.aspx/tabid-8510/13824_read-77023/
+   -  | 2026 ist das Internationale Jahr des Ehrenamts | https://ostbelgienlive.be/desktopdefault.aspx/tabid-8510/13824_read-75700/
+   -  | Muss meine VoG elektronische Rechnungen senden und empfangen können? | https://ostbelgienlive.be/desktopdefault.aspx/tabid-8510/13824_read-75542/
+## Belgique DE | https://ostbelgienlive.be/desktopdefault.aspx/tabid-71/
+   6 contenus, 0 datés, flux=
+   -  | So sieht die Situation junger Menschen in Ostbelgien aus | https://ostbelgienlive.be/desktopdefault.aspx/tabid-71/211_read-77590/
+   -  | Öffnungszeiten von Ministerium, Arbeitsamt und DSL über die Feiertage | https://ostbelgienlive.be/desktopdefault.aspx/tabid-71/211_read-77587/
+   -  | Atemwegsinfektionen wieder auf dem Vormarsch: Was können Sie dagegen tun? | https://ostbelgienlive.be/desktopdefault.aspx/tabid-71/211_read-77580/
+## Belgique DE | https://ostbelgienlive.be/
+   6 contenus, 0 datés, flux=
+   -  | So sieht die Situation junger Menschen in Ostbelgien aus | https://ostbelgienlive.be/desktopdefault.aspx/tabid-71/211_read-77590/
+   -  | Öffnungszeiten von Ministerium, Arbeitsamt und DSL über die Feiertage | https://ostbelgienlive.be/desktopdefault.aspx/tabid-71/211_read-77587/
+   -  | Atemwegsinfektionen wieder auf dem Vormarsch: Was können Sie dagegen tun? | https://ostbelgienlive.be/desktopdefault.aspx/tabid-71/211_read-77580/
+## Belgique DE | https://ostbelgienlive.be/desktopdefault.aspx/tabid-113/
+   6 contenus, 0 datés, flux=
+   -  | Professionelle Kulturträger | https://ostbelgienlive.be/desktopdefault.aspx/tabid-8468/
+   -  | Amateurkunst | https://ostbelgienlive.be/desktopdefault.aspx/tabid-8472/
+   -  | Kreative Ateliers | https://ostbelgienlive.be/desktopdefault.aspx/tabid-8478/
+## Bosnie | https://www.mcp.gov.ba/bs/portal
+   ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='www.mcp.gov.ba', port=443): Max retries exceeded with url: /bs/portal (Caused by ConnectTimeou
+## Bosnie | https://www.mcp.gov.ba/
+   ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='www.mcp.gov.ba', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<H
+## Bosnie | https://unescobih.mcp.gov.ba/category/vijesti/feed/
+   10 contenus, 10 datés, flux=https://unescobih.mcp.gov.ba/category/vijesti/feed/
+   - 2026-11-24 | UNESCO-VA globalna anketa o naučnicama u kriznim i vanrednim situacijama | https://unescobih.mcp.gov.ba/unesco-va-globalna-anketa-o-naucnicama-u-kriznim-i-vanrednim-situacijama/
+   - 2026-05-26 | Poziv muzejima za učešće u UNESCO-ICOM globalnoj anketi o korištenju umjetne inteligencije | https://unescobih.mcp.gov.ba/poziv-muzejima-za-ucesce-u-unesco-icom-globalnoj-anketi-o-koristenju-umjetne-inteligencije-ai-u-muzejima/
+   - 2026-04-03 | Poziv za prijavu projekata u okviru UNESCO Međunarodnog fonda za kulturnu raznolikost (IFC | https://unescobih.mcp.gov.ba/poziv-za-prijavu-projekata-u-okviru-unesco-medjunarodnog-fonda-za-kulturnu-raznolikost-ifcd-za-2026-god/
+## Croatie | https://min-kulture.gov.hr/
+   12 contenus, 3 datés, flux=
+   - 2026-12-16 | Obnovljeno još jedno kulturno dobro - Palača nekadašnje Hrvatsko-slavonske zemaljske centr | https://min-kulture.gov.hr/vijesti-8/obnovljeno-jos-jedno-kulturno-dobro-palaca-nekadasnje-hrvatsko-slavonske-zemaljske-centralne-stedionice
+   - 2026-12-18 | Završena energetska obnova Gradske knjižnice „Juraj Šižgorić“ Šibenik - važan iskorak u oč | https://min-kulture.gov.hr/vijesti-8/zavrsena-energetska-obnova-gradske-knjiznice-juraj-sizgoric-sibenik-vazan-iskorak-u-ocuvanju-sibenske-k
+   - 2026-12-28 | Obilježavanje 6. godišnjice petrinjskog potresa uz svečano otvorenje obnovljene kuće Strie | https://min-kulture.gov.hr/vijesti-8/obiljezavanje-6-godisnjice-petrinjskog-potresa-uz-svecano-otvorenje-obnovljene-kuce-striegl-zgrade-grad
+## Croatie | https://min-kulture.gov.hr/rss.aspx
+   ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://min-kulture.gov.hr/404.aspx?aspxerrorpath=/rss.aspx
+## Finlande | https://okm.fi/en/press-releases-and-news
+   ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://okm.fi/en/press-releases-and-news
+## Georgie | https://www.culture.gov.ge/
+   ECHEC SSLError certificat de sécurité du site invalide HTTPSConnectionPool(host='www.culture.gov.ge', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLEOFErr
+## Georgie | http://www.culture.gov.ge/
+   ECHEC ConnectionError site injoignable ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+## Hongrie | https://kormany.hu/kormanyzat/tarsadalmi-kapcsolatokert-es-kulturaert-felelos-miniszterium
+   17 contenus, 0 datés, flux=
+   -  | Életrajz | https://kormany.hu/kormanyzat/tarsadalmi-kapcsolatokert-es-kulturaert-felelos-miniszterium/kozerdeku-adatok-tkkm
+   -  | Hírek | https://kormany.hu/kormanyzat/tarsadalmi-kapcsolatokert-es-kulturaert-felelos-miniszterium/hirek
+   -  | Lezárult az Operettszínház átvilágítása, távozik a főigazgató | https://kormany.hu/atlathato-kormanyzas/lezarult-az-operettszinhaz-atvilagitasa-tavozik-a-foigazgato
+## Hongrie | https://kormany.hu/hirek
    0 contenus, 0 datés, flux=
 
-## Croatie | https://min-kulture.gov.hr/vijesti/8
+## Hongrie | https://oroksegvedelem.kormany.hu/hirek
    0 contenus, 0 datés, flux=
 
-@@ Croatie | https://min-kulture.gov.hr/ -> 200 https://min-kulture.gov.hr/ 153945o
-   . Vijesti | https://min-kulture.gov.hr/vijesti-8/8
-   .  | https://min-kulture.gov.hr/vijesti-8/obnovljeno-jos-jedno-kulturno-dobro-palaca-nekadasnje-hrvatsko-slavonske-zemaljske-centralne-stedionice/31000
-   . ​Završena energetska obnova Gradske knjižnice „Jur | https://min-kulture.gov.hr/vijesti-8/zavrsena-energetska-obnova-gradske-knjiznice-juraj-sizgoric-sibenik-vazan-iskorak-u-ocuvanju-sibenske-kulturne-bastine/31014
-   . Obilježavanje 6. godišnjice petrinjskog potresa uz | https://min-kulture.gov.hr/vijesti-8/obiljezavanje-6-godisnjice-petrinjskog-potresa-uz-svecano-otvorenje-obnovljene-kuce-striegl-zgrade-gradske-galerije-striegl/31038
-   . Otvorenje obnovljenih objekata, rekordna gledanost | https://min-kulture.gov.hr/vijesti-8/otvorenje-obnovljenih-objekata-rekordna-gledanost-hrvatskog-filma-kulturna-iskaznica-i-rast-nakladnistva/31091
-   . U prvom roku osigurano više od 850 tisuća eura za  | https://min-kulture.gov.hr/vijesti-8/u-prvom-roku-osigurano-vise-od-850-tisuca-eura-za-programe-medjunarodne-kulturne-suradnje-u-2027-godini/31089
-   . 328 tisuća eura za programe monografija iz područj | https://min-kulture.gov.hr/vijesti-8/328-tisuca-eura-za-programe-monografija-iz-podrucja-kulture-i-umjetnosti-u-2027-godini/31088
-   . Za programe interdisciplinarnih i novih umjetnički | https://min-kulture.gov.hr/vijesti-8/za-programe-interdisciplinarnih-i-novih-umjetnickih-i-kulturnih-praksi-u-2027-godini-izdvojeno-1-1-milijun-eura/31062
-   . Više od milijun eura za programe vizualnih umjetno | https://min-kulture.gov.hr/vijesti-8/vise-od-milijun-eura-za-programe-vizualnih-umjetnosti-u-2027-godini/31058
-   . Pogledajte više | https://min-kulture.gov.hr/vijesti/8
-   . Desk Kreativne Europe - Media | https://min-kulture.gov.hr/kulturna-iskaznica/desk-kreativne-europe-media/22981
-## Danemark | https://kum.dk/aktuelt/nyheder
-   11 contenus, 0 datés, flux=
-   -  | Nyheder | https://kum.dk/aktuelt/abonner
-   -  | 23,8 mio. til læselyst og biblioteker er på vej ud i landet | https://kum.dk/aktuelt/nyheder/238-mio-til-laeselyst-og-biblioteker-er-paa-vej-ud-i-landet
-   -  | Ny national beredskabsvejledning for kulturarv på vej | https://kum.dk/aktuelt/nyheder/ny-national-beredskabsvejledning-for-kulturarv-paa-vej
-   -  | Ny medieaftale styrker lokaljournalistik og værner om det menneskeskabte | https://kum.dk/aktuelt/nyheder/ny-medieaftale-styrker-lokaljournalistik-og-vaerner-om-det-menneskeskabte
-## Espagne | https://www.cultura.gob.es/actualidad.html
-   15 contenus, 15 datés, flux=
-   - 2026-12-30 | Los Museos Estatales gestionados por el Ministerio de Cultura registran cerca de tres mill | https://www.cultura.gob.es/actualidad/2026/12/261230-visitas-museos-estatales.html
-   - 2026-12-22 | El Ministerio de Cultura adquiere el fondo de la escritora Ana María Matute | https://www.cultura.gob.es/actualidad/2026/12/261222-adquisicion-fondo-ana-maria-matute.html
-   - 2026-12-22 | España, País Invitado de Honor en la 35.ª Feria Internacional del Libro de Monterrey | https://www.cultura.gob.es/actualidad/2026/12/261222-feria-libro-monterrey.html
-   - 2026-12-17 | La Comisión del Centenario de la Generación del 27 aprueba un programa con más de 600 acti | https://www.cultura.gob.es/actualidad/2026/12/261217-programa-oficial-centenario-del-27.html
-@@ Espagne | https://www.cultura.gob.es/ -> 200 https://www.cultura.gob.es/portada.html 42888o
-   . Actualidad | https://www.cultura.gob.es/actualidad.html
-   . Ver más acerca de Carrusel... | https://www.cultura.gob.es/actualidad/2026/10/261014-inauguracion-ampliacion-msorolla.html
-   . Ver más acerca de Carrusel... | https://www.cultura.gob.es/actualidad/2026/07/260707-arranca-cuarta-edicion-cine-senior.html
-   . Ver más acerca de Carrusel... | https://www.cultura.gob.es/actualidad/2026/11/261105-bcj-ultimos-datos.html
-   . Ver más acerca de Carrusel... | https://www.cultura.gob.es/actualidad/2026/11/261110-cine-escuela.html
-   . Ver más acerca de Carrusel... | https://www.cultura.gob.es/actualidad/2026/10/261002-constelaciones-cnf.html
-   . Ver más acerca de Carrusel... | https://www.cultura.gob.es/actualidad/2026/05/260514-comision-nacional-generacion27.html
-   . Los Museos Estatales gestionados por el Ministerio | https://www.cultura.gob.es/actualidad/2026/12/261230-visitas-museos-estatales.html
-   . El Ministerio de Cultura adquiere el fondo de la e | https://www.cultura.gob.es/actualidad/2026/12/261222-adquisicion-fondo-ana-maria-matute.html
-   . España, País Invitado de Honor en la 35.ª Feria In | https://www.cultura.gob.es/actualidad/2026/12/261222-feria-libro-monterrey.html
-   . La Comisión del Centenario de la Generación del 27 | https://www.cultura.gob.es/actualidad/2026/12/261217-programa-oficial-centenario-del-27.html
-   . El Ministerio de Cultura invierte 5,5 millones de  | https://www.cultura.gob.es/actualidad/2026/12/261226-inversion-biblioteca-estado-madrid.html
-   . Ver más acerca de Carrusel... | https://www.cultura.gob.es/actualidad/2021/02/210225-guia-propiedad-intelectual.html
-## Estonie | https://www.kul.ee/rss-feeds/rss.xml
-   100 contenus, 100 datés, flux=https://www.kul.ee/rss-feeds/rss.xml
-   - 2026-12-22 | Ida-Virumaa kultuurifoorum – üle kümne aasta kohtumisi ja koostööd | https://kul.ee/uudised/ida-virumaa-kultuurifoorum-ule-kumne-aasta-kohtumisi-ja-koostood
-   - 2026-12-18 | Riik toetab tervisespordikeskusi miljoni euroga – raha saab taotleda ka radade hooldamisek | https://kul.ee/uudised/riik-toetab-tervisespordikeskusi-miljoni-euroga-raha-saab-taotleda-ka-radade-hooldamiseks-0
-   - 2026-12-16 | Ringhäälingu juubeli eel kinnitas Riigikogu ERRi uuendatud seaduse | https://kul.ee/uudised/ringhaalingu-juubeli-eel-kinnitas-riigikogu-erri-uuendatud-seaduse
-   - 2026-12-15 | ERR-i seadus: mida eelnõuga tegelikult muudetakse | https://kul.ee/uudised/err-i-seadus-mida-eelnouga-tegelikult-muudetakse
-## Finlande | https://okm.fi/en/current-issues
-   ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://okm.fi/en/current-issues
-## Finlande | https://okm.fi/en/news
-   ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://okm.fi/en/news
-@@ Finlande | https://okm.fi/en -> 403 https://okm.fi/en 5249o
-
-## France | https://www.culture.gouv.fr/actualites
-   15 contenus, 2 datés, flux=
-   -  | Scènes en chiffres : le spectacle vivant retrouve son élan | https://www.culture.gouv.fr/actualites/scenes-en-chiffres-le-spectacle-vivant-retrouve-son-elan
-   - 2027-01-06 | Les Assises nationales de l’architecture les 5 et 6 janvier 2027 | https://www.culture.gouv.fr/actualites/assises-nationales-de-l-architecture-penser-ensemble-le-cadre-de-vie-de-demain
-   -  | GTA VI : la BnF prend les commandes | https://www.culture.gouv.fr/actualites/gta-vi-la-bnf-prend-les-commandes
-   -  | Fromage, fouets, navigation… : 7 pratiques au patrimoine culturel immatériel | https://www.culture.gouv.fr/actualites/fromage-fouets-navigation-sept-pratiques-au-patrimoine-culturel-immateriel
-@@ France | https://www.culture.gouv.fr/ -> 200 https://www.culture.gouv.fr/ 210336o
-   . Voir tout | https://www.culture.gouv.fr/actualites
-   . Sites internet et multimédias | https://www.culture.gouv.fr/rechercher-une-publication-du-ministere-de-la-culture/sites-internet-et-multimedias
-   . Presse écrite | https://www.culture.gouv.fr/thematiques/presse-ecrite
-   . Éducation aux médias et à l'information | https://www.culture.gouv.fr/thematiques/education-aux-medias-et-a-l-information
-   . Scènes en chiffres : le spectacle vivant retrouve  | https://www.culture.gouv.fr/actualites/scenes-en-chiffres-le-spectacle-vivant-retrouve-son-elan
-   . Les Assises nationales de l’architecture les 5 et  | https://www.culture.gouv.fr/actualites/assises-nationales-de-l-architecture-penser-ensemble-le-cadre-de-vie-de-demain
-   . Le château de La Roche-Guyon, un hiver de lumières | https://www.culture.gouv.fr/regions/drac-ile-de-france/actualites/actualite-a-la-une/le-chateau-de-la-roche-guyon-un-hiver-de-lumieres-et-de-creation-en-residence
-   . Un Zurbarán d'Étréham au Louvre | https://www.culture.gouv.fr/regions/drac-normandie/actualites/un-zurbaran-d-etreham-au-louvre
-   . La Bible de Faust, ou les sortilèges de Murnau rév | https://bicentenairephotographie.culture.gouv.fr/actualites/la-bible-de-faust-ou-les-sortileges-de-murnau-reveles
-   . Le livret Dis-moi dix mots est en ligne. Savourez- | https://dismoidixmots.culture.gouv.fr/actualites/le-livret-dis-moi-dix-mots-est-en-ligne.-savourez-le
-   . Agenda | https://www.culture.gouv.fr/fr/presse/agenda-ministre
-   . Discours | https://www.culture.gouv.fr/presse/discours-ministre
-   . Tous les communiqués de presse | https://www.culture.gouv.fr/presse/communiques-de-presse
-   . Label 100 % EAC | https://www.culture.gouv.fr/presse/dossiers-de-presse/label-100-eac
-   . Présentation des expositions autour des trésors du | https://www.culture.gouv.fr/presse/dossiers-de-presse/presentation-des-expositions-autour-des-tresors-du-british-museum
-   . Tous les dossiers de presse | https://www.culture.gouv.fr/presse/dossiers-de-presse
-## Georgie | https://culture.gov.ge/
-   ECHEC SSLError certificat de sécurité du site invalide HTTPSConnectionPool(host='culture.gov.ge', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLEOFError(8
-@@ Georgie | https://culture.gov.ge/ ECHEC SSLError HTTPSConnectionPool(host='culture.gov.ge', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_
-## Grece | https://www.culture.gov.gr/el/pressoffice/SitePages/press.aspx
-   ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://www.culture.gov.gr/el/pressoffice/SitePages/press.aspx
-## Grece | https://www.culture.gov.gr/el/pressoffice/SitePages/news.aspx
-   ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://www.culture.gov.gr/el/pressoffice/SitePages/news.aspx
-## Grece | https://www.culture.gov.gr/el/Information/SitePages/news.aspx
-   ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://www.culture.gov.gr/el/Information/SitePages/news.aspx
-## Hongrie | https://kormany.hu/kormanyzat/tarsadalmi-kapcsolatokert-es-kulturaert-felelos-miniszterium/hirek
+@@ Hongrie | https://kormany.hu/kormanyzat/tarsadalmi-kapcsolatokert-es-kulturaert-felelos-miniszterium/hirek -> 200 https://kormany.hu/kormanyzat/tarsadalmi-kapcsolatokert-es-kulturaert-felelos-miniszterium/hirek 769742o
+   .  | https://kormany.hu/kormanyzat/tarsadalmi-kapcsolatokert-es-kulturaert-felelos-miniszterium/hirek
+   . Hírek | https://kormany.hu/hirek
+   . Impresszum | https://kormany.hu/impresszum-kiado
+## Irlande | https://www.gov.ie/en/department-of-culture-communications-and-sport/press-releases/
+   ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://www.gov.ie/en/department-of-culture-communications-and-sport/press-releases
+## Islande | https://www.stjornarradid.is/raduneyti/menningar-nyskopunar-og-haskolaraduneytid/
+   6 contenus, 0 datés, flux=
+   -  | Góður gangur í aðgerðaáætlun fyrir fjölmiðla | https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-18-godur-gangur-i-adgerdaaaetlun-fyrir-fjolmidla
+   -  | Vigdís ráðin framkvæmdastjóri Gljúfrasteins | https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-17-vigdis-radin-framkvaemdastjori-gljufrasteins
+   -  | Fyrsta sameinaða aðgerðaáætlun stjórnvalda um gervigreind og máltækni kynnt í morgun | https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-17-fyrsta-sameinada-adgerdaaaetlun-stjornvalda-um-gervigreind-og-maltae
+## Islande | https://www.stjornarradid.is/efst-a-baugi/frettir/
+   60 contenus, 0 datés, flux=
+   -  | Stefna í lánamálum 2027-2031 | https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-30-stefna-i-lanamalum-2027-2031
+   -  | Halldóra og Björn verða dómarar við Landsrétt | https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-30-halldora-og-bjorn-verda-domarar-vid-landsrett
+   -  | Umsækjendur um starf formanns nýs barnaverndarráðs | https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-30-umsaekjendur-um-starf-formanns-nys-barnaverndarrads
+## Islande | https://www.stjornarradid.is/rss
+   ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://www.stjornarradid.is/rss/
+## Italie | https://cultura.gov.it/
+   29 contenus, 0 datés, flux=
+   -  | ARCHEOLOGIA, NUOVE SCOPERTE A VILLA CELIMONTANA | https://cultura.gov.it/comunicato/29247
+   -  | TOMBA FRANÇOIS, GIULI: "TRAGUARDO STORICO. IL MIC ENTRERÀ NELLA FONDAZIONE VULCI" | https://cultura.gov.it/comunicato/29158
+   -  | IL MIC ISTITUISCE IL PREMIO OLIVETTI PER L’ACCESSIBILITÀ CULTURALE | https://cultura.gov.it/comunicato/29121
+## Italie | https://cultura.gov.it/feed
+   ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://cultura.gov.it/feed
+## Italie | https://cultura.gov.it/rss
+   ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://cultura.gov.it/rss
+## Italie | https://dgabap.cultura.gov.it/feed/
+   10 contenus, 10 datés, flux=https://dgabap.cultura.gov.it/feed/
+   - 2026-12-24 | Pubblicati sul bollettino di archeologia online gli atti del i workshop “patrimonio archeo | https://dgabap.cultura.gov.it/2026/12/patrimonio-archeologico-paesaggi-culturali/
+   - 2026-12-07 | Presepi in mostra. La tradizione nel presente | https://dgabap.cultura.gov.it/2026/12/presepi-in-mostra/
+   - 2026-11-12 | Transizione energetica e costruito storico: Ricerche, casi studio e indirizzi operativi | https://dgabap.cultura.gov.it/2026/11/transizione-energetica-costruito-storico/
+## Italie | https://dgabap.cultura.gov.it/notizie/
+   ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://dgabap.cultura.gov.it/notizie/
+## Italie | https://dgabap.cultura.gov.it/
+   26 contenus, 2 datés, flux=
+   -  | Tutela del Patrimonio Storico Artistico e Architettonico | https://dgabap.cultura.gov.it/servizio-iii
+   -  | Tutela del paesaggio | https://dgabap.cultura.gov.it/servizio-v
+   -  | Il San Michele per le scuole | https://dgabap.cultura.gov.it/san-michele-per-le-scuole/
+@@ Italie | https://cultura.gov.it/ -> 200 https://cultura.gov.it/ 108076o
+   . Commissioni | https://cultura.gov.it/comunicati/commissioni
+   . Decreti del ministro | https://cultura.gov.it/comunicati/decreti-del-ministro
+   . Decreti direttoriali | https://cultura.gov.it/comunicati/decreti-direttoriali
+   . Accordi Memorandum Protocolli d'intesa | https://cultura.gov.it/comunicati/accordi-memorandum-protocolli-dintesa
+   . Interrogazioni parlamentari | https://cultura.gov.it/comunicati/interrogazioni-parlamentari
+   . Avvisi | https://cultura.gov.it/comunicati/avvisi
+   . Circolari | https://cultura.gov.it/comunicati/circolari
+   . Bandi | https://cultura.gov.it/comunicati/bandi-e-concorsi
+   . Concorsi | https://cultura.gov.it/comunicati/concorsi
+   . Pareri | https://cultura.gov.it/comunicati/pareri
+   . Direttive | https://cultura.gov.it/comunicati/direttive
+   . Comunicati Stampa | https://cultura.gov.it/comunicati/comunicati-stampa
+   . Notizie del giorno | https://cultura.gov.it/comunicati/notizie-del-giorno
+   . News dal territorio | https://cultura.gov.it/comunicati/news
+   . Campagne di comunicazione | https://cultura.gov.it/campagne-di-comunicazione
+   . ARCHEOLOGIA, NUOVE SCOPERTE A VILLA CELIMONTANA | https://cultura.gov.it/comunicato/29247
+   . TOMBA FRANÇOIS, GIULI: "TRAGUARDO STORICO. IL MIC  | https://cultura.gov.it/comunicato/29158
+   . IL MIC ISTITUISCE IL PREMIO OLIVETTI PER L’ACCESSI | https://cultura.gov.it/comunicato/29121
+   . ANCONA È LA CAPITALE ITALIANA DELLA CULTURA 2028 | https://cultura.gov.it/comunicato/28820
+   . PNRR CULTURA, OBIETTIVI RAGGIUNTI IN ANTICIPO | https://cultura.gov.it/comunicato/28511
+   . A ROMA NASCERÀ IL MUSEO MARIO SIRONI | https://cultura.gov.it/comunicato/29465
+   . ACCORDO PER IL MUSEO DEL FUMETTO A LUCCA | https://cultura.gov.it/comunicato/29451
+   . MONREALE È LA CAPITALE ITALIANA DEL LIBRO 2027 | https://cultura.gov.it/comunicato/29436
+   . CINEMA,  RECUPERATI ULTERIORI 200 MILIONI | https://cultura.gov.it/comunicato/29246
+   . GIULI IN GRECIA PER COOPERAZIONE CULTURALE | https://cultura.gov.it/comunicato/29104
+   . ARCHITETTURA AL MAXXI CON MATTARELLA E GIULI | https://cultura.gov.it/comunicato/29053
+   . PADIGLIONE ITALIA, GIULI: “MESSAGGIO DI LIBERTÀ” | https://cultura.gov.it/comunicato/29036
+   . GIULI: "L'UOMO VITRUVIANO PRESTO A FANO" | https://cultura.gov.it/comunicato/29018
+   . SAN CASCIANO, ACCORDO SU BAGNO GRANDE | https://cultura.gov.it/comunicato/29021
+   . RAI COM–MIC, ACCORDO PER VALORIZZAZIONE ARCHIVI | https://cultura.gov.it/comunicato/29005
+@@ Italie | https://dgabap.cultura.gov.it/ -> 200 https://dgabap.cultura.gov.it/ 404799o
+   .  | https://dgabap.cultura.gov.it/feed/
+   .  | https://dgabap.cultura.gov.it/comments/feed/
+## Kosovo | https://www.mkrs-ks.org/?page=1,6
+   ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://www.mkrs-ks.org/?page=1,6
+## Liechtenstein | https://www.llv.li/en/national-administration/office-of-cultural-affairs/archaeology
+   4 contenus, 0 datés, flux=
+   -  | Esther Scheiber | https://www.llv.li/en/national-administration/office-of-cultural-affairs/+423 799 40 77
+   -  | Nadja Gasser | https://www.llv.li/en/national-administration/office-of-cultural-affairs/+423 260 10 05
+   -  | Martina Riegler | https://www.llv.li/en/national-administration/office-of-cultural-affairs/+423 260 1256
+## Liechtenstein | https://regierung.li/rss
+   ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://regierung.li/notfound?relativePath=%2Frss
+## Liechtenstein | https://www.medienportal.regierung.li/
+   ECHEC ConnectionError site injoignable HTTPSConnectionPool(host='www.medienportal.regierung.li', port=443): Max retries exceeded with url: / (Caused by NameRes
+@@ Liechtenstein | https://regierung.li/medienportal-page/16182/medienmitteilungen -> 200 https://regierung.li/medienportal-page/16182/medienmitteilungen 67940o
+   . Impressum | https://regierung.li/text/16369/impressum
+## Macedoine | https://kultura.gov.mk/en-GB
+   4 contenus, 0 datés, flux=
+   -  | The UNESCO World Heritage Committee Extended the Deadline for Implementation of Corrective | https://kultura.gov.mk/en-GB/odnosi-so-javnost/soopstenija/komitetot-za-svetsko-nasledstvo-na-unesko-go-prodolzi-rokot-za-implementacija-na-
+   -  | Ljutkov: Cultural heritage is not a past we preserve out of inertia, but a future we build | https://kultura.gov.mk/en-GB/odnosi-so-javnost/novosti/ljutkov-kulturnoto-nasledstvo-ne-e-minato-sto-go-cuvame-po-inercija-tuku-idnina-sto-j
+   -  | Creative Europe | https://kultura.gov.mk/en-GB/odnosi-so-javnost/novosti/kreativna-evropa
+## Macedoine | https://kultura.gov.mk/
+   4 contenus, 0 datés, flux=
+   -  | The UNESCO World Heritage Committee Extended the Deadline for Implementation of Corrective | https://kultura.gov.mk/en-GB/odnosi-so-javnost/soopstenija/komitetot-za-svetsko-nasledstvo-na-unesko-go-prodolzi-rokot-za-implementacija-na-
+   -  | Ljutkov: Cultural heritage is not a past we preserve out of inertia, but a future we build | https://kultura.gov.mk/en-GB/odnosi-so-javnost/novosti/ljutkov-kulturnoto-nasledstvo-ne-e-minato-sto-go-cuvame-po-inercija-tuku-idnina-sto-j
+   -  | Creative Europe | https://kultura.gov.mk/en-GB/odnosi-so-javnost/novosti/kreativna-evropa
+## Macedoine | https://kultura.gov.mk/odnosi-so-javnost/novosti
+   ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://kultura.gov.mk/odnosi-so-javnost/novosti
+## Macedoine | https://kultura.gov.mk/mk-MK/odnosi-so-javnost/novosti
+   1 contenus, 1 datés, flux=
+   - 2026-12-30 | Open Link Here | https://kultura.gov.mk/mk-MK/odnosi-so-javnost/novosti/deneska-zaedno-so-pretsedatelot-na-vladata-xristijan-mickoski-ostvarivme-sredba-so-pr
+@@ Macedoine | https://kultura.gov.mk/en-GB -> 200 https://kultura.gov.mk/en-GB 213737o
+   . News | https://kultura.gov.mk/en-GB/odnosi-so-javnost/novosti
+   . Reports and Other Documents | https://kultura.gov.mk/en-GB/informacii-od-javen-karakter/izvestai-i-drugi-dokumenti
+   . Publication of Statistical Data and Reports on Tou | https://kultura.gov.mk/en-GB/turizam/objavuvanje-na-statisticki-podatoci-i-izvestai-za-turistickiot-promet
+   . Open Link Here | https://kultura.gov.mk/en-GB/odnosi-so-javnost/novosti/ljutkov-kulturnoto-nasledstvo-ne-e-minato-sto-go-cuvame-po-inercija-tuku-idnina-sto-ja-gradime-so-svest-posvetenost-i-sorabotka
+   . Open Link Here | https://kultura.gov.mk/en-GB/odnosi-so-javnost/novosti/kreativna-evropa
+   . Open Link Here | https://kultura.gov.mk/en-GB/odnosi-so-javnost/novosti/kulturnoto-nasledstvo-most-megju-minatoto-i-idninata
+   . Open Link Here | https://sdgprivatefinance.undp.org/leveraging-capital/sdg-investor-platform/country/republic-north-macedonia
+## Monaco | https://culture.mc/
+   25 contenus, 5 datés, flux=
+   -  | Ma Bayadère Chorégraphie de Jean-Christophe Maillot. Par Les Ballets de Monte-Carlo. En sa | https://culture.mc/acteurs-de-la-culture/les-acteurs-professionnels-de-la-culture/institutions-et-acteurs-culturels/les-ballets-de-monte-car
+   -  | Les gros patinent bien Texte d'Olivier Martin Salvan & Pierre Guillois Molière du meilleur | https://culture.mc/acteurs-de-la-culture/les-acteurs-professionnels-de-la-culture/institutions-et-acteurs-culturels/theatre-princesse-grace/
+   -  | "Les Vacances de Monsieur Hulot" de Jacques Tati Projection à 19h du film Jacques Tati Les | https://culture.mc/acteurs-de-la-culture/les-acteurs-professionnels-de-la-culture/institutions-et-acteurs-culturels/institut-audiovisuel-de-
+## Monaco | https://www.gouv.mc/Action-Gouvernementale/La-Culture/Actualites
+   11 contenus, 4 datés, flux=
+   -  | Poursuivre la transition énergétique et renaturer la ville | https://www.gouv.mc/action-gouvernementale/poursuivre-la-transition-energetique-et-renaturer-la-ville
+   -  | Adapter la politique économique et budgétaire aux enjeux à venir | https://www.gouv.mc/action-gouvernementale/adapter-la-politique-economique-et-budgetaire-aux-enjeux-a-venir
+   -  | Repenser l'urbanisme et la mobilité | https://www.gouv.mc/action-gouvernementale/repenser-l-urbanisme-et-la-mobilite
+## Monaco | https://www.gouv.mc/Actualites
    0 contenus, 0 datés, flux=
 
-@@ Hongrie | https://oroksegvedelem.kormany.hu/ -> 200 https://oroksegvedelem.kormany.hu/ 9042o
-   . Impresszum | https://oroksegvedelem.kormany.hu/impresszum
-@@ Irlande | https://www.gov.ie/en/department-of-culture-communications-and-sport/ -> 403 https://www.gov.ie/en/department-of-culture-communications-and-sport/ 919o
-
-## Islande | https://www.stjornarradid.is/efst-a-baugi/frettir/?raduneyti=Menningar-,%20n%C3%BDsk%C3%B6punar-%20og%20h%C3%A1sk%C3%B3lar%C3%A1%C3%B0uneyti%C3%B0
+@@ Monaco | https://culture.mc/ -> 200 https://culture.mc/ 427222o
+   .  | https://culture.mc/rss/feed/culture-actualites-fr
+   .  | https://culture.mc/rss/feed/culture-agenda-fr
+   . 30 octobre 2026 -20 % SUR SHREK THE MUSICAL Du 30  | https://culture.mc/acteurs-de-la-culture/les-acteurs-professionnels-de-la-culture/institutions-et-acteurs-culturels/grimaldi-forum/actualites-culturelles/20-sur-shrek-the-musical
+   . Voir toutes les actualités | https://culture.mc/actualites
+@@ Monaco | https://culture.mc/actualites -> 200 https://culture.mc/actualites 324496o
+   .  | https://culture.mc/actualites
+   .  | https://culture.mc/en/news
+   .  | https://culture.mc/rss/feed/culture-actualites-fr
+   .  | https://culture.mc/rss/feed/culture-agenda-fr
+   . Aller au menu de navigation | https://culture.mc/actualites#a11y-main-nav
+   . Aller vers la recherche | https://culture.mc/actualites#a11y-search
+   . Aller au contenu principal | https://culture.mc/actualites#a11y-main-content
+   . Aller au footer | https://culture.mc/actualites#a11y-footer
+@@ Monaco | https://www.gouv.mc/ -> 200 https://www.gouv.mc/ 445815o
+   .  | https://www.gouv.mc/rss/feed/portail-gouv-actualites-fr
+   .  | https://www.gouv.mc/rss/feed/portail-gouv-publications-fr
+   . Actualités | https://www.gouv.mc/actualites
+   .  | https://www.gouv.mc/actualites/survivre-aux-violences-pour-la-journee-du-25-novembre-2026
+   .  | https://www.gouv.mc/actualites/renouvellement-des-immatriculations-2027-la-campagne-debute-le-1er-septembre-avec-de-nouvelles-modalites
+   .  | https://www.gouv.mc/actualites/renaturer-la-ville-le-gouvernement-princier-devoile-sa-vision-pour-le-monaco-de-demain
+   .  | https://www.gouv.mc/actualites/visit-monaco-city-walk-decouvrir-la-principaute-autrement
+   .  | https://www.gouv.mc/actualites/permis-de-conduire-monaco-adopte-un-nouveau-format
+   . 30 décembre 2026 Récolte annuelle des bigarades Dè | https://www.gouv.mc/actualites/recolte-annuelle-des-bigarades3
+   . 23 décembre 2026 Monaco renforce ses liens avec l’ | https://www.gouv.mc/actualites/monaco-renforce-ses-liens-avec-l-unesco-lors-de-sa-reception-de-fin-d-annee
+   . 21 décembre 2026 Le Gouvernement engage une nouvel | https://www.gouv.mc/actualites/le-gouvernement-engage-une-nouvelle-etape-pour-la-protection-de-l-enfance-en-principaute-avec-le-depot-d-un-projet-de-loi-dedie
+   . 21 décembre 2026 Visit Monaco rejoint le World Tra | https://www.gouv.mc/actualites/visit-monaco-rejoint-le-world-travel-tourism-council-wttc
+   . Voir le site | https://cloud.gouv.mc/webweb/Annuoff.nsf/(ListCh)/IntroNewsHomeFR!OpenDocument&Count=300
+   . S'inscrire | https://www.gouv.mc/s-inscrire-aux-newsletters
+   . Flux RSS | https://www.gouv.mc/flux-rss
+## Pays-Bas | https://feeds.rijksoverheid.nl/ministeries/ministerie-van-onderwijs-cultuur-en-wetenschap/nieuws.rss
+   ECHEC ConnectionError site injoignable HTTPSConnectionPool(host='feeds.rijksoverheid.nl', port=443): Max retries exceeded with url: /ministeries/ministerie-van
+## Pays-Bas | https://www.rijksoverheid.nl/ministeries/ministerie-van-onderwijs-cultuur-en-wetenschap
+   5 contenus, 0 datés, flux=
+   -  | Biotech-sector belangrijk voor maatschappij en economische groei: kabinet investeert in 57 | https://www.rijksoverheid.nl/actueel/nieuws/2026/12/28/biotech-sector-belangrijk-voor-maatschappij-en-economische-groei-kabinet-investeert-i
+   -  | Veranderingen OCW per 1 januari 2027 | https://www.rijksoverheid.nl/actueel/nieuws/2026/12/21/veranderingen-in-regelgeving-ocw-per-1-januari-2027
+   -  | Kabinet: leraren moeten blijven leren voor goed onderwijs | https://www.rijksoverheid.nl/actueel/nieuws/2026/12/17/kabinet-leraren-moeten-blijven-leren-voor-goed-onderwijs
+## Pays-Bas | https://www.rijksoverheid.nl/ministeries/ministerie-van-onderwijs-cultuur-en-wetenschap/nieuws
+   ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://www.rijksoverheid.nl/ministeries/ministerie-van-onderwijs-cultuur-en-wetens
+## Pays-Bas | https://feeds.rijksoverheid.nl/nieuws.rss
+   ECHEC ConnectionError site injoignable HTTPSConnectionPool(host='feeds.rijksoverheid.nl', port=443): Max retries exceeded with url: /nieuws.rss (Caused by Name
+## Portugal | https://portugal.gov.pt/pt/gc25/area-de-governo/cultura-juventude-e-desporto/noticias
    0 contenus, 0 datés, flux=
 
-@@ Islande | https://www.stjornarradid.is/raduneyti/menningar-nyskopunar-og-haskolaraduneytid/ -> 200 https://www.stjornarradid.is/raduneyti/menningar-nyskopunar-og-haskolaraduneytid/ 68125o
-   . Fréttir | https://www.stjornarradid.is/efst-a-baugi/frettir/
-   . Eldri fréttir | https://www.stjornarradid.is/efst-a-baugi/eldri-frettir/
-   . Góður gangur í aðgerðaáætlun fyrir fjölmiðla 18. d | https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-18-godur-gangur-i-adgerdaaaetlun-fyrir-fjolmidla
-   . Vigdís ráðin framkvæmdastjóri Gljúfrasteins 17. de | https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-17-vigdis-radin-framkvaemdastjori-gljufrasteins
-   . Fyrsta sameinaða aðgerðaáætlun stjórnvalda um gerv | https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-17-fyrsta-sameinada-adgerdaaaetlun-stjornvalda-um-gervigreind-og-maltaekni-kynnt-i-morgun
-   . Samið við Almannaróm um rekstur miðstöðvar gervigr | https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-16-samid-vid-almannarom-um-rekstur-midstodvar-gervigreindar-og-maltaekni
-   . Óskað eftir tilnefningum í Vísinda- og nýsköpunarr | https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-16-oskad-eftir-tilnefningum-i-visinda-og-nyskopunarrad-fyrir-timabilid-2027-2031
-   . Fleiri fréttir | https://www.stjornarradid.is/efst-a-baugi/frettir/?raduneyti=Menningar-,%20n%C3%BDsk%C3%B6punar-%20og%20h%C3%A1sk%C3%B3lar%C3%A1%C3%B0uneyti%C3%B0
-## Italie | https://cultura.gov.it/comunicati/comunicati-stampa
-   20 contenus, 20 datés, flux=
-   - 2021-05-01 | Cinema, Franceschini firma ‘nuovo decreto finestre’, torna l’obbligo uscita in sala prima  | https://cultura.gov.it/comunicato/cinema-franceschini-firma-nuovo-decreto-finestre-torna-lobbligo-uscita-in-sala-prima-dello-streaming
-   - 2021-04-29 | Ue, Franceschini ai ministri della cultura: potenziare investimento sul sistema culturale | https://cultura.gov.it/comunicato/ue-franceschini-ai-ministri-della-cultura-potenziare-investimento-sul-sistema-culturale
-   - 2021-04-28 | 14 investimenti strategici per il rilancio del paese | https://cultura.gov.it/comunicato/20524
-   - 2021-04-27 | Spettacolo: Franceschini, settore colpito da uragano, aiuti continueranno anche con riaper | https://cultura.gov.it/comunicato/spettacolo-franceschini-settore-colpito-da-uragano-aiuti-continueranno-anche-con-riaperture
-## Italie | https://cultura.gov.it/comunicati/notizie-del-giorno
-   20 contenus, 20 datés, flux=
-   - 2021-05-01 | Cinema, Franceschini firma ‘nuovo decreto finestre’, torna l’obbligo uscita in sala prima  | https://cultura.gov.it/comunicato/cinema-franceschini-firma-nuovo-decreto-finestre-torna-lobbligo-uscita-in-sala-prima-dello-streaming
-   - 2021-04-29 | Ue, Franceschini ai ministri della cultura: potenziare investimento sul sistema culturale | https://cultura.gov.it/comunicato/ue-franceschini-ai-ministri-della-cultura-potenziare-investimento-sul-sistema-culturale
-   - 2021-04-28 | 14 investimenti strategici per il rilancio del paese | https://cultura.gov.it/comunicato/20524
-   - 2021-04-27 | Spettacolo: Franceschini, settore colpito da uragano, aiuti continueranno anche con riaper | https://cultura.gov.it/comunicato/spettacolo-franceschini-settore-colpito-da-uragano-aiuti-continueranno-anche-con-riaperture
-## Italie | https://cultura.gov.it/comunicati/news
-   20 contenus, 20 datés, flux=
-   - 2021-05-01 | Cinema, Franceschini firma ‘nuovo decreto finestre’, torna l’obbligo uscita in sala prima  | https://cultura.gov.it/comunicato/cinema-franceschini-firma-nuovo-decreto-finestre-torna-lobbligo-uscita-in-sala-prima-dello-streaming
-   - 2021-04-29 | Ue, Franceschini ai ministri della cultura: potenziare investimento sul sistema culturale | https://cultura.gov.it/comunicato/ue-franceschini-ai-ministri-della-cultura-potenziare-investimento-sul-sistema-culturale
-   - 2021-04-28 | 14 investimenti strategici per il rilancio del paese | https://cultura.gov.it/comunicato/20524
-   - 2021-04-27 | Spettacolo: Franceschini, settore colpito da uragano, aiuti continueranno anche con riaper | https://cultura.gov.it/comunicato/spettacolo-franceschini-settore-colpito-da-uragano-aiuti-continueranno-anche-con-riaperture
-@@ Kosovo | https://www.mkrs-ks.org/ -> 403 https://www.mkrs-ks.org/ 5177o
-
-@@ Kosovo | https://mkrs.rks-gov.net/ ECHEC ConnectionError HTTPSConnectionPool(host='mkrs.rks-gov.net', port=443): Max retries exceeded with url: / (Caused by NewConnectionError("HTTPSConnection(host='mkrs.rks
-@@ Kosovo | https://mkt.rks-gov.net/ ECHEC ConnectTimeout HTTPSConnectionPool(host='mkt.rks-gov.net', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='mkt.rks-
-## Lettonie | https://www.km.gov.lv/lv/jaunumi
-   10 contenus, 10 datés, flux=
-   - 2026-12-23 | 2026. gada TOP 10 Kultūras ministrijas pārraudzības jomās | https://www.km.gov.lv/lv/jaunums/2026-gada-top-10-kulturas-ministrijas-parraudzibas-jomas
-   - 2026-12-30 | Kultūras notikumi ārvalstīs 2027. un 2028. gadā | https://www.km.gov.lv/lv/jaunums/kulturas-notikumi-arvalstis-2027-un-2028-gada
-   - 2026-12-22 | Kultūras kapitālsabiedrības varēs palielināt personāla izmaksas | https://www.km.gov.lv/lv/jaunums/kulturas-kapitalsabiedribas-vares-palielinat-personala-izmaksas
-   - 2026-12-09 | Katrs kultūrā ieguldītais 1 eiro nes 2,4 eiro atdevi tautsaimniecībā | https://www.km.gov.lv/lv/jaunums/katrs-kultura-iegulditais-1-eiro-nes-24-eiro-atdevi-tautsaimnieciba
-@@ Lettonie | https://www.km.gov.lv/lv -> 200 https://www.km.gov.lv/lv 291681o
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B409%5D=409&created%5Bmin%5D=--.--.----&created%5Bmax%5D=--.--.----
-   . KM vēsture | https://www.km.gov.lv/lv/kulturas-ministrijas-vesture
-   . Ministrijas vēsture | https://www.km.gov.lv/lv/ministrijas-vesture
-   . Ēkas vēsture | https://www.km.gov.lv/lv/ekas-vesture
-   . Latviešu vēsturisko zemju un kultūrtelpu attīstība | https://www.km.gov.lv/lv/latviesu-vesturisko-zemju-un-kulturtelpu-attistibas-plans
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B68%5D=68
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B69%5D=69&created%5Bmin%5D=--.--.----&created%5Bmax%5D=--.--.----
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B217%5D=217
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B70%5D=70&created%5Bmin%5D=--.--.----&created%5Bmax%5D=--.--.----
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B71%5D=71&created%5Bmin%5D=--.--.----&created%5Bmax%5D=--.--.----
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B72%5D=72&created%5Bmin%5D=--.--.----&created%5Bmax%5D=--.--.----
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B84%5D=84
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B73%5D=73&created%5Bmin%5D=--.--.----&created%5Bmax%5D=--.--.----
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B74%5D=74&created%5Bmin%5D=--.--.----&created%5Bmax%5D=--.--.----
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B75%5D=75&created%5Bmin%5D=--.--.----&created%5Bmax%5D=--.--.----
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B76%5D=76
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B77%5D=77&created%5Bmin%5D=--.--.----&created%5Bmax%5D=--.--.----
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B186%5D=186
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B79%5D=79&created%5Bmin%5D=--.--.----&created%5Bmax%5D=--.--.----
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B80%5D=80&created%5Bmin%5D=--.--.----&created%5Bmax%5D=--.--.----
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B81%5D=81
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B82%5D=82&created%5Bmin%5D=--.--.----&created%5Bmax%5D=--.--.----
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B83%5D=83&created%5Bmin%5D=--.--.----&created%5Bmax%5D=--.--.----
-   . Valsts pētījumu programma “Latvijas kultūra - resu | https://www.km.gov.lv/lv/valsts-petijumu-programma-latvijas-kultura-resurss-valsts-attistibai-2020-2022-gadam
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B195%5D=195&created%5Bmin%5D=--.--.----&created%5Bmax%5D=--.--.----
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi?category%5B196%5D=196&created%5Bmin%5D=--.--.----&created%5Bmax%5D=--.--.----
-   . Aktualitātes | https://www.km.gov.lv/lv/aktualitates
-   . Latvijas atbalsts Ukrainai - faktu lapa , Ārējā sa | https://www.mk.gov.lv/lv/latvija-atbalsta-ukrainu
-   . Jaunumi | https://www.km.gov.lv/lv/jaunumi
-   . Paziņojumi par līdzdalības iespējām tiesību aktu p | https://www.km.gov.lv/lv/pazinojumi-par-lidzdalibas-iespejam-tiesibu-aktu-projektu-izstrade
-## Liechtenstein | https://regierung.li/medienportal-page/16182/medienmitteilungen
-   1 contenus, 0 datés, flux=
-   -  | Mehr erfahren | https://regierung.li/medienportal-medium/16182/235197/0/medienmitteilung
-@@ Liechtenstein | https://www.llv.li/en/national-administration/office-of-cultural-affairs -> 200 https://www.llv.li/en/national-administration/office-of-cultural-affairs 2080593o
-   . Early remedial education | https://www.llv.li/en/individuals/education/school-and-study/scholastic-foerdermeasures/remedial-education-early-education
-   . angek(l)ickt - Media Prevention Performance | https://www.llv.li/en/individuals/education/themes-and-projects/angek-l-ickt---media-praevention-performance
-   . Remediation consulting | https://www.llv.li/en/individuals/building-and-living/energy-energy-office/energy-subsidies/restructuring-consulting
-   . Life-saving immediate measures (emergency aid cert | https://www.llv.li/en/individuals/mobility-travel-and-abroad/driver-s-license/lifesaving-immediate-measures-emergency-medical-card-
-   . Data protection notice | https://www.llv.li/en/individuals/health-care-and-care/electronic-health-dossier/privacy-notice
-   . Herd protection | https://www.llv.li/en/individuals/recreational-environmental-and-animal-management/agriculture/livestock-protection
-   . Farm animals and horses | https://www.llv.li/en/individuals/recreational-environmental-and-animal-management/animal-husbandry/livestock-and-horses
-   . Depression | https://www.llv.li/en/individuals/emergency-and-disaster/counseling-and-self-help/self-help-groups-liechtenstein/depression
-   . Intermediary | https://www.llv.li/en/business/foundation-leadership/shareholder-rights/requirements-for-the-protection-of-shareholders/intermediary
-   . Institutional investors | https://www.llv.li/en/business/foundation-leadership/shareholder-rights/requirements-for-the-protection-of-shareholders/institutional-investors
-   . Working in the vicinity of high-pressure lines | https://www.llv.li/en/business/safety-protection/occupational-safety/working-in-the-vicinity-of-high-pressure-lines
-   . Pressure equipment | https://www.llv.li/en/business/safety-protection/occupational-safety/pressure-equipment
-   . Credit intermediary - Mortgage and Real Estate Cre | https://www.llv.li/en/business/reporting-requirements-permits/economic-affairs-trade-law/loan-broker---mortgage---and---real-estate-loan-act
-   . Production and wholesale | https://www.llv.li/en/business/industry-professional-associations/health-professions-and-therapeutic-products/pharmaceuticals/manufacture-and-wholesale
-   . Clinical investigations | https://www.llv.li/en/business/industry-professional-associations/health-professions-and-therapeutic-products/medical-devices/clinical-investigations
-   . Data protection notice | https://www.llv.li/en/national-administration/office-for-foreign-affairs/data-protection-notice
-   . Privacy notice | https://www.llv.li/en/national-administration/office-for-vocational-training-and-career-counseling/privacy-notice
-   . Data protection notice | https://www.llv.li/en/national-administration/office-for-civil-protection/privacy-notice
-   . Corporate Governance and Investment Controlling | https://www.llv.li/en/national-administration/office-for-finance/things-to-know/corporate-governance-and-investment-controlling
-   . Data protection notice | https://www.llv.li/en/national-administration/office-for-finance/data-protection-notice
-   . Data protection notice | https://www.llv.li/en/national-administration/office-of-public-health/privacy-notice
-   . Data protection notice | https://www.llv.li/en/national-administration/office-of-building-construction-and-spatial-planning/privacy-notice
-   . AJU Newsletter | https://www.llv.li/en/national-administration/office-of-justice/ajunewsletter
-   . AJU Newsletter Archive | https://www.llv.li/en/national-administration/office-of-justice/ajunewsletter/aju-newsletter-archive
-   . Mediation | https://www.llv.li/en/national-administration/office-of-justice/mediation
-   . Registration in the list of mediators | https://www.llv.li/en/national-administration/office-of-justice/mediation/registration-in-the-list-of-mediators
-   . Exercise of the freedom to provide services | https://www.llv.li/en/national-administration/office-of-justice/mediation/exercise-of-the-freedom-to-provide-services
-   . Download area lists and forms | https://www.llv.li/en/national-administration/office-of-justice/mediation/download-area-lists-and-forms
-   . Audiovisual media | https://www.llv.li/en/national-administration/office-for-communications/audiovisual-media
-   . Notification obligation, notification and notifica | https://www.llv.li/en/national-administration/office-for-communications/audiovisual-media/notification-obligation-notification-and-notification-register-pursuant-to-media-act
-## Lituanie | https://lrkm.lrv.lt/lt/naujienos/
-   ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://lrkm.lrv.lt/lt/naujienos/
-## Luxembourg | https://mcult.gouvernement.lu/fr/actualites.rss
-   50 contenus, 50 datés, flux=https://mcult.gouvernement.lu/fr/actualites.rss
-   - 2026-12-18 | Remise des prix du Concours littéraire national 2026 | https://mcult.gouvernement.lu/fr/actualites.gouvernement2024%2Bfr%2Bactualites%2Btoutes_actualites%2Bcommuniques%2B2026%2B12-decembre%2B18-c
-   - 2026-12-14 | Eric Thill lance la Stratégie nationale pour l'avenir du secteur audiovisuel luxembourgeoi | https://mcult.gouvernement.lu/fr/actualites.gouvernement2024%2Bfr%2Bactualites%2Btoutes_actualites%2Bcommuniques%2B2026%2B12-decembre%2B14-t
-   - 2026-12-10 | Lancement du PAIP: une nouvelle plateforme numérique pour découvrir et documenter le patri | https://mcult.gouvernement.lu/fr/actualites.gouvernement2024%2Bfr%2Bactualites%2Btoutes_actualites%2Bcommuniques%2B2026%2B12-decembre%2B10-t
-   - 2026-12-10 | Remise des Lëtzebuerger Musekspräisser 2026 – le secteur musical à l’honneur | https://mcult.gouvernement.lu/fr/actualites.gouvernement2024%2Bfr%2Bactualites%2Btoutes_actualites%2Bcommuniques%2B2026%2B12-decembre%2B10-l
-## Macedoine | https://kultura.gov.mk/en-GB/odnosi-so-javnost/novosti
-   3 contenus, 3 datés, flux=
-   - 2025-07-02 | Ljutkov: Cultural heritage is not a past we preserve out of inertia, but a future we build | https://kultura.gov.mk/en-GB/odnosi-so-javnost/novosti/ljutkov-kulturnoto-nasledstvo-ne-e-minato-sto-go-cuvame-po-inercija-tuku-idnina-sto-j
-   - 2010-12-26 | Creative Europe | https://kultura.gov.mk/en-GB/odnosi-so-javnost/novosti/kreativna-evropa
-   - 2010-12-22 | Cultural Heritage – A Bridge Between the Past and the Future | https://kultura.gov.mk/en-GB/odnosi-so-javnost/novosti/kulturnoto-nasledstvo-most-megju-minatoto-i-idninata
-## Malte | https://culture.gov.mt/feed/
-   ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://culture.gov.mt/feed/
-## Malte | https://culture.gov.mt/news/
-   ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://culture.gov.mt/news/
-@@ Malte | https://culture.gov.mt/ -> 403 https://culture.gov.mt/ 5318o
-
-## Moldavie | https://mc.gov.md/ro/press/feed
-   10 contenus, 10 datés, flux=https://mc.gov.md/ro/press/feed
-   - 2026-12-31 | La Ministerul Culturii a avut loc o ședință de lucru privind activitatea instituțiilor cul | https://mc.gov.md/ro/content/la-ministerul-culturii-avut-loc-o-sedinta-de-lucru-privind-activitatea-institutiilor
-   - 2026-12-30 | Anul 2027 a fost declarat Anul Ion și Doina Aldea-Teodorovici | https://mc.gov.md/ro/content/anul-2027-fost-declarat-anul-ion-si-doina-aldea-teodorovici
-   - 2026-12-30 | Parlamentul a adoptat Legea privind protejarea monumentelor istorice | https://mc.gov.md/ro/content/parlamentul-adoptat-legea-privind-protejarea-monumentelor-istorice
-   - 2026-12-29 | Campania „Hai acasă de Crăciun” a ajuns în satul Dubăsarii Vechi, raionul Criuleni | https://mc.gov.md/ro/content/campania-hai-acasa-de-craciun-ajuns-satul-dubasarii-vechi-raionul-criuleni
-## Moldavie | https://mc.gov.md/ro/press-releases
-   22 contenus, 20 datés, flux=
-   - 2026-12-31 | La Ministerul Culturii a avut loc o ședință de lucru privind activitatea instituțiilor cul | https://mc.gov.md/ro/content/la-ministerul-culturii-avut-loc-o-sedinta-de-lucru-privind-activitatea-institutiilor
-   - 2026-12-30 | Anul 2027 a fost declarat Anul Ion și Doina Aldea-Teodorovici | https://mc.gov.md/ro/content/anul-2027-fost-declarat-anul-ion-si-doina-aldea-teodorovici
-   - 2026-12-30 | Parlamentul a adoptat Legea privind protejarea monumentelor istorice | https://mc.gov.md/ro/content/parlamentul-adoptat-legea-privind-protejarea-monumentelor-istorice
-   - 2026-12-29 | Campania „Hai acasă de Crăciun” a ajuns în satul Dubăsarii Vechi, raionul Criuleni | https://mc.gov.md/ro/content/campania-hai-acasa-de-craciun-ajuns-satul-dubasarii-vechi-raionul-criuleni
-## Monaco | https://culture.mc/actualites
-   1 contenus, 0 datés, flux=
-   -  | Connexion | https://culture.mc/espace
-## Montenegro | https://rss.gov.me/atom/me/mku
-   2 contenus, 2 datés, flux=https://rss.gov.me/atom/me/mku
-   - 2026-12-30 | Izvještaj o sprovedenoj javnoj raspravi o Nacrtu zakona o kulturi | https://www.gov.me/clanak/izvjestaj-o-sprovedenoj-javnoj-raspravi-o-nacrtu-zakona-o-kulturi
-   - 2026-12-30 | Odluka o raspodjeli sredstava iz podfonda za medije i internetske publikacije | https://www.gov.me/clanak/odluka-o-raspodjeli-sredstava-iz-podfonda-za-medije-i-internetske-publikacije
-## Norvege | https://www.regjeringen.no/no/dep/kud/navigasjonssider/snarvei-nyheter/id2006131/
-   ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://www.regjeringen.no/no/dep/kud/navigasjonssider/snarvei-nyheter/id2006131/
-## Norvege | https://www.regjeringen.no/no/rss/Rss/2581966/?documentType=aktuelt/nyheter&owner=545
+## Portugal | https://portugal.gov.pt/en/gc25/ministries/culture-youth-and-sport/news
    0 contenus, 0 datés, flux=
 
-@@ Norvege | https://www.regjeringen.no/no/om-nettstedet/hjelp/rss/id476715/ -> 403 https://www.regjeringen.no/no/om-nettstedet/hjelp/rss/id476715/ 5476o
-
-## Pays-Bas | https://www.rijksoverheid.nl/actueel/nieuws?size=n_10_n&filters%5B0%5D%5Bfield%5D=ministry&filters%5B0%5D%5Bvalues%5D%5B0%5D=Ministerie%20van%20Onderwijs%2C%20Cultuur%20en%20Wetenschap&filters%5B0%5D%5Btype%5D=all
+## Portugal | https://portugal.gov.pt/pt/gc25/comunicacao/noticias
    0 contenus, 0 datés, flux=
 
-@@ Pays-Bas | https://www.rijksoverheid.nl/service/rss -> 200 https://www.rijksoverheid.nl/service/rss 231975o
-   .  | https://www.rijksoverheid.nl/service/rss
-   . Ga direct naar inhoud | https://www.rijksoverheid.nl/service/rss#main-content
-   . Terug naar boven | https://www.rijksoverheid.nl/service/rss#__pagewrapper
-## Pologne | https://www.gov.pl/web/kultura/aktualnosci
-   10 contenus, 10 datés, flux=
-   - 2026-12-31 | Powołaliśmy dyrektorkę Narodowego Instytutu Muzyki | https://www.gov.pl/web/kultura/powolalismy-dyrektorke-narodowego-instytutu-muzyki
-   - 2026-12-31 | Powołaliśmy dyrektorkę Narodowego Instytutu Tańca | https://www.gov.pl/web/kultura/powolalismy-dyrektorke-narodowego-instytutu-tanca
-   - 2026-12-31 | Podział Narodowego Instytutu Muzyki i Tańca | https://www.gov.pl/web/kultura/podzial-narodowego-instytutu-muzyki-i-tanca
-   - 2026-12-30 | Rozpoczęliśmy nabór do konkursu „Zabytek Zadbany 2027” | https://www.gov.pl/web/kultura/rozpoczelismy-nabor-do-konkursu-zabytek-zadbany-2027
-## Portugal | https://portugal.gov.pt/gc25/area-de-governo/cultura-juventude-e-desporto/noticias
-   0 contenus, 0 datés, flux=
-
-@@ Portugal | https://portugal.gov.pt/gc25/area-de-governo/cultura-juventude-e-desporto -> 200 https://portugal.gov.pt/pt/gc25/area-de-governo/cultura-juventude-e-desporto/ministro 184890o
+@@ Portugal | https://portugal.gov.pt/pt/gc25/area-de-governo/cultura-juventude-e-desporto/noticias -> 200 https://portugal.gov.pt/pt/gc25/area-de-governo/cultura-juventude-e-desporto/noticias 170231o
+   .  | https://portugal.gov.pt/gc25/area-de-governo/cultura-juventude-e-desporto/noticias
+   . Saltar para o conteúdo principal | https://portugal.gov.pt/pt/gc25/area-de-governo/cultura-juventude-e-desporto/noticias#content
    . Subscreva por e-mail | https://portugal.gov.pt/pt/gc25/comunicacao/quer-estar-informado
-@@ Portugal | https://www.patrimoniocultural.gov.pt/ -> 403 https://www.patrimoniocultural.gov.pt/ 5318o
-
-## Roumanie | https://www.cultura.ro/comunicate
-   ECHEC ConnectionError site injoignable HTTPSConnectionPool(host='www.cultura.ro', port=443): Max retries exceeded with url: /comunicate (Caused by NewConnectio
-## Roumanie | https://www.cultura.ro/feed/
-   ECHEC ConnectionError site injoignable HTTPSConnectionPool(host='www.cultura.ro', port=443): Max retries exceeded with url: /feed/ (Caused by NewConnectionErro
-@@ Roumanie | https://www.cultura.ro/ ECHEC ConnectionError HTTPSConnectionPool(host='www.cultura.ro', port=443): Max retries exceeded with url: / (Caused by NewConnectionError("HTTPSConnection(host='www.cultur
-## Royaume-Uni | https://www.gov.uk/government/organisations/department-for-digital-culture-media-and-sport.atom
-   20 contenus, 20 datés, flux=https://www.gov.uk/government/organisations/department-for-digital-culture-media-and-sport.atom
-   - 2026-12-30 | COVID-19 Commemoration Programme: List of COVID-19 memorials | https://www.gov.uk/guidance/covid-19-commemoration-programme-list-of-covid-19-memorials
-   - 2026-12-26 | Unlicensed gambling firms to be kicked out of sport in time for the 2027/28 football seaso | https://www.gov.uk/government/news/unlicensed-gambling-firms-to-be-kicked-out-of-sport-in-time-for-the-202728-football-season
-   - 2026-12-26 | Consultation on banning unlicensed gambling sponsorship | https://www.gov.uk/government/consultations/consultation-on-banning-unlicensed-gambling-sponsorship
-   - 2026-12-23 | Government backs local journalism with £6 million funding while careers campaign reaches t | https://www.gov.uk/government/news/government-backs-local-journalism-with-6-million-funding-while-careers-campaign-reaches-thousands-of-youn
-## Royaume-Uni | https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=department-for-digital-culture-media-and-sport
-   20 contenus, 20 datés, flux=https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=department-for-digital-culture-media-and-sport
-   - 2026-12-26 | Unlicensed gambling firms to be kicked out of sport in time for the 2027/28 football seaso | https://www.gov.uk/government/news/unlicensed-gambling-firms-to-be-kicked-out-of-sport-in-time-for-the-202728-football-season
-   - 2026-12-23 | Government backs local journalism with £6 million funding while careers campaign reaches t | https://www.gov.uk/government/news/government-backs-local-journalism-with-6-million-funding-while-careers-campaign-reaches-thousands-of-youn
-   - 2026-12-22 | Board Appointments to the Treasure Valuation Committee | https://www.gov.uk/government/news/board-appointments-to-the-treasure-valuation-committee
-   - 2026-12-21 | Six new Trustees appointed to The British Museum Board | https://www.gov.uk/government/news/six-new-trustees-appointed-to-the-british-museum-board
-## Russie | https://culture.gov.ru/press/news/
-   ECHEC ConnectTimeout le site ne répond pas HTTPSConnectionPool(host='culture.gov.ru', port=443): Max retries exceeded with url: /press/news/ (Caused by ConnectTime
-@@ Russie | https://culture.gov.ru/ ECHEC ConnectTimeout HTTPSConnectionPool(host='culture.gov.ru', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='culture.g
-## Saint-Marin | https://www.istruzioneecultura.sm/pub1/IstruzioneSM/Comunicazione/Notizie.html
+## Roumanie | https://www.cultura.ro/category/comunicat-de-presa/
+   ECHEC ConnectionError site injoignable HTTPSConnectionPool(host='www.cultura.ro', port=443): Max retries exceeded with url: /category/comunicat-de-presa/ (Caus
+## Roumanie | http://www.cultura.ro/
+   ECHEC ConnectionError site injoignable HTTPConnectionPool(host='www.cultura.ro', port=80): Max retries exceeded with url: / (Caused by NewConnectionError("HTTP
+## Roumanie | https://cultura.ro/
+   ECHEC ConnectionError site injoignable HTTPSConnectionPool(host='cultura.ro', port=443): Max retries exceeded with url: / (Caused by NewConnectionError("HTTPSC
+## Roumanie | https://old.cultura.ro/comunicate-de-presa
+   ECHEC ConnectionError site injoignable HTTPSConnectionPool(host='old.cultura.ro', port=443): Max retries exceeded with url: /comunicate-de-presa (Caused by New
+## Saint-Marin | https://www.istruzioneecultura.sm/
+   5 contenus, 0 datés, flux=
+   -  | ISCRIZIONI SCUOLA ELEMENTARE - dal 25 al 31 gennaio | https://www.istruzioneecultura.sm/pub1/IstruzioneSM/dettaglio_notizia.html?idItem=941807be-b6f5-4382-9983-4d5fdc35b157
+   -  | DIRITTO ALLO STUDIO - prorogata la scadenza al 31 dicembre | https://www.istruzioneecultura.sm/pub1/IstruzioneSM/dettaglio_notizia.html?idItem=124587bf-fbbb-41a4-980a-b287a298b292
+   -  | Mark Francis a San Marino | https://www.istruzioneecultura.sm/pub1/IstruzioneSM/dettaglio_notizia.html?idItem=19654ebc-8cad-4b6d-8448-2e8a40830ccd
+## Saint-Marin | https://www.istruzioneecultura.sm/pub1/IstruzioneSM/
+   5 contenus, 0 datés, flux=
+   -  | ISCRIZIONI SCUOLA ELEMENTARE - dal 25 al 31 gennaio | https://www.istruzioneecultura.sm/pub1/IstruzioneSM/dettaglio_notizia.html?idItem=941807be-b6f5-4382-9983-4d5fdc35b157
+   -  | DIRITTO ALLO STUDIO - prorogata la scadenza al 31 dicembre | https://www.istruzioneecultura.sm/pub1/IstruzioneSM/dettaglio_notizia.html?idItem=124587bf-fbbb-41a4-980a-b287a298b292
+   -  | Mark Francis a San Marino | https://www.istruzioneecultura.sm/pub1/IstruzioneSM/dettaglio_notizia.html?idItem=19654ebc-8cad-4b6d-8448-2e8a40830ccd
+@@ Saint-Marin | https://www.istruzioneecultura.sm/pub1/IstruzioneSM/Comunicazione/Notizie.html -> 200 https://www.istruzioneecultura.sm/pub1/IstruzioneSM/Comunicazione/Notizie.html 18813o
+   . NEWS | https://www.istruzioneecultura.sm/pub1/IstruzioneSM/Comunicazione/Notizie.html
+## Suede | https://www.regeringen.se/pressmeddelanden/
+   1 contenus, 0 datés, flux=
+   -  | Prenumerera på innehåll | https://www.regeringen.se/prenumerera-via-e-post/
+## Suede | https://www.regeringen.se/Filter/RssFeed?filterType=Taxonomy&filterByType=FilterablePageBase&preFilteredCategories=1288&rootPageReference=0
    0 contenus, 0 datés, flux=
 
-## Serbie | https://www.kultura.gov.rs/vesti/
-   ECHEC HTTPError le site refuse la lecture automatique (403) 403 Client Error: Forbidden for url: https://www.kultura.gov.rs/vesti/
-@@ Serbie | https://www.kultura.gov.rs/ -> 403 https://www.kultura.gov.rs/ 46145o
-
-## Slovaquie | https://www.culture.gov.sk/sk/aktuality
-   16 contenus, 1 datés, flux=
-   -  | Vianočný pozdrav | https://www.culture.gov.sk/sk/aktualita/vianocny-pozdrav
-   - 2026-12-23 | Archív | https://www.culture.gov.sk/sk/aktuality/archiv
-   -  | Pripomíname si 30. výročie úmrtia Eugena Kramára | https://www.culture.gov.sk/sk/aktualita/pripominame-si-30-vyrocie-umrtia-eugena-kramara
-   -  | Pripomíname si 100. výročie narodenia Júliusa Vašeka | https://www.culture.gov.sk/sk/aktualita/pripominame-si-100-vyrocie-narodenia-juliusa-vaseka
-@@ Slovaquie | https://www.culture.gov.sk/ -> 200 https://www.culture.gov.sk/sk 154413o
-   . Mediálny servis | https://www.culture.gov.sk/sk/medialny-servis
-   . Média, audiovízia a autorské právo | https://www.culture.gov.sk/sk/media-audiovizia-a-autorske-pravo
-   . eFaktúra 2027 | https://www.culture.gov.sk/sk/efaktura-2027
-   . Všetky aktuality | https://www.culture.gov.sk/sk/aktuality
-   .  | https://www.culture.gov.sk/sk/aktualita/vianocny-pozdrav
-   .  | https://www.culture.gov.sk/sk/aktualita/pripominame-si-30-vyrocie-umrtia-eugena-kramara
-   .  | https://www.culture.gov.sk/sk/aktualita/pripominame-si-100-vyrocie-narodenia-juliusa-vaseka
-   .  | https://www.culture.gov.sk/sk/aktualita/nakup-medialneho-priestoru-je-standardnym-nastrojom-komunikacie-statu-vyuzivaju-ho-aj-ostatne-ministerstva
-   .  | https://www.culture.gov.sk/sk/aktualita/slava-bohu-na-vysostiach-a-pokoj-vsetkym-na-zemi
-   .  | https://www.culture.gov.sk/sk/aktualita/kino-sluk-januar-2027
-   .  | https://www.culture.gov.sk/sk/aktualita/statny-komorny-orchester-zilina-spusta-druhu-vlnu-predaja-vstupeniek-a-predstavuje-januarovy-program-v-dome-umenia-fatra
-   . Všetky informácie organizácií | https://www.culture.gov.sk/sk/aktuality/informacie-organizacii
-## Slovenie | https://www.gov.si/en/news/rss/?orgID%5B0%5D=28
-   95 contenus, 95 datés, flux=https://www.gov.si/en/news/rss/?orgID%5B0%5D=28
-   - 2026-12-23 | Ignacija Fridl Jarc in GOVSI podcast: Culture is what brings us together | https://www.gov.si/en/news/2026-12-23-ignacija-fridl-jarc-in-govsi-podcast-culture-is-what-brings-us-together/
-   - 2026-11-26 | Asia-Europe Foundation LinkUp 2026 in Ljubljana: The future of international cultural rela | https://www.gov.si/en/news/2026-11-27-asia-europe-foundation-linkup-2026-in-ljubljana-the-future-of-international-cultural-relations/
-   - 2026-11-06 | Government Declares 2027 the Year of Jakob Aljaž | https://www.gov.si/en/news/2026-11-06-government-declares-2027-the-year-of-jakob-aljaz/
-   - 2026-06-05 | Dr Ignacija Fridl Jarc appointed Minister of Culture | https://www.gov.si/en/news/2026-06-05-dr-ignacija-fridl-jarc-appointed-minister-of-culture/
-## Slovenie | https://www.gov.si/novice/rss/?orgID%5B0%5D=28
-   100 contenus, 100 datés, flux=https://www.gov.si/novice/rss/?orgID%5B0%5D=28
-   - 2026-12-23 | V javni obravnavi predlog Zakona o spremembah Zakona o Radioteleviziji Slovenija | https://www.gov.si/novice/2026-12-23-v-javni-obravnavi-predlog-zakona-o-spremembah-zakona-o-radioteleviziji-slovenija/
-   - 2026-12-23 | Ignacija Fridl Jarc v GOVSI podkastu: Kultura je tista, ki nas povezuje | https://www.gov.si/novice/2026-12-23-ignacija-fridl-jarc-v-govsi-podkastu-kultura-je-tista-ki-nas-povezuje/
-   - 2026-12-23 | Niko Grafenauer (1940–2026) bo pokopan z vojaškimi častmi | https://www.gov.si/novice/2026-12-23-niko-grafenauer-19402026-bo-pokopan-z-vojaskimi-castmi/
-   - 2026-12-18 | Odziv Ministrstva za kulturo na poročanje RTV Slovenija o odločitvi Vrhovnega sodišča | https://www.gov.si/novice/2026-12-18-odziv-ministrstva-za-kulturo-na-porocanje-rtv-slovenija-o-odlocitvi-vrhovnega-sodisca/
-## Suede | https://www.regeringen.se/sveriges-regering/kulturdepartementet/
-   4 contenus, 1 datés, flux=
-   -  | Kultur- och demokrati­minister | https://www.regeringen.se/sveriges-regering/kulturdepartementet/niels-paarup-petersen/
-   -  | Barn- och idrotts­minister | https://www.regeringen.se/sveriges-regering/kulturdepartementet/nike-orbrink/
-   - 2026-12-14 | Ulf Kristersson, Simona Mohamsson, Niels Paarup-Petersen och Nike Örbrink deltog i chanukk | https://www.regeringen.se/artiklar/2026/12/ulf-kristersson-simona-mohamsson-niels-paarup-petersen-och-nike-orbrink-deltog-i-chanukkafirande/
-   -  | Prenumerera på innehåll | https://www.regeringen.se/prenumerera-via-e-post/
-@@ Suede | https://www.regeringen.se/sveriges-regering/kulturdepartementet/ -> 200 https://www.regeringen.se/sveriges-regering/kulturdepartementet/ 268853o
+@@ Suede | https://www.regeringen.se/prenumerera-via-e-post/ -> 200 https://www.regeringen.se/prenumerera-via-e-post/ 221885o
    . Ulf Kristersson, Stats­minister | https://www.regeringen.se/sveriges-regering/statsradsberedningen/ulf-kristersson/
    . Jakob Forssmed, Sjukvårds- och äldre­minister | https://www.regeringen.se/sveriges-regering/socialdepartementet/jakob-forssmed/
    . Johan Forssell, Bistånds- och utrikeshandels­minis | https://www.regeringen.se/sveriges-regering/utrikesdepartementet/johan-forssell/
@@ -438,83 +316,76 @@
    . Pressbilder | https://www.regeringen.se/pressbilder/
    . Information om regeringens pressträffar | https://www.regeringen.se/press/information-om-regeringens-presstraffar/
    . Regeringen och Regeringskansliet i sociala medier | https://www.regeringen.se/press/regeringen-och-regeringskansliet-i-sociala-medier/
-   . Kontakt | https://www.regeringen.se/kontaktuppgifter/#1288
-   . Artikel: Ulf Kristersson, Simona Mohamsson, Niels  | https://www.regeringen.se/artiklar/2026/12/ulf-kristersson-simona-mohamsson-niels-paarup-petersen-och-nike-orbrink-deltog-i-chanukkafirande/
-   . Pressmeddelande: Sveriges nya regering | https://www.regeringen.se/pressmeddelanden/2026/12/sveriges-nya-regering/
-   . Presskontakter 4 december 2026 | https://www.regeringen.se/press/presskontakter-4-december-2026/
-   . Viktigare lagar och förordningar inför årsskiftet  | https://www.regeringen.se/informationsmaterial/2026/12/viktigare-lagar-och-forordningar-infor-arsskiftet-202627/
-   . EU vidtar åtgärder mot ryskt idrottsdelatagande | https://www.regeringen.se/pressmeddelanden/2026/12/eu-vidtar-atgarder-mot-ryskt-idrottsdelatagande/
-   . Pressmeddelande | https://www.regeringen.se/tx/1334
-   . Regleringsbrev för budgetåret 2027 | https://www.regeringen.se/pressmeddelanden/2026/12/regleringsbrev-for-budgetaret-2027/
-   . Ulf Kristersson | https://www.regeringen.se/tx/2831
-   . Nya statssekreterare i Regeringskansliet | https://www.regeringen.se/pressmeddelanden/2026/12/nya-statssekreterare-i-regeringskansliet1/
-   . Jakob Forssmed | https://www.regeringen.se/tx/2849
-   . Johan Forssell | https://www.regeringen.se/tx/2860
    . Press | https://www.regeringen.se/press/
-## Suisse | https://www.bak.admin.ch/fr/actualites-liste
+## Suisse | https://www.bak.admin.ch/fr
+   1 contenus, 1 datés, flux=
+   - 2026-12-18 | Communiqués de presse | https://www.bak.admin.ch/fr/newnsb?publisherIDs=21&topicIDs=all&newsCategoryIDs=all&sort=dateDecreasing&display=list&start_date=2025-04-02
+## Suisse | https://www.news.admin.ch/fr/newnsb?publisherIDs=21
    0 contenus, 0 datés, flux=
 
-## Suisse | https://www.bak.admin.ch/fr/newnsb?publisherIDs=21&topicIDs=all&newsCategoryIDs=all&sort=dateDecreasing&display=list&start_date=2025-04-02
-   0 contenus, 0 datés, flux=
-
-@@ Suisse | https://www.bak.admin.ch/fr -> 200 https://www.bak.admin.ch/fr 389681o
-   . Contact | https://www.bak.admin.ch/fr/formulaire-de-feedback
-   . Toute l'actualité | https://www.bak.admin.ch/fr/actualites-liste
-   . Tous les communiqués de presse | https://www.bak.admin.ch/fr/newnsb?publisherIDs=21&topicIDs=all&newsCategoryIDs=all&sort=dateDecreasing&display=list&start_date=2025-04-02
-   . Newsletter | https://www.bak.admin.ch/fr/newsletter-fr
-   . L'OFC dans les médias sociaux | https://www.bak.admin.ch/fr/lofc-dans-les-medias-sociaux
-   . Impressum | https://www.bak.admin.ch/fr/impressum-fr
-## Tchequie | https://www.mk.gov.cz/novinky-a-media-cs-4
-   0 contenus, 0 datés, flux=
-
-@@ Tchequie | https://mk.gov.cz/ -> 200 https://www.mk.gov.cz/ 44592o
+## Tchequie | https://www.mk.gov.cz/
+   1 contenus, 0 datés, flux=
+   -  | Volná služební a pracovní místa | https://mk.gov.cz/volna-sluzebni-a-pracovni-mista-cs-86
+## Tchequie | https://www.mk.gov.cz/rss
+   ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://www.mk.gov.cz/rss
+## Tchequie | https://www.mk.gov.cz/tiskove-zpravy-cs-4
+   ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://www.mk.gov.cz/tiskove-zpravy-cs-4
+@@ Tchequie | https://www.mk.gov.cz/novinky-a-media-cs-4 -> 200 https://www.mk.gov.cz/novinky-a-media-cs-4 44998o
    . Média a audiovize | https://www.mk.gov.cz/media-a-audiovize-cs-13
    . Novinky a média | https://www.mk.gov.cz/novinky-a-media-cs-4
    . Výzva Ministerstva kultury k zapojení do oborových | https://www.mk.gov.cz/novinky-a-media-cs-4/6631cs-vyzva-ministerstva-kultury-k-zapojeni-do-oborovych-pracovnich-skupin
-   . Ministerstvo kultury zveřejnilo koncepce uchazečů  | https://www.mk.gov.cz/novinky-a-media-cs-4/6626cs-ministerstvo-kultury-zverejnilo-koncepce-uchazecu-o-vedeni-narodni-galerie-praha
-   . Legendární Kučerovci převzali prestižní ocenění Ar | https://www.mk.gov.cz/novinky-a-media-cs-4/6625cs-legendarni-kucerovci-prevzali-prestizni-oceneni-artis-bohemiae-amicis
-   . Jednání s evropským komisařem Michaelem McGrathem  | https://www.mk.gov.cz/novinky-a-media-cs-4/6624cs-jednani-s-evropskym-komisarem-michaelem-mcgrathem
    . Registrace do národní expozice na knižním veletrhu | https://www.mk.gov.cz/novinky-a-media-cs-4/6630cs-registrace-do-narodni-expozice-na-kniznim-veletrhu-v-londyne-2027-byla-zahajena
    . Registrace do národní expozice na knižním veletrhu | https://www.mk.gov.cz/novinky-a-media-cs-4/6629cs-registrace-do-narodni-expozice-na-kniznim-veletrhu-v-boloni-2027-byla-zahajena
    . Registrace do národní expozice na knižním veletrhu | https://www.mk.gov.cz/novinky-a-media-cs-4/6628cs-registrace-do-narodni-expozice-na-kniznim-veletrhu-v-lipsku-2027-byla-zahajena
    . Hurvínek zamyká dveře muzea aneb staré příběhy kon | https://www.mk.gov.cz/novinky-a-media-cs-4/6627cs-hurvinek-zamyka-dvere-muzea-aneb-stare-pribehy-konci-aby-nove-mohly-zacit
+   . Ministerstvo kultury zveřejnilo koncepce uchazečů  | https://www.mk.gov.cz/novinky-a-media-cs-4/6626cs-ministerstvo-kultury-zverejnilo-koncepce-uchazecu-o-vedeni-narodni-galerie-praha
+   . Legendární Kučerovci převzali prestižní ocenění Ar | https://www.mk.gov.cz/novinky-a-media-cs-4/6625cs-legendarni-kucerovci-prevzali-prestizni-oceneni-artis-bohemiae-amicis
+   . Jednání s evropským komisařem Michaelem McGrathem  | https://www.mk.gov.cz/novinky-a-media-cs-4/6624cs-jednani-s-evropskym-komisarem-michaelem-mcgrathem
    . Světy fantazie Jindry Čapka 12.11.2026 10:05 přísp | https://www.mk.gov.cz/novinky-a-media-cs-4/6623cs-svety-fantazie-jindry-capka
    . Divadlo jako cesta k aktivnímu stáří. Národní přeh | https://www.mk.gov.cz/novinky-a-media-cs-4/6622cs-divadlo-jako-cesta-k-aktivnimu-stari-narodni-prehlidka-seniorskeho-divadla-se-uskutecni-v-ceske-trebove
-   . Evropské strukturální a investiční fondy | http://projektoverizeni.mkcr.cz/programove-obdobi-2014-2020/
-## Turquie | https://www.ktb.gov.tr/TR-97181/duyurular.html
-   2 contenus, 0 datés, flux=
-   -  | Sınav Duyuruları | https://www.ktb.gov.tr/TR-178232/sinav-duyurulari.html
-   -  | Tüm Duyurular | https://www.ktb.gov.tr/TR-178231/tum-duyurular.html
-@@ Turquie | https://www.ktb.gov.tr/TR-98488/sitemizde-yer-alan-rss-linkleri.html -> 200 https://www.ktb.gov.tr/TR-98488/sitemizde-yer-alan-rss-linkleri.html 173145o
-   . http://www.kultur.gov.tr/rss?Tip=2&Anah=89 | http://www.kultur.gov.tr/rss?Tip=2&Anah=89
-   . http://www.kultur.gov.tr/rss?Tip=2&Anah=1 | http://www.kultur.gov.tr/rss?Tip=2&Anah=1
-   . http://www.kultur.gov.tr/rss?Tip=2&Anah=20 | http://www.kultur.gov.tr/rss?Tip=2&Anah=20
-   . http://www.kultur.gov.tr/rss?Tip=2&Anah=85 | http://www.kultur.gov.tr/rss?Tip=2&Anah=85
-   . http://ftp.e-kolay.net/haberci/E-kolayRSS.exe | http://ftp.e-kolay.net/haberci/E-kolayRSS.exe
-   . http://www.rssowl.org | http://www.rssowl.org/
-   . http://www.feedreader.com | http://www.feedreader.com/
-   . http://www.rssreader.com/download.htm | http://www.rssreader.com/download.htm
-   . http://www.rssbandit.org | http://www.rssbandit.org/
-   . http://www.rss-readers.org/download/straw-rss-read | http://www.rss-readers.org/download/straw-rss-reader-download/
-   . http://www.thinkmac.co.uk/newslife | http://www.thinkmac.co.uk/newslife/
-   . Kültür ve Turizm Bakanlığı RSS Servisi | https://www.ktb.gov.tr/TR-98487/kultur-ve-turizm-bakanligi-rss-servisi.html
-   . Sitemizde yer alan RSS linkleri | https://www.ktb.gov.tr/TR-98488/sitemizde-yer-alan-rss-linkleri.html
-@@ Turquie | https://www.ktb.gov.tr/ -> 200 https://www.ktb.gov.tr/ 217560o
-   .  | https://www.ktb.gov.tr/TR-480532/unescodan-mujdeli-haberler-gelmeye-devam-ediyor-simdi-de-yaylacilik-gelenegimiz-listede.html
-   . Kültür ve Turizm Bakanlığı RSS Servisi | https://www.ktb.gov.tr/TR-98487/kultur-ve-turizm-bakanligi-rss-servisi.html
-   . Sitemizde yer alan RSS linkleri | https://www.ktb.gov.tr/TR-98488/sitemizde-yer-alan-rss-linkleri.html
-## Ukraine | https://mincult.gov.ua/news/
-   1 contenus, 1 datés, flux=
-   - 2026-12-29 | Мінкульт та Центр стратегічних комунікацій SPRAVDI посилюють співпрацю у посиленні інформа | https://mincult.gov.ua/news/minkult-ta-czentr-strategichnyh-komunikaczij-spravdi-posylyuyut-spivpraczyu-u-posylenni-informaczijnoyi-stijkost
-## Ukraine | https://mincult.gov.ua/feed/
-   10 contenus, 10 datés, flux=https://mincult.gov.ua/feed/
-   - 2026-12-31 | Міністерство культури України оголошує конкурс на заміщення посади ректора Львівської наці | https://mincult.gov.ua/announcements/ministerstvo-kultury-ukrayiny-ogoloshuye-konkurs-na-zamishhennya-posady-rektora-lvivskoyi-naczionalnoyi
-   - 2026-12-31 | КЗ «Академічний музично-драматичний театр ім. Лесі Українки м. Кам’янського» КМР оголошує  | https://mincult.gov.ua/announcements/kz-akademichnyj-muzychno-dramatychnyj-teatr-im-lesi-ukrayinky-m-kademichnyj-muzychno-dramatychnyj-teatr
-   - 2026-12-31 | «Київська камерата» виступила у Тбілісі разом із Ніколозом Рачвелі, Лізою Батіашвілі, Ніно | https://mincult.gov.ua/news/kyyivska-kamerata-vystupyla-u-tbilisi-razom-iz-nikolozom-rachveli-lizoyu-batiashvili-nino-katamadze-ta-inshymy-v
-   - 2026-12-30 | Миколаївський академічний обласний театр ляльок оголошує конкурс на заміщення вакантних по | https://mincult.gov.ua/announcements/mykolayivskyj-akademichnyj-oblasnyj-teatr-lyalok-ogoloshuye-konkurs-na-zamishhennya-vakantnyh-posad-2/?
-## Vatican | https://www.dce.va/it/news.html
-   12 contenus, 2 datés, flux=
-   -  | Rinnovato l’accordo tra Intesa Sanpaolo e il Dicastero per la Cultura e l’Educazione | https://www.dce.va/it/news/2026/l-accordo-tra-intesa-sanpaolo-e-il-dicastero-per-la-cultura-e-l.html
-   -  | Avviso di chiusura al pubblico del Dicastero | https://www.dce.va/it/news/2026/avviso-di-chiusura-al-pubblico-del-dicastero.html
-   -  | Nomina del nuovo sottosegretario per la Sezione Cultura | https://www.dce.va/it/news/2026/nomina-di-cristiano-crisogoni.html
-   -  | Visita "ad limina" dei vescovi di Macedonia, Serbia, Montenegro e Kosovo | https://www.dce.va/it/news/2026/visita-ad-limina-dei-vescovi-di-macedonia-serbia-montenegro-e-ko.html
+   . Jak se lidová tradice proměňuje na jevišti? Jihlav | https://www.mk.gov.cz/novinky-a-media-cs-4/6621cs-jak-se-lidova-tradice-promenuje-na-jevisti-jihlava-hosti-12-celostatni-prehlidku-choreografii-folklornich-souboru
+   . Dětský sborový zpěv spojuje generace i regiony. Li | https://www.mk.gov.cz/novinky-a-media-cs-4/6620cs-detsky-sborovy-zpev-spojuje-generace-i-regiony-liberec-hosti-15-rocnik-souteze-porta-musicae
+   . Státní ceny a Ceny Ministerstva kultury pro rok 20 | https://www.mk.gov.cz/novinky-a-media-cs-4/6619cs-statni-ceny-a-ceny-ministerstva-kultury-pro-rok-2026
+   . První neděle v měsíci zdarma. Státní muzea a galer | https://www.mk.gov.cz/novinky-a-media-cs-4/6585cs-prvni-nedele-v-mesici-zdarma-statni-muzea-a-galerie-se-oteviraji-uplne-vsem
+   . Ministerstvo kultury rozhodlo o ukončení činnosti  | https://www.mk.gov.cz/novinky-a-media-cs-4/6618cs-ministerstvo-kultury-rozhodlo-o-ukonceni-cinnosti-garancni-rady-muzea-romske-kultury
+   . 2 | https://www.mk.gov.cz/novinky-a-media-cs-4?paging.pageNo=1
+   . 3 | https://www.mk.gov.cz/novinky-a-media-cs-4?paging.pageNo=2
+   . 4 | https://www.mk.gov.cz/novinky-a-media-cs-4?paging.pageNo=3
+   . 5 | https://www.mk.gov.cz/novinky-a-media-cs-4?paging.pageNo=4
+   . 6 | https://www.mk.gov.cz/novinky-a-media-cs-4?paging.pageNo=5
+   . 7 | https://www.mk.gov.cz/novinky-a-media-cs-4?paging.pageNo=6
+   . 8 | https://www.mk.gov.cz/novinky-a-media-cs-4?paging.pageNo=7
+   . 9 | https://www.mk.gov.cz/novinky-a-media-cs-4?paging.pageNo=8
+   . 10 | https://www.mk.gov.cz/novinky-a-media-cs-4?paging.pageNo=9
+   . 11… | https://www.mk.gov.cz/novinky-a-media-cs-4?paging.pageNo=10
+   . press@mk.gov.cz | mailto:press@mk.gov.cz
+## Turquie | https://www.ktb.gov.tr/
+   30 contenus, 3 datés, flux=
+   -  | Ephesus | https://www.ktb.gov.tr/TR-398040/ephesus.html
+   -  | Çatalhöyük | https://www.ktb.gov.tr/TR-395419/catalhoyuk.html
+   -  | Pergamon | https://www.ktb.gov.tr/TR-394270/pergamon.html
+## Turquie | http://www.kultur.gov.tr/rss?Tip=2&Anah=89
+   55 contenus, 55 datés, flux=http://www.kultur.gov.tr/rss?Tip=2&Anah=89
+   - 2026-12-04 | MICHELIN REHBERİ’NDE BÜYÜK SÜRPRİZ! TÜRKİYE’NİN İLK ULUSAL SEÇKİSİNDE 286 RESTORAN, 19’U Y | http://basin.ktb.gov.tr/TR-480646/michelin-rehberinde-buyuk-surpriz-turkiyenin-ilk-ulusal-seckisinde-286-restoran-19u-yildizli.html
+   - 2026-01-01 | BAKAN ERSOY: “TÜRKİYE, DÜNYANIN SAYILI KONSERVASYON MERKEZLERİNDEN BİRİNE SAHİP” | http://basin.ktb.gov.tr/TR-437333/bakan-ersoy-turkiye-dunyanin-sayili-konservasyon-merkezlerinden-birine-sahip.html
+   - 2025-06-04 | GORDİON'DA BÜYÜK KEŞİF: 47'NCİ TÜMÜLÜS GÜN IŞIĞINA ÇIKARILDI | http://basin.ktb.gov.tr/TR-398127/gordion39da-buyuk-kesif-4739nci-tumulus-gun-isigina-cikarildi.html
+## Turquie | https://www.ktb.gov.tr/rss?Tip=2&Anah=1
+   21 contenus, 21 datés, flux=https://www.ktb.gov.tr/rss?Tip=2&Anah=1
+   - 2026-12-10 | T.C. Kültür ve Turizm Bakanlığı Sözleşmeli Bilişim Personeli Alım Duyurusu (Sınav Sonuçlar | http://btgm.ktb.gov.tr/TR-480982/tc-kultur-ve-turizm-bakanligi-sozlesmeli-bilisim-personeli-alim-duyurusu-sinav-sonuclari.html
+   - 2026-12-01 | Yenimahalle İlçe Halk Kütüphanesi 2026-2028 Yıllarına Sari Yapım İşi | http://www.ktb.gov.tr/TR-480482/yenimahalle-ilce-halk-kutuphanesi-2026-2028-yillarina-sari-yapim-isi.html
+   - 2026-12-22 | 162 SÖZLEŞMELİ KÜTÜPHANECİ ALIMI SÖZLÜ SINAV DUYURUSU (22.12.2026) | http://pgm.ktb.gov.tr/TR-481244/162-sozlesmeli-kutuphaneci-alimi-sozlu-sinav-duyurusu-22122026.html
+## Turquie | https://basin.ktb.gov.tr/
+   6 contenus, 0 datés, flux=
+   -  | MICHELIN REHBERİ’NDE BÜYÜK SÜRPRİZ! TÜRKİYE’NİN İLK ULUSAL SEÇKİSİNDE 286… | https://basin.ktb.gov.tr/TR-480646/michelin-rehberinde-buyuk-surpriz-turkiyenin-ilk-ulusal-seckisinde-286-restoran-19u-yildizli.html
+   -  | UNESCO’DAN MÜJDELİ HABERLER GELMEYE DEVAM EDİYOR! ŞİMDİ DE YAYLACILIK… | https://basin.ktb.gov.tr/TR-480532/unescodan-mujdeli-haberler-gelmeye-devam-ediyor-simdi-de-yaylacilik-gelenegimiz-listede.html
+   -  | BAKAN ERSOY’DAN UNESCO’DA BİR MÜJDE DAHA! GELENEKSEL YOĞURT YAPIMI DÜNYA… | https://basin.ktb.gov.tr/TR-480518/bakan-ersoydan-unescoda-bir-mujde-daha-geleneksel-yogurt-yapimi-dunya-mirasi-listesinde.html
+## Turquie | https://kvmgm.ktb.gov.tr/
+   14 contenus, 3 datés, flux=
+   -  | Sanal Müzeler | https://kvmgm.ktb.gov.tr/TR-259830/sanal-muzeler.html
+   -  | Taşınmaz Kültür Varlıkları ve Sit Alanları | https://kvmgm.ktb.gov.tr/TR-44797/tasinmaz-kultur-varliklari-ve-sit-alanlari.html
+   -  | Kazı ve Yüzey Araştırmaları | https://kvmgm.ktb.gov.tr/TR-135562/kazi-ve-yuzey-arastirmalari.html
+@@ Turquie | https://basin.ktb.gov.tr/ -> 200 https://basin.ktb.gov.tr/ 58154o
+   .  | https://basin.ktb.gov.tr/TR-480532/unescodan-mujdeli-haberler-gelmeye-devam-ediyor-simdi-de-yaylacilik-gelenegimiz-listede.html
+   .  | https://basin.ktb.gov.tr/TR-283244/haber-arsivi.html
+## Vlaanderen | https://www.vlaanderen.be/cjm/nl/nieuws/rss
+   ECHEC HTTPError page introuvable (404) 404 Client Error: Not Found for url: https://www.vlaanderen.be/cjm/nl/nieuws/rss
