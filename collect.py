@@ -41,7 +41,7 @@ MOTS_ARCHEO = [
 EXCLURE_TITRES = re.compile(
     r"recrute|recrutement|offre d.emploi|offre de stage|fiche de poste|soutenance|^formations?\b|"
     r"fermeture|v(?:œ|oe)ux|appel à candidatures|appel d.offres|marché public|"
-    r"\bband[io]\b|\bborse di\b|\bconcorso\b|convocatoria|stellenausschreibung|vacancy|call for applications|call for papers|"
+    r"\bband[io]\b|\bborse di\b|\bconcorso\b|convocatoria|stellenausschreibung|vacancy|call for applications|call for papers|fellowships?\b|"
     r"\w(?:[*:]|/-)in\b|[-–,]\s?\d{2,3}\s?%\W*$|aufruf für beiträge|betriebsferien|"  # offres d'emploi suisses : « Kurator:in », « 80-100% »
     r"προκήρυξη|διακήρυξη|διαγωνισμ", re.I)
 

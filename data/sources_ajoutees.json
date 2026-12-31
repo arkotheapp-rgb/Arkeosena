@@ -482,7 +482,7 @@
  {
   "id": "S2657fb7ad3",
   "nom": "Suisse, Berne : Service archéologique",
-  "url": "https://www.kultur.bkd.be.ch/fr/start/ueber-uns/archaeologischer-dienst-des-kantons-bern.html",
+  "url": "https://www.kultur.bkd.be.ch/fr/start/aktuell/aktuelles-aus-der-archaeologie/laufende-untersuchungen-archaeologie.html",
   "usage": "actualites",
   "filtre": "non",
   "zone": "Europe",
@@ -620,7 +620,7 @@
  {
   "id": "S6f1cb5aaa7",
   "nom": "Suisse, Soleure : Kantonsarchäologie Solothurn",
-  "url": "https://so.ch/verwaltung/bau-und-justizdepartement/amt-fuer-denkmalpflege-und-archaeologie/archaeologie/",
+  "url": "https://www.so.ch/verwaltung/bau-und-justizdepartement/amt-fuer-denkmalpflege-und-archaeologie/aktuell/",
   "usage": "actualites",
   "filtre": "non",
   "zone": "Europe",
@@ -719,7 +719,7 @@
  {
   "id": "S7a704238bb",
   "nom": "Grèce : Éphorie des antiquités d'Attique occidentale",
-  "url": "https://www.efada.gr/Νέα/rss/417",
+  "url": "https://www.efada.gr/Νέα",
   "usage": "actualites",
   "filtre": "oui",
   "zone": "Europe",
