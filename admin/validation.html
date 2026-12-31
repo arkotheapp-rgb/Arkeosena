@@ -1621,6 +1621,7 @@ async function enregistrerMusee(m, champs) {
 }
 
 // Sources : data/sources.json (le catalogue, écrit par la collecte) et data/regles.json (ce que vous avez suspendu ou activé).
+// data/sources_reperees.json est le registre des sources repérées : celles que rien ne suit encore sont « À brancher » ou « Écartées ».
 // Chaque demande crée une issue « source » ; sources.py l'enregistre, puis la ferme.
 const RE_SOURCE = /<!-- arkeosena:source (\{[\s\S]*?\}) -->/;
 // Mêmes valeurs dans sources.py.
@@ -1628,6 +1629,10 @@ const USAGES = [["actualites", "Actualités"], ["expositions", "Expositions"], [
 const FILTRES_SOURCE = [["non", "Tout garder, sauf la vie interne"], ["oui", "Seulement ce qui parle d'archéologie"], ["strict", "Filtre strict, pour le site d'une ville ou d'un département"]];
 const ORIGINES = [["musee", "Pages des musées"], ["liste", "Organismes et services"], ["facebook", "Pages Facebook"], ["ajout", "Ajoutées par vous"]];
 const CANAUX = [["site", "Son site"], ["facebook", "Facebook"], ["instagram", "Instagram"]];
+const ACCES = ["Flux actif", "Page à lire", "Passe par RSS.app", "Pas encore testé", "Flux à l'arrêt", "Certificat du site incomplet", "Robot refusé", "Ne répond pas au robot", "Adresse à retrouver"];
+const FAMILLES = ["Autorité nationale", "Service territorial", "Opérateurs de fouilles", "Recherche et universités", "Musées et sites", "Instituts étrangers", "Revues et sociétés savantes", "Relais public"];
+const PRIORITES = [["1", "Priorité 1"], ["2", "Priorité 2"], ["3", "Priorité 3"], ["", "Priorité à décider"]];
+const CHAMPS_REPEREE = ["nom", "url", "flux", "pays", "famille", "priorite", "note"];
 const CHAMPS_SOURCE = ["nom", "url", "usage", "filtre", "zone", "canal"];
 const ETATS_SOURCE = [
   ["Toutes les sources", () => true],
@@ -1637,32 +1642,51 @@ const ETATS_SOURCE = [
   ["Actives, pas encore lues", s => s.active && !lectureSource(s).lu_le],
 ];
 let listeSources = [], erreurSources = "";
-const filtresSource = { texte: "", origine: "", usage: "", canal: "", etat: 0 };
+let ongletSource = "suivie", reperees = [];
+const filtresSource = { texte: "", origine: "", usage: "", canal: "", etat: 0, pays: "", famille: "", priorite: "-", acces: "" };
+const ongletDeSource = s => !s.reperee ? "suivie" : s.etat === "ecartee" ? "ecartee" : "brancher";
+// Les deux listes de fiches réunies ; une source repérée n'y reste que tant qu'aucune source suivie ne la couvre.
+const toutesSources = () => { const prises = new Set(listeSources.flatMap(s => [s.id, ...(s.reperees || [])])); return [...listeSources, ...reperees.filter(r => !prises.has(r.id))]; };
 const brouillonsSource = new Map();
 const nomDe = (liste, cle) => (liste.find(x => x[0] === cle) || [, ""])[1];
 // Les pages Facebook sont lues ensemble, dans un flux groupé : c'est lui qui a été lu ou non.
 const lectureSource = s => s.flux_groupe ? listeSources.find(x => x.id === s.flux_groupe) || s : s;
 async function chargerSources() {
   erreurSources = "";
-  const enAjout = listeSources.find(s => s.nouveau);
+  const enAjout = listeSources.find(s => s.nouveau), enNote = reperees.find(s => s.nouveau);
   try {
-    const [catalogue, regles, demandes] = await Promise.all([lireDonnees("sources.json"), lireDonnees("regles.json"),
+    const [catalogue, regles, registre, demandes] = await Promise.all([lireDonnees("sources.json"), lireDonnees("regles.json"), lireDonnees("sources_reperees.json"),
       gh(`/issues?state=open&labels=source&per_page=100&direction=asc`)]);
     const ignorees = regles.sources_ignorees || [], reactivees = regles.sources_reactivees || [];
     const parId = new Map(catalogue.map(s => [s.id, { canal: "site", ...s, active: !ignorees.includes(s.id) && (s.actif || reactivees.includes(s.id)) }]));
+    const parRepere = new Map(registre.map(r => [r.id, { ...r, reperee: true }]));
     for (const i of demandes) {
       if (i.pull_request || !["OWNER", "MEMBER", "COLLABORATOR"].includes(i.author_association)) continue;
       try {
-        const d = JSON.parse(i.body.match(RE_SOURCE)[1]), s = parId.get(d.id) || (d.action === "enregistrer" ? { id: d.id, origine: "ajout", actif: true, active: true } : null);
-        if (!s) continue;
+        const d = JSON.parse(i.body.match(RE_SOURCE)[1]);
         const attente = i.labels.some(l => l.name === "modifier") ? "cours" : "echec";
+        if (d.action === "noter" || (d.action === "suivre" && attente === "echec")) {
+          const r = parRepere.get(d.id) || { id: d.id, reperee: true };
+          parRepere.set(d.id, Object.assign(r, d.champs, { n: i.number, attente }));
+          continue;
+        }
+        if (d.action === "suivre") { d.action = "enregistrer"; d.champs = enSuivi(d.champs); }
+        const s = parId.get(d.id) || (d.action === "enregistrer" ? { id: d.id, origine: "ajout", actif: true, active: true } : null);
+        if (!s) continue;
         if (attente === "cours" || d.action === "enregistrer") appliquerSource(s, d);  // un refus ne change pas l'état affiché
         parId.set(d.id, Object.assign(s, { n: i.number, attente }));
       } catch (e) {}
     }
     listeSources = [...parId.values()].filter(s => !s.retiree);
+    reperees = [...parRepere.values()];
+    if (enNote && !parRepere.has(enNote.id)) reperees.push(enNote);
     if (enAjout && !parId.has(enAjout.id)) listeSources.push(enAjout);
   } catch (e) { erreurSources = e.message; }
+}
+// Mêmes réglages que en_suivi() dans sources.py.
+function enSuivi(c) {
+  const zone = c.pays ? (c.pays === "France" ? "France" : reperees.find(r => r.pays === c.pays && r.zone)?.zone || "Europe") : c.zone || "Monde";
+  return { nom: c.pays && c.pays !== "France" && !c.nom.startsWith(c.pays) ? `${c.pays} : ${c.nom}` : c.nom, url: c.flux || c.url, usage: "actualites", filtre: "oui", zone, canal: "site", pays: c.pays || "" };
 }
 function appliquerSource(s, d) {
   if (d.action === "enregistrer") Object.assign(s, d.champs);
@@ -1671,51 +1695,123 @@ function appliquerSource(s, d) {
 }
 function sourcesFiltrees() {
   const cherches = sansAccent(filtresSource.texte).split(/\s+/).filter(Boolean), f = filtresSource;
-  return listeSources.filter(s => s.nouveau || (ETATS_SOURCE[f.etat][1](s) && (!f.origine || s.origine === f.origine) && (!f.usage || s.usage === f.usage) && (!f.canal || s.canal === f.canal)
-    && cherches.every(c => sansAccent([s.nom, s.url, s.id].join(" ")).includes(c))))
-    .sort((a, b) => !!b.nouveau - !!a.nouveau || a.nom.localeCompare(b.nom, "fr") || USAGES.findIndex(u => u[0] === a.usage) - USAGES.findIndex(u => u[0] === b.usage));
+  const garde = ongletSource === "suivie"
+    ? s => ETATS_SOURCE[f.etat][1](s) && (!f.origine || s.origine === f.origine) && (!f.usage || s.usage === f.usage) && (!f.canal || s.canal === f.canal)
+    : s => (!f.famille || s.famille === f.famille) && (f.priorite === "-" || (s.priorite || "") === f.priorite) && (!f.acces || s.acces === f.acces);
+  return toutesSources().filter(s => ongletDeSource(s) === ongletSource && (s.nouveau || garde(s) && (!f.pays || s.pays === f.pays)
+    && cherches.every(c => sansAccent([s.nom, s.url, s.id, s.pays, s.note].join(" ")).includes(c))))
+    .sort((a, b) => !!b.nouveau - !!a.nouveau || (a.reperee ? (a.priorite || "9").localeCompare(b.priorite || "9") : 0) || a.nom.localeCompare(b.nom, "fr") || USAGES.findIndex(u => u[0] === a.usage) - USAGES.findIndex(u => u[0] === b.usage));
 }
 function etiquetteSource(s) {
+  if (s.reperee) return s.attente === "echec" ? "Non enregistré" : s.attente === "cours" ? "Enregistrement en cours" : brouillonsSource.has(s.id) ? "Modifications non enregistrées" : s.acces || "";
   return s.nouveau ? "Nouvelle source" : s.attente === "echec" ? "Non enregistré" : brouillonsSource.has(s.id) ? "Modifications non enregistrées"
     : !s.active ? "Suspendue" : lectureSource(s).erreur ? "Lecture en échec" : "";
 }
 function montrerSources() {
   const liste = sourcesFiltrees();
   $("#nb-sources").textContent = `${liste.filter(s => !s.nouveau).length} résultat(s)`;
-  $("#resultats").innerHTML = liste.map(s => `<button data-id="${esc(s.id)}" ${s.id === courante ? 'aria-current="true"' : ""}><span class="s">${esc(nomDe(USAGES, s.usage))}${
-    etiquetteSource(s) ? ` · <span class="etat">${etiquetteSource(s)}</span>` : ""}</span><span class="t">${esc(s.nom || "Source sans nom")}</span></button>`).join("") || `<p class="note" style="padding:0 12px">Aucune source ne correspond à ces critères.</p>`;
+  $("#resultats").innerHTML = liste.map(s => `<button data-id="${esc(s.id)}" ${s.id === courante ? 'aria-current="true"' : ""}><span class="s">${esc(s.reperee ? [s.pays || "Pays à préciser", nomDe(PRIORITES, s.priorite || "")].join(" · ") : nomDe(USAGES, s.usage))}${
+    etiquetteSource(s) ? ` · <span class="${["Flux actif", "Page à lire", "Pas encore testé"].includes(etiquetteSource(s)) ? "" : "etat"}">${etiquetteSource(s)}</span>` : ""}</span><span class="t">${esc(s.nom || "Source sans nom")}</span></button>`).join("") || `<p class="note" style="padding:0 12px">Aucune source ne correspond à ces critères.</p>`;
 }
 function afficherSources() {
   onglets();
+  const suivies = ongletSource === "suivie";
+  // Un filtre propre à un onglet ne doit pas vider l'autre.
+  const parPays = {}; for (const s of toutesSources()) if (s.pays && ongletDeSource(s) === ongletSource) parPays[s.pays] = (parPays[s.pays] || 0) + 1;
+  if (!parPays[filtresSource.pays]) filtresSource.pays = "";
   if (erreurSources && !listeSources.length) { enFiche(false); $("#app").innerHTML = `<p id="message">La liste des sources n'a pas pu être lue : ${esc(erreurSources)}. Cliquez sur ↻ pour réessayer.</p>`; return; }
   const options = (liste, choix) => liste.map(([v, nom]) => `<option value="${esc(v)}" ${String(v) === String(choix) ? "selected" : ""}>${esc(nom)}</option>`).join("");
   $("#app").style.cssText = "flex:1;display:flex;min-height:0";
   $("#app").innerHTML = `<main style="flex:1">
-  <nav id="liste" aria-label="Sources"><button id="b-source-neuve"><span class="t"><b>+ Ajouter une source</b></span></button>
+  <nav id="liste" aria-label="Sources">
     <div class="filtres"><input id="q-texte" type="search" aria-label="Chercher une source" placeholder="Nom ou adresse…" value="${esc(filtresSource.texte)}">
-      <select id="q-origine" aria-label="Origine">${options([["", "Toutes les origines"], ...ORIGINES], filtresSource.origine)}</select>
+      <select id="q-pays" aria-label="Pays">${options([["", "Tous les pays"], ...Object.keys(parPays).sort((a, b) => a.localeCompare(b, "fr")).map(p => [p, `${p} (${parPays[p]})`])], filtresSource.pays)}</select>
+      ${suivies ? `<select id="q-origine" aria-label="Origine">${options([["", "Toutes les origines"], ...ORIGINES], filtresSource.origine)}</select>
       <select id="q-usage" aria-label="Contenu">${options([["", "Tous les contenus"], ...USAGES], filtresSource.usage)}</select>
       <select id="q-canal" aria-label="Canal réel">${options([["", "Tous les canaux"], ...CANAUX.map(([v, nom]) => [v, `Publie sur : ${nom.toLowerCase()}`])], filtresSource.canal)}</select>
-      <select id="q-etat" aria-label="État">${options(ETATS_SOURCE.map(([nom], i) => [i, nom]), filtresSource.etat)}</select>
+      <select id="q-etat" aria-label="État">${options(ETATS_SOURCE.map(([nom], i) => [i, nom]), filtresSource.etat)}</select>`
+      : `<select id="q-priorite" aria-label="Priorité">${options([["-", "Toutes les priorités"], ...PRIORITES], filtresSource.priorite)}</select>
+      <select id="q-acces" aria-label="Accès">${options([["", "Tous les accès"], ...ACCES.map(a => [a, a])], filtresSource.acces)}</select>
+      <select id="q-famille" aria-label="Famille">${options([["", "Toutes les familles"], ...FAMILLES.map(a => [a, a])], filtresSource.famille)}</select>`}
       <p class="note" id="nb-sources" role="status"></p></div>
     <div id="resultats"></div></nav>
   <section id="fiche" class="source"></section>
   <section id="cadre"></section></main>`;
-  if (!listeSources.some(s => s.id === courante)) courante = sourcesFiltrees()[0]?.id ?? null;
+  if (!toutesSources().some(s => s.id === courante && ongletDeSource(s) === ongletSource)) courante = sourcesFiltrees()[0]?.id ?? null;
   montrerSources(); ficheSource();
   $("#resultats [aria-current]")?.scrollIntoView({ block: "nearest" });
-  for (const k of ["texte", "origine", "usage", "canal", "etat"]) $("#q-" + k).oninput = e => { filtresSource[k] = e.target.value; montrerSources(); };
+  for (const k of ["texte", "origine", "usage", "canal", "etat", "pays", "priorite", "acces", "famille"]) if ($("#q-" + k)) $("#q-" + k).oninput = e => { filtresSource[k] = e.target.value; montrerSources(); };
   $("#liste").onclick = ev => {
     const b = ev.target.closest("button"); if (!b) return;
-    if (b.id || b.dataset.id !== courante) {
+    if (b.dataset.id !== courante) {
       garderSource();
-      if (b.id && !listeSources.some(s => s.nouveau))
-        listeSources.push({ id: nouvelId().replace("E", "S"), nouveau: true, origine: "ajout", active: true, nom: "", url: "", usage: "actualites", filtre: "oui", zone: "France", canal: "site" });
-      courante = b.id ? listeSources.find(s => s.nouveau).id : b.dataset.id;
+      courante = b.dataset.id;
       montrerSources(); ficheSource(); $("#fiche").scrollTop = 0;
     }
     ouvrirFiche();
   };
+}
+// Dans « Suivies », la page est lue dès la prochaine collecte ; dans les autres onglets, la source est seulement notée au registre.
+function ajouterSource() {
+  garderSource();
+  if (ongletSource === "ecartee") ongletSource = "brancher";
+  const liste = ongletSource === "suivie" ? listeSources : reperees, id = nouvelId().replace("E", "S");
+  if (!liste.some(s => s.nouveau)) liste.push(ongletSource === "suivie"
+    ? { id, nouveau: true, origine: "ajout", active: true, nom: "", url: "", usage: "actualites", filtre: "oui", zone: "France", canal: "site" }
+    : { id, nouveau: true, reperee: true, nom: "", url: "", pays: filtresSource.pays, priorite: "" });
+  courante = liste.find(s => s.nouveau).id;
+  afficherSources(); $("#fiche").scrollTop = 0; ouvrirFiche();
+}
+const CONSEILS = { "Flux actif": "Elle a un flux que la collecte sait lire : vous pouvez la suivre tout de suite.",
+  "Page à lire": "Pas de flux connu : la collecte essaiera de lire la page. Donnez de préférence l'adresse de la page qui liste ses nouvelles.",
+  "Passe par RSS.app": "Les pages Facebook et Instagram se suivent en les ajoutant au flux groupé sur RSS.app, puis à la source « Pages Facebook ».",
+  "Pas encore testé": "Personne n'a encore vérifié que la collecte peut la lire. Si vous la suivez, regardez le résultat de sa première lecture.",
+  "Flux à l'arrêt": "Son flux n'est plus alimenté : cherchez la page où elle publie maintenant.",
+  "Certificat du site incomplet": "La collecte refuse ce site tant que son certificat de sécurité est incomplet.",
+  "Robot refusé": "Le site refuse la lecture automatique : il faut lui demander l'autorisation, ou suivre un autre canal.",
+  "Ne répond pas au robot": "Le site n'a pas répondu lors de l'essai.",
+  "Adresse à retrouver": "Son adresse manque ou ne fonctionne plus : cherchez-la, puis enregistrez-la ici." };
+function ficheReperee(origine) {
+  const s = { ...origine, ...brouillonsSource.get(origine.id) }, ecartee = origine.etat === "ecartee", page = s.url || s.flux || "";
+  const lisible = /^https?:\/\//.test(page), reseau = /(facebook|instagram)\.com\//i.test(s.url || "");
+  const choix = (k, liste) => `<select id="o-${k}">${liste.map(([v, nom]) => `<option value="${esc(v)}" ${v === (s[k] || "") ? "selected" : ""}>${esc(nom)}</option>`).join("")}</select>`;
+  const pays = [...new Set(toutesSources().map(x => x.pays).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+  $("#fiche").innerHTML = `
+    <div class="retour tel"><button type="button" id="b-retour">‹ Liste</button><span>${ecartee ? "Écartée" : "À brancher"}</span></div>
+    <div class="entete"><div class="site">${origine.nouveau ? "Noter une source à brancher" : esc(origine.nom)}</div>
+      <div class="domaine">${esc([origine.pays, origine.famille].filter(Boolean).join(" · "))}</div>
+      ${lisible && !origine.nouveau ? `<a href="${esc(page)}" target="_blank" rel="noopener noreferrer">Ouvrir la page dans un nouvel onglet</a>` : ""}</div>
+    ${origine.attente === "cours" ? `<div class="avis oui">Modification en cours d'enregistrement, une à deux minutes.</div>`
+      : origine.attente === "echec" ? `<div class="avis non">La dernière modification n'a pas pu être enregistrée. Vérifiez la source, puis réessayez.</div>` : ""}
+    ${origine.nouveau ? `<div class="avis oui">Elle sera gardée au registre, sans être lue par la collecte.</div>`
+      : ecartee ? `<div class="avis non">Source écartée : elle n'est plus proposée.</div>`
+      : `<div class="avis ${["Flux actif", "Page à lire"].includes(origine.acces) ? "oui" : "non"}"><b>${esc(origine.acces || "Pas encore testé")}${origine.teste_le ? `, essai du ${esc(new Date(origine.teste_le).toLocaleDateString("fr-FR"))}` : ""}.</b> ${esc(CONSEILS[origine.acces] || CONSEILS["Pas encore testé"])}</div>`}
+    <label for="o-nom">Organisme officiel *</label><input id="o-nom" value="${esc(s.nom || "")}">
+    <label for="o-url">Adresse de la page</label><input id="o-url" type="url" value="${esc(s.url || "")}" placeholder="https://…">
+    <label for="o-flux">Flux RSS, s'il existe</label><input id="o-flux" type="url" value="${esc(s.flux || "")}" placeholder="https://…">
+    <label for="o-pays">Pays</label><input id="o-pays" list="liste-pays" value="${esc(s.pays || "")}"><datalist id="liste-pays">${pays.map(p => `<option value="${esc(p)}">`).join("")}</datalist>
+    <label for="o-famille">Famille</label>${choix("famille", [["", "À préciser"], ...FAMILLES.map(f => [f, f])])}
+    <label for="o-priorite">Priorité</label>${choix("priorite", PRIORITES)}
+    <label for="o-note">Remarque (le registre est public : pas de données personnelles)</label><textarea id="o-note">${esc(s.note || "")}</textarea>
+    ${origine.releve ? `<p class="note">Origine : ${esc(origine.releve)}.</p>` : ""}
+    <div class="boutons">${ecartee ? `<button class="valide" id="b-oui" data-a="noter" data-etat="">Remettre à brancher</button>`
+      : reseau || origine.nouveau ? `<button class="valide" id="b-oui" data-a="noter" data-etat="">Enregistrer</button>` : `<button class="valide" id="b-oui" data-a="suivre" data-etat="">Suivre cette source</button>`}
+      ${origine.nouveau ? `<button class="nonvalide" id="b-non">Abandonner</button>` : ecartee ? "" : `<button class="nonvalide" id="b-non" data-a="noter" data-etat="ecartee">Écarter</button>`}</div>
+    ${!ecartee && !reseau && !origine.nouveau ? `<button type="button" class="secondaire" id="b-noter" data-a="noter" data-etat="">Enregistrer sans suivre</button>` : ""}`;
+  cadreSource(page, "Page de la source");
+  $("#b-retour").onclick = () => { garderSource(); montrerSources(); fermerFiche(); };
+  for (const id of ["#b-oui", "#b-non", "#b-noter"]) if ($(id)) $(id).onclick = e => {
+    const b = e.currentTarget;
+    if (b.dataset.a) { demanderSource(origine, { action: b.dataset.a, champs: { ...saisirSource(), etat: b.dataset.etat } }); return; }
+    reperees = reperees.filter(x => x !== origine); brouillonsSource.delete(origine.id); courante = null;
+    if (document.body.classList.contains("en-fiche")) fermerFiche();
+    afficherSources();
+  };
+}
+function cadreSource(url, titre) {
+  const lisible = /^https?:\/\//.test(url || "");
+  $("#cadre").innerHTML = `<div class="barre">${titre}${lisible ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Si la page reste blanche, l'ouvrir ici</a>` : ""}</div>
+    ${lisible ? `<iframe ${GRAND.matches ? "src" : "data-src"}="${esc(url)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" title="${titre}"></iframe>` : ""}`;
 }
 function bilanSource(s) {
   const l = lectureSource(s);
@@ -1726,7 +1822,8 @@ function bilanSource(s) {
   return `<div class="avis oui">Source active. Dernière lecture le ${esc(quand)} : ${+l.nb || 0} contenu(s) sur la page, ${+l.proposes || 0} proposé(s).</div>`;
 }
 function ficheSource() {
-  const origine = listeSources.find(s => s.id === courante);
+  const origine = toutesSources().find(s => s.id === courante);
+  if (origine?.reperee) { ficheReperee(origine); return; }
   if (!origine) { if (document.body.classList.contains("en-fiche")) fermerFiche(); $("#fiche").innerHTML = `<p class="note">Choisissez une source dans la liste.</p>`; $("#cadre").innerHTML = ""; return; }
   const s = { ...origine, ...brouillonsSource.get(origine.id) }, ajout = s.origine === "ajout";
   const choix = (k, liste) => `<select id="o-${k}">${liste.map(([v, nom]) => `<option value="${v}" ${v === s[k] ? "selected" : ""}>${esc(nom)}</option>`).join("")}</select>`;
@@ -1737,7 +1834,7 @@ function ficheSource() {
   $("#fiche").innerHTML = `
     <div class="retour tel"><button type="button" id="b-retour">‹ Liste</button><span>${esc(nomDe(USAGES, s.usage))}</span></div>
     <div class="entete"><div class="site">${origine.nouveau ? "Ajouter une source" : esc(origine.nom)}</div>
-      <div class="domaine">${esc([nomDe(ORIGINES, s.origine), !origine.nouveau && nomDe(USAGES, origine.usage)].filter(Boolean).join(" · "))}</div>
+      <div class="domaine">${esc([nomDe(ORIGINES, s.origine), !origine.nouveau && nomDe(USAGES, origine.usage), s.pays, s.famille, s.priorite && nomDe(PRIORITES, s.priorite)].filter(Boolean).join(" · "))}</div>
       ${lisible && !origine.nouveau ? `<a href="${esc(origine.url)}" target="_blank" rel="noopener noreferrer">Ouvrir la page dans un nouvel onglet</a>` : ""}</div>
     ${origine.attente === "cours" ? `<div class="avis oui">Modification en cours d'enregistrement, une à deux minutes.</div>`
       : origine.attente === "echec" ? `<div class="avis non">La dernière modification n'a pas pu être enregistrée. Vérifiez la source, puis réessayez.</div>` : ""}
@@ -1756,8 +1853,7 @@ function ficheSource() {
       ${origine.nouveau ? `<button class="nonvalide" id="b-non">Abandonner</button>`
       : origine.active ? `<button class="nonvalide" id="b-suivi" data-a="suspendre">Suspendre</button>` : `<button class="valide" id="b-suivi" data-a="activer">Activer</button>`}</div>
     ${ajout && !origine.nouveau ? `<button type="button" class="secondaire" id="b-non">Retirer cette source</button>` : ""}`;
-  $("#cadre").innerHTML = `<div class="barre">Page suivie${lisible ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Si la page reste blanche, l'ouvrir ici</a>` : ""}</div>
-    ${lisible ? `<iframe ${GRAND.matches ? "src" : "data-src"}="${esc(s.url)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" title="Page suivie"></iframe>` : ""}`;
+  cadreSource(s.url, "Page suivie");
   $("#b-retour").onclick = () => { garderSource(); montrerSources(); fermerFiche(); };
   if ($("#b-suivi")) $("#b-suivi").onclick = e => demanderSource(origine, { action: e.currentTarget.dataset.a });
   if ($("#b-oui")) $("#b-oui").onclick = () => demanderSource(origine, { action: "enregistrer", champs: saisirSource() });
@@ -1775,31 +1871,41 @@ function ficheSource() {
     afficherSources();
   };
 }
-const saisirSource = () => Object.fromEntries(CHAMPS_SOURCE.map(k => [k, $("#o-" + k).value.trim()]));
+const champsSource = () => $("#o-flux") ? CHAMPS_REPEREE : CHAMPS_SOURCE;
+const saisirSource = () => Object.fromEntries(champsSource().map(k => [k, $("#o-" + k).value.trim()]));
 // Une saisie en cours survit au passage à une autre fiche ou à une autre rubrique.
 function garderSource() {
-  const s = file === "source" && $("#o-nom") && listeSources.find(x => x.id === courante); if (!s) return;
+  const s = file === "source" && $("#o-nom") && toutesSources().find(x => x.id === courante); if (!s) return;
   const champs = saisirSource();
-  if (CHAMPS_SOURCE.some(k => champs[k] !== (s[k] || ""))) brouillonsSource.set(s.id, champs); else brouillonsSource.delete(s.id);
+  if (champsSource().some(k => champs[k] !== (s[k] || ""))) brouillonsSource.set(s.id, champs); else brouillonsSource.delete(s.id);
 }
-function erreurSource(s, c) {
+function erreurSource(s, c, suivre) {
   const nu = u => u.replace(/^https?:\/\/(www\.)?/, "").replace(/#.*$/, "").replace(/\/$/, "").toLowerCase();
   if (!c.nom) return ["nom", "Indiquez l'organisme."];
+  if (s.reperee) {
+    for (const k of ["url", "flux"]) if (c[k] && !/^https?:\/\/[^\s<>"]+$/.test(c[k])) return [k, "Indiquez une adresse complète (https://…)."];
+    const deja = c.url && c.url !== s.url && toutesSources().find(x => x !== s && nu(x.url || "") === nu(c.url));
+    if (deja) return ["url", `Cette page est déjà ${deja.reperee ? "au registre" : "suivie"} : « ${deja.nom} ».`];
+    if (!suivre) return null;
+    if (!c.url && !c.flux) return ["url", "Indiquez l'adresse de la page ou de son flux pour la suivre."];
+    c = { ...c, url: c.flux || c.url };
+  }
   if (!/^https?:\/\/[^\s<>"]+$/.test(c.url)) return ["url", "Indiquez l'adresse complète de la page (https://…)."];
   if (/(facebook|instagram)\.com\//i.test(c.url)) return ["url", "Les pages Facebook et Instagram passent par RSS.app, pas par cette page."];
   const double = listeSources.find(x => x !== s && nu(x.url || "") === nu(c.url));
   return double ? ["url", `Cette page est déjà suivie : « ${double.nom} ».`] : null;
 }
 async function demanderSource(s, d) {
-  if (d.action === "enregistrer") {
-    const erreur = erreurSource(s, d.champs);
+  if (d.champs) {
+    const erreur = erreurSource(s, d.champs, d.action === "suivre");
     if (erreur) { toast(erreur[1]); $("#o-" + erreur[0]).focus(); return; }
-    if (!s.nouveau && s.attente !== "echec" && CHAMPS_SOURCE.every(k => d.champs[k] === (s[k] || ""))) { toast("Aucune modification à enregistrer."); return; }
+    if (d.action === "noter" && !s.nouveau && s.attente !== "echec" && [...CHAMPS_REPEREE, "etat"].every(k => d.champs[k] === (s[k] || ""))) { toast("Aucune modification à enregistrer."); return; }
+    if (d.action === "enregistrer" && !s.nouveau && s.attente !== "echec" && CHAMPS_SOURCE.every(k => d.champs[k] === (s[k] || ""))) { toast("Aucune modification à enregistrer."); return; }
   }
-  const boutons = [...document.querySelectorAll(".boutons button, #b-non")];
+  const boutons = [...document.querySelectorAll(".boutons button, #b-non, #b-noter")];
   for (const b of boutons) b.disabled = true;
   try {
-    const nom = d.champs?.nom || s.nom, verbe = { activer: "Activer", suspendre: "Suspendre", enregistrer: "Enregistrer", retirer: "Retirer" }[d.action];
+    const nom = d.champs?.nom || s.nom, verbe = { activer: "Activer", suspendre: "Suspendre", enregistrer: "Enregistrer", retirer: "Retirer", suivre: "Suivre", noter: d.champs?.etat ? "Écarter" : "Noter" }[d.action];
     const contenu = { title: `[Source] ${verbe} : ${nom}`.slice(0, 250),
       body: `<!-- arkeosena:source ${JSON.stringify({ id: s.id, ...d }).replace(/--/g, "-\\u002d")} -->\n**${verbe}** : ${nom}\n\n${d.champs?.url || s.url}\n` };
     // Une demande refusée est reprise dans la même issue.
@@ -1807,10 +1913,15 @@ async function demanderSource(s, d) {
     const issue = await gh(reprise ? `/issues/${s.n}` : "/issues", { method: reprise ? "PATCH" : "POST", body: JSON.stringify(reprise ? contenu : { ...contenu, labels: ["source"] }) });
     Object.assign(s, { n: issue.number, attente: "echec" });
     await gh(`/issues/${issue.number}/labels`, { method: "POST", body: JSON.stringify({ labels: ["modifier"] }) });
-    appliquerSource(s, d); s.attente = "cours"; delete s.nouveau;
-    if (d.action === "enregistrer") brouillonsSource.delete(s.id);
+    if (d.action === "suivre") listeSources.push({ id: s.id, n: s.n, origine: "ajout", actif: true, active: true, famille: d.champs.famille, priorite: d.champs.priorite, ...enSuivi(d.champs), attente: "cours" });
+    else if (d.action === "noter") Object.assign(s, (d.champs.url !== (s.url || "") || d.champs.flux !== (s.flux || "") || s.nouveau) && { acces: "", teste_le: "" }, d.champs);
+    else appliquerSource(s, d);
+    s.attente = "cours"; delete s.nouveau;
+    if (d.champs) brouillonsSource.delete(s.id);
+    // La fiche change d'onglet : on passe à la suivante.
+    if ((d.action === "suivre" || (d.action === "noter" && ongletDeSource(s) !== ongletSource)) && courante === s.id) { courante = null; if (document.body.classList.contains("en-fiche")) fermerFiche(); }
     if (s.retiree) { listeSources = listeSources.filter(x => x !== s); courante = null; if (document.body.classList.contains("en-fiche")) fermerFiche(); }
-    toast({ activer: "Source activée : elle sera lue à la prochaine collecte.", suspendre: "Source suspendue.", enregistrer: "Source enregistrée : elle sera lue à la prochaine collecte.", retirer: "Source retirée." }[d.action]);
+    toast({ activer: "Source activée : elle sera lue à la prochaine collecte.", suspendre: "Source suspendue.", enregistrer: "Source enregistrée : elle sera lue à la prochaine collecte.", retirer: "Source retirée.", suivre: "Source suivie : elle sera lue à la prochaine collecte.", noter: d.champs?.etat ? "Source écartée." : "Source enregistrée au registre." }[d.action]);
     if (file === "source") { garderSource(); afficherSources(); }
   } catch (e) {
     toast("Échec de l'enregistrement : " + e.message);
@@ -1927,7 +2038,9 @@ const RUBRIQUES = [
   { cle: "agenda", nom: "Agenda", nb: () => nbRdvs("brouillon"), onglets: [["brouillon", "À compléter"], ["publie", "À venir"], ["passe", "Passés"]],
     ouvert: () => ongletRdv, nbOnglet: e => nbRdvs(e), ouvrir: e => { ongletRdv = e; }, ajout: "un rendez-vous", ajouter: () => ajouterRdv(), afficher: () => afficherRdvs() },
   { cle: "musee", nom: "Musées", nb: () => musees.filter(m => !m.retire && !m.nouveau).length, afficher: () => afficherMusees() },
-  { cle: "source", nom: "Sources", nb: () => listeSources.filter(s => s.active && !s.nouveau).length, afficher: () => afficherSources() },
+  { cle: "source", nom: "Sources", nb: () => listeSources.filter(s => s.active && !s.nouveau).length, onglets: [["suivie", "Suivies"], ["brancher", "À brancher"], ["ecartee", "Écartées"]],
+    ouvert: () => ongletSource, nbOnglet: e => toutesSources().filter(s => !s.nouveau && ongletDeSource(s) === e).length, ouvrir: e => { garderSource(); ongletSource = e; },
+    ajout: "une source", ajouter: () => ajouterSource(), afficher: () => afficherSources() },
   { cle: "newsletter", nom: "Newsletter", nb: () => abonnes.length, afficher: () => afficherAbonnes() },
 ];
 const rubrique = () => RUBRIQUES.find(r => r.cle === file) || RUBRIQUES[0];
