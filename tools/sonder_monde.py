@@ -11,6 +11,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
+from time import monotonic
 from urllib.parse import urljoin, urlparse
 
 import requests
@@ -63,7 +64,11 @@ def date_recente(soup) -> str:
     return max(passees).isoformat() if passees else ""
 
 
+DUREE_MAX = 90  # secondes par site : un site très lent ne doit pas bloquer tout le sondage
+
+
 def sonder(l: dict) -> dict:
+    debut = monotonic()
     s = requests.Session()
     r = dict(l, http="", url_finale="", flux="", articles_flux="", dernier="", mots_archeo="", pages_actualites="",
              titres="", date_page="", titre_page="", erreur="")
@@ -104,6 +109,9 @@ def sonder(l: dict) -> dict:
     candidats += [base + e if e.startswith("/") else final.split("?")[0].rstrip("/") + "/" + e
                   for e in ESSAIS + ["/es/rss.xml", "/ca/rss.xml", "/gl/rss.xml", "/es/feed/", "/ca/feed/"]]
     for c in dict.fromkeys(candidats):
+        if monotonic() - debut > DUREE_MAX:
+            r["erreur"] = "site lent, recherche du flux interrompue"
+            break
         t = None if "comments" in c else tester_flux(s, c)
         if t:
             r.update(flux=t["flux"], articles_flux=t["articles"], dernier=t["dernier"], titres=t["titres"])
