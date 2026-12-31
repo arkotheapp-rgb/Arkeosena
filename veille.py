@@ -51,13 +51,13 @@ RE_ARCHEO = re.compile(
     r"xacement|escavaci[óo]n|necr[óò]pol|neol[íi]tic|paleol[íi]tic|mesol[íi]tic|calcol[íi]tic|megal[íi]tic|d[óo]lmen|\bmosaic(?:os|s)\b|\bart[e]? rupestre|"
     r"(?:pinturas|pintures|grabados|gravats) rupestres|\bedad(?:e)? d(?:el|o|e los) (?:bronce|hierro|cobre|ferro|metales)|\bedat del (?:bronze|ferro|coure)|"
     r"\b[íi]beros\b|\bibers\b|tart[ée]ss|tartési|fenici[oa]s?\b|p[úu]nic[oa]s?\b|visigod|andalus[íi]|talai[oò]t|talay[oó]t|\bcastros\b|castrex|guanche|benahoarit|\bimperi[o]? rom(?:ano|à)\b|"
-    r"\b(?:villa|vil·la|vila|ciudad|ciutat|cidade|[ée]poca|teatro|teatre|foro|puente|calzada|muralla|termas|termes|acueducto|domus|campamento|campament|asentamiento|restos|"
+    r"\b(?:villa|vil·la|vila|ciudad|ciutat|cidade|[ée]poca|teatro|teatre|puente|calzada|muralla|termas|termes|acueducto|domus|campamento|campament|asentamiento|restos|"
     r"estatua|horno|alfar\w*|[áà]nfora) rom(?:an[oa]s?|à|anes|ans)\b", re.I)
 # Le nom d'un musée ou d'un service ne dit rien du sujet de la page.
 RE_ENSEIGNE = re.compile(r"(?:musées?|site|parc|service|centre|crypte|beaux-arts et|histoire et|art et)\s+(?:\w+\s+)?(?:d.|de (?:la )?)?"
                          r"(?:archéo\w*|préhist\w*|gallo-romaine?|antiques?|antiquités?)|"
                          r"archeologia,? belle arti(?: e|,) paesaggio|(?:parc(?:o|hi)|muse[oi]) archeologic[oi]|"
-                         r"(?:museos?|museus?|conjuntos?|parques?|parcs?) (?:nacional )?arqueol[óoò]gic[os]*(?: y etnol[óo]gico)?", re.I)
+                         r"(?:conjuntos?|parques?|parcs?) (?:nacional )?arqueol[óoò]gic[os]*(?: y etnol[óo]gico)?", re.I)
 RE_EXPO = re.compile(r"\bexpo(?:sition)?s?\b", re.I)
 RE_PAS_EXPO = re.compile(
     r"\bvisites?\b|atelier|conférence|vernissage|finissage|\bstages?\b|animation|spectacle|concert|permanente|appel à|concours|"
