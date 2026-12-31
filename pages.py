@@ -129,7 +129,7 @@ _LIEN_IGNORE = re.compile(r"\.(?:pdf|jpe?g|png|gif|webp|svg|zip|docx?|xlsx?|ics|
                           r"panier|cart|login|connexion|contact|contacts|mentions-legales|plan-du-site|billetterie|newsletter)(?:/|$|\.)|"
                           r"/page/\d+/?$", re.I)
 _GENERIQUE = re.compile(
-    r"^(?:lire|voir|agenda\b|guide des|accès\b|en cours$|à venir$|les expositions$|derniers articles|expositions? itinérantes$|pour aller plus loin|en savoir|plus d.info|plus de|découvrir|decouvrir|consulter|cliquez|réserver|reserver|accéder|télécharger|"
+    r"^(?:lire|voir|open link|read more|mehr erfahren|weiterlesen|leggi|leer más|ler mais|lees meer|læs mere|läs mer|více|czytaj|agenda\b|guide des|accès\b|en cours$|à venir$|les expositions$|derniers articles|expositions? itinérantes$|pour aller plus loin|en savoir|plus d.info|plus de|découvrir|decouvrir|consulter|cliquez|réserver|reserver|accéder|télécharger|"
     r"toutes? (?:les|nos|l.)|tous (?:les|nos)|retour|suivant|précédent|page \d|accueil|contact|agenda$|actualités?$|"
     r"expositions?$|(?:les |nos )?expositions? (?:temporaires?|en cours|à venir|passées?|permanentes?|actuelles?)s?$|"
     r"événements?$|horaires|tarifs|infos? pratiques|billetterie|boutique|newsletter|archives?\b|mentions|plan d|filtrer|trier|rechercher|entrée libre|recevoir)", re.I)
