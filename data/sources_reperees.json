@@ -2869,16 +2869,18 @@
  },
  {
   "id": "S2ce5ea55f4",
+  "acces": "Page à lire",
+  "releve": "Liste Espagne",
+  "teste_le": "2026-12-31",
   "nom": "Aragón — archéologie et paléontologie",
   "url": "https://www.aragon.es/temas/cultura-turismo-deportes-ocio/cultura/arqueologia-paleontologia",
   "pays": "Espagne",
-  "zone": "Europe",
   "famille": "Service territorial",
   "priorite": "1",
-  "acces": "Page à lire",
   "note": "Activité récente non confirmée par le robot.",
-  "releve": "Liste Espagne",
-  "teste_le": "2026-12-31"
+  "etat": "ecartee",
+  "zone": "Europe",
+  "modifie": true
  },
  {
   "id": "S2b0998df3d",
