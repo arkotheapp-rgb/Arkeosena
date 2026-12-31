@@ -76,6 +76,39 @@ def dates_exposition(texte: str) -> tuple[str, str]:
     return debut.isoformat() if debut else "", fin.isoformat() if fin else ""
 
 
+# Mois des autres langues européennes, reconnus à leurs premières lettres : les ministères étrangers datent dans la leur.
+_MOIS_ETRANGERS = {m: i for i, noms in enumerate((
+    "jan gen ene ian sty led oca styc ιαν янв ян јан січ", "feb fév fev lut úno şub φεβ фев лют", "mar mär már břez brez μαρ мар бер",
+    "apr abr ápr kwi dub nis απρ апр кві", "may mai maj mei mag máj maí maio kvě μαΐ μαϊ май мај мая трав",
+    "jun giu iun jún czer červn haz ιουν июн юни јун черв", "jul lug iul júl lipc červenc tem ιουλ июл юли јул лип",
+    "aug ago ágú sier srpn ağu αυγ авг серп", "sep set szept wrze září zář eyl σεπ сеп вер", "oct okt out ott paź říj eki οκτ окт жов",
+    "nov lis listop kas noe nóv νοε νοέ ноя ное нов лист", "dec dez dic dés des gru pros ara δεκ дек груд"), 1) for m in noms.split()}
+_AVANT = r"(?<!\d)(\d{1,2})(?:st|nd|rd|th)?\.?\s+(?:de\s+|d['’])?([^\W\d_]{3,12})\.?,?\s+(?:de\s+|del\s+)?(20\d\d)\b"  # 23. Dezember 2026
+_APRES = r"\b([^\W\d_]{3,12})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,\s+(20\d\d)\b"  # December 23, 2026
+_HONGROIS = r"\b(20\d\d)\.\s+([^\W\d_]{3,12})\.?\s+(\d{1,2})\b"  # 2026. december 23.
+
+
+def _mois_etranger(mot: str) -> int:
+    return next((_MOIS_ETRANGERS[mot[:n]] for n in range(len(mot), 1, -1) if mot[:n] in _MOIS_ETRANGERS), 0)
+
+
+def date_etrangere(t: str) -> str:
+    """Première date écrite en toutes lettres dans une autre langue que le français."""
+    for motif, (j, m, a) in ((_AVANT, (1, 2, 3)), (_APRES, (2, 1, 3)), (_HONGROIS, (3, 2, 1))):
+        for x in re.finditer(motif, t):
+            d = _jour(x.group(j), str(_mois_etranger(x.group(m))), x.group(a))
+            if d:
+                return d.isoformat()
+    return ""
+
+
+def date_adresse(lien: str) -> str:
+    """Date de parution portée par l'adresse : « /2026/12/28/ » ou « /2026-12-18-titre »."""
+    m = re.search(r"/(20\d\d)([/-])(\d\d)\2(\d\d)(?=[/-])", urlparse(lien).path)
+    d = m and _jour(m.group(4), m.group(3), m.group(1))
+    return d.isoformat() if d else ""
+
+
 def date_seule(texte: str) -> str:
     """Première date complète du texte."""
     t = re.sub(r"\s+", " ", texte or "").lower()
@@ -86,7 +119,7 @@ def date_seule(texte: str) -> str:
             return d.isoformat()
     m = re.search(r"\b(20\d\d)-(\d\d)-(\d\d)", t)
     d = m and _jour(m.group(3), m.group(2), m.group(1))
-    return d.isoformat() if d else ""
+    return d.isoformat() if d else date_etrangere(t)
 
 
 # Parties d'une page communes à tout le site.
@@ -198,7 +231,8 @@ def extraire(contenu: bytes, page: str) -> list[dict]:
         titre = _titre(carte, ancres)
         texte = _propre(carte.get_text(" "))
         quand = carte.find("time")
-        riche = carte.find(re.compile(r"^h[1-6]$")) or quand or carte.find("img") or len(texte) > len(titre) + 30
+        riche = carte.find(re.compile(r"^h[1-6]$")) or quand or carte.find("img") or len(texte) > len(titre) + 30 \
+            or date_seule(texte) or date_adresse(ancres[0]["data-lien"])
         if not titre or not riche or titre.lower() in vus:
             continue
         vus.add(titre.lower())
@@ -206,7 +240,8 @@ def extraire(contenu: bytes, page: str) -> list[dict]:
         chapo = max((p for p in paras if p != titre), key=len, default="")
         sortie.append({"titre": titre, "lien": ancres[0]["data-lien"], "chapo": chapo if len(chapo) > 25 else "", "texte": texte,
                        "image": _image(carte, racine),
-                       "date": (date_seule(quand.get("datetime") or quand.get_text(" ")) if quand else "") or date_seule(texte)})
+                       "date": (date_seule(quand.get("datetime") or quand.get_text(" ")) if quand else "")
+                       or date_adresse(ancres[0]["data-lien"]) or date_seule(texte)})
     return sortie[:CARTES_MAX]
 
 

@@ -37,7 +37,13 @@ AGE_MAX = timedelta(days=90)  # comme pour les flux RSS
 RE_ARCHEO = re.compile(
     r"archéo|archeo|préhist|protohist|paléolith|néolith|mésolith|âges? d(?:u|e la|es) (?:bronze|fer|pierre|métaux)|gaulois|"
     r"\bcelt(?:e|iq)|gallo-romain|\bromaine?s?\b|\bantiqu(?:e|ité)|égypt|\bmomies?\b|pharaon|étrusque|mérovingien|carolingien|"
-    r"viking|néandert|\bsapiens\b|\bfouilles\b|vestiges?\b|mégalith|dolmen|menhir|mosaïques?\b|nécropole|sépulture|oppidum|amphore", re.I)
+    r"viking|néandert|\bsapiens\b|\bfouilles\b|vestiges?\b|mégalith|dolmen|menhir|mosaïques?\b|nécropole|sépulture|oppidum|amphore|"
+    # Les ministères étrangers écrivent dans leur langue ; la traduction ne vient qu'après ce tri.
+    r"archaeolog|archäolog|arqueol|arqueòl|arkeolo|arkæolog|arheolo|arxeolo|régész|археол|αρχαιολ|հնագիտ|არქეოლ|fornleif|"
+    r"pr[eä]hist|prähist|neolit|paleolit|mesolit|megalit|ne[ck]ropol|bronze age|iron age|bronzezeit|eisenzeit|römerzeit|"
+    r"excavati|excavaci|escavaç|ausgrabung|opgraving|\bscavi\b|yacimiento|jaciment|wykopalisk|vykopáv|ásatás|săpătur|"
+    r"fornlämning|fornminne|fortidsminne|fortidsminde|oldtid|muinais|muinsus|gërmime|antik kent|höyük|tümülüs|kazılar|"
+    r"ανασκαφ|раскоп|розкоп|разкоп|ископав", re.I)
 # Le nom d'un musée ou d'un service ne dit rien du sujet de la page.
 RE_ENSEIGNE = re.compile(r"(?:musées?|site|parc|service|centre|crypte|beaux-arts et|histoire et|art et)\s+(?:\w+\s+)?(?:d.|de (?:la )?)?"
                          r"(?:archéo\w*|préhist\w*|gallo-romaine?|antiques?|antiquités?)", re.I)
