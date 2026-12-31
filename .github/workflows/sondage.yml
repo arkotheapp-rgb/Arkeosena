@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       liste:
-        description: "france (liste d'origine) ou monde (tools/monde/sources.csv)"
+        description: "france (liste d'origine), monde ou un pays (tools/monde/<nom>.csv)"
         default: france
   push:
     branches: [main]
@@ -26,16 +26,20 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - if: inputs.liste != 'monde'
+      - if: inputs.liste == '' || inputs.liste == 'france'
         run: python tools/sonder.py
       - if: inputs.liste == 'monde'
         run: python tools/sonder_monde.py tools/monde/sources.csv tools/monde/rapport.csv
+      - if: inputs.liste != '' && inputs.liste != 'france' && inputs.liste != 'monde'
+        env:
+          LISTE: ${{ inputs.liste }}
+        run: python tools/sonder_monde.py "tools/monde/$LISTE.csv" "tools/monde/rapport_$LISTE.csv"
       - name: Enregistrer le rapport
         run: |
           git config user.name "arkeosena-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tools/rapport_sondage.csv
-          test ! -f tools/monde/rapport.csv || git add tools/monde/rapport.csv
+          git add tools/monde/rapport*.csv
           git diff --cached --quiet || git commit -m "Rapport de sondage des sources"
           git pull --rebase
           git push

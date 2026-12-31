@@ -1,0 +1,160 @@
+pays,famille,nom,langue,url,origine
+Italie,A,Ministero della Cultura — communiqués,it,https://cultura.gov.it/comunicati/notizie-del-giorno,liste initiale
+Italie,A,"Direzione generale Archeologia, belle arti e paesaggio",it,https://dgabap.cultura.gov.it/,liste initiale
+Italie,A,Istituto Centrale per l'Archeologia,it,https://ica.cultura.gov.it/,liste initiale
+Italie,A,Direzione generale Musei,it,https://musei.cultura.gov.it/,liste initiale
+Italie,A,Soprintendenza nazionale per il patrimonio culturale subacqueo,it,https://patrimoniosubacqueo.cultura.gov.it/,liste initiale
+Italie,B,Soprintendenza Speciale di Roma,it,https://www.soprintendenzaspecialeroma.it/,liste initiale
+Italie,B,SABAP Torino,it,https://sabap-to.cultura.gov.it,liste initiale
+Italie,B,"SABAP Alessandria, Asti e Cuneo",it,http://sabap-al.cultura.gov.it/,liste initiale
+Italie,B,"SABAP Biella, Novara, VCO e Vercelli",it,http://sabapno.cultura.gov.it/,liste initiale
+Italie,B,SABAP Milano,it,https://sabapmilano.cultura.gov.it/,liste initiale
+Italie,B,SABAP Monza-Brianza e Pavia,it,https://www.sabapmbpv.cultura.gov.it,liste initiale
+Italie,B,"SABAP Como, Lecco, Sondrio e Varese",it,https://www.sabapcolc.cultura.gov.it,liste initiale
+Italie,B,SABAP Bergamo e Brescia,it,https://www.soprintendenzabrescia.cultura.gov.it,liste initiale
+Italie,B,"SABAP Cremona, Mantova e Lodi",it,https://www.sabapcrmnlo.cultura.gov.it,liste initiale
+Italie,B,SABAP Venezia,it,http://www.soprintendenza.venezia.beniculturali.it/,liste initiale
+Italie,B,"SABAP Belluno, Padova e Treviso",it,https://www.soprintendenzapdve.beniculturali.it/,liste initiale
+Italie,B,"SABAP Verona, Rovigo e Vicenza",it,https://www.sbap-vr.beniculturali.it,liste initiale
+Italie,B,SABAP Friuli Venezia Giulia,it,https://sabapfvg.cultura.gov.it,liste initiale
+Italie,B,SABAP Liguria,it,https://www.soprintendenzaliguria.cultura.gov.it,liste initiale
+Italie,B,SABAP Bologna,it,https://www.sabapbo.cultura.gov.it,liste initiale
+Italie,B,SABAP Parma e Piacenza,it,https://www.sabap-pr.cultura.gov.it,liste initiale
+Italie,B,"SABAP Modena, Reggio Emilia e Ferrara",it,https://sabapbo.cultura.gov.it/,liste initiale
+Italie,B,"SABAP Ravenna, Forlì-Cesena e Rimini",it,https://www.soprintendenzaravenna.cultura.gov.it,liste initiale
+Italie,B,SABAP Firenze e Prato,it,https://www.soprintendenzafirenze.cultura.gov.it,liste initiale
+Italie,B,SABAP Pisa e Livorno,it,https://www.sabappisalivorno.cultura.gov.it,liste initiale
+Italie,B,"SABAP Siena, Grosseto e Arezzo",it,https://www.sabap-siena.beniculturali.it,liste initiale
+Italie,B,"SABAP Lucca, Massa Carrara e Pistoia",it,https://www.soprintendenzaluccaemassacarrara.cultura.gov.it,liste initiale
+Italie,B,SABAP Umbria,it,https://www.sabapumbria.cultura.gov.it,liste initiale
+Italie,B,"SABAP Ascoli Piceno, Fermo e Macerata",it,https://www.sabapascoli.cultura.gov.it,liste initiale
+Italie,B,SABAP Ancona e Pesaro-Urbino,it,https://www.sabapancona.cultura.gov.it,liste initiale
+Italie,B,SABAP Frosinone e Latina,it,https://sabapfrlt.cultura.gov.it,liste initiale
+Italie,B,SABAP Roma metropolitana e Rieti,it,https://www.sabap-met-rm.cultura.gov.it,liste initiale
+Italie,B,SABAP Viterbo ed Etruria meridionale,it,https://www.sabapviterboetruria.cultura.gov.it,liste initiale
+Italie,B,SABAP L'Aquila e Teramo,it,https://www.sabapaqte.cultura.gov.it,liste initiale
+Italie,B,SABAP Chieti e Pescara,it,https://sabapchpe.cultura.gov.it,liste initiale
+Italie,B,SABAP Molise,it,https://sabapmolise.cultura.gov.it,liste initiale
+Italie,B,SABAP Comune di Napoli,it,https://www.sabap.na.it,liste initiale
+Italie,B,SABAP Area metropolitana di Napoli,it,https://sabapmetropolitanana.cultura.gov.it,liste initiale
+Italie,B,SABAP Caserta e Benevento,it,https://sabapce-bn.cultura.gov.it,liste initiale
+Italie,B,SABAP Salerno e Avellino,it,https://sabap-saav.cultura.gov.it/,liste initiale
+Italie,B,SABAP Bari,it,https://www.sabapba.cultura.gov.it,liste initiale
+Italie,B,SABAP Barletta-Andria-Trani e Foggia,it,https://www.sabapfoggia.cultura.gov.it,liste initiale
+Italie,B,"SABAP Brindisi, Lecce e Taranto",it,https://www.sabap-le.cultura.gov.it,liste initiale
+Italie,B,SABAP Basilicata,it,https://www.soprintendenzabasilicata.cultura.gov.it,liste initiale
+Italie,B,SABAP Cosenza,it,https://www.sabapcs.cultura.gov.it,liste initiale
+Italie,B,SABAP Catanzaro e Crotone,it,https://sabap-cz-kr.cultura.gov.it,liste initiale
+Italie,B,SABAP Reggio Calabria e Vibo Valentia,it,https://sabap-rc.cultura.gov.it,liste initiale
+Italie,B,"SABAP Cagliari, Oristano e Sud Sardegna",it,https://www.sabapca.beniculturali.it,liste initiale
+Italie,B,SABAP Sassari e Nuoro,it,https://www.sabap_ssnu.beniculturali.it,liste initiale
+Italie,B,Regione Siciliana — actualités,it,https://www.regione.sicilia.it/la-regione-informa,liste initiale
+Italie,B,Sicile : direction et 10 soprintendenze,it,https://www.regione.sicilia.it/istituzioni/regione/strutture-regionali/assessorato-beni-culturali-identita-siciliana/dipartimento-beni-culturali-identita-siciliana/organizzazione,liste initiale
+Italie,B,Sicile : portail des 14 parcs archéologiques,it,https://parchiarcheologici.regione.sicilia.it/notizie/,liste initiale
+Italie,B,Provincia di Trento — service de presse,it,https://www.ufficiostampa.provincia.tn.it/,liste initiale
+Italie,B,Trentino Cultura — archéologie,it,https://www.cultura.trentino.it/,liste initiale
+Italie,B,Provincia di Bolzano — actualités,it,https://news.provincia.bz.it/it/news,liste initiale
+Italie,B,"Valle d'Aosta — région, culture",it,https://www.regione.vda.it/cultura/,liste initiale
+Italie,D,CNR — Istituto di Scienze del Patrimonio Culturale,it,https://www.ispc.cnr.it/,liste initiale
+Italie,D,CNR — actualités,it,https://www.cnr.it/it/news,liste initiale
+Italie,D,Sapienza Università di Roma,it,https://www.uniroma1.it/it/notizie,liste initiale
+Italie,D,Università di Bologna,it,https://magazine.unibo.it/,liste initiale
+Italie,D,Università di Firenze,it,https://www.unifimagazine.it/,liste initiale
+Italie,D,Università di Napoli L'Orientale,it,https://www.unior.it/,liste initiale
+Italie,D,Università di Pisa,it,https://www.unipi.it/,liste initiale
+Italie,D,Università Ca' Foscari Venezia,it,https://www.unive.it/,liste initiale
+Italie,D,Università di Milano,it,https://lastatalenews.unimi.it/,liste initiale
+Italie,D,Università di Udine,it,https://www.uniud.it/,liste initiale
+Italie,D,Università di Macerata,it,https://www.unimc.it/,liste initiale
+Italie,D,Università di Catania,it,https://www.unictmagazine.unict.it/,liste initiale
+Italie,D,Università di Torino,it,https://www.unito.it/,liste initiale
+Italie,D,Università di Sassari,it,https://www.uniss.it/,liste initiale
+Italie,D,Università del Salento,it,https://www.unisalento.it/,liste initiale
+Italie,D,Università di Padova,it,https://ilbolive.unipd.it/,liste initiale
+Italie,D,Università di Ferrara,it,https://www.unife.it/,liste initiale
+Italie,D,Università di Messina,it,https://www.unime.it/,liste initiale
+Italie,D,Università di Palermo,it,https://www.unipa.it/,liste initiale
+Italie,D,Università della Campania Vanvitelli,it,https://www.unicampania.it/,liste initiale
+Italie,D,Università di Siena,it,https://www.unisi.it/,liste initiale
+Italie,D,Università Federico II di Napoli,it,https://www.unina.it/,liste initiale
+Italie,D,Università della Basilicata,it,https://portale.unibas.it/,liste initiale
+Italie,D,Università di Bari,it,https://www.uniba.it/,liste initiale
+Italie,D,Università di Trento,it,https://webmagazine.unitn.it/,liste initiale
+Italie,D,Università di Verona,it,https://www.univrmagazine.it/,liste initiale
+Italie,D,Università di Cagliari,it,https://www.unica.it/,liste initiale
+Italie,D,Università di Foggia,it,https://www.unifg.it/,liste initiale
+Italie,D,Università della Tuscia,it,https://www.unitus.it/,liste initiale
+Italie,D,Università di Salerno,it,https://web.unisa.it/,liste initiale
+Italie,D,Università Cattolica del Sacro Cuore,it,https://www.cattolicanews.it/,liste initiale
+Italie,D,Scuola Normale Superiore,it,https://www.sns.it/it,liste initiale
+Italie,D,Scuola Archeologica Italiana di Atene (SAIA),it,https://www.scuoladiatene.it/,liste initiale
+Italie,E,Parco archeologico di Pompei,it,https://pompeiisites.org/,liste initiale
+Italie,E,Parco archeologico di Ercolano,it,https://ercolano.cultura.gov.it/,liste initiale
+Italie,E,Parco archeologico del Colosseo,it,https://colosseo.it/,liste initiale
+Italie,E,Parco archeologico di Ostia antica,it,https://www.ostiaantica.beniculturali.it/,liste initiale
+Italie,E,Parco archeologico dell'Appia antica,it,https://www.parcoarcheologicoappiaantica.it/,liste initiale
+Italie,E,Parco archeologico dei Campi Flegrei,it,https://pafleg.cultura.gov.it/,liste initiale
+Italie,E,Parchi archeologici di Paestum e Velia,it,https://parchipaestumvelia.cultura.gov.it/,liste initiale
+Italie,E,Parchi archeologici di Crotone e Sibari,it,https://cultura.gov.it/ente/parchi-archeologici-di-crotone-e-sibari-gia-parco-archeologico-di-sibari-,liste initiale
+Italie,E,Parco archeologico di Sepino,it,https://museimolise.cultura.gov.it/,liste initiale
+Italie,E,Parco archeologico di Cerveteri e Tarquinia,it,https://pact.cultura.gov.it/,liste initiale
+Italie,E,Villa Adriana e Villa d'Este,it,https://villae.cultura.gov.it/,liste initiale
+Italie,E,Museo Archeologico Nazionale di Napoli,it,https://mann-napoli.it/,liste initiale
+Italie,E,Museo Archeologico Nazionale di Taranto,it,https://museotaranto.cultura.gov.it/,liste initiale
+Italie,E,Museo Archeologico Nazionale di Reggio Calabria,it,https://www.museoarcheologicoreggiocalabria.it/,liste initiale
+Italie,E,Museo Archeologico Nazionale di Cagliari,it,https://museinazionalicagliari.cultura.gov.it/,liste initiale
+Italie,E,Museo Nazionale Etrusco di Villa Giulia,it,https://www.museoetru.it/,liste initiale
+Italie,E,Museo Nazionale Romano,it,https://museonazionaleromano.cultura.gov.it/,liste initiale
+Italie,E,Museo delle Civiltà,it,https://www.museodellecivilta.it/,liste initiale
+Italie,E,Museo Egizio di Torino,it,https://museoegizio.it/,liste initiale
+Italie,E,Musei Reali di Torino,it,https://museireali.cultura.gov.it/,liste initiale
+Italie,E,Museo Archeologico dell'Alto Adige (Ötzi),it,https://www.iceman.it/,liste initiale
+Italie,E,MUSE Trento,it,https://www.muse.it/,liste initiale
+Italie,E,Fondazione Aquileia,it,https://www.fondazioneaquileia.it/,liste initiale
+Italie,E,Fondazione Brescia Musei,it,https://www.bresciamusei.com/,liste initiale
+Italie,E,Fondazione Mont'e Prama,it,https://monteprama.it/,liste initiale
+Italie,F,École française de Rome,it,https://www.efrome.it/,liste initiale
+Italie,F,British School at Rome,it,https://bsr.ac.uk/,liste initiale
+Italie,F,DAI Rom,it,https://www.dainst.org/,liste initiale
+Italie,F,American Academy in Rome,it,https://www.aarome.org/,liste initiale
+Italie,F,Academia Belgica,it,https://www.academiabelgica.it/,liste initiale
+Italie,F,Svenska Institutet i Rom,it,https://www.isvroma.it/,liste initiale
+Italie,F,Institutum Romanum Finlandiae,it,https://www.villalante.fi/,liste initiale
+Italie,F,Koninklijk Nederlands Instituut Rome,it,https://knir2025.wordpress.com/,liste initiale
+Italie,F,Escuela Española de Historia y Arqueología en Roma,it,https://www.eehar.csic.es/,liste initiale
+Italie,F,Istituto Svizzero,it,https://www.istitutosvizzero.it/,liste initiale
+Italie,F,Det Danske Institut i Rom,it,https://www.acdan.it/,liste initiale
+Italie,F,Istituto Storico Austriaco,it,https://www.oehirom.it/,liste initiale
+Italie,F,Pontificio Istituto di Archeologia Cristiana,it,https://www.piac.it/,liste initiale
+Italie,F,Pontificia Accademia Romana di Archeologia,it,https://www.pont-ara.org/,liste initiale
+Italie,G,Carabinieri — tutela patrimonio culturale,it,https://www.carabinieri.it/,liste initiale
+Italie,G,Guardia di Finanza,it,https://www.gdf.gov.it/,liste initiale
+Italie,G,Rai Cultura — archeologia,it,https://www.raicultura.it/,liste initiale
+Italie,H,FASTI Online / AIAC,it,https://www.fastionline.org/,liste initiale
+Italie,H,Associazione Internazionale di Archeologia Classica,it,https://www.aiac.org/,liste initiale
+Italie,H,Bollettino di Archeologia online,it,https://bollettinodiarcheologiaonline.beniculturali.it/,liste initiale
+Italie,H,Istituto Italiano di Preistoria e Protostoria,it,https://www.iipp.it/,liste initiale
+Italie,H,Istituto Nazionale di Studi Etruschi ed Italici,it,https://www.studietruschi.org/,liste initiale
+Italie,H,Archeologia e Calcolatori (CNR),it,https://www.archcalc.cnr.it/,liste initiale
+Italie,H,Associazione Nazionale Archeologi,it,https://www.archeologi.org/,liste initiale
+Italie,D,Università della Calabria,it,https://www.unical.it/,ajoutée après contrôle
+Italie,D,Università per Stranieri di Siena,it,https://www.unistrasi.it/,ajoutée après contrôle
+Italie,D,Università di Chieti-Pescara,it,https://www.unich.it/,ajoutée après contrôle
+Italie,D,Università di Roma Tre,it,https://www.uniroma3.it/,ajoutée après contrôle
+Italie,D,Università di Roma Tor Vergata,it,https://web.uniroma2.it/,ajoutée après contrôle
+Italie,D,Università di Pavia,it,https://www.unipv.news/,ajoutée après contrôle
+Italie,D,Università di Genova,it,https://life.unige.it/,ajoutée après contrôle
+Italie,D,Università di Perugia,it,https://www.unipg.it/,ajoutée après contrôle
+Italie,D,Università di Parma,it,https://www.unipr.it/,ajoutée après contrôle
+Italie,D,Università di Urbino,it,https://www.uniurb.it/,ajoutée après contrôle
+Italie,D,Università del Molise,it,https://www.unimol.it/,ajoutée après contrôle
+Italie,D,Università Suor Orsola Benincasa,it,https://www.unisob.na.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Lazio,it,https://direzioneregionalemuseilazio.cultura.gov.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Calabria,it,https://musei.calabria.beniculturali.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Puglia,it,https://museipuglia.cultura.gov.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Campania,it,https://museicampania.cultura.gov.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Toscana,it,https://museitoscana.cultura.gov.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Sardegna,it,https://museisardegna.cultura.gov.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Veneto,it,https://museiveneto.cultura.gov.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Lombardia,it,https://museilombardia.cultura.gov.it/,ajoutée après contrôle
+Italie,E,Direzione regionale Musei Abruzzo,it,https://museiabruzzo.cultura.gov.it/,ajoutée après contrôle
