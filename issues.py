@@ -97,6 +97,14 @@ def lire_redaction(texte: str) -> dict | None:
         return None
 
 
+def bloc_traduction(f: dict) -> str:
+    """Langue et titre d'origine d'une fiche traduite, lus par la page de validation."""
+    if not f.get("langue"):
+        return ""
+    j = json.dumps({"langue": f["langue"], "titre": f["titre_source"]}, ensure_ascii=False).replace("--", "-\\u002d")
+    return f"<!-- arkeosena:traduction {j} -->\n**Traduction automatique** ({f['langue']}). Titre d'origine : {f['titre_source']}\n"
+
+
 def bloc_complements(f: dict) -> str:
     """Sources ajoutées par l'éditeur dans « À relire », cachées dans l'issue comme la rédaction."""
     if not f.get("complements"):
@@ -174,7 +182,7 @@ def corps(f: dict) -> str:
     une = f"<!-- arkeosena:une {f['une']} -->\n" if f.get("une") else ""
     return f"""<!-- arkeosena:id={f['id']} source={f.get('source_id', '')} -->
 {une}{en_ligne}**Source** : {f['source']} · **[Ouvrir l'article original]({f['lien']})** · {f.get('date', '')[:10]}
-{bloc_redaction(f)}{bloc_complements(f)}{image}
+{bloc_traduction(f)}{bloc_redaction(f)}{bloc_complements(f)}{image}
 <details open><summary><b>Texte de la source</b> (extrait du flux officiel)</summary>
 
 {_citation(texte)}
@@ -489,7 +497,7 @@ def rafraichir(relire_sources: bool = True) -> None:
         for it in items:
             a = par_lien.get(it["lien"])
             if a:
-                a["contenu"] = it.get("contenu", "")
+                a["contenu"] = it.get("contenu") or a.get("contenu", "")
                 a["image"] = a.get("image") or it.get("image", "")
     collect.enregistrer(articles)
     s, depot = _session()

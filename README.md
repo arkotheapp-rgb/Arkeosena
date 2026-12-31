@@ -4,6 +4,8 @@ Les actualités de l'archéologie en France, en Europe et dans le monde, d'aprè
 
 ## Comment ça marche
 1. **Collecte** (toutes les 6 heures, workflow `Collecte`) : `collect.py` lit les sources de `sources.yaml`, écarte les doublons et les sujets hors archéologie, et prépare une fiche par nouveauté (titre, chapô, zone, période, lien).
+   Le titre et le chapô d'une source en langue étrangère sont traduits en français (`traduction.py`, avec la clé `ANTHROPIC_API_KEY`).
+   Le titre d'origine, le texte de la source et le lien vers l'original restent dans la fiche. Si la traduction échoue, la fiche arrive dans sa langue.
 2. **À valider** : chaque fiche devient une issue avec l'étiquette « à valider ». GitHub vous prévient (courriel ou application mobile).
 3. **Validation** : chaque issue montre le texte et l'image de la source, avec un lien vers l'original. Corrigez le texte si besoin (bouton *Edit*), puis posez l'étiquette **publier**. Pour rejeter, cochez un motif, ajoutez un commentaire, éventuellement des mots à écarter à l'avenir, puis posez l'étiquette **rejeter**.
    - « Ne plus suivre cette source » retire la source des collectes suivantes.
@@ -98,6 +100,7 @@ de mesure est déjà dans le site. Tant que ce site n'existe pas dans Plausible,
 - `reseaux.py` : les annonces sur Bluesky et Facebook.
 - `sources.yaml` : les sources suivies et leurs réglages.
 - `collect.py` : la collecte et la préparation des fiches.
+- `traduction.py` : la traduction des fiches à trier.
 - `veille.py` et `pages.py` : la lecture des pages sans flux, celles des musées en premier lieu.
 - `sources.py` : la liste de toutes les sources, avec vos réglages.
 - `issues.py` : la validation par issues GitHub.

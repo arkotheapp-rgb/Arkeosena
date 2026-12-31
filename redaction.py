@@ -137,8 +137,11 @@ def rediger(fiche: dict, client: anthropic.Anthropic | None = None, precedente: 
             return None
     else:
         texte = texte_integral(fiche["lien"]) or fiche.get("contenu") or fiche.get("chapo", "")
+    titre = f"Titre d'origine : {fiche['titre']}"
+    if fiche.get("langue"):  # fiche traduite par traduction.py
+        titre = f"Titre d'origine : {fiche['titre_source']}\nTitre traduit : {fiche['titre']}"
     demande = (f"Source : {fiche['source']}\nDate de parution : {fiche.get('date', '')[:10] or 'non indiquée'}\n"
-               f"Lien : {fiche['lien']}\nTitre d'origine : {fiche['titre']}\n\nTexte de la source :\n{texte}")
+               f"Lien : {fiche['lien']}\n{titre}\n\nTexte de la source :\n{texte}")
     if complements:
         demande += (
             "\n\nL'éditeur a ajouté les sources ci-dessous pour enrichir l'article. Elles comptent comme la source : "
