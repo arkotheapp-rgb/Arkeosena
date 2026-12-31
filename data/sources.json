@@ -698,6 +698,16 @@
   "filtre": "oui"
  },
  {
+  "id": "S8b7f7be3fe",
+  "nom": "Organisme général de l’Information Egyptien",
+  "url": "https://sis.gov.eg/fr/centre-m%C3%A9diatique/actualit%C3%A9s/",
+  "usage": "actualites",
+  "origine": "ajout",
+  "actif": true,
+  "zone": "France",
+  "filtre": "oui"
+ },
+ {
   "id": "M0107-agenda",
   "nom": "Musée gallo-romain (Néris-les-Bains)",
   "url": "https://www.cmnc03-tourisme.com/fr/agenda/",
