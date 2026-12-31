@@ -110,7 +110,8 @@ def verser(registre: list[dict], nouvelles: list[dict]) -> tuple[int, int]:
         else:
             completees += 1
             if not s.get("modifie") and n.get("teste_le", "") >= s.get("teste_le", "0"):
-                s.pop("flux", None)
+                if "flux" not in n:
+                    s.pop("flux", None)
                 s.update({k: n[k] for k in ("acces", "teste_le", "flux") if k in n})
             for k, x in n.items():
                 if k != "id" and k not in s and not s.get("modifie"):
