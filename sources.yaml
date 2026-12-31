@@ -401,6 +401,7 @@ sources:
       paleotime: {nom: "Paléotime", site: paleotime.fr}
       archeonationale: {nom: "Musée d'Archéologie nationale", site: musee-archeologienationale.fr}
       BibracteMusee: {nom: "Bibracte", site: bibracte.fr}
+      museeromanitenimes: {nom: "Musée de la Romanité (Nîmes)", site: museedelaromanite.fr}  # son site refuse les robots
       service.archeo.autun: {nom: "Service archéologique de la Ville d'Autun", site: autun.com}
       # Suisse et Grèce. zone: Europe -> tri par sujet dans la langue de la publication (veille.RE_ARCHEO).
       "100064564787366": {nom: "Archäologie Schweiz (Archéologie Suisse)", site: archaeologie-schweiz.ch, zone: Europe}

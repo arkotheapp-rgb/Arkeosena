@@ -131,7 +131,7 @@ de sa fiche. `robots.txt` et `sitemap.xml` sont refaits à chaque mise en ligne 
 Sans photo, une page partagée montre `assets/partage.png`. Le flux RSS mène aux articles d'Arkeosena, qui renvoient à la source.
 
 ## Points ouverts
-- L'Inrap refuse les robots (erreur 403) : demander l'autorisation de reprendre son flux RSS.
+- L'Inrap et le musée de la Romanité refusent les robots (erreur 403) : demander l'autorisation de lire leur flux RSS. En attendant, leurs nouvelles viennent de leur page Facebook, si elle est dans le flux RSS.app.
 - Ajouter la page d'actualités de chaque DRAC.
 - Compléter les sources : universités, UMR, écoles françaises à l'étranger, DRASSM.
 
