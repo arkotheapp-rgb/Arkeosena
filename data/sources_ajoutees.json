@@ -6,5 +6,13 @@
   "usage": "actualites",
   "filtre": "oui",
   "zone": "France"
+ },
+ {
+  "id": "S085849efe9",
+  "nom": "Directorate for the Curation of the National Archive of Monuments",
+  "url": "https://nam.culture.gr/en/news-announcements/",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe"
  }
 ]

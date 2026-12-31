@@ -708,6 +708,16 @@
   "filtre": "oui"
  },
  {
+  "id": "S085849efe9",
+  "nom": "Directorate for the Curation of the National Archive of Monuments",
+  "url": "https://nam.culture.gr/en/news-announcements/",
+  "usage": "actualites",
+  "origine": "ajout",
+  "actif": true,
+  "zone": "Europe",
+  "filtre": "oui"
+ },
+ {
   "id": "M0107-agenda",
   "nom": "Musée gallo-romain (Néris-les-Bains)",
   "url": "https://www.cmnc03-tourisme.com/fr/agenda/",
