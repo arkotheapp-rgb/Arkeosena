@@ -16,7 +16,7 @@ def un(x):
             try: its,flux=veille._items({"url":u,"usage":"actualites","id":"x","nom":"x"},l)
             except Exception as e: its,flux=[],str(e)[:80]
             out.append(f"## {nom} | {u} | {len(c)}o {len(its)} contenus, {sum(bool(i['date']) for i in its)} datés, flux={flux}")
-            out+=[f"   - {i['date']} | {i['titre'][:90]} | {i['lien'][:150]}" for i in its[:6]]
+            out+=[f"   - {i['date']} | {i['titre'][:90]} | {i['lien'][:150]}" for i in its[:130 if "schweiz.ch" in u or "feed" in u else 8]]
             v={}
             for a in BeautifulSoup(c,"html.parser").find_all(["a","link"],href=True):
                 h=urljoin(u,a["href"]);t=a.get_text(" ",strip=True)[:50]
