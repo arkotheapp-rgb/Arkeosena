@@ -103,7 +103,7 @@ de mesure est déjà dans le site. Tant que ce site n'existe pas dans Plausible,
 - `collect.py` : la collecte et la préparation des fiches.
 - `traduction.py` : la traduction des fiches à trier.
 - `veille.py` et `pages.py` : la lecture des pages sans flux, celles des musées en premier lieu.
-- `sources.py` : la liste de toutes les sources, avec vos réglages.
+- `sources.py` : la liste de toutes les sources, avec vos réglages, et le registre des sources repérées.
 - `issues.py` : la validation par issues GitHub.
 - `expositions.py` : les fiches d'exposition.
 - `agenda.py` : les rendez-vous de l'agenda.
@@ -238,6 +238,17 @@ ajoutez. Chaque source se suspend ou s'active d'un bouton, et montre le résulta
 lecture en échec » liste celles à vérifier. « Ne plus suivre cette source », au rejet d'un article, la suspend aussi.
 Vos choix sont dans `data/regles.json`, vos ajouts dans `data/sources_ajoutees.json`. `data/sources.json` est réécrit par la
 collecte : ne le corrigez pas à la main. L'adresse d'une page de musée se corrige dans la fiche du musée.
+
+La rubrique a trois onglets :
+- **Suivies** : ce que lit la collecte ;
+- **À brancher** : les sources repérées que rien ne suit encore, avec pays, famille, priorité, remarque et résultat de l'essai de lecture ;
+- **Écartées** : celles que vous ne voulez plus voir proposées.
+
+**Suivre cette source** la fait passer dans « Suivies », et la collecte la lit dès son prochain passage. Une source retirée de « Suivies »
+revient dans « À brancher » si elle est au registre. Ce registre est `data/sources_reperees.json` : il remplace les tableaux Excel dressés
+pays par pays. Une source y est reconnue comme déjà suivie à son adresse, à celle de son site ou de son flux.
+Pour y verser un nouveau tableau (.xlsx ou .csv), sans doublon et sans toucher à vos corrections :
+`python tools/importer_sources.py tableau.xlsx --pays Portugal --releve "Liste Portugal"`. Ne tenez plus de liste à part.
 
 Les ministères de la Culture européens (ou l'organisme équivalent) sont parmi les sources « Ajoutées par vous ». Leurs titres sont triés
 dans leur langue : `RE_ARCHEO`, dans `veille.py`, contient les mots de l'archéologie, et `pages.py` les noms de mois. Les fiches retenues
