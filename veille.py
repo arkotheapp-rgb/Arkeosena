@@ -50,7 +50,7 @@ RE_ARCHEO = re.compile(
     # Espagnol, catalan et galicien.
     r"xacement|escavaci[óo]n|necr[óò]pol|neol[íi]tic|paleol[íi]tic|mesol[íi]tic|calcol[íi]tic|megal[íi]tic|d[óo]lmen|\bmosaic(?:os|s)\b|\bart[e]? rupestre|"
     r"(?:pinturas|pintures|grabados|gravats) rupestres|\bedad(?:e)? d(?:el|o|e los) (?:bronce|hierro|cobre|ferro|metales)|\bedat del (?:bronze|ferro|coure)|"
-    r"\b[íi]beros\b|\bibers\b|tart[ée]ss|tartési|fenici[oa]s?\b|p[úu]nic[oa]s?\b|visigod|andalus[íi]|talai[oò]t|talay[oó]t|\bcastros\b|castrex|guanche|benahoarit|"
+    r"\b[íi]beros\b|\bibers\b|tart[ée]ss|tartési|fenici[oa]s?\b|p[úu]nic[oa]s?\b|visigod|andalus[íi]|talai[oò]t|talay[oó]t|\bcastros\b|castrex|guanche|benahoarit|\bimperi[o]? rom(?:ano|à)\b|"
     r"\b(?:villa|vil·la|vila|ciudad|ciutat|cidade|[ée]poca|teatro|teatre|foro|puente|calzada|muralla|termas|termes|acueducto|domus|campamento|campament|asentamiento|restos|"
     r"estatua|horno|alfar\w*|[áà]nfora) rom(?:an[oa]s?|à|anes|ans)\b", re.I)
 # Le nom d'un musée ou d'un service ne dit rien du sujet de la page.
