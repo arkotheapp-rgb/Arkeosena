@@ -12,9 +12,51 @@ However, if you want to parse some data that happens to look like a URL, then no
     
   s = BeautifulSoup(s, "html.parser").get_text(" ")
 [romanite] échec : 403 Client Error: Forbidden for url: https://museedelaromanite.fr/feed
+[it-musees] échec : HTTPSConnectionPool(host='musei.cultura.gov.it', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='musei.cultura.gov.it', port=443) at 0x7fd174cb4dd0>, 'Connection to musei.cultura.gov.it timed out. (connect timeout=30)'))
+[it-subaquatique] échec : HTTPSConnectionPool(host='patrimoniosubacqueo.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='patrimoniosubacqueo.cultura.gov.it', port=443) at 0x7fd1741787d0>, 'Connection to patrimoniosubacqueo.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-ancone] échec : HTTPSConnectionPool(host='sabapancona.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabapancona.cultura.gov.it', port=443) at 0x7fd174035d30>, 'Connection to sabapancona.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-naples-metropole] échec : HTTPSConnectionPool(host='sabapmetna.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabapmetna.cultura.gov.it', port=443) at 0x7fd1740351f0>, 'Connection to sabapmetna.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-ascoli] échec : HTTPSConnectionPool(host='sabapascoli.cultura.gov.it', port=443): Max retries exceeded with url: /?feed=rss2 (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabapascoli.cultura.gov.it', port=443) at 0x7fd174035700>, 'Connection to sabapascoli.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-foggia] échec : HTTPSConnectionPool(host='sabapfoggia.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabapfoggia.cultura.gov.it', port=443) at 0x7fd1740370b0>, 'Connection to sabapfoggia.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-padoue] échec : HTTPSConnectionPool(host='sabappdtvbl.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabappdtvbl.cultura.gov.it', port=443) at 0x7fd1740350a0>, 'Connection to sabappdtvbl.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-brescia] échec : HTTPSConnectionPool(host='soprintendenzabrescia.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='soprintendenzabrescia.cultura.gov.it', port=443) at 0x7fd174539850>, 'Connection to soprintendenzabrescia.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-lecce] échec : HTTPSConnectionPool(host='sabap-le.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabap-le.cultura.gov.it', port=443) at 0x7fd174539400>, 'Connection to sabap-le.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-caserte] échec : HTTPSConnectionPool(host='sabapce-bn.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabapce-bn.cultura.gov.it', port=443) at 0x7fd174035160>, 'Connection to sabapce-bn.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-catanzaro] échec : HTTPSConnectionPool(host='sabap-cz-kr.cultura.gov.it', port=443): Max retries exceeded with url: /?feed=rss2 (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabap-cz-kr.cultura.gov.it', port=443) at 0x7fd1740377a0>, 'Connection to sabap-cz-kr.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-chieti] échec : HTTPSConnectionPool(host='sabapchpe.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabapchpe.cultura.gov.it', port=443) at 0x7fd174035cd0>, 'Connection to sabapchpe.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-come] échec : HTTPSConnectionPool(host='sabapcolc.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabapcolc.cultura.gov.it', port=443) at 0x7fd174035df0>, 'Connection to sabapcolc.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-cosenza] échec : HTTPSConnectionPool(host='sabapcs.cultura.gov.it', port=443): Max retries exceeded with url: /?feed=rss2 (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabapcs.cultura.gov.it', port=443) at 0x7fd174036d50>, 'Connection to sabapcs.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-cremone] échec : HTTPSConnectionPool(host='sabapcrmnlo.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabapcrmnlo.cultura.gov.it', port=443) at 0x7fd174034fb0>, 'Connection to sabapcrmnlo.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-florence] échec : HTTPSConnectionPool(host='soprintendenzafirenze.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='soprintendenzafirenze.cultura.gov.it', port=443) at 0x7fd17453b410>, 'Connection to soprintendenzafirenze.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-frioul] échec : HTTPSConnectionPool(host='sabapfvg.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabapfvg.cultura.gov.it', port=443) at 0x7fd174035f40>, 'Connection to sabapfvg.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-frosinone] échec : HTTPSConnectionPool(host='sabapfrlt.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabapfrlt.cultura.gov.it', port=443) at 0x7fd174035d90>, 'Connection to sabapfrlt.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-aquila] échec : HTTPSConnectionPool(host='sabapaqte.cultura.gov.it', port=443): Max retries exceeded with url: /?feed=rss2 (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabapaqte.cultura.gov.it', port=443) at 0x7fd174034d70>, 'Connection to sabapaqte.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-ligurie] échec : HTTPSConnectionPool(host='soprintendenzaliguria.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='soprintendenzaliguria.cultura.gov.it', port=443) at 0x7fd1740366c0>, 'Connection to soprintendenzaliguria.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-milan] échec : HTTPSConnectionPool(host='sabapmilano.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabapmilano.cultura.gov.it', port=443) at 0x7fd174539220>, 'Connection to sabapmilano.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-molise] échec : HTTPSConnectionPool(host='sabapmolise.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabapmolise.cultura.gov.it', port=443) at 0x7fd1745383b0>, 'Connection to sabapmolise.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-pavie] échec : HTTPSConnectionPool(host='sabapmbpv.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabapmbpv.cultura.gov.it', port=443) at 0x7fd174539940>, 'Connection to sabapmbpv.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-parme] échec : HTTPSConnectionPool(host='sabap-pr.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabap-pr.cultura.gov.it', port=443) at 0x7fd1745399d0>, 'Connection to sabap-pr.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-pise] échec : HTTPSConnectionPool(host='sabappisalivorno.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabappisalivorno.cultura.gov.it', port=443) at 0x7fd174538500>, 'Connection to sabappisalivorno.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-ravenne] échec : HTTPSConnectionPool(host='soprintendenzaravenna.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='soprintendenzaravenna.cultura.gov.it', port=443) at 0x7fd17453b590>, 'Connection to soprintendenzaravenna.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-reggio-calabre] échec : HTTPSConnectionPool(host='sabap-rc.cultura.gov.it', port=443): Max retries exceeded with url: /?feed=rss2 (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabap-rc.cultura.gov.it', port=443) at 0x7fd174036f30>, 'Connection to sabap-rc.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-rome-metropole] échec : HTTPSConnectionPool(host='sabap-met-rm.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabap-met-rm.cultura.gov.it', port=443) at 0x7fd174035c70>, 'Connection to sabap-met-rm.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-salerne] échec : HTTPSConnectionPool(host='sabap-saav.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabap-saav.cultura.gov.it', port=443) at 0x7fd174037ad0>, 'Connection to sabap-saav.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-verone] échec : HTTPSConnectionPool(host='sabap-vr.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabap-vr.cultura.gov.it', port=443) at 0x7fd174037e90>, 'Connection to sabap-vr.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-viterbe] échec : HTTPSConnectionPool(host='sabapviterboetruria.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabapviterboetruria.cultura.gov.it', port=443) at 0x7fd174035eb0>, 'Connection to sabapviterboetruria.cultura.gov.it timed out. (connect timeout=30)'))
+[it-musee-cagliari] échec : HTTPSConnectionPool(host='museinazionalicagliari.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='museinazionalicagliari.cultura.gov.it', port=443) at 0x7fd174036f90>, 'Connection to museinazionalicagliari.cultura.gov.it timed out. (connect timeout=30)'))
+[it-musee-reggio] échec : HTTPSConnectionPool(host='museoarcheologicoreggiocalabria.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='museoarcheologicoreggiocalabria.cultura.gov.it', port=443) at 0x7fd17453b590>, 'Connection to museoarcheologicoreggiocalabria.cultura.gov.it timed out. (connect timeout=30)'))
+[it-paestum] échec : HTTPSConnectionPool(host='parchipaestumvelia.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='parchipaestumvelia.cultura.gov.it', port=443) at 0x7fd17453a060>, 'Connection to parchipaestumvelia.cultura.gov.it timed out. (connect timeout=30)'))
+[it-champs-phlegreens] échec : HTTPSConnectionPool(host='pafleg.cultura.gov.it', port=443): Max retries exceeded with url: /?feed=rss2 (Caused by ConnectTimeoutError(<HTTPSConnection(host='pafleg.cultura.gov.it', port=443) at 0x7fd1745396a0>, 'Connection to pafleg.cultura.gov.it timed out. (connect timeout=30)'))
+[it-colisee] échec : HTTPSConnectionPool(host='colosseo.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='colosseo.it', port=443) at 0x7fd1745555e0>, 'Connection to colosseo.it timed out. (connect timeout=30)'))
+[it-cerveteri] échec : HTTPSConnectionPool(host='pact.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='pact.cultura.gov.it', port=443) at 0x7fd1743f01d0>, 'Connection to pact.cultura.gov.it timed out. (connect timeout=30)'))
+[it-ostie] échec : HTTPSConnectionPool(host='ostiaantica.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='ostiaantica.cultura.gov.it', port=443) at 0x7fd1742f0aa0>, 'Connection to ostiaantica.cultura.gov.it timed out. (connect timeout=30)'))
+[it-molise-musees] échec : HTTPSConnectionPool(host='museimolise.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='museimolise.cultura.gov.it', port=443) at 0x7fd1742f0e00>, 'Connection to museimolise.cultura.gov.it timed out. (connect timeout=30)'))
+[it-villa-hadriana] échec : HTTPSConnectionPool(host='villae.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='villae.cultura.gov.it', port=443) at 0x7fd1742f25a0>, 'Connection to villae.cultura.gov.it timed out. (connect timeout=30)'))
+[es-la-palma] échec : HTTPSConnectionPool(host='www.cabildodelapalma.es', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.cabildodelapalma.es', port=443) at 0x7fd1745b9460>, 'Connection to www.cabildodelapalma.es timed out. (connect timeout=30)'))
 [M1174-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M1156-expositions] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
 [M0346-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0180-expositions] 0 lus, 0 proposé(s) : le site ne répond pas
 [M1200-expositions] 0 lus, 0 proposé(s) : page introuvable (404)
 [M0221-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0252-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
@@ -22,12 +64,15 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M0800-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0455-expositions] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
 [M0765-expositions] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0919-expositions] 0 lus, 0 proposé(s) : le site ne répond pas
+[M0918-expositions] 0 lus, 0 proposé(s) : le site ne répond pas
 [M0936-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M5003-expositions] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
 [M5001-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0116-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M1052-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0357-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0186-expositions] 0 lus, 0 proposé(s) : le site ne répond pas
 [M0233-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0321-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0515-expositions] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
@@ -38,17 +83,37 @@ However, if you want to parse some data that happens to look like a URL, then no
 [S8b7f7be3fe] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 [S831a10fc43] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 [Sa0c2ca79d4] 0 lus, 0 proposé(s) : site injoignable
+[S0bc6ff5fd0] 0 lus, 0 proposé(s) : le site ne répond pas
+[Sa706d71040] 0 lus, 0 proposé(s) : le site ne répond pas
 [S8af0fe45db] 0 lus, 0 proposé(s) : site injoignable
+[S4b6f394beb] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[Se742a98467] 0 lus, 0 proposé(s) : le site ne répond pas
 [M1174-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M1174-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0980-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0990-agenda] 0 lus, 0 proposé(s) : le site ne répond pas
+[M0990-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0123-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M1156-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
 [M1156-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
 [M0131-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M1199-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0180-agenda] 0 lus, 0 proposé(s) : le site ne répond pas
 [M1200-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0252-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0259-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0287-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0015-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0790-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0696-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M0074-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[A036-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0848-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0545-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0545-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0455-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0455-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0560-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0560-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [eveha] 10 lus
 [archeodunum] 5 lus
 [autun] 12 lus
@@ -94,58 +159,17 @@ However, if you want to parse some data that happens to look like a URL, then no
 [aisne] 10 lus
 [lot] 10 lus
 [facebook] 10 lus
-[it-musees] 10 lus
-[it-subaquatique] 10 lus
 [it-sicile] 50 lus
-[it-sabap-ancone] 9 lus
-[it-sabap-naples-metropole] 10 lus
-[it-sabap-ascoli] 10 lus
-[it-sabap-foggia] 10 lus
-[it-sabap-padoue] 10 lus
-[it-sabap-brescia] 10 lus
-[it-sabap-lecce] 10 lus
-[it-sabap-caserte] 10 lus
-[it-sabap-catanzaro] 10 lus
-[it-sabap-chieti] 10 lus
-[it-sabap-come] 10 lus
 [it-sabap-naples] 12 lus
-[it-sabap-cosenza] 10 lus
-[it-sabap-cremone] 10 lus
-[it-sabap-florence] 10 lus
-[it-sabap-frioul] 10 lus
-[it-sabap-frosinone] 12 lus
-[it-sabap-aquila] 10 lus
-[it-sabap-ligurie] 10 lus
-[it-sabap-milan] 5 lus
-[it-sabap-molise] 6 lus
-[it-sabap-pavie] 10 lus
-[it-sabap-parme] 12 lus
-[it-sabap-pise] 10 lus
-[it-sabap-ravenne] 10 lus
-[it-sabap-reggio-calabre] 10 lus
-[it-sabap-rome-metropole] 10 lus
-[it-sabap-salerne] 10 lus
-[it-sabap-verone] 10 lus
-[it-sabap-viterbe] 10 lus
-[it-musee-cagliari] 10 lus
-[it-musee-reggio] 9 lus
-[it-paestum] 100 lus
-[it-champs-phlegreens] 4 lus
-[it-colisee] 10 lus
 [it-via-appia] 9 lus
-[it-cerveteri] 10 lus
 [it-herculanum] 10 lus
-[it-ostie] 10 lus
-[it-molise-musees] 10 lus
-[it-villa-hadriana] 10 lus
 [it-univ-foggia] 10 lus
-[es-andalousie] 62 lus
+[es-andalousie] 63 lus
 [es-aragon-patrimoine] 10 lus
 [es-aragon] 20 lus
 [es-canaries] 50 lus
 [es-el-hierro] 10 lus
 [es-fuerteventura] 10 lus
-[es-la-palma] 10 lus
 [es-castille-la-manche] 10 lus
 [es-catalogne-patrimoine] 10 lus
 [es-catalogne-tribuna] 10 lus
@@ -194,7 +218,6 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M0123-expositions] 2 lus, 0 proposé(s)
 [M1036-expositions] 8 lus, 3 proposé(s)
 [M0138-expositions] 9 lus, 0 proposé(s)
-[M0180-expositions] 3 lus, 1 proposé(s)
 [M0259-expositions] 10 lus, 0 proposé(s)
 [M0327-expositions] 24 lus, 0 proposé(s)
 [M0733-expositions] 6 lus, 0 proposé(s)
@@ -207,8 +230,6 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M0874-expositions] 14 lus, 0 proposé(s)
 [M0885-expositions] 14 lus, 0 proposé(s)
 [M0891-expositions] 1 lus, 0 proposé(s)
-[M0919-expositions] 1 lus, 0 proposé(s)
-[M0918-expositions] 16 lus, 0 proposé(s)
 [M0382-expositions] 14 lus, 0 proposé(s)
 [M0436-expositions] 1 lus, 0 proposé(s)
 [M0110-expositions] 7 lus, 0 proposé(s)
@@ -216,7 +237,6 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M7042-expositions] 4 lus, 0 proposé(s)
 [M0337-expositions] 3 lus, 0 proposé(s)
 [M0165-expositions] 1 lus, 0 proposé(s)
-[M0186-expositions] 2 lus, 0 proposé(s)
 [M0200-expositions] 28 lus, 0 proposé(s)
 [M0208-expositions] 3 lus, 0 proposé(s)
 [M0211-expositions] 8 lus, 0 proposé(s)
@@ -259,20 +279,18 @@ However, if you want to parse some data that happens to look like a URL, then no
 [Se29e4dd35f] 10 lus, 0 proposé(s)
 [Sbea7547c77] 31 lus, 0 proposé(s)
 [S209bd3d3b0] 24 lus, 0 proposé(s)
-[S66b713ad21] 11 lus, 1 proposé(s)
-[S543a18dc6d] 15 lus, 2 proposé(s)
-[Se3dcbc4c6e] 100 lus, 1 proposé(s)
+[S66b713ad21] 11 lus, 0 proposé(s)
+[S543a18dc6d] 15 lus, 0 proposé(s)
+[Se3dcbc4c6e] 100 lus, 0 proposé(s)
 [S0e8f81e064] 15 lus, 0 proposé(s)
 [S38bc73e3f6] 17 lus, 0 proposé(s)
 [S7660fa91f4] 6 lus, 0 proposé(s)
-[S0bc6ff5fd0] 30 lus, 0 proposé(s)
-[Sa706d71040] 10 lus, 4 proposé(s)
 [S8710545ff7] 10 lus, 0 proposé(s)
 [S33ced2e63d] 49 lus, 0 proposé(s)
-[S4d258cf56a] 50 lus, 1 proposé(s)
+[S4d258cf56a] 50 lus, 0 proposé(s)
 [Sa1d95d415d] 9 lus, 0 proposé(s)
 [S91560f1eff] 10 lus, 0 proposé(s)
-[S17435cf779] 10 lus, 1 proposé(s)
+[S17435cf779] 10 lus, 0 proposé(s)
 [S3c79991b44] 2 lus, 0 proposé(s)
 [S8a50886812] 5 lus, 0 proposé(s)
 [S2472125c75] 20 lus, 0 proposé(s)
@@ -287,8 +305,8 @@ However, if you want to parse some data that happens to look like a URL, then no
 [S05925b2862] 25 lus, 0 proposé(s)
 [S9848100d5e] 10 lus, 0 proposé(s)
 [S3704216a11] 23 lus, 0 proposé(s)
-[Sb089ae0f95] 25 lus, 1 proposé(s)
-[Sb7b5d1d650] 47 lus, 1 proposé(s)
+[Sb089ae0f95] 25 lus, 0 proposé(s)
+[Sb7b5d1d650] 47 lus, 0 proposé(s)
 [S064cb81dd3] 31 lus, 0 proposé(s)
 [Seaade8f0de] 6 lus, 0 proposé(s)
 [S175f118ad5] 60 lus, 0 proposé(s)
@@ -298,9 +316,13 @@ However, if you want to parse some data that happens to look like a URL, then no
 [Sbdbf04e11b] 10 lus, 0 proposé(s)
 [Sd108e75abe] 10 lus, 0 proposé(s)
 [S0df8722e8e] 8 lus, 0 proposé(s)
-[S43ca4518aa] 111 lus, 2 proposé(s)
+[S43ca4518aa] 111 lus, 0 proposé(s)
 [S7a704238bb] 22 lus, 0 proposé(s)
-[Sff64001583] 10 lus, 2 proposé(s)
+[Sff64001583] 10 lus, 0 proposé(s)
+[Sb60a097c49] 20 lus, 0 proposé(s)
+[S0d7a6d69c2] 8 lus, 0 proposé(s)
+[S15fff54446] 12 lus, 0 proposé(s)
+[S614791b66c] 13 lus, 0 proposé(s)
 [M0107-agenda] 1 lus, 0 proposé(s)
 [M0978-agenda] 56 lus, 0 proposé(s)
 [M0982-agenda] 2 lus, 0 proposé(s)
@@ -317,64 +339,10 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M0138-actualites] 12 lus, 0 proposé(s)
 [M0138-agenda] 9 lus, 0 proposé(s)
 [M0346-agenda] 1 lus, 0 proposé(s)
-[M0180-agenda] 1 lus, 0 proposé(s)
 [A038-actualites] 60 lus, 0 proposé(s)
 [A038-agenda] 13 lus, 0 proposé(s)
 [M0221-actualites] 48 lus, 0 proposé(s)
-[M0221-agenda] 1 lus, 0 proposé(s)[M0252-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0259-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0287-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0015-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0790-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0696-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M0074-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[A036-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0848-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0545-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0545-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0455-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0455-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0560-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0560-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1210-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M1210-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M0765-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0874-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0883-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M5003-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M5003-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M5001-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1051-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0357-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0184-agenda] 0 lus, 0 proposé(s) : le site ne répond pas
-[M0186-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0200-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0211-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0233-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0233-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0281-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0321-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0514-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0515-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0515-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0525-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0534-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0798-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0798-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0812-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0447-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M7051-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0773-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0773-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0952-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0405-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0379-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[A010-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[A018-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[A016-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[A001-actualites] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
-[A001-agenda] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
-
+[M0221-agenda] 1 lus, 0 proposé(s)
 [M0259-actualites] 3 lus, 0 proposé(s)
 [M0327-actualites] 4 lus, 0 proposé(s)
 [M0327-agenda] 4 lus, 0 proposé(s)
@@ -405,11 +373,52 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M0475-agenda] 15 lus, 0 proposé(s)
 [M0483-agenda] 2 lus, 0 proposé(s)
 [M0575-actualites] 1 lus, 0 proposé(s)
-[M0580-actualites] 14 lus, 0 proposé(s)
+[M0580-actualites] 14 lus, 0 proposé(s)[M1210-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M1210-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M0765-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0874-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0883-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0919-agenda] 0 lus, 0 proposé(s) : le site ne répond pas
+[M0918-actualites] 0 lus, 0 proposé(s) : le site ne répond pas
+[M0918-agenda] 0 lus, 0 proposé(s) : le site ne répond pas
+[M5003-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M5003-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M5001-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1051-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0357-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0184-agenda] 0 lus, 0 proposé(s) : le site ne répond pas
+[M0186-agenda] 0 lus, 0 proposé(s) : le site ne répond pas
+[M0200-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0211-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0233-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0233-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0281-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0321-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0514-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0515-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0515-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0525-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0534-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0798-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0798-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0812-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0447-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M7051-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0773-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0773-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0952-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0405-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0379-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[A010-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[A018-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[A016-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[A001-actualites] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
+[A001-agenda] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
+
 [M0581-agenda] 4 lus, 0 proposé(s)
 [M0585-actualites] 9 lus, 0 proposé(s)
 [M0585-agenda] 2 lus, 0 proposé(s)
-[M0493-actualites] 6 lus, 0 proposé(s)
+[M0493-actualites] 5 lus, 0 proposé(s)
 [M0498-actualites] 1 lus, 0 proposé(s)
 [M0498-agenda] 7 lus, 0 proposé(s)
 [A045-actualites] 4 lus, 0 proposé(s)
@@ -419,9 +428,6 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M0883-actualites] 1 lus, 0 proposé(s)
 [M0885-actualites] 9 lus, 0 proposé(s)
 [M0891-agenda] 2 lus, 0 proposé(s)
-[M0919-agenda] 4 lus, 0 proposé(s)
-[M0918-actualites] 8 lus, 0 proposé(s)
-[M0918-agenda] 19 lus, 0 proposé(s)
 [M0936-actualites] 10 lus, 0 proposé(s)
 [M0936-agenda] 3 lus, 0 proposé(s)
 [M0382-actualites] 29 lus, 0 proposé(s)
@@ -474,7 +480,7 @@ However, if you want to parse some data that happens to look like a URL, then no
 [M0615-agenda] 8 lus, 0 proposé(s)
 [M0633-actualites] 12 lus, 0 proposé(s)
 [M0633-agenda] 12 lus, 0 proposé(s)
-[M0803-agenda] 20 lus, 0 proposé(s)
+[M0803-agenda] 19 lus, 0 proposé(s)
 [M0809-actualites] 2 lus, 0 proposé(s)
 [M0809-agenda] 7 lus, 0 proposé(s)
 [M0646-agenda] 9 lus, 0 proposé(s)
@@ -530,4 +536,4 @@ However, if you want to parse some data that happens to look like a URL, then no
 [A006-agenda] 1 lus, 0 proposé(s)
 [A046-agenda] 3 lus, 1 proposé(s)
 [E89908aeb76-agenda] 6 lus, 0 proposé(s)
-Essai : 98 fiche(s) et 9 exposition(s) seraient proposées -> tools/essai_collecte.csv
+Essai : 2 fiche(s) et 8 exposition(s) seraient proposées -> tools/essai_collecte.csv
