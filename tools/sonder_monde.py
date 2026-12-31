@@ -39,9 +39,10 @@ DATE = re.compile(r"\b(20\d\d)-(\d\d)-(\d\d)|\b(\d{1,2})[./-](\d{1,2})[./-](20\d
 
 
 def variantes(url: str) -> list[str]:
-    """Autres adresses plausibles d'un même site : sans « www. », ancien domaine de la culture italienne."""
+    """Autres adresses plausibles d'un même site : sans ou avec « www. », ancien domaine de la culture italienne."""
     sans = re.sub(r"^(https?://)www\.", r"\1", url)
-    autres = [sans, sans.replace(".beniculturali.it", ".cultura.gov.it")]
+    avec = re.sub(r"^(https?://)", r"\1www.", sans)
+    autres = [sans, avec, sans.replace(".beniculturali.it", ".cultura.gov.it"), sans.replace("https://", "http://")]
     return [u for u in dict.fromkeys(autres) if u != url]
 
 
