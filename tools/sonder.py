@@ -1,28 +1,11 @@
-"""Essai temporaire : services archéologiques suisses et grecs."""
-import json,re,sys
+"""Essai temporaire : copie de quelques pages publiques pour régler la lecture."""
+import base64,gzip,json,sys
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import urljoin
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent))
-from bs4 import BeautifulSoup
 import veille
-C=json.load(open(Path(__file__).with_name("candidats.json"),encoding="utf-8"))
-M=re.compile(r"news|actu|aktu|press|medien|mitteil|comunic|communi|archeo|archäo|archaeo|fund|rss|feed|atom|facebook\.com|instagram\.com|αρχαιοτ|δελτ",re.I)
-def un(x):
-    nom,urls=x;out=[];l=veille.Lecteur()
-    for u in urls:
-        try:
-            c=l.lire(u)
-            try: its,flux=veille._items({"url":u,"usage":"actualites","id":"x","nom":"x"},l)
-            except Exception as e: its,flux=[],str(e)[:80]
-            out.append(f"## {nom} | {u} | {len(c)}o {len(its)} contenus, {sum(bool(i['date']) for i in its)} datés, flux={flux}")
-            out+=[f"   - {i['date']} | {i['titre'][:90]} | {i['lien'][:150]}" for i in its[:130 if "schweiz.ch" in u or "feed" in u else 8]]
-            v={}
-            for a in BeautifulSoup(c,"html.parser").find_all(["a","link"],href=True):
-                h=urljoin(u,a["href"]);t=a.get_text(" ",strip=True)[:50]
-                if (M.search(h) or M.search(t)) and not re.search(r"\.(css|js|png|svg|ico|woff2?|pdf)",h) and len(h)<220: v.setdefault(h,t)
-            out+=[f"   . {t} | {h}" for h,t in list(v.items())[:45]]
-        except Exception as e: out.append(f"## {nom} | {u} ECHEC {type(e).__name__} {veille.message(e)} {str(e)[:120]}")
-    return "\n".join(out)
-if __name__=="__main__":
-    with ThreadPoolExecutor(16) as p: Path(__file__).with_name("rapport_sondage.csv").write_text("\n".join(p.map(un,C.items())),encoding="utf-8")
+U=["https://www.bs.ch/medienmitteilungen","https://www.nw.ch/fsarchaeologienews","https://www.ow.ch/aktuellesinformationen","https://www.sz.ch/kanton/medien-und-datenschutz/medienmitteilungen.html/8756-8757-8803-10391","https://www.archaeologie.bl.ch/aktuell/fundstellen/","https://archaeologie.sh.ch","https://www4.ti.ch/dt/dstm/sst/ubc/temi/archeologia/archeologia/scavi/ultime-scoperte","https://www.efada.gr/Νέα/rss/417","https://efaathculture.gr/feed/","https://theheartofancientathens.gr/feed"]
+def un(u):
+    try: return u,base64.b64encode(gzip.compress(veille.Lecteur().lire(u))).decode()
+    except Exception as e: return u,"ECHEC "+str(e)[:200]
+with ThreadPoolExecutor(10) as p: Path(__file__).with_name("rapport_sondage.csv").write_text(json.dumps(dict(p.map(un,U))),encoding="utf-8")
