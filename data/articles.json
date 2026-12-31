@@ -62,7 +62,28 @@
     "credit_image": "",
     "statut": "a_valider",
     "collecte_le": "2026-12-31T11:54:46+00:00",
-    "issue": 260
+    "issue": 260,
+    "redaction": {
+      "avis": "a_publier",
+      "motif_avis": "Résultats d'un diagnostic archéologique sur un village médiéval fortifié, qui précisent son organisation, ses fortifications et son occupation après le Moyen Âge.",
+      "pays": "France",
+      "lieu": "Peyroules, Alpes-de-Haute-Provence, à une quinzaine de kilomètres de Castellane",
+      "zone": "France",
+      "periode": "Moyen Âge / Époque moderne et contemporaine",
+      "datation": "",
+      "titre": "Peyroules : les fortifications d'un village médiéval révèlent son histoire",
+      "chapo": "Perché sur un éperon rocheux qui domine la vallée du Jabron, le village de Peyroules, dans les Alpes-de-Haute-Provence, a été progressivement abandonné au profit des hameaux de la vallée. Six sondages archéologiques éclairent son organisation, ses défenses et les traces de sa vie après le Moyen Âge.",
+      "decouverte": "Le Service départemental d’archéologie des Alpes-de-Haute-Provence a mené un diagnostic archéologique sur la Ville Haute de Peyroules, avec six sondages et l'étude des murs encore conservés. Le village est réparti sur plusieurs terrasses : l'habitat se situe à l'est, tandis qu'une tour occupe une plateforme plus à l'ouest. L'ensemble est protégé par un rempart et un fossé sec.\n\nAu niveau du fossé, les bâtisseurs ont utilisé une faille naturelle dans la roche, dont les parois ont été en partie retaillées. Deux levées de terre et de pierres ont été ajoutées de part et d'autre pour renforcer la défense. Sous l'une d'elles, un ancien niveau d'occupation contenant des charbons et des ossements d'animaux montre que le secteur était fréquenté avant ces aménagements.\n\nPrès de la tour, plusieurs murs, qui pourraient correspondre à d'anciennes habitations, ont été mis au jour. Une fosse à déchets contient de la céramique, du verre, des ossements et des matériaux de construction attribuables à l'époque moderne. Un important dépôt de chaux pourrait correspondre à une aire de préparation du mortier, liée à des travaux de construction ou de rénovation.",
+      "interet": "Au Moyen Âge, de nombreux villages provençaux s'implantaient en hauteur pour des raisons de défense, et Peyroules en est un exemple. Ces vestiges intéressent aussi parce que l'occupation du village après le Moyen Âge est encore peu renseignée par ce qui est visible en surface. Les fouilles permettent de documenter cette période, jusqu'à l'abandon progressif du site.",
+      "ce_que_l_on_sait": "Le village est installé sur un éperon rocheux qui domine la vallée du Jabron. Il est protégé par un rempart et un fossé sec, dont une partie utilise une faille naturelle retaillée. Deux levées de terre et de pierres encadrent le fossé. Sous l'une d'elles, un niveau d'occupation plus ancien que les aménagements défensifs a été découvert. Des murs, une fosse à déchets et un dépôt de chaux sont attribuables à l'époque moderne. Des pierres taillées, qui pourraient être d'anciens éléments de voûte, ont été réemployées dans des maisons modernes et contemporaines. L'érosion naturelle a dégradé de façon très inégale les vestiges.",
+      "ce_que_l_on_ne_sait_pas": "La datation de certains aménagements reste à préciser. Les archéologues supposent qu'une partie de la tour et du rempart pourrait avoir été édifiée à la même période. Deux états de construction distingués dans le rempart suggèrent une réfection de l'enceinte. Le dépôt de chaux pourrait être une aire de préparation du mortier, sans que cela soit confirmé.",
+      "fouilles": "Service départemental d'archéologie des Alpes-de-Haute-Provence (diagnostic archéologique avec six sondages et étude des maçonneries)",
+      "reseau": "Dans les Alpes-de-Haute-Provence, le village médiéval de Peyroules s'est défendu grâce à un fossé creusé dans une faille naturelle. Des sondages révèlent aussi une occupation après le Moyen Âge, encore peu connue.",
+      "question": "À quelle date précise ont été construits certains aménagements de la Ville Haute de Peyroules ?",
+      "recherche_image": "Peyroules village médiéval",
+      "images_proposees": [],
+      "image": null
+    }
   },
   {
     "id": "7fd0d096a0f4",
