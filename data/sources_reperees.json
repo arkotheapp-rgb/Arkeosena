@@ -18837,16 +18837,17 @@
  },
  {
   "id": "S4b6f394beb",
+  "acces": "Page à lire",
+  "releve": "Liste Allemagne",
+  "teste_le": "2026-12-31",
   "nom": "Alamannenmuseum Ellwangen",
   "url": "https://www.alamannenmuseum-ellwangen.de/",
   "pays": "Allemagne",
-  "zone": "Europe",
   "famille": "Musées et sites",
   "priorite": "1",
-  "acces": "Page à lire",
   "note": "Activité récente non confirmée par le robot.",
-  "releve": "Liste Allemagne",
-  "teste_le": "2026-12-31"
+  "zone": "Europe",
+  "modifie": true
  },
  {
   "id": "Sbfb0b06cd0",

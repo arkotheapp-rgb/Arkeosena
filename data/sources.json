@@ -2891,6 +2891,397 @@
   "priorite": "1"
  },
  {
+  "id": "de-brandebourg",
+  "nom": "Allemagne : Office du patrimoine du Brandebourg",
+  "url": "https://bldam-brandenburg.de/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S712410bbe2"
+  ],
+  "pays": "Allemagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "de-schaumburg",
+  "nom": "Allemagne : Archéologie du pays de Schaumbourg",
+  "url": "https://www.schaumburgerlandschaft.de/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sfc2489973b"
+  ],
+  "pays": "Allemagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "de-brunswick",
+  "nom": "Allemagne : Ville de Brunswick",
+  "url": "https://www.braunschweig.de/politik_verwaltung/nachrichten/index.php?sp%3Aout=rss",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sc77b220d3b"
+  ],
+  "pays": "Allemagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "de-cologne",
+  "nom": "Allemagne : Ville de Cologne",
+  "url": "https://www.stadt-koeln.de/externe-dienste/rss/pressemeldungen.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S13c21ddce1"
+  ],
+  "pays": "Allemagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "de-einbeck",
+  "nom": "Allemagne : Ville d'Einbeck",
+  "url": "https://www.einbeck.de/portal/rss.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Scc50de79f4"
+  ],
+  "pays": "Allemagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "de-goettingen",
+  "nom": "Allemagne : Ville de Göttingen",
+  "url": "https://www.goettingen.de/portal/rss.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sd46026fbca"
+  ],
+  "pays": "Allemagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "de-hildesheim",
+  "nom": "Allemagne : Ville d'Hildesheim",
+  "url": "https://www.stadt-hildesheim.de/portal/rss.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Se424363935"
+  ],
+  "pays": "Allemagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "de-luebeck",
+  "nom": "Allemagne : Ville de Lübeck",
+  "url": "https://www.luebeck.de/de/admin?route=feed.press",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Se7584227ad"
+  ],
+  "pays": "Allemagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "de-stade",
+  "nom": "Allemagne : Ville de Stade",
+  "url": "https://www.stadt-stade.info/portal/rss.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sde0b343e30"
+  ],
+  "pays": "Allemagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "de-rotenburg",
+  "nom": "Allemagne : District de Rotenburg (Wümme)",
+  "url": "https://www.lk-row.de/portal/rss.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S39689c135b"
+  ],
+  "pays": "Allemagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "de-goeppingen",
+  "nom": "Allemagne : District de Göppingen",
+  "url": "https://www.landkreis-goeppingen.de/site/LRA-GP-Internet-2024/pmrss/22006897/feed.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sa18018bf59"
+  ],
+  "pays": "Allemagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "de-landshut",
+  "nom": "Allemagne : District de Landshut",
+  "url": "https://www.landkreis-landshut.de/aktuelles/aktuelle-meldungen/newsrss/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sbac7110fd6"
+  ],
+  "pays": "Allemagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "de-deggendorf",
+  "nom": "Allemagne : District de Deggendorf",
+  "url": "https://www.landkreis-deggendorf.de/aktuelles/aus-dem-landkreis/newsrss/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sa3b6c54eb2"
+  ],
+  "pays": "Allemagne",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "de-univ-mayence",
+  "nom": "Allemagne : Université de Mayence",
+  "url": "https://presse.uni-mainz.de/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S20471889df"
+  ],
+  "pays": "Allemagne",
+  "famille": "Recherche et universités",
+  "priorite": "1"
+ },
+ {
+  "id": "de-univ-tuebingen",
+  "nom": "Allemagne : Université de Tübingen",
+  "url": "https://uni-tuebingen.de/universitaet/aktuelles-und-publikationen/pressemitteilungen/feed.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S4905c4b602"
+  ],
+  "pays": "Allemagne",
+  "famille": "Recherche et universités",
+  "priorite": "1"
+ },
+ {
+  "id": "de-kiel-prehistoire",
+  "nom": "Allemagne : Institut de pré- et protohistoire de Kiel",
+  "url": "https://www.ufg.uni-kiel.de/rss.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S95447edce6"
+  ],
+  "pays": "Allemagne",
+  "famille": "Recherche et universités",
+  "priorite": "1"
+ },
+ {
+  "id": "de-palafittes",
+  "nom": "Allemagne : Palafittes d'Unteruhldingen",
+  "url": "https://www.pfahlbauten.de/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S8b82aa7830"
+  ],
+  "pays": "Allemagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "de-musee-hambourg",
+  "nom": "Allemagne : Musée archéologique de Hambourg",
+  "url": "https://amh.de/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sc611c1027a"
+  ],
+  "pays": "Allemagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "de-saalburg",
+  "nom": "Allemagne : Fort romain de la Saalburg",
+  "url": "https://www.saalburgmuseum.de/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sc8396e73df"
+  ],
+  "pays": "Allemagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "de-glauberg",
+  "nom": "Allemagne : Monde des Celtes du Glauberg",
+  "url": "https://www.keltenwelt-glauberg.de/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S8c0ed42940"
+  ],
+  "pays": "Allemagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "de-villa-borg",
+  "nom": "Allemagne : Villa romaine de Borg",
+  "url": "https://www.villa-borg.de/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S79c82c2b46"
+  ],
+  "pays": "Allemagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "de-musee-weimar",
+  "nom": "Allemagne : Musée de pré- et protohistoire de Weimar",
+  "url": "https://alt-thueringen.de/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sb16ac3861b"
+  ],
+  "pays": "Allemagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "de-oerlinghausen",
+  "nom": "Allemagne : Musée de plein air d'Oerlinghausen",
+  "url": "https://www.afm-oerlinghausen.de/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sba6fb528f4"
+  ],
+  "pays": "Allemagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
   "id": "S085849efe9",
   "nom": "Directorate for the Curation of the National Archive of Monuments",
   "url": "https://nam.culture.gr/en/news-announcements/",
@@ -2955,9 +3346,12 @@
   "nb": 9,
   "proposes": 0,
   "reperees": [
+   "S3d7191eca1",
    "S06dfbf38a2"
   ],
-  "pays": "Allemagne"
+  "pays": "Allemagne",
+  "famille": "Autorité nationale",
+  "priorite": "2"
  },
  {
   "id": "S5b45a0a352",
@@ -4163,6 +4557,23 @@
   "canal": "site",
   "filtre": "oui",
   "pays": "Grèce"
+ },
+ {
+  "id": "S4b6f394beb",
+  "nom": "Allemagne : Alamannenmuseum Ellwangen",
+  "url": "https://www.alamannenmuseum-ellwangen.de/",
+  "usage": "actualites",
+  "origine": "ajout",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S4b6f394beb"
+  ],
+  "pays": "Allemagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
  },
  {
   "id": "M0107-agenda",
