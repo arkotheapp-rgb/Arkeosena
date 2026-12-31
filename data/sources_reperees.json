@@ -19438,15 +19438,16 @@
  },
  {
   "id": "S614791b66c",
+  "acces": "Page à lire",
+  "releve": "Liste Allemagne",
+  "teste_le": "2026-12-31",
   "nom": "Archäologisches Freilichtmuseum Groß Raden",
   "url": "https://www.freilichtmuseum-gross-raden.de/",
   "pays": "Allemagne",
-  "zone": "Europe",
   "famille": "Musées et sites",
   "priorite": "1",
-  "acces": "Page à lire",
-  "releve": "Liste Allemagne",
-  "teste_le": "2026-12-31"
+  "zone": "Europe",
+  "modifie": true
  },
  {
   "id": "Sba6fb528f4",

@@ -770,5 +770,14 @@
   "filtre": "oui",
   "zone": "Europe",
   "canal": "site"
+ },
+ {
+  "id": "S614791b66c",
+  "nom": "Allemagne : Archäologisches Freilichtmuseum Groß Raden",
+  "url": "https://www.freilichtmuseum-gross-raden.de/",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe",
+  "canal": "site"
  }
 ]

@@ -4627,6 +4627,23 @@
   "priorite": "1"
  },
  {
+  "id": "S614791b66c",
+  "nom": "Allemagne : Archäologisches Freilichtmuseum Groß Raden",
+  "url": "https://www.freilichtmuseum-gross-raden.de/",
+  "usage": "actualites",
+  "origine": "ajout",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S614791b66c"
+  ],
+  "pays": "Allemagne",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
   "id": "M0107-agenda",
   "nom": "Musée gallo-romain (Néris-les-Bains)",
   "url": "https://www.cmnc03-tourisme.com/fr/agenda/",
