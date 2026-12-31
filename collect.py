@@ -480,7 +480,7 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
     import traduction
     traduction.traduire_toutes(a_valider)
     for f in a_valider:
-        if f.get("langue") and not f["periode"]:
+        if f.get("langue") and not f.get("periode"):
             f["periode"] = detecter_periode(f"{f['titre']} {f['chapo']}")
         # Les mots à écarter sont surtout notés en français : on les cherche aussi dans le titre traduit.
         if f.get("langue") and exclu_par_regles(regles, f["source_id"], f["titre"]):
