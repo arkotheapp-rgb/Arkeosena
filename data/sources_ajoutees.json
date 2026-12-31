@@ -22,5 +22,13 @@
   "usage": "actualites",
   "filtre": "oui",
   "zone": "Europe"
+ },
+ {
+  "id": "S1e9c461523",
+  "nom": "Ministère de la Culture Allemagne",
+  "url": "https://kulturstaatsminister.de/service/aktuelles",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe"
  }
 ]

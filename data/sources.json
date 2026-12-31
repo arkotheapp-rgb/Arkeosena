@@ -733,6 +733,16 @@
   "filtre": "oui"
  },
  {
+  "id": "S1e9c461523",
+  "nom": "Ministère de la Culture Allemagne",
+  "url": "https://kulturstaatsminister.de/service/aktuelles",
+  "usage": "actualites",
+  "origine": "ajout",
+  "actif": true,
+  "zone": "Europe",
+  "filtre": "oui"
+ },
+ {
   "id": "M0107-agenda",
   "nom": "Musée gallo-romain (Néris-les-Bains)",
   "url": "https://www.cmnc03-tourisme.com/fr/agenda/",
