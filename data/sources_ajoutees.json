@@ -191,7 +191,7 @@
   "filtre": "oui",
   "zone": "Europe",
   "canal": "facebook",
-  "note": "Son site refuse la lecture automatique, mais il publie bien ses communiqués. Sa page Facebook est prête à être suivie par RSS.app."
+  "note": "Son site refuse la lecture automatique, mais il publie bien ses communiqués. Sa page Facebook est dans la liste suivie par RSS.app."
  },
  {
   "id": "S38bc73e3f6",
@@ -507,7 +507,7 @@
   "filtre": "oui",
   "zone": "Europe",
   "canal": "facebook",
-  "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés. Le site du service archéologique (archaeologie.bs.ch) ne répond pas à la collecte. Sa page Facebook est prête à être suivie par RSS.app."
+  "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés. Le site du service archéologique (archaeologie.bs.ch) ne répond pas à la collecte. Sa page Facebook est dans la liste suivie par RSS.app."
  },
  {
   "id": "Sb089ae0f95",
@@ -685,7 +685,7 @@
   "filtre": "non",
   "zone": "Europe",
   "canal": "facebook",
-  "note": "Son site ne répond pas à la collecte. Sa page Facebook est prête à être suivie par RSS.app."
+  "note": "Son site ne répond pas à la collecte. Sa page Facebook est dans la liste suivie par RSS.app."
  },
  {
   "id": "Sd108e75abe",
@@ -714,7 +714,7 @@
   "filtre": "oui",
   "zone": "Europe",
   "canal": "facebook",
-  "note": "Son site annonce surtout la vie de l'association. Ses nouvelles des fouilles passent par Facebook. Sa page Facebook est prête à être suivie par RSS.app."
+  "note": "Son site annonce surtout la vie de l'association. Ses nouvelles des fouilles passent par Facebook. Sa page Facebook est dans la liste suivie par RSS.app."
  },
  {
   "id": "S7a704238bb",
@@ -724,7 +724,7 @@
   "filtre": "oui",
   "zone": "Europe",
   "canal": "facebook",
-  "note": "Le site annonce surtout des horaires et des visites. Sa page Facebook est prête à être suivie par RSS.app."
+  "note": "Le site annonce surtout des horaires et des visites. Sa page Facebook est dans la liste suivie par RSS.app."
  },
  {
   "id": "Sff64001583",

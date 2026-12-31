@@ -273,7 +273,7 @@ connectez-vous depuis l'icône : sur iPhone, la clé saisie dans Safari n'est pa
 Facebook ne fournit pas de flux RSS et interdit la lecture automatique de ses pages. Arkeosena lit donc
 un flux groupé créé avec RSS.app. Pour ajouter une page, ajoutez-la à ce flux sur RSS.app, puis à la liste
 `pages` de la source `facebook` dans `sources.yaml`. Une page absente de cette liste est ignorée.
-La source `facebook-europe` réunit de la même façon les pages suisses et grecques ; elle attend l'adresse de son propre flux groupé.
+Pour une page étrangère, ajoutez `zone: Europe` : ses publications sont alors triées dans leur langue.
 Les publications sans texte et les annonces (expositions, conférences, recrutements) sont écartées, et
 les photos ne sont pas reprises. La rédaction s'appuie sur le texte du flux et sur la page du site de
 l'organisme quand la publication en donne l'adresse complète.
