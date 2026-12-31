@@ -154,7 +154,7 @@ def _titre(carte: Tag, ancres: list[Tag]) -> str:
     candidats += sorted(ancres, key=lambda a: -len(a.get_text(" ")))
     for c in candidats:
         t = _propre(c.get_text(" "))
-        if 5 <= len(t) <= 220 and not _GENERIQUE.match(t) and re.search(r"[A-Za-zÀ-ÿ]{3}", t) \
+        if 5 <= len(t) <= 220 and not _GENERIQUE.match(t) and re.search(r"[^\W\d_]{3}", t) \
                 and not (dates_exposition(t)[1] and len(t) < 60) and not re.fullmatch(rf"{_JOUR}\d{{1,2}}\s+{_M}(\s+\d{{4}})?", t, re.I):
             return t
     # Titre hors du lien : « Mehr erfahren über: Weihnachten damals und heute », ou légende de l'image.
