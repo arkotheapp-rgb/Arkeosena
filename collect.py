@@ -40,7 +40,8 @@ MOTS_ARCHEO = [
 # Titres jamais retenus, quelle que soit la source (vie interne des organismes).
 EXCLURE_TITRES = re.compile(
     r"recrute|recrutement|offre d.emploi|offre de stage|fiche de poste|soutenance|^formations?\b|"
-    r"fermeture|v(?:œ|oe)ux|appel à candidatures|appel d.offres|marché public", re.I)
+    r"fermeture|v(?:œ|oe)ux|appel à candidatures|appel d.offres|marché public|"
+    r"\bband[io]\b|\bborse di\b|\bconcorso\b|convocatoria|stellenausschreibung|vacancy|call for applications", re.I)
 
 # Pour les flux généraux (mairies, départements) : il faut un mot sans ambiguïté.
 MOTS_STRICTS = ["archéolog", "archeolog", "fouille", "paléolithique", "néolithique", "nécropole"]

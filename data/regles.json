@@ -1,5 +1,22 @@
 {
-  "sources_ignorees": [],
+  "sources_ignorees": [
+    "Seab5946acf",
+    "Sc2c88d8d9a",
+    "S0429b5f340",
+    "S033b4a5cef",
+    "Sceae97a3c9",
+    "Sb86582e5d7",
+    "S0c2c282166",
+    "Scb780f0b36",
+    "Sa46a62f1a6",
+    "S5ad2527afc",
+    "S8a7dfbb068",
+    "S52a7cb1acb",
+    "S6fe5d97f13",
+    "Seb2535f0cf",
+    "S2d28fc9758",
+    "S618152269a"
+  ],
   "mots_exclus": {
     "*": []
   },

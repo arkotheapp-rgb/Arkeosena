@@ -76,6 +76,39 @@ def dates_exposition(texte: str) -> tuple[str, str]:
     return debut.isoformat() if debut else "", fin.isoformat() if fin else ""
 
 
+# Mois des autres langues européennes, reconnus à leurs premières lettres : les ministères étrangers datent dans la leur.
+_MOIS_ETRANGERS = {m: i for i, noms in enumerate((
+    "jan gen ene ian sty led oca styc ιαν янв ян јан січ", "feb fév fev lut úno şub φεβ фев лют", "mar mär már břez brez μαρ мар бер",
+    "apr abr ápr kwi dub nis απρ апр кві", "may mai maj mei mag máj maí maio kvě μαΐ μαϊ май мај мая трав",
+    "jun giu iun jún czer červn haz ιουν июн юни јун черв", "jul lug iul júl lipc červenc tem ιουλ июл юли јул лип",
+    "aug ago ágú sier srpn ağu αυγ авг серп", "sep set szept wrze září zář eyl σεπ сеп вер", "oct okt out ott paź říj eki οκτ окт жов",
+    "nov lis listop kas noe nóv νοε νοέ ноя ное нов лист", "dec dez dic dés des gru pros ara δεκ дек груд"), 1) for m in noms.split()}
+_AVANT = r"(?<!\d)(\d{1,2})(?:st|nd|rd|th)?\.?\s+(?:de\s+|d['’])?([^\W\d_]{3,12})\.?,?\s+(?:de\s+|del\s+)?(20\d\d)\b"  # 23. Dezember 2026
+_APRES = r"\b([^\W\d_]{3,12})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,\s+(20\d\d)\b"  # December 23, 2026
+_HONGROIS = r"\b(20\d\d)\.\s+([^\W\d_]{3,12})\.?\s+(\d{1,2})\b"  # 2026. december 23.
+
+
+def _mois_etranger(mot: str) -> int:
+    return next((_MOIS_ETRANGERS[mot[:n]] for n in range(len(mot), 1, -1) if mot[:n] in _MOIS_ETRANGERS), 0)
+
+
+def date_etrangere(t: str) -> str:
+    """Première date écrite en toutes lettres dans une autre langue que le français."""
+    for motif, (j, m, a) in ((_AVANT, (1, 2, 3)), (_APRES, (2, 1, 3)), (_HONGROIS, (3, 2, 1))):
+        for x in re.finditer(motif, t):
+            d = _jour(x.group(j), str(_mois_etranger(x.group(m))), x.group(a))
+            if d:
+                return d.isoformat()
+    return ""
+
+
+def date_adresse(lien: str) -> str:
+    """Date de parution portée par l'adresse : « /2026/12/28/ » ou « /2026-12-18-titre »."""
+    m = re.search(r"/(20\d\d)([/-])(\d\d)\2(\d\d)(?=[/-])", urlparse(lien).path)
+    d = m and _jour(m.group(4), m.group(3), m.group(1))
+    return d.isoformat() if d else ""
+
+
 def date_seule(texte: str) -> str:
     """Première date complète du texte."""
     t = re.sub(r"\s+", " ", texte or "").lower()
@@ -86,7 +119,7 @@ def date_seule(texte: str) -> str:
             return d.isoformat()
     m = re.search(r"\b(20\d\d)-(\d\d)-(\d\d)", t)
     d = m and _jour(m.group(3), m.group(2), m.group(1))
-    return d.isoformat() if d else ""
+    return d.isoformat() if d else date_etrangere(t)
 
 
 # Parties d'une page communes à tout le site.
@@ -94,9 +127,9 @@ _HABILLAGE = re.compile(r"(?:^|[-_ ])(?:nav|navbar|navigation|menu|submenu|megam
                         r"share|sharing|partage|social|reseaux|pagination|pager|sidebar|newsletter|skip|langues?|lang)(?:$|[-_ ])", re.I)
 _LIEN_IGNORE = re.compile(r"\.(?:pdf|jpe?g|png|gif|webp|svg|zip|docx?|xlsx?|ics|mp[34])$|/(?:wp-login|wp-admin|feed|author|tag|tags|"
                           r"panier|cart|login|connexion|contact|contacts|mentions-legales|plan-du-site|billetterie|newsletter)(?:/|$|\.)|"
-                          r"/page/\d+/?$", re.I)
+                          r"/page/\d+/?$|/20\d\d/?$", re.I)
 _GENERIQUE = re.compile(
-    r"^(?:lire|voir|agenda\b|guide des|accès\b|en cours$|à venir$|les expositions$|derniers articles|expositions? itinérantes$|pour aller plus loin|en savoir|plus d.info|plus de|découvrir|decouvrir|consulter|cliquez|réserver|reserver|accéder|télécharger|"
+    r"^(?:lire|voir|open link|read more|mehr erfahren|weiterlesen|leggi|leer más|ler mais|lees meer|læs mere|läs mer|více|czytaj|agenda\b|guide des|accès\b|en cours$|à venir$|les expositions$|derniers articles|expositions? itinérantes$|pour aller plus loin|en savoir|plus d.info|plus de|découvrir|decouvrir|consulter|cliquez|réserver|reserver|accéder|télécharger|"
     r"toutes? (?:les|nos|l.)|tous (?:les|nos)|retour|suivant|précédent|page \d|accueil|contact|agenda$|actualités?$|"
     r"expositions?$|(?:les |nos )?expositions? (?:temporaires?|en cours|à venir|passées?|permanentes?|actuelles?)s?$|"
     r"événements?$|horaires|tarifs|infos? pratiques|billetterie|boutique|newsletter|archives?\b|mentions|plan d|filtrer|trier|rechercher|entrée libre|recevoir)", re.I)
@@ -117,14 +150,20 @@ def cle_lien(lien: str) -> str:
 
 
 def _titre(carte: Tag, ancres: list[Tag]) -> str:
-    candidats = carte.find_all(re.compile(r"^h[1-6]$")) + carte.find_all(class_=re.compile(r"titre|title", re.I))
+    candidats = carte.find_all(re.compile(r"^h[1-6]$")) + carte.find_all(class_=re.compile(r"titre|title|nadpis", re.I))
     candidats += sorted(ancres, key=lambda a: -len(a.get_text(" ")))
     for c in candidats:
         t = _propre(c.get_text(" "))
-        if 5 <= len(t) <= 220 and not _GENERIQUE.match(t) and re.search(r"[A-Za-zÀ-ÿ]{3}", t) \
+        if 5 <= len(t) <= 220 and not _GENERIQUE.match(t) and re.search(r"[^\W\d_]{3}", t) \
                 and not (dates_exposition(t)[1] and len(t) < 60) and not re.fullmatch(rf"{_JOUR}\d{{1,2}}\s+{_M}(\s+\d{{4}})?", t, re.I):
             return t
-    return ""
+    # Titre hors du lien : « Mehr erfahren über: Weihnachten damals und heute », ou légende de l'image.
+    for a in ancres:
+        t = _propre((a.get("aria-label") or "").partition(": ")[2])
+        if len(t) > 10:
+            return t[:220]
+    return next((t for i in carte.find_all("img", alt=True) if 25 <= len(t := _propre(i["alt"])) <= 220
+                 and not re.search(r"_|\.(?:png|jpe?g|webp|gif|svg)\b", t, re.I)), "")
 
 
 def _image(carte: Tag, page: str) -> str:
@@ -148,7 +187,9 @@ def flux_declare(contenu: bytes, page: str) -> str:
 def _corps(soup: BeautifulSoup) -> Tag:
     """La page sans menus, pied de page ni autres parties communes à tout le site."""
     for e in soup(["script", "style", "noscript", "template", "iframe", "svg", "nav", "footer"]):
-        e.decompose()
+        # Certains sites balisent en « nav » la liste même des actualités.
+        if not e.decomposed and not (e.name == "nav" and e.find_parent("main") and len(e.find_all(["h2", "h3"])) >= 3):
+            e.decompose()
     corps = soup.body or soup
     for e in corps.find_all("form"):  # certains sites mettent toute la page dans un formulaire
         if not e.decomposed and len(e.get_text()) < .3 * len(corps.get_text()):
@@ -156,7 +197,7 @@ def _corps(soup: BeautifulSoup) -> Tag:
     for e in corps.find_all(True):
         if e.decomposed or e.name in ("body", "main", "article"):
             continue
-        noms = " ".join([*(e.get("class") or []), e.get("id") or ""])
+        noms = " ".join([*(c for c in e.get("class") or [] if not c.startswith("has-")), e.get("id") or ""])
         habillage = e.name == "header" and not e.find_parent(["article", "main", "li"]) and not e.find("main")
         # Un bloc qui contient l'essentiel de la page n'est pas un menu, quel que soit son nom.
         if habillage or (noms and _HABILLAGE.search(noms) and not e.find(["main", "article"])
@@ -198,7 +239,8 @@ def extraire(contenu: bytes, page: str) -> list[dict]:
         titre = _titre(carte, ancres)
         texte = _propre(carte.get_text(" "))
         quand = carte.find("time")
-        riche = carte.find(re.compile(r"^h[1-6]$")) or quand or carte.find("img") or len(texte) > len(titre) + 30
+        riche = carte.find(re.compile(r"^h[1-6]$")) or quand or carte.find("img") or len(texte) > len(titre) + 30 \
+            or date_seule(texte) or date_adresse(ancres[0]["data-lien"])
         if not titre or not riche or titre.lower() in vus:
             continue
         vus.add(titre.lower())
@@ -206,7 +248,8 @@ def extraire(contenu: bytes, page: str) -> list[dict]:
         chapo = max((p for p in paras if p != titre), key=len, default="")
         sortie.append({"titre": titre, "lien": ancres[0]["data-lien"], "chapo": chapo if len(chapo) > 25 else "", "texte": texte,
                        "image": _image(carte, racine),
-                       "date": (date_seule(quand.get("datetime") or quand.get_text(" ")) if quand else "") or date_seule(texte)})
+                       "date": (date_seule(quand.get("datetime") or quand.get_text(" ")) if quand else "")
+                       or date_adresse(ancres[0]["data-lien"]) or date_seule(texte)})
     return sortie[:CARTES_MAX]
 
 
@@ -231,6 +274,10 @@ def _dates_json(soup: BeautifulSoup) -> dict:
     return d
 
 
+RE_PARUTION = re.compile(r"\b(?:publié|pubblicat|publicad|publicat|published|veröffentlicht|objavljeno|zverejnen|zveřejněn|publicerad|offentliggjort)"
+                         r"\w*\W+(.{6,40})", re.I)
+
+
 def detail(contenu: bytes) -> dict:
     """Ce que la page d'un contenu ajoute à sa carte : date de parution, période, description, texte principal."""
     import trafilatura
@@ -245,6 +292,9 @@ def detail(contenu: bytes) -> dict:
     h1 = soup.find("h1")
     # Le titre et les premières lignes portent la période ; plus loin, une page parle souvent d'autres rendez-vous.
     visible = _propre((soup.find("main") or soup.body or soup).get_text(" "))
+    if not parution:
+        m = RE_PARUTION.search(visible)
+        parution = date_seule(m.group(1)) if m else ""
     if h1 and _propre(h1.get_text(" ")) in visible:
         visible = visible[visible.index(_propre(h1.get_text(" "))):]
     debut, fin = dates_exposition(visible[:2500])

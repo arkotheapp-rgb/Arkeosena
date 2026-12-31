@@ -239,6 +239,10 @@ lecture en échec » liste celles à vérifier. « Ne plus suivre cette source �
 Vos choix sont dans `data/regles.json`, vos ajouts dans `data/sources_ajoutees.json`. `data/sources.json` est réécrit par la
 collecte : ne le corrigez pas à la main. L'adresse d'une page de musée se corrige dans la fiche du musée.
 
+Les ministères de la Culture européens (ou l'organisme équivalent) sont parmi les sources « Ajoutées par vous ». Leurs titres sont triés
+dans leur langue : `RE_ARCHEO`, dans `veille.py`, contient les mots de l'archéologie, et `pages.py` les noms de mois. Les fiches retenues
+sont ensuite traduites en français. Ceux dont le site refuse les robots, ne répond pas ou s'affiche par un programme sont suspendus.
+
 ### Pages des musées
 
 Une fois par jour, la collecte lit les pages Actualités, Expositions et Agenda de la base des musées :
