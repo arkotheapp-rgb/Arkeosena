@@ -1627,7 +1627,8 @@ const RE_SOURCE = /<!-- arkeosena:source (\{[\s\S]*?\}) -->/;
 const USAGES = [["actualites", "Actualités"], ["expositions", "Expositions"], ["agenda", "Agenda"]];
 const FILTRES_SOURCE = [["non", "Tout garder, sauf la vie interne"], ["oui", "Seulement ce qui parle d'archéologie"], ["strict", "Filtre strict, pour le site d'une ville ou d'un département"]];
 const ORIGINES = [["musee", "Pages des musées"], ["liste", "Organismes et services"], ["facebook", "Pages Facebook"], ["ajout", "Ajoutées par vous"]];
-const CHAMPS_SOURCE = ["nom", "url", "usage", "filtre", "zone"];
+const CANAUX = [["site", "Son site"], ["facebook", "Facebook"], ["instagram", "Instagram"]];
+const CHAMPS_SOURCE = ["nom", "url", "usage", "filtre", "zone", "canal"];
 const ETATS_SOURCE = [
   ["Toutes les sources", () => true],
   ["Actives", s => s.active],
@@ -1636,7 +1637,7 @@ const ETATS_SOURCE = [
   ["Actives, pas encore lues", s => s.active && !lectureSource(s).lu_le],
 ];
 let listeSources = [], erreurSources = "";
-const filtresSource = { texte: "", origine: "", usage: "", etat: 0 };
+const filtresSource = { texte: "", origine: "", usage: "", canal: "", etat: 0 };
 const brouillonsSource = new Map();
 const nomDe = (liste, cle) => (liste.find(x => x[0] === cle) || [, ""])[1];
 // Les pages Facebook sont lues ensemble, dans un flux groupé : c'est lui qui a été lu ou non.
@@ -1648,7 +1649,7 @@ async function chargerSources() {
     const [catalogue, regles, demandes] = await Promise.all([lireDonnees("sources.json"), lireDonnees("regles.json"),
       gh(`/issues?state=open&labels=source&per_page=100&direction=asc`)]);
     const ignorees = regles.sources_ignorees || [], reactivees = regles.sources_reactivees || [];
-    const parId = new Map(catalogue.map(s => [s.id, { ...s, active: !ignorees.includes(s.id) && (s.actif || reactivees.includes(s.id)) }]));
+    const parId = new Map(catalogue.map(s => [s.id, { canal: "site", ...s, active: !ignorees.includes(s.id) && (s.actif || reactivees.includes(s.id)) }]));
     for (const i of demandes) {
       if (i.pull_request || !["OWNER", "MEMBER", "COLLABORATOR"].includes(i.author_association)) continue;
       try {
@@ -1670,7 +1671,7 @@ function appliquerSource(s, d) {
 }
 function sourcesFiltrees() {
   const cherches = sansAccent(filtresSource.texte).split(/\s+/).filter(Boolean), f = filtresSource;
-  return listeSources.filter(s => s.nouveau || (ETATS_SOURCE[f.etat][1](s) && (!f.origine || s.origine === f.origine) && (!f.usage || s.usage === f.usage)
+  return listeSources.filter(s => s.nouveau || (ETATS_SOURCE[f.etat][1](s) && (!f.origine || s.origine === f.origine) && (!f.usage || s.usage === f.usage) && (!f.canal || s.canal === f.canal)
     && cherches.every(c => sansAccent([s.nom, s.url, s.id].join(" ")).includes(c))))
     .sort((a, b) => !!b.nouveau - !!a.nouveau || a.nom.localeCompare(b.nom, "fr") || USAGES.findIndex(u => u[0] === a.usage) - USAGES.findIndex(u => u[0] === b.usage));
 }
@@ -1694,6 +1695,7 @@ function afficherSources() {
     <div class="filtres"><input id="q-texte" type="search" aria-label="Chercher une source" placeholder="Nom ou adresse…" value="${esc(filtresSource.texte)}">
       <select id="q-origine" aria-label="Origine">${options([["", "Toutes les origines"], ...ORIGINES], filtresSource.origine)}</select>
       <select id="q-usage" aria-label="Contenu">${options([["", "Tous les contenus"], ...USAGES], filtresSource.usage)}</select>
+      <select id="q-canal" aria-label="Canal réel">${options([["", "Tous les canaux"], ...CANAUX.map(([v, nom]) => [v, `Publie sur : ${nom.toLowerCase()}`])], filtresSource.canal)}</select>
       <select id="q-etat" aria-label="État">${options(ETATS_SOURCE.map(([nom], i) => [i, nom]), filtresSource.etat)}</select>
       <p class="note" id="nb-sources" role="status"></p></div>
     <div id="resultats"></div></nav>
@@ -1702,13 +1704,13 @@ function afficherSources() {
   if (!listeSources.some(s => s.id === courante)) courante = sourcesFiltrees()[0]?.id ?? null;
   montrerSources(); ficheSource();
   $("#resultats [aria-current]")?.scrollIntoView({ block: "nearest" });
-  for (const k of ["texte", "origine", "usage", "etat"]) $("#q-" + k).oninput = e => { filtresSource[k] = e.target.value; montrerSources(); };
+  for (const k of ["texte", "origine", "usage", "canal", "etat"]) $("#q-" + k).oninput = e => { filtresSource[k] = e.target.value; montrerSources(); };
   $("#liste").onclick = ev => {
     const b = ev.target.closest("button"); if (!b) return;
     if (b.id || b.dataset.id !== courante) {
       garderSource();
       if (b.id && !listeSources.some(s => s.nouveau))
-        listeSources.push({ id: nouvelId().replace("E", "S"), nouveau: true, origine: "ajout", active: true, nom: "", url: "", usage: "actualites", filtre: "oui", zone: "France" });
+        listeSources.push({ id: nouvelId().replace("E", "S"), nouveau: true, origine: "ajout", active: true, nom: "", url: "", usage: "actualites", filtre: "oui", zone: "France", canal: "site" });
       courante = b.id ? listeSources.find(s => s.nouveau).id : b.dataset.id;
       montrerSources(); ficheSource(); $("#fiche").scrollTop = 0;
     }
@@ -1740,13 +1742,15 @@ function ficheSource() {
     ${origine.attente === "cours" ? `<div class="avis oui">Modification en cours d'enregistrement, une à deux minutes.</div>`
       : origine.attente === "echec" ? `<div class="avis non">La dernière modification n'a pas pu être enregistrée. Vérifiez la source, puis réessayez.</div>` : ""}
     ${origine.nouveau ? "" : bilanSource(origine)}
+    ${origine.note ? `<p class="note">${esc(origine.note)}</p>` : ""}
     ${ajout ? `<label for="o-nom">Organisme officiel *</label><input id="o-nom" value="${esc(s.nom)}" placeholder="ex. Musée Saint-Raymond, Toulouse">
       <label for="o-url">Adresse de la page qui liste les contenus, ou de son flux RSS *</label><input id="o-url" type="url" value="${esc(s.url)}" placeholder="https://…">
       <label for="o-usage">Ce que contient la page</label>${choix("usage", USAGES)}
       <label for="o-filtre">Tri par sujet</label>${choix("filtre", FILTRES_SOURCE)}
       <label for="o-zone">Zone</label>${choix("zone", ZONES.map(z => [z, z]))}
+      <label for="o-canal">Canal réel : là où l'organisme publie ses nouvelles</label>${choix("canal", CANAUX)}
       <p class="note">Indiquez la page de liste, pas celle d'un seul article. Les pages Facebook et Instagram passent par RSS.app.</p>`
-    : `<p class="note">${esc(effet[s.usage])}</p><p class="note"><b>Tri :</b> ${esc(nomDe(FILTRES_SOURCE, s.filtre).toLowerCase())}.</p>
+    : `<p class="note">${esc(effet[s.usage])}</p><p class="note"><b>Canal réel :</b> ${esc(nomDe(CANAUX, s.canal))}.</p><p class="note"><b>Tri :</b> ${esc(nomDe(FILTRES_SOURCE, s.filtre).toLowerCase())}.</p>
       ${s.origine === "musee" ? `<p class="note">L'adresse vient de la base des musées. Pour la changer, corrigez la fiche du musée.</p><button type="button" class="secondaire" id="b-fiche-musee">Ouvrir la fiche du musée</button>` : ""}`}
     <div class="boutons">${ajout ? `<button class="valide" id="b-oui">${origine.nouveau ? "Ajouter la source" : "Enregistrer"}</button>` : ""}
       ${origine.nouveau ? `<button class="nonvalide" id="b-non">Abandonner</button>`

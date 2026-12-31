@@ -30,6 +30,8 @@ MARQUE = "<!-- arkeosena:source "
 RE_SOURCE = re.compile(r"<!-- arkeosena:source (\{.*?\}) -->", re.S)
 # Mêmes valeurs dans admin/validation.html
 USAGES = {"actualites": "Actualités", "expositions": "Expositions", "agenda": "Agenda"}
+# Là où l'organisme publie vraiment ses nouvelles : certains n'alimentent plus que leur page Facebook ou Instagram.
+CANAUX = {"site": "Site", "facebook": "Facebook", "instagram": "Instagram"}
 FILTRES = {"non": False, "oui": True, "strict": "strict"}
 ETAT = ["lu_le", "nb", "proposes", "erreur", "reste", "flux"]  # résultat de la dernière lecture
 
@@ -119,15 +121,16 @@ def publier_catalogue(lectures: dict[str, dict] | None = None) -> None:
     for s in toutes():
         lignes = [s]
         if s.get("facebook"):
-            lignes += [{"id": f"fb-{str(p).lower()}", "nom": v["nom"], "url": f"https://www.facebook.com/{p}", "usage": "actualites",
-                        "origine": "facebook", "filtre": s.get("filtre", False), "actif": s["actif"], "flux_groupe": s["id"]}
+            lignes += [{"id": f"fb-{str(p).lower()}", "nom": v["nom"], "url": f"https://www.facebook.com/{p}", "usage": "actualites", "canal": "facebook",
+                        "origine": "facebook", **({"note": v["note"]} if v.get("note") else {}), "filtre": s.get("filtre", False), "actif": s["actif"], "flux_groupe": s["id"]}
                        for p, v in s["pages"].items()]
         for l in lignes:
             avant = anciens.get(l["id"], {})
             etat = {k: avant[k] for k in ETAT if k in avant} if avant.get("url") == l["url"] else {}
             etat = lectures.get(l["id"], etat)
             filtre = next(k for k, v in FILTRES.items() if v == l.get("filtre", False))
-            sortie.append({**{k: l[k] for k in ("id", "nom", "url", "usage", "origine", "actif", "musee", "flux_groupe", "zone") if k in l},
+            sortie.append({**{k: l[k] for k in ("id", "nom", "url", "usage", "origine", "actif", "musee", "flux_groupe", "zone", "note") if k in l},
+                           "canal": l.get("canal") or ("facebook" if l.get("facebook") else "site"),
                            "filtre": filtre, **etat})
     _ecrire(CATALOGUE, sortie)
 
@@ -163,6 +166,8 @@ def erreur(c: dict, autres: list[dict]) -> str:
         return "les pages Facebook et Instagram passent par RSS.app"
     if c.get("usage") not in USAGES or c.get("filtre") not in FILTRES or c.get("zone") not in ("France", "Europe", "Monde"):
         return "réglage inconnu"
+    if c.get("canal", "site") not in CANAUX:
+        return "canal inconnu"
     double = next((s for s in autres if cle_lien(s["url"]) == cle_lien(c["url"])), None)
     return f"page déjà suivie sous le nom « {double['nom']} »" if double else ""
 
@@ -175,9 +180,13 @@ def appliquer(d: dict) -> str:
     if action in ("enregistrer", "retirer"):
         if not re.fullmatch(r"S[0-9a-f]{4,12}", sid):
             return "seules les sources ajoutées à la main peuvent être modifiées ici"
+        avant = next((a for a in _json(AJOUTS, []) if a["id"] == sid), {})
         ajouts = [a for a in _json(AJOUTS, []) if a["id"] != sid]
         if action == "enregistrer":
             champs = {k: d["champs"].get(k, "") for k in ("nom", "url", "usage", "filtre", "zone")}
+            champs["canal"] = d["champs"].get("canal") or avant.get("canal") or "site"
+            if avant.get("note") and avant["url"] == champs["url"]:  # la remarque porte sur l'adresse
+                champs["note"] = avant["note"]
             probleme = erreur(champs, [s for s in toutes() if s["id"] != sid])
             if probleme:
                 return probleme

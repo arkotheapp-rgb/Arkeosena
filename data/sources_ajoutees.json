@@ -189,7 +189,9 @@
   "url": "https://www.culture.gov.gr/el/pressoffice/SitePages/press.aspx",
   "usage": "actualites",
   "filtre": "oui",
-  "zone": "Europe"
+  "zone": "Europe",
+  "canal": "facebook",
+  "note": "Son site refuse la lecture automatique, mais il publie bien ses communiqués. Sa page Facebook est prête à être suivie par RSS.app."
  },
  {
   "id": "S38bc73e3f6",
@@ -446,5 +448,291 @@
   "usage": "actualites",
   "filtre": "oui",
   "zone": "Europe"
+ },
+ {
+  "id": "Sd39465d5bb",
+  "nom": "Suisse, Argovie : Kantonsarchäologie Aargau",
+  "url": "https://www.ag.ch/de/themen/kultur-sport/kultur/archaeologie/ausgrabungen-untersuchungen",
+  "usage": "actualites",
+  "filtre": "non",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Son site refuse la lecture automatique."
+ },
+ {
+  "id": "S05925b2862",
+  "nom": "Suisse, Appenzell Rhodes-Intérieures : communiqués du canton",
+  "url": "https://www.ai.ch/api/rss/startseite/medienmitteilungen?title=Medienmitteilungen+%26+Aktuelles",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés."
+ },
+ {
+  "id": "S9848100d5e",
+  "nom": "Suisse, Appenzell Rhodes-Extérieures : communiqués du canton",
+  "url": "https://ar.ch/schnellzugriff/medienmitteilungen-der-kantonalen-verwaltung/",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés."
+ },
+ {
+  "id": "S2657fb7ad3",
+  "nom": "Suisse, Berne : Service archéologique",
+  "url": "https://www.kultur.bkd.be.ch/fr/start/ueber-uns/archaeologischer-dienst-des-kantons-bern.html",
+  "usage": "actualites",
+  "filtre": "non",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Son site ne répond pas à la collecte."
+ },
+ {
+  "id": "S6d0a39cb05",
+  "nom": "Suisse, Bâle-Campagne : Archäologie Baselland",
+  "url": "https://www.archaeologie.bl.ch/aktuell/",
+  "usage": "actualites",
+  "filtre": "non",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Son site affiche ses nouvelles par un programme que la collecte n'exécute pas."
+ },
+ {
+  "id": "S3704216a11",
+  "nom": "Suisse, Bâle-Ville : communiqués du canton",
+  "url": "https://www.bs.ch/medienmitteilungen",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe",
+  "canal": "facebook",
+  "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés. Le site du service archéologique (archaeologie.bs.ch) ne répond pas à la collecte. Sa page Facebook est prête à être suivie par RSS.app."
+ },
+ {
+  "id": "Sb089ae0f95",
+  "nom": "Suisse, Fribourg : Service archéologique de l'État",
+  "url": "https://www.fr.ch/dfac/saef/actualites",
+  "usage": "actualites",
+  "filtre": "non",
+  "zone": "Europe",
+  "canal": "site"
+ },
+ {
+  "id": "S5f2b434e18",
+  "nom": "Suisse, Genève : Service cantonal d'archéologie",
+  "url": "https://www.ge.ch/dossier/archeologie-genevoise",
+  "usage": "actualites",
+  "filtre": "non",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Son site ne répond pas à la collecte."
+ },
+ {
+  "id": "Sb7b5d1d650",
+  "nom": "Suisse, Glaris : communiqués du canton",
+  "url": "https://www.gl.ch/public-newsroom.html/30",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés."
+ },
+ {
+  "id": "S064cb81dd3",
+  "nom": "Suisse, Grisons : Archäologischer Dienst Graubünden",
+  "url": "https://www.gr.ch/DE/institutionen/verwaltung/ekud/afk/adg/news/Seiten/Index.aspx",
+  "usage": "actualites",
+  "filtre": "non",
+  "zone": "Europe",
+  "canal": "site"
+ },
+ {
+  "id": "Sb45c1dfb06",
+  "nom": "Suisse, Jura : Section d'archéologie et paléontologie",
+  "url": "https://www.jura.ch/sap",
+  "usage": "actualites",
+  "filtre": "non",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Le certificat de sécurité de son site est mal installé : la collecte ne peut pas le lire."
+ },
+ {
+  "id": "Seaade8f0de",
+  "nom": "Suisse, Lucerne : Kantonsarchäologie Luzern",
+  "url": "https://archaeologie.lu.ch/Aktuell",
+  "usage": "actualites",
+  "filtre": "non",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Cette page ne date pas ses nouvelles : seules celles ajoutées après la première lecture sont proposées."
+ },
+ {
+  "id": "Sc59a323819",
+  "nom": "Suisse, Neuchâtel : Section archéologie",
+  "url": "https://www.ne.ch/autorites/DJSC/SCNE/archeologie",
+  "usage": "actualites",
+  "filtre": "non",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Son site ne répond pas à la collecte."
+ },
+ {
+  "id": "S175f118ad5",
+  "nom": "Suisse, Nidwald : communiqués du canton",
+  "url": "https://www.nw.ch/aktuellesinformationen",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés."
+ },
+ {
+  "id": "Se96a626d6e",
+  "nom": "Suisse, Obwald : communiqués du canton",
+  "url": "https://www.ow.ch/aktuellesinformationen",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés."
+ },
+ {
+  "id": "S15932eb712",
+  "nom": "Suisse, Saint-Gall : Kantonsarchäologie St.Gallen",
+  "url": "https://www.sg.ch/kultur/archaeologie",
+  "usage": "actualites",
+  "filtre": "non",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Son site ne répond pas à la collecte."
+ },
+ {
+  "id": "S37d270b023",
+  "nom": "Suisse, Schaffhouse : Kantonsarchäologie Schaffhausen",
+  "url": "https://archaeologie.sh.ch",
+  "usage": "actualites",
+  "filtre": "non",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Son site affiche ses nouvelles par un programme que la collecte n'exécute pas."
+ },
+ {
+  "id": "S6f1cb5aaa7",
+  "nom": "Suisse, Soleure : Kantonsarchäologie Solothurn",
+  "url": "https://so.ch/verwaltung/bau-und-justizdepartement/amt-fuer-denkmalpflege-und-archaeologie/archaeologie/",
+  "usage": "actualites",
+  "filtre": "non",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Son site ne répond pas à la collecte."
+ },
+ {
+  "id": "S8de43c5fa2",
+  "nom": "Suisse, Schwyz : communiqués du canton",
+  "url": "https://www.sz.ch/kanton/medien-und-datenschutz/medienmitteilungen.html/8756-8757-8803-10391",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés."
+ },
+ {
+  "id": "S0099ee6c16",
+  "nom": "Suisse, Thurgovie : Amt für Archäologie",
+  "url": "https://archaeologie.tg.ch",
+  "usage": "actualites",
+  "filtre": "non",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Son site ne répond pas à la collecte."
+ },
+ {
+  "id": "Sf452ae9260",
+  "nom": "Suisse, Tessin : communiqués du canton",
+  "url": "https://www4.ti.ch/tich/area-media/comunicati/",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés."
+ },
+ {
+  "id": "Sbdbf04e11b",
+  "nom": "Suisse, Uri : communiqués du canton",
+  "url": "https://www.ur.ch/news-ur.rss",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Communiqués de tout le canton : seuls ceux qui parlent d'archéologie sont proposés."
+ },
+ {
+  "id": "S61090bfd2d",
+  "nom": "Suisse, Vaud : Archéologie cantonale",
+  "url": "https://www.vd.ch/territoire-et-construction/archeologie",
+  "usage": "actualites",
+  "filtre": "non",
+  "zone": "Europe",
+  "canal": "site",
+  "note": "Son site refuse la lecture automatique."
+ },
+ {
+  "id": "Sf81d9c4f2f",
+  "nom": "Suisse, Valais : Office cantonal d'archéologie",
+  "url": "https://www.vs.ch/web/archeologie",
+  "usage": "actualites",
+  "filtre": "non",
+  "zone": "Europe",
+  "canal": "facebook",
+  "note": "Son site ne répond pas à la collecte. Sa page Facebook est prête à être suivie par RSS.app."
+ },
+ {
+  "id": "Sd108e75abe",
+  "nom": "Suisse, Zoug : Amt für Denkmalpflege und Archäologie",
+  "url": "https://zg.ch/de/news?content_category=news&taxonomy_categories=9d06c491-68b8-4f6c-9bc1-692f2f30f4b5",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe",
+  "canal": "site"
+ },
+ {
+  "id": "S0df8722e8e",
+  "nom": "Suisse, Zurich : blog du service cantonal, archéologie",
+  "url": "https://ad.zh.ch/category/archaeologie/",
+  "usage": "actualites",
+  "filtre": "non",
+  "zone": "Europe",
+  "canal": "instagram",
+  "note": "Le service publie surtout sur Instagram (@adzuerich)."
+ },
+ {
+  "id": "S43ca4518aa",
+  "nom": "Suisse : Archäologie Schweiz (Archéologie Suisse)",
+  "url": "https://www.archaeologie-schweiz.ch/feed/",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe",
+  "canal": "facebook",
+  "note": "Son site annonce surtout la vie de l'association. Ses nouvelles des fouilles passent par Facebook. Sa page Facebook est prête à être suivie par RSS.app."
+ },
+ {
+  "id": "S7a704238bb",
+  "nom": "Grèce : Éphorie des antiquités d'Attique occidentale",
+  "url": "https://www.efada.gr/Νέα/rss/417",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe",
+  "canal": "facebook",
+  "note": "Le site annonce surtout des horaires et des visites. Sa page Facebook est prête à être suivie par RSS.app."
+ },
+ {
+  "id": "Sff64001583",
+  "nom": "Grèce : Éphorie des antiquités de la ville d'Athènes",
+  "url": "https://efaathculture.gr/feed/",
+  "usage": "actualites",
+  "filtre": "oui",
+  "zone": "Europe",
+  "canal": "site"
  }
 ]

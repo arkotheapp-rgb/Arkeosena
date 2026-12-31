@@ -157,6 +157,12 @@ def _titre(carte: Tag, ancres: list[Tag]) -> str:
         if 5 <= len(t) <= 220 and not _GENERIQUE.match(t) and re.search(r"[^\W\d_]{3}", t) \
                 and not (dates_exposition(t)[1] and len(t) < 60) and not re.fullmatch(rf"{_JOUR}\d{{1,2}}\s+{_M}(\s+\d{{4}})?", t, re.I):
             return t
+    # Lien qui enveloppe toute l'annonce, résumé compris : son premier bloc court en est le titre.
+    if ancres and len(_propre(ancres[0].get_text(" "))) > 220:
+        for e in ancres[0].find_all(["div", "span", "p", "strong"]):
+            t = _propre(e.get_text(" "))
+            if 15 <= len(t) <= 220:
+                return t
     # Titre hors du lien : « Mehr erfahren über: Weihnachten damals und heute », ou légende de l'image.
     for a in ancres:
         t = _propre((a.get("aria-label") or "").partition(": ")[2])
@@ -206,9 +212,29 @@ def _corps(soup: BeautifulSoup) -> Tag:
     return corps
 
 
+def _liste_json(soup: BeautifulSoup, page: str) -> list[dict]:
+    """Nouvelles d'un canton suisse (Obwald, Nidwald, Uri) : son site les range dans un attribut, sans les afficher."""
+    sortie = []
+    for e in soup.find_all(attrs={"data-entities": True}):
+        try:
+            lignes = json.loads(e["data-entities"])["data"]
+        except (ValueError, KeyError, TypeError):
+            continue
+        for l in lignes if isinstance(lignes, list) else []:
+            a = BeautifulSoup(str(l.get("name") or ""), "html.parser").find("a", href=True) if isinstance(l, dict) else None
+            jour = date_seule(str(l.get("datum") or "")) if a else ""
+            titre = _propre(a.get_text(" ")) if a else ""
+            if titre and jour:
+                sortie.append({"titre": titre, "lien": urljoin(page, a["href"]), "chapo": "", "texte": titre, "image": "", "date": jour})
+    return sorted(sortie, key=lambda x: x["date"], reverse=True)[:CARTES_MAX]
+
+
 def extraire(contenu: bytes, page: str) -> list[dict]:
     """Les contenus annoncés par une page de liste : titre, lien, chapo, texte de la carte, image, date."""
     soup = BeautifulSoup(contenu, "html.parser")
+    liste = _liste_json(soup, page)
+    if liste:
+        return liste
     base = soup.find("base", href=True)
     racine = urljoin(page, base["href"]) if base else page
     corps = _corps(soup)

@@ -43,6 +43,7 @@ RE_ARCHEO = re.compile(
     r"pr[eä]hist|prähist|neolit|paleolit|mesolit|megalit|ne[ck]ropol|bronze age|iron age|bronzezeit|eisenzeit|römerzeit|"
     r"excavati|excavaci|escavaç|ausgrabung|opgraving|\bscavi\b|yacimiento|jaciment|wykopalisk|vykopáv|ásatás|săpătur|"
     r"fornlämning|fornminne|fortidsminne|fortidsminde|oldtid|muinais|gërmime|antik kent|höyük|tümülüs|kazılar|"
+    r"gräberfeld|pfahlbau|steinzeit|\bkelt(?:en|isch)|νεκροταφ|νεκρόπολ|\bτάφ(?:ος|οι|ου|ων)\b|ψηφιδωτ|μυκηνα|μινωικ|νεολιθ|προϊστορ|"
     r"ανασκαφ|раскоп|розкоп|разкоп|ископав", re.I)
 # Le nom d'un musée ou d'un service ne dit rien du sujet de la page.
 RE_ENSEIGNE = re.compile(r"(?:musées?|site|parc|service|centre|crypte|beaux-arts et|histoire et|art et)\s+(?:\w+\s+)?(?:d.|de (?:la )?)?"
