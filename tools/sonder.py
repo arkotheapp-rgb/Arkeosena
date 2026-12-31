@@ -20,3 +20,4 @@ for s in t:
         if ra!="hors archéologie": out.append(f"  * [{g or '-'}:{ra}] {i.get('date')} {i['titre'][:110]} | {i['lien'][:110]}")
     for g,ra,i in x["examines"][:3]: out.append(f"   . {i.get('date')} {i['titre'][:80]}")
 Path(__file__).with_name("rapport_sondage.csv").write_text("\n".join(out),encoding="utf-8")
+# essai
