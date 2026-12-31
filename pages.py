@@ -127,7 +127,7 @@ _HABILLAGE = re.compile(r"(?:^|[-_ ])(?:nav|navbar|navigation|menu|submenu|megam
                         r"share|sharing|partage|social|reseaux|pagination|pager|sidebar|newsletter|skip|langues?|lang)(?:$|[-_ ])", re.I)
 _LIEN_IGNORE = re.compile(r"\.(?:pdf|jpe?g|png|gif|webp|svg|zip|docx?|xlsx?|ics|mp[34])$|/(?:wp-login|wp-admin|feed|author|tag|tags|"
                           r"panier|cart|login|connexion|contact|contacts|mentions-legales|plan-du-site|billetterie|newsletter)(?:/|$|\.)|"
-                          r"/page/\d+/?$", re.I)
+                          r"/page/\d+/?$|/20\d\d/?$", re.I)
 _GENERIQUE = re.compile(
     r"^(?:lire|voir|open link|read more|mehr erfahren|weiterlesen|leggi|leer más|ler mais|lees meer|læs mere|läs mer|více|czytaj|agenda\b|guide des|accès\b|en cours$|à venir$|les expositions$|derniers articles|expositions? itinérantes$|pour aller plus loin|en savoir|plus d.info|plus de|découvrir|decouvrir|consulter|cliquez|réserver|reserver|accéder|télécharger|"
     r"toutes? (?:les|nos|l.)|tous (?:les|nos)|retour|suivant|précédent|page \d|accueil|contact|agenda$|actualités?$|"
@@ -196,7 +196,7 @@ def _corps(soup: BeautifulSoup) -> Tag:
     for e in corps.find_all(True):
         if e.decomposed or e.name in ("body", "main", "article"):
             continue
-        noms = " ".join([*(e.get("class") or []), e.get("id") or ""])
+        noms = " ".join([*(c for c in e.get("class") or [] if not c.startswith("has-")), e.get("id") or ""])
         habillage = e.name == "header" and not e.find_parent(["article", "main", "li"]) and not e.find("main")
         # Un bloc qui contient l'essentiel de la page n'est pas un menu, quel que soit son nom.
         if habillage or (noms and _HABILLAGE.search(noms) and not e.find(["main", "article"])

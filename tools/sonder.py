@@ -21,10 +21,3 @@ for s in t:
     for g,ra,i in x["examines"][:3]: out.append(f"   . {i.get('date')} {i['titre'][:80]}")
 Path(__file__).with_name("rapport_sondage.csv").write_text("\n".join(out),encoding="utf-8")
 # essai
-from bs4 import BeautifulSoup
-import pages
-z=[]
-for u in ("https://www.bak.admin.ch/fr/actualites-liste","https://mc.government.bg/вид-новина/новини/"):
-    c=veille.Lecteur().lire(u);b=pages._corps(BeautifulSoup(c,"html.parser"))
-    z.append("@@ "+u+"\n"+"\n".join(f"{a.get('href')[:140]} | {a.get_text(' ',strip=True)[:70]}" for a in b.find_all("a",href=True)[:30]))
-p=Path(__file__).with_name("rapport_sondage.csv");p.write_text(p.read_text(encoding="utf-8")+"\n"+"\n".join(z),encoding="utf-8")
