@@ -41,7 +41,9 @@ MOTS_ARCHEO = [
 EXCLURE_TITRES = re.compile(
     r"recrute|recrutement|offre d.emploi|offre de stage|fiche de poste|soutenance|^formations?\b|"
     r"fermeture|v(?:œ|oe)ux|appel à candidatures|appel d.offres|marché public|"
-    r"\bband[io]\b|\bborse di\b|\bconcorso\b|convocatoria|stellenausschreibung|vacancy|call for applications", re.I)
+    r"\bband[io]\b|\bborse di\b|\bconcorso\b|convocatoria|stellenausschreibung|vacancy|call for applications|call for papers|fellowships?\b|"
+    r"\w(?:[*:]|/-)in\b|[-–,]\s?\d{2,3}\s?%\W*$|aufruf für beiträge|betriebsferien|"  # offres d'emploi suisses : « Kurator:in », « 80-100% »
+    r"προκήρυξη|διακήρυξη|διαγωνισμ", re.I)
 
 # Pour les flux généraux (mairies, départements) : il faut un mot sans ambiguïté.
 MOTS_STRICTS = ["archéolog", "archeolog", "fouille", "paléolithique", "néolithique", "nécropole"]
@@ -405,7 +407,7 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
                 continue  # offres d'emploi, pages administratives…
             if s.get("filtre") == "strict" and not contient(texte.lower(), MOTS_STRICTS):
                 continue
-            if s.get("filtre") is True and not est_archeo(texte):
+            if s.get("filtre") is True and not (veille.RE_ARCHEO.search(texte) if s.get("multilingue") else est_archeo(texte)):
                 continue
             aid = identifiant(it["lien"])
             if aid in connus or (s.get("facebook") and deja_sur_le_site(it, liens_site)):

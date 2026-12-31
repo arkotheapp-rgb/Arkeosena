@@ -243,6 +243,12 @@ Les ministères de la Culture européens (ou l'organisme équivalent) sont parmi
 dans leur langue : `RE_ARCHEO`, dans `veille.py`, contient les mots de l'archéologie, et `pages.py` les noms de mois. Les fiches retenues
 sont ensuite traduites en français. Ceux dont le site refuse les robots, ne répond pas ou s'affiche par un programme sont suspendus.
 
+Le **canal réel** d'une source dit où l'organisme publie vraiment ses nouvelles : son site, Facebook ou Instagram. Il se choisit dans la fiche
+et sert de filtre dans la liste. Il ne change rien à la collecte : une page Facebook se suit par RSS.app (voir « Pages Facebook »).
+
+Les 26 cantons suisses y sont, d'après la liste officielle de l'Office fédéral de la culture. Quand le service archéologique n'a pas de page de
+nouvelles lisible, la collecte lit les communiqués du canton. Ceux dont le site ne peut pas être lu sont suspendus, avec la raison dans leur fiche.
+
 ### Pages des musées
 
 Une fois par jour, la collecte lit les pages Actualités, Expositions et Agenda de la base des musées :
@@ -267,6 +273,7 @@ connectez-vous depuis l'icône : sur iPhone, la clé saisie dans Safari n'est pa
 Facebook ne fournit pas de flux RSS et interdit la lecture automatique de ses pages. Arkeosena lit donc
 un flux groupé créé avec RSS.app. Pour ajouter une page, ajoutez-la à ce flux sur RSS.app, puis à la liste
 `pages` de la source `facebook` dans `sources.yaml`. Une page absente de cette liste est ignorée.
+La source `facebook-europe` réunit de la même façon les pages suisses et grecques ; elle attend l'adresse de son propre flux groupé.
 Les publications sans texte et les annonces (expositions, conférences, recrutements) sont écartées, et
 les photos ne sont pas reprises. La rédaction s'appuie sur le texte du flux et sur la page du site de
 l'organisme quand la publication en donne l'adresse complète.
