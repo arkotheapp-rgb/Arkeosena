@@ -3571,6 +3571,568 @@
   "priorite": "1"
  },
  {
+  "id": "uk-hed-irlande-du-nord",
+  "nom": "Royaume-Uni : Département du patrimoine d'Irlande du Nord",
+  "url": "https://www.communities-ni.gov.uk/news/feed/communities",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S3f1a585c5e"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Autorité nationale",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-worcestershire",
+  "nom": "Royaume-Uni : Service archéologique du Worcestershire",
+  "url": "https://www.explorethepast.co.uk/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sd27aeaff9a"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-orca",
+  "nom": "Royaume-Uni : Institut d'archéologie des Orcades (UHI)",
+  "url": "https://archaeologyorkney.com/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sef9be45525"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Recherche et universités",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-ulas",
+  "nom": "Royaume-Uni : Service archéologique de l'université de Leicester",
+  "url": "https://ulasnews.com/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S926bed97eb"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Recherche et universités",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-colchester",
+  "nom": "Royaume-Uni : Colchester Archaeological Trust",
+  "url": "https://catuk.org/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S207adb9965"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Opérateurs de fouilles",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-heneb",
+  "nom": "Royaume-Uni : Heneb (pays de Galles)",
+  "url": "https://heneb.org.uk/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S11dfeea660"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-mola",
+  "nom": "Royaume-Uni : MOLA (Londres)",
+  "url": "https://www.mola.org.uk/rss.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Se1abd832a8"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Opérateurs de fouilles",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-ars",
+  "nom": "Royaume-Uni : Archaeological Research Services",
+  "url": "https://archaeologicalresearchservices.com/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S6a0730486d"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Opérateurs de fouilles",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-cfa",
+  "nom": "Royaume-Uni : CFA Archaeology",
+  "url": "https://www.cfa-archaeology.co.uk/blog-feed.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S5d96735e1c"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Opérateurs de fouilles",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-cotswold",
+  "nom": "Royaume-Uni : Cotswold Archaeology",
+  "url": "https://cotswoldarchaeology.co.uk/news/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S471852424e"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Opérateurs de fouilles",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-digventures",
+  "nom": "Royaume-Uni : DigVentures",
+  "url": "https://digventures.com/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sd38353020b"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Opérateurs de fouilles",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-msds",
+  "nom": "Royaume-Uni : MSDS Marine",
+  "url": "https://msdsmarine.com/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S49b7e10380"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Opérateurs de fouilles",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-pca",
+  "nom": "Royaume-Uni : Pre-Construct Archaeology",
+  "url": "https://www.pre-construct.com/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S722e01c420"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Opérateurs de fouilles",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-historic-england",
+  "nom": "Royaume-Uni : Historic England",
+  "url": "https://www.gov.uk/government/organisations/historic-england.atom",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sca6a3bf3d8",
+   "Sbef923adf4"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Autorité nationale",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-devon",
+  "nom": "Royaume-Uni : Comté de Devon",
+  "url": "https://www.devon.gov.uk/news/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sb1f872b066"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-manchester",
+  "nom": "Royaume-Uni : Service archéologique du Grand Manchester",
+  "url": "https://gmaas.salford.ac.uk/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S3f15af4722"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Opérateurs de fouilles",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-tvas",
+  "nom": "Royaume-Uni : Thames Valley Archaeological Services",
+  "url": "https://tvas.co.uk/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S75fd6d2725"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Opérateurs de fouilles",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-univ-cambridge",
+  "nom": "Royaume-Uni : Université de Cambridge",
+  "url": "https://www.cam.ac.uk/taxonomy/term/2175/feed",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sf8a3bb2a4d"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Recherche et universités",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-cambridge-archeologie",
+  "nom": "Royaume-Uni : Département d'archéologie de Cambridge",
+  "url": "https://www.arch.cam.ac.uk/news/feed",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S61ee0da8bd"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Recherche et universités",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-univ-exeter",
+  "nom": "Royaume-Uni : Université d'Exeter",
+  "url": "https://news.exeter.ac.uk/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sa15ec659c2"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Recherche et universités",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-univ-aberdeen",
+  "nom": "Royaume-Uni : Université d'Aberdeen",
+  "url": "https://www.abdn.ac.uk/news/rss.xml",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S15c3da83dc"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Recherche et universités",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-nms",
+  "nom": "Royaume-Uni : Musées nationaux d'Écosse",
+  "url": "https://media.nms.ac.uk/feed/rss",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S306af85d76"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-vindolanda",
+  "nom": "Royaume-Uni : Vindolanda",
+  "url": "https://www.vindolanda.com/handlers/rss.ashx?feed=1&IDModule=58a7a3e8-32d7-49ac-8fa0-6028844a8b44",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sbb56a4e36c"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-mary-rose",
+  "nom": "Royaume-Uni : Mary Rose Museum",
+  "url": "https://maryrose.org/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sf0022cfab1"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-socantscot",
+  "nom": "Royaume-Uni : Société des antiquaires d'Écosse",
+  "url": "https://www.socantscot.org/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S3b96af479e"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Revues et sociétés savantes",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-archaeology-scotland",
+  "nom": "Royaume-Uni : Archaeology Scotland",
+  "url": "https://www.archaeologyscotland.org.uk/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Se828410c92"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Revues et sociétés savantes",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-dig-it",
+  "nom": "Royaume-Uni : Dig It! (Écosse)",
+  "url": "https://www.digitscotland.com/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sf8e910d755"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Revues et sociétés savantes",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-ness-of-brodgar",
+  "nom": "Royaume-Uni : Ness of Brodgar",
+  "url": "https://www.nessofbrodgar.co.uk/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sd6c0b87600"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Revues et sociétés savantes",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-nelincs",
+  "nom": "Royaume-Uni : North East Lincolnshire",
+  "url": "https://www.nelincs.gov.uk/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S457aa2d632"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-hull",
+  "nom": "Royaume-Uni : Ville de Hull",
+  "url": "https://news.hull.gov.uk/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S03fae34842"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-suffolk",
+  "nom": "Royaume-Uni : Service archéologique du Suffolk",
+  "url": "https://heritagesuffolk.wordpress.com/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sc1d8a9a12d"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Service territorial",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-worcester-musees",
+  "nom": "Royaume-Uni : Musées du Worcestershire",
+  "url": "https://www.museumsworcestershire.org.uk/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "S29e45fc175"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Musées et sites",
+  "priorite": "1"
+ },
+ {
+  "id": "uk-govan",
+  "nom": "Royaume-Uni : Govan Old (Glasgow)",
+  "url": "https://thegovanstones.org.uk/feed/",
+  "usage": "actualites",
+  "origine": "liste",
+  "actif": true,
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui",
+  "reperees": [
+   "Sb7ac7982d7"
+  ],
+  "pays": "Royaume-Uni",
+  "famille": "Revues et sociétés savantes",
+  "priorite": "1"
+ },
+ {
   "id": "S085849efe9",
   "nom": "Directorate for the Curation of the National Archive of Monuments",
   "url": "https://nam.culture.gr/en/news-announcements/",
@@ -3595,8 +4157,8 @@
   "canal": "site",
   "filtre": "oui",
   "lu_le": "2027-01-01T13:47:49+00:00",
-  "erreur": "certificat de sécurité du site invalide",
   "proposes": 0,
+  "erreur": "certificat de sécurité du site invalide",
   "reperees": [
    "S833e9d9112"
   ],
@@ -3614,12 +4176,13 @@
   "canal": "site",
   "filtre": "oui",
   "lu_le": "2027-01-01T13:47:49+00:00",
-  "erreur": "certificat de sécurité du site invalide",
   "proposes": 0,
+  "erreur": "certificat de sécurité du site invalide",
   "reperees": [
    "S9b34fc280b"
   ],
-  "pays": "Albanie"
+  "pays": "Albanie",
+  "priorite": "3"
  },
  {
   "id": "S1e9c461523",
@@ -3659,7 +4222,8 @@
    "S4f4b1f2475"
   ],
   "pays": "Andorre",
-  "famille": "Autorité nationale"
+  "famille": "Autorité nationale",
+  "priorite": "3"
  },
  {
   "id": "S7a2d6fc343",
@@ -3677,7 +4241,8 @@
   "reperees": [
    "S8eea37b5d4"
   ],
-  "pays": "Arménie"
+  "pays": "Arménie",
+  "priorite": "3"
  },
  {
   "id": "Sb8e2803bac",
@@ -3695,7 +4260,8 @@
   "reperees": [
    "S50d688ca8a"
   ],
-  "pays": "Autriche"
+  "pays": "Autriche",
+  "priorite": "3"
  },
  {
   "id": "Seab5946acf",
@@ -3710,7 +4276,8 @@
   "reperees": [
    "S4dc03490cd"
   ],
-  "pays": "Azerbaïdjan"
+  "pays": "Azerbaïdjan",
+  "priorite": "3"
  },
  {
   "id": "Sa0c2ca79d4",
@@ -3728,7 +4295,8 @@
   "reperees": [
    "S630be24fa2"
   ],
-  "pays": "Belgique"
+  "pays": "Belgique",
+  "priorite": "3"
  },
  {
   "id": "S9559a31c67",
@@ -3761,7 +4329,8 @@
   "reperees": [
    "Sde9cccafb3"
   ],
-  "pays": "Belgique"
+  "pays": "Belgique",
+  "priorite": "3"
  },
  {
   "id": "S0b11f6b005",
@@ -3779,7 +4348,8 @@
   "reperees": [
    "S0a971719d8"
   ],
-  "pays": "Biélorussie"
+  "pays": "Biélorussie",
+  "priorite": "3"
  },
  {
   "id": "Se29e4dd35f",
@@ -3798,7 +4368,8 @@
    "S21d61fd345"
   ],
   "pays": "Bosnie-Herzégovine",
-  "famille": "Autorité nationale"
+  "famille": "Autorité nationale",
+  "priorite": "2"
  },
  {
   "id": "Sc2c88d8d9a",
@@ -3828,7 +4399,8 @@
   "reperees": [
    "S17c009ad76"
   ],
-  "pays": "Bulgarie"
+  "pays": "Bulgarie",
+  "priorite": "2"
  },
  {
   "id": "S0429b5f340",
@@ -3843,7 +4415,8 @@
   "reperees": [
    "Sc15147cf97"
   ],
-  "pays": "Chypre"
+  "pays": "Chypre",
+  "priorite": "3"
  },
  {
   "id": "S209bd3d3b0",
@@ -3862,7 +4435,8 @@
    "Sc8be9844bf"
   ],
   "pays": "Croatie",
-  "famille": "Autorité nationale"
+  "famille": "Autorité nationale",
+  "priorite": "2"
  },
  {
   "id": "S66b713ad21",
@@ -3880,7 +4454,8 @@
   "reperees": [
    "Sbcbfc6db44"
   ],
-  "pays": "Danemark"
+  "pays": "Danemark",
+  "priorite": "3"
  },
  {
   "id": "S543a18dc6d",
@@ -3920,7 +4495,8 @@
    "Sefa1f32398"
   ],
   "pays": "Estonie",
-  "famille": "Autorité nationale"
+  "famille": "Autorité nationale",
+  "priorite": "3"
  },
  {
   "id": "S033b4a5cef",
@@ -3935,7 +4511,8 @@
   "reperees": [
    "S560b227b75"
   ],
-  "pays": "Finlande"
+  "pays": "Finlande",
+  "priorite": "3"
  },
  {
   "id": "S0e8f81e064",
@@ -3953,7 +4530,8 @@
   "reperees": [
    "S772f685e02"
   ],
-  "pays": "France"
+  "pays": "France",
+  "priorite": "2"
  },
  {
   "id": "Sceae97a3c9",
@@ -3968,7 +4546,8 @@
   "reperees": [
    "S81092319c0"
   ],
-  "pays": "Géorgie"
+  "pays": "Géorgie",
+  "priorite": "3"
  },
  {
   "id": "Sb86582e5d7",
@@ -3985,7 +4564,8 @@
    "S1058ef39b3"
   ],
   "pays": "Grèce",
-  "famille": "Autorité nationale"
+  "famille": "Autorité nationale",
+  "priorite": "3"
  },
  {
   "id": "S38bc73e3f6",
@@ -4003,7 +4583,8 @@
   "reperees": [
    "Sbe8d16946b"
   ],
-  "pays": "Hongrie"
+  "pays": "Hongrie",
+  "priorite": "2"
  },
  {
   "id": "S0c2c282166",
@@ -4018,7 +4599,9 @@
   "reperees": [
    "S744b20bd44"
   ],
-  "pays": "Irlande"
+  "pays": "Irlande",
+  "famille": "Autorité nationale",
+  "priorite": "1"
  },
  {
   "id": "S7660fa91f4",
@@ -4036,7 +4619,8 @@
   "reperees": [
    "Scad43d5358"
   ],
-  "pays": "Islande"
+  "pays": "Islande",
+  "priorite": "3"
  },
  {
   "id": "S0bc6ff5fd0",
@@ -4055,7 +4639,8 @@
    "Sc33b9521c2"
   ],
   "pays": "Italie",
-  "famille": "Autorité nationale"
+  "famille": "Autorité nationale",
+  "priorite": "3"
  },
  {
   "id": "Sa706d71040",
@@ -4090,7 +4675,8 @@
   "reperees": [
    "S011cbe072a"
   ],
-  "pays": "Kosovo"
+  "pays": "Kosovo",
+  "priorite": "3"
  },
  {
   "id": "S8710545ff7",
@@ -4108,7 +4694,8 @@
   "reperees": [
    "Sa126245a46"
   ],
-  "pays": "Lettonie"
+  "pays": "Lettonie",
+  "priorite": "3"
  },
  {
   "id": "S33ced2e63d",
@@ -4138,7 +4725,8 @@
   "reperees": [
    "Sa4a05f212e"
   ],
-  "pays": "Lituanie"
+  "pays": "Lituanie",
+  "priorite": "3"
  },
  {
   "id": "S4d258cf56a",
@@ -4156,7 +4744,8 @@
   "reperees": [
    "S9e9eb798dc"
   ],
-  "pays": "Luxembourg"
+  "pays": "Luxembourg",
+  "priorite": "3"
  },
  {
   "id": "Sa1d95d415d",
@@ -4174,7 +4763,8 @@
   "reperees": [
    "S7bfa6e34d2"
   ],
-  "pays": "Macédoine du Nord"
+  "pays": "Macédoine du Nord",
+  "priorite": "3"
  },
  {
   "id": "S5ad2527afc",
@@ -4189,7 +4779,8 @@
   "reperees": [
    "S6cc025337b"
   ],
-  "pays": "Malte"
+  "pays": "Malte",
+  "priorite": "3"
  },
  {
   "id": "S91560f1eff",
@@ -4207,7 +4798,8 @@
   "reperees": [
    "Sd3edf6f8c8"
   ],
-  "pays": "Moldavie"
+  "pays": "Moldavie",
+  "priorite": "3"
  },
  {
   "id": "S17435cf779",
@@ -4225,7 +4817,8 @@
   "reperees": [
    "S5f3dc44f27"
   ],
-  "pays": "Monaco"
+  "pays": "Monaco",
+  "priorite": "3"
  },
  {
   "id": "S3c79991b44",
@@ -4243,7 +4836,8 @@
   "reperees": [
    "Se4dc749640"
   ],
-  "pays": "Monténégro"
+  "pays": "Monténégro",
+  "priorite": "2"
  },
  {
   "id": "S8a7dfbb068",
@@ -4258,7 +4852,8 @@
   "reperees": [
    "S8f7b45dbd1"
   ],
-  "pays": "Norvège"
+  "pays": "Norvège",
+  "priorite": "3"
  },
  {
   "id": "S8a50886812",
@@ -4276,7 +4871,8 @@
   "reperees": [
    "S6f714e093c"
   ],
-  "pays": "Pays-Bas"
+  "pays": "Pays-Bas",
+  "priorite": "3"
  },
  {
   "id": "S8af0fe45db",
@@ -4294,7 +4890,8 @@
   "reperees": [
    "S75b5af0136"
   ],
-  "pays": "Pologne"
+  "pays": "Pologne",
+  "priorite": "3"
  },
  {
   "id": "S52a7cb1acb",
@@ -4309,7 +4906,8 @@
   "reperees": [
    "Sb7d79b7e3c"
   ],
-  "pays": "Portugal"
+  "pays": "Portugal",
+  "priorite": "3"
  },
  {
   "id": "S6fe5d97f13",
@@ -4324,7 +4922,8 @@
   "reperees": [
    "Scf1051013d"
   ],
-  "pays": "Roumanie"
+  "pays": "Roumanie",
+  "priorite": "3"
  },
  {
   "id": "S2472125c75",
@@ -4354,7 +4953,8 @@
   "reperees": [
    "Sa4187a9766"
   ],
-  "pays": "Russie"
+  "pays": "Russie",
+  "priorite": "3"
  },
  {
   "id": "S77abf279ff",
@@ -4372,7 +4972,8 @@
   "reperees": [
    "S1f2f5639e6"
   ],
-  "pays": "Saint-Marin"
+  "pays": "Saint-Marin",
+  "priorite": "3"
  },
  {
   "id": "S2d28fc9758",
@@ -4387,7 +4988,8 @@
   "reperees": [
    "S2983b820ec"
   ],
-  "pays": "Serbie"
+  "pays": "Serbie",
+  "priorite": "3"
  },
  {
   "id": "S4d6adcbf2e",
@@ -4405,7 +5007,8 @@
   "reperees": [
    "S7546e9725b"
   ],
-  "pays": "Slovaquie"
+  "pays": "Slovaquie",
+  "priorite": "3"
  },
  {
   "id": "S8048416b0b",
@@ -4423,7 +5026,8 @@
   "reperees": [
    "S141522beda"
   ],
-  "pays": "Slovénie"
+  "pays": "Slovénie",
+  "priorite": "3"
  },
  {
   "id": "Sb39069ea4c",
@@ -4441,7 +5045,8 @@
   "reperees": [
    "Sebc42deed8"
   ],
-  "pays": "Suède"
+  "pays": "Suède",
+  "priorite": "3"
  },
  {
   "id": "S618152269a",
@@ -4456,7 +5061,9 @@
   "reperees": [
    "S815aaf891c"
   ],
-  "pays": "Suisse"
+  "pays": "Suisse",
+  "famille": "Autorité nationale",
+  "priorite": "1"
  },
  {
   "id": "Sea1fc85abf",
@@ -4474,7 +5081,8 @@
   "reperees": [
    "Secb2684498"
   ],
-  "pays": "Tchéquie"
+  "pays": "Tchéquie",
+  "priorite": "3"
  },
  {
   "id": "S440fe2d27e",
@@ -4493,7 +5101,8 @@
    "Sb81767bb7d"
   ],
   "pays": "Turquie",
-  "famille": "Autorité nationale"
+  "famille": "Autorité nationale",
+  "priorite": "3"
  },
  {
   "id": "S460bf4c86f",
@@ -4511,7 +5120,8 @@
   "reperees": [
    "Sf9ede747c6"
   ],
-  "pays": "Ukraine"
+  "pays": "Ukraine",
+  "priorite": "3"
  },
  {
   "id": "S325de863ed",
@@ -4529,7 +5139,8 @@
   "reperees": [
    "S78123dff9d"
   ],
-  "pays": "Vatican"
+  "pays": "Vatican",
+  "priorite": "3"
  },
  {
   "id": "Sd39465d5bb",
@@ -4562,7 +5173,8 @@
    "S2e05b1395f"
   ],
   "pays": "Suisse",
-  "famille": "Service territorial"
+  "famille": "Service territorial",
+  "priorite": "2"
  },
  {
   "id": "S9848100d5e",
@@ -4595,7 +5207,8 @@
    "S64a83416d6"
   ],
   "pays": "Suisse",
-  "famille": "Service territorial"
+  "famille": "Service territorial",
+  "priorite": "3"
  },
  {
   "id": "S6d0a39cb05",
@@ -4612,7 +5225,8 @@
    "Sa3a6d93eef"
   ],
   "pays": "Suisse",
-  "famille": "Service territorial"
+  "famille": "Service territorial",
+  "priorite": "1"
  },
  {
   "id": "S3704216a11",
@@ -4660,7 +5274,8 @@
    "S7df0f202d4"
   ],
   "pays": "Suisse",
-  "famille": "Service territorial"
+  "famille": "Service territorial",
+  "priorite": "3"
  },
  {
   "id": "Sb7b5d1d650",
@@ -4680,7 +5295,8 @@
    "See3b5da469"
   ],
   "pays": "Suisse",
-  "famille": "Service territorial"
+  "famille": "Service territorial",
+  "priorite": "3"
  },
  {
   "id": "S064cb81dd3",
@@ -4712,7 +5328,8 @@
    "S42eb39c7f4"
   ],
   "pays": "Suisse",
-  "famille": "Service territorial"
+  "famille": "Service territorial",
+  "priorite": "3"
  },
  {
   "id": "Seaade8f0de",
@@ -4745,7 +5362,8 @@
    "Sba5c34a18c"
   ],
   "pays": "Suisse",
-  "famille": "Service territorial"
+  "famille": "Service territorial",
+  "priorite": "3"
  },
  {
   "id": "S175f118ad5",
@@ -4794,7 +5412,8 @@
    "Sf57617e011"
   ],
   "pays": "Suisse",
-  "famille": "Service territorial"
+  "famille": "Service territorial",
+  "priorite": "1"
  },
  {
   "id": "S37d270b023",
@@ -4824,7 +5443,8 @@
    "S368ca6f86c"
   ],
   "pays": "Suisse",
-  "famille": "Service territorial"
+  "famille": "Service territorial",
+  "priorite": "1"
  },
  {
   "id": "S8de43c5fa2",
@@ -4857,7 +5477,8 @@
    "S63226ad7c2"
   ],
   "pays": "Suisse",
-  "famille": "Service territorial"
+  "famille": "Service territorial",
+  "priorite": "1"
  },
  {
   "id": "Sf452ae9260",
@@ -4893,7 +5514,8 @@
    "S75d03bd833"
   ],
   "pays": "Suisse",
-  "famille": "Service territorial"
+  "famille": "Service territorial",
+  "priorite": "2"
  },
  {
   "id": "S61090bfd2d",
@@ -4910,7 +5532,8 @@
    "Sb73423b024"
   ],
   "pays": "Suisse",
-  "famille": "Service territorial"
+  "famille": "Service territorial",
+  "priorite": "3"
  },
  {
   "id": "Sf81d9c4f2f",
@@ -4923,7 +5546,12 @@
   "note": "Son site ne répond pas à la collecte. Sa page Facebook est dans la liste suivie par RSS.app.",
   "canal": "facebook",
   "filtre": "non",
-  "pays": "Suisse"
+  "reperees": [
+   "S1924cf65b4"
+  ],
+  "pays": "Suisse",
+  "famille": "Service territorial",
+  "priorite": "1"
  },
  {
   "id": "Sd108e75abe",
@@ -4970,7 +5598,12 @@
   "lu_le": "2026-12-31T20:20:20+00:00",
   "nb": 111,
   "proposes": 2,
-  "pays": "Suisse"
+  "reperees": [
+   "S3b90085b3f"
+  ],
+  "pays": "Suisse",
+  "famille": "Revues et sociétés savantes",
+  "priorite": "1"
  },
  {
   "id": "S7a704238bb",
@@ -10283,6 +10916,18 @@
   "nb": 3,
   "proposes": 0,
   "pays": "France"
+ },
+ {
+  "id": "E40ea919b9c-actualites",
+  "nom": "Museo de Huelva",
+  "url": "https://www.museosdeandalucia.es/web/museodehuelva/inicio",
+  "usage": "actualites",
+  "origine": "musee",
+  "actif": true,
+  "musee": "E40ea919b9c",
+  "zone": "Europe",
+  "canal": "site",
+  "filtre": "oui"
  },
  {
   "id": "E4afe376780-expositions",
