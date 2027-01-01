@@ -181,7 +181,28 @@
     "collecte_le": "2026-12-31T20:18:48+00:00",
     "langue": "espagnol",
     "titre_source": "El Cerro del Sol revela los vestigios de un posible palacio nazarí",
-    "issue": 303
+    "issue": 303,
+    "redaction": {
+      "avis": "a_publier",
+      "motif_avis": "Découverte archéologique sur un site majeur, l'Alhambra, avec des résultats qui intéressent le grand public.",
+      "pays": "Espagne",
+      "lieu": "Cerro del Sol, près de la Alberca Rota, à l'Alhambra (Grenade, Andalousie)",
+      "zone": "Europe",
+      "periode": "Moyen Âge",
+      "datation": "",
+      "titre": "Les vestiges d'un possible palais nasride révélés près de l'Alhambra",
+      "chapo": "Pendant un siècle, seul un tracé au crayon sur un plan de 1924 signalait une construction près de la Alberca Rota. Les fouilles menées à Grenade confirment aujourd'hui la présence d'une résidence palatine de l'époque nasride.",
+      "decouverte": "Les fouilles menées au Cerro del Sol, sur les hauteurs de l'Alhambra, ont permis d'identifier les restes d'un possible palais nasride. Selon la source, il pourrait s'agir d'une almunia royale, une propriété à la fois résidentielle, de loisir et agricole.\n\nLe bâtiment est de plan rectangulaire, estimé à environ 41 mètres de long sur 12 mètres de large. Les archéologues ont retrouvé des sols en briques disposées en épi, des murs encore couverts en partie d'enduits, un pavage extérieur et les talus qui délimitaient un jardin en contrebas autour duquel se répartissaient les pièces.\n\nUn détail retient particulièrement l'attention : quatre petites cavités devant la salle ouest pourraient avoir accueilli des plantes. Elles donneraient une idée du rôle des jardins dans ces résidences.",
+      "interet": "Les Nasrides furent la dernière dynastie musulmane de la péninsule Ibérique, et ils ont laissé à Grenade l'Alhambra. Les recherches montrent que le palais n'était pas isolé : il faisait partie d'un territoire de palais, de jardins, de champs et de bassins qui s'étendait au-delà des murailles.\n\nL'étude du site permet aussi de comprendre comment l'eau était acheminée vers ces domaines, notamment grâce à des norias tirées par des animaux. Selon la source, les fouilles offrent une occasion rare d'étudier une résidence palatine dans toute son étendue, ce qui n'avait pas été possible pour d'autres bâtiments nasrides fouillés au début du XXe siècle.",
+      "ce_que_l_on_sait": "Les fouilles ont été lancées en novembre, dans la Dehesa du Generalife, lors d'une première campagne.\nLe bâtiment identifié est de plan rectangulaire, d'environ 41 mètres sur 12.\nLe site est situé près de la grande alberca (bassin) qui donne son nom au lieu.\nDans le secteur de l'Aljibe de la Lluvia, les archéologues ont aussi mis au jour un vaste édifice médiéval lié à l'agriculture, construit à flanc de pente et doté de piliers de renfort.\nUn projet de recherche de trois ans doit suivre ces premiers résultats.",
+      "ce_que_l_on_ne_sait_pas": "La source indique que l'identification comme almunia royale est une hypothèse qui devra être vérifiée au fil des recherches. Les archéologues proposent aussi une reconstitution provisoire, avec un jardin à quatre parterres, des salles de réception et un possible pavillon, sans qu'elle soit confirmée. Les études sur d'éventuels séismes ayant pu endommager les constructions sont en cours.",
+      "fouilles": "Patronato de la Alhambra y Generalife, dépendant de la Consejería de Cultura, Patrimonio Histórico y Deporte de la Junta d'Andalousie. Les travaux du site de la Alberca Rota sont dirigés par Julio Navarro Palazón et Javier Valera Martínez, de l'École d'études arabes du CSIC. Ceux de l'Aljibe de la Lluvia sont codirigés par Luca Mattei et Emilio Cano Padilla, dans le cadre d'un projet européen avec l'Université de Grenade, et l'Institut géologique et minier d'Espagne (CSIC) réalise des études sismiques.",
+      "reseau": "À l'Alhambra de Grenade, des fouilles révèlent les restes d'un possible palais nasride, sans doute une résidence royale entourée de jardins. Elles éclairent l'organisation d'un territoire où l'eau, l'agriculture et l'architecture étaient liées.",
+      "question": "Ce bâtiment était-il bien une almunia royale nasride, une résidence de la famille royale ?",
+      "recherche_image": "Alhambra Grenade",
+      "images_proposees": [],
+      "image": null
+    }
   },
   {
     "id": "edefa7baa170",
