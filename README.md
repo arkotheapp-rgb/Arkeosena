@@ -94,6 +94,15 @@ de mesure est déjà dans le site. Tant que ce site n'existe pas dans Plausible,
 - `audience.py` règle la mesure et le texte destiné aux visiteurs, qui doit rester exact. `DOMAINE` vide coupe tout.
 - `assets/plausible.js` est une copie du paquet npm `@plausible-analytics/tracker` (version en tête du fichier).
 
+## Recensement des sources en Europe
+Le 2 de chaque mois, le workflow **Recensement des sources** cherche des sources archéologiques dans 50 pays d'Europe et complète la rubrique
+**Sources**, onglet « À brancher ». Il part des organismes clés de `tools/monde/europe/socle.csv`, ajoute les musées, instituts, sociétés et revues
+d'archéologie que connaît Wikidata, et essaie de nouveau les adresses vues il y a plus de 80 jours. Il ne branche rien sur la collecte et ne touche
+pas aux fiches que vous avez modifiées ou écartées. Pour ajouter un organisme, ajoutez une ligne à `socle.csv`. Pour le lancer tout de suite, sur
+quelques pays ou sur tous : onglet *Actions*, **Recensement des sources**, *Run workflow*.
+
+La France, l'Allemagne, l'Espagne, l'Italie, le Royaume-Uni et l'Irlande ont été recensés à la main : seules leurs adresses sont essayées.
+
 ## Fichiers
 - `audience.py` : la mesure d'audience et l'information des visiteurs.
 - `abonnes.py` : la copie des abonnés de Brevo vers le dépôt privé.
@@ -108,6 +117,7 @@ de mesure est déjà dans le site. Tant que ce site n'existe pas dans Plausible,
 - `expositions.py` : les fiches d'exposition.
 - `agenda.py` : les rendez-vous de l'agenda.
 - `musees.py` : la base des musées et ses corrections.
+- `tools/recenser.py` : le recensement des sources en Europe.
 - `tools/regions.py` : la liste des pays et de leurs régions.
 - `build.py` : la génération du site (accueil, France, Europe, Monde, Expositions, Agenda, flux RSS).
 - `referencement.py` : les titres, descriptions et données lus par les moteurs de recherche et les réseaux sociaux.

@@ -1,0 +1,1317 @@
+pays,famille,nom,url,priorite,origine,langue
+Albanie,Autorité nationale,Institut national du patrimoine culturel (IKTK),https://iktk.gov.al/,1,socle,sq
+Albanie,Recherche et universités,Académie des études albanologiques (Institut d'archéologie),https://asa.edu.al/,1,socle,sq
+Albanie,Musées et sites,"Musée historique national, Tirana",https://mhk.gov.al/,2,socle,sq
+Albanie,Musées et sites,Parc national de Butrint,https://butrint.al/,1,socle,sq
+Albanie,Recherche et universités,Université de Tirana,https://unitir.edu.al/,3,socle,sq
+Andorre,Autorité nationale,Patrimoine culturel d'Andorre,https://www.patrimonicultural.ad/,1,socle,ca
+Andorre,Musées et sites,Musées d'Andorre,https://museus.ad/,2,socle,ca
+Andorre,Recherche et universités,Andorra Recerca + Innovació,https://www.ari.ad/,3,socle,ca
+Arménie,Recherche et universités,"Institut d'archéologie et d'ethnographie, Académie des sciences",https://iae.am/,1,socle,hy
+Arménie,Musées et sites,Musée d'histoire de l'Arménie,https://historymuseum.am/,1,socle,hy
+Arménie,Musées et sites,Musée-réserve d'Erebouni,http://erebuni.am/,2,socle,hy
+Arménie,Musées et sites,Service de protection de l'environnement historique et des musées-réserves,https://hushardzan.am/,1,socle,hy
+Arménie,Recherche et universités,Université d'État d'Erevan,https://www.ysu.am/,3,socle,hy
+Autriche,Autorité nationale,Bundesdenkmalamt (BDA),https://www.bda.gv.at/,1,socle,de
+Autriche,Recherche et universités,Österreichisches Archäologisches Institut (ÖAW),https://www.oeaw.ac.at/oeai/,1,socle,de
+Autriche,Musées et sites,Naturhistorisches Museum Wien,https://www.nhm.at/,1,socle,de
+Autriche,Musées et sites,Kunsthistorisches Museum Wien,https://www.khm.at/,2,socle,de
+Autriche,Musées et sites,Römerstadt Carnuntum,https://www.carnuntum.at/,1,socle,de
+Autriche,Opérateurs de fouilles,Stadtarchäologie Wien,https://stadtarchaeologie.at/,1,socle,de
+Autriche,Musées et sites,"Universalmuseum Joanneum, Archäologiemuseum",https://www.museum-joanneum.at/archaeologiemuseum-schloss-eggenberg,2,socle,de
+Autriche,Recherche et universités,"Institut für Urgeschichte und Historische Archäologie, Universität Wien",https://uha.univie.ac.at/,1,socle,de
+Autriche,Recherche et universités,"Institut für Klassische Archäologie, Universität Wien",https://klass-archaeologie.univie.ac.at/,2,socle,de
+Autriche,Recherche et universités,"Institut für Archäologien, Universität Innsbruck",https://www.uibk.ac.at/archaeologien/,1,socle,de
+Autriche,Recherche et universités,"Institut für Antike, Universität Graz",https://antike.uni-graz.at/,2,socle,de
+Autriche,Recherche et universités,"Universität Salzburg, Altertumswissenschaften",https://www.plus.ac.at/altertumswissenschaften/,2,socle,de
+Autriche,Revues et sociétés savantes,Österreichische Gesellschaft für Ur- und Frühgeschichte,https://www.oeguf.ac.at/,2,socle,de
+Autriche,Musées et sites,MAMUZ Museum,https://www.mamuz.at/,2,socle,de
+Autriche,Musées et sites,Salzwelten Hallstatt,https://www.salzwelten.at/,3,socle,de
+Autriche,Musées et sites,Keltenmuseum Hallein,https://www.keltenmuseum.at/,2,socle,de
+Autriche,Service territorial,Landessammlungen Niederösterreich,https://www.landessammlungen-noe.at/,2,socle,de
+Autriche,Service territorial,OÖ Landes-Kultur GmbH,https://www.ooekultur.at/,2,socle,de
+Autriche,Musées et sites,Tiroler Landesmuseen,https://www.tiroler-landesmuseen.at/,3,socle,de
+Autriche,Musées et sites,vorarlberg museum,https://www.vorarlbergmuseum.at/,3,socle,de
+Azerbaïdjan,Recherche et universités,"Institut d'archéologie et d'anthropologie, Académie des sciences",https://arxeologiya.az/,1,socle,az
+Azerbaïdjan,Autorité nationale,"Agence d'État de tourisme, centre de gestion des réserves",https://heritage.org.az/,1,socle,az
+Azerbaïdjan,Musées et sites,Musée national d'histoire d'Azerbaïdjan,https://azhistorymuseum.gov.az/,2,socle,az
+Azerbaïdjan,Musées et sites,Réserve de Gobustan,https://gobustanmuseum.az/,2,socle,az
+Belgique,Autorité nationale,Onroerend Erfgoed (Flandre),https://www.onroerenderfgoed.be/nieuws,1,socle,"fr,nl"
+Belgique,Autorité nationale,Agence wallonne du Patrimoine (AWaP),https://agencewallonnedupatrimoine.be/,1,socle,"fr,nl"
+Belgique,Autorité nationale,"urban.brussels, patrimoine et archéologie (Bruxelles)",https://urban.brussels/fr,1,socle,"fr,nl"
+Belgique,Musées et sites,Musées royaux d'Art et d'Histoire,https://www.artandhistory.museum/,1,socle,"fr,nl"
+Belgique,Recherche et universités,Institut royal des Sciences naturelles de Belgique,https://www.naturalsciences.be/,1,socle,"fr,nl"
+Belgique,Musées et sites,"Gallo-Romeins Museum, Tongeren",https://www.galloromeinsmuseum.be/,1,socle,"fr,nl"
+Belgique,Musées et sites,Musée royal de Mariemont,https://www.musee-mariemont.be/,2,socle,"fr,nl"
+Belgique,Musées et sites,"Préhistomuseum, Ramioul",https://www.prehisto.museum/,2,socle,"fr,nl"
+Belgique,Musées et sites,"Espace gallo-romain, Ath",https://www.espacegalloromain.be/,2,socle,"fr,nl"
+Belgique,Musées et sites,"Malagne, archéoparc de Rochefort",https://www.malagne.be/,2,socle,"fr,nl"
+Belgique,Service territorial,"Raakvlak, archéologie de Bruges et environs",https://www.raakvlak.be/,1,socle,"fr,nl"
+Belgique,Service territorial,Archéologie de la ville de Gand,https://stad.gent/nl/cultuur-vrije-tijd/cultuur/de-zwarte-doos,1,socle,"fr,nl"
+Belgique,Service territorial,Archéologie de la ville d'Anvers,https://www.antwerpen.be/info/archeologie,2,socle,"fr,nl"
+Belgique,Revues et sociétés savantes,Forum Vlaamse Archeologie,https://www.vlaamsearcheologie.be/,2,socle,"fr,nl"
+Belgique,Recherche et universités,"Universiteit Gent, département d'archéologie",https://www.archaeology.ugent.be/,1,socle,"fr,nl"
+Belgique,Recherche et universités,"Université libre de Bruxelles, CReA-Patrimoine",https://crea.ulb.be/,1,socle,"fr,nl"
+Belgique,Recherche et universités,"Vrije Universiteit Brussel, AMGC",https://amgc.research.vub.be/,3,socle,"fr,nl"
+Belgique,Recherche et universités,Université de Liège,https://www.news.uliege.be/,3,socle,"fr,nl"
+Biélorussie,Recherche et universités,"Institut d'histoire, Académie des sciences",https://history.by/,1,socle,"be,ru"
+Biélorussie,Musées et sites,Musée national d'histoire du Bélarus,https://histmuseum.by/,2,socle,"be,ru"
+Bosnie-Herzégovine,Musées et sites,Zemaljski muzej Bosne i Hercegovine,https://www.zemaljskimuzej.ba/,1,socle,"bs,hr,sr"
+Bosnie-Herzégovine,Autorité nationale,Zavod za zaštitu spomenika (Fédération),https://fmks.gov.ba/,2,socle,"bs,hr,sr"
+Bosnie-Herzégovine,Autorité nationale,Commission pour la préservation des monuments nationaux,https://kons.gov.ba/,1,socle,"bs,hr,sr"
+Bosnie-Herzégovine,Musées et sites,Muzej Republike Srpske,https://muzejrs.com/,2,socle,"bs,hr,sr"
+Bosnie-Herzégovine,Recherche et universités,Centar za balkanološka ispitivanja ANUBiH,https://www.anubih.ba/,2,socle,"bs,hr,sr"
+Bosnie-Herzégovine,Autorité nationale,Republički zavod za zaštitu kulturno-istorijskog nasljeđa (Republika Srpska),https://nasljedje.org/,1,socle,"bs,hr,sr"
+Bulgarie,Recherche et universités,Institut national d'archéologie avec musée (NAIM-BAS),https://naim.bg/,1,socle,bg
+Bulgarie,Musées et sites,"Musée national d'histoire, Sofia",https://historymuseum.org/,1,socle,bg
+Bulgarie,Autorité nationale,Institut national du patrimoine culturel immobilier (NINKN),https://ninkn.bg/,1,socle,bg
+Bulgarie,Musées et sites,Musée archéologique régional de Plovdiv,https://ramplovdiv.com/,1,socle,bg
+Bulgarie,Musées et sites,Musée d'histoire de Varna,https://www.museumvarna.com/,1,socle,bg
+Bulgarie,Musées et sites,Musée d'histoire de Bourgas,https://www.burgasmuseums.bg/,1,socle,bg
+Bulgarie,Musées et sites,Musée d'histoire de Sofia,https://www.sofiahistorymuseum.bg/,1,socle,bg
+Bulgarie,Musées et sites,Musée d'histoire de Veliko Tarnovo,https://www.museumvt.com/,1,socle,bg
+Bulgarie,Musées et sites,Musée d'histoire de Roussé,https://www.museumruse.com/,2,socle,bg
+Bulgarie,Musées et sites,Musée d'histoire de Stara Zagora,https://rimstz.eu/,2,socle,bg
+Bulgarie,Musées et sites,Musée d'histoire de Pleven,https://rim-pleven.com/,3,socle,bg
+Bulgarie,Musées et sites,"Centre d'archéologie subaquatique, Sozopol",https://www.cua-sozopol.com/,1,socle,bg
+Bulgarie,Recherche et universités,Université de Sofia Saint-Clément-d'Ohrid,https://www.uni-sofia.bg/,3,socle,bg
+Bulgarie,Recherche et universités,"Nouvelle université bulgare, archéologie",https://archaeology.nbu.bg/,2,socle,bg
+Bulgarie,Revues et sociétés savantes,Archaeologia Bulgarica,https://www.archaeologia-bulgarica.com/,3,socle,bg
+Bulgarie,Recherche et universités,Académie bulgare des sciences,https://www.bas.bg/,2,socle,bg
+Bulgarie,Revues et sociétés savantes,"Be-JA, Bulgarian e-Journal of Archaeology",https://be-ja.org/,2,socle,bg
+Chypre,Autorité nationale,Département des Antiquités,https://www.gov.cy/en/da/,1,socle,el
+Chypre,Autorité nationale,Bureau de presse (PIO),https://www.pio.gov.cy/,1,socle,el
+Chypre,Recherche et universités,"Unité de recherche archéologique, Université de Chypre",https://www.ucy.ac.cy/aru/,1,socle,el
+Chypre,Recherche et universités,"Cyprus Institute, STARC",https://www.cyi.ac.cy/,1,socle,el
+Chypre,Instituts étrangers,Cyprus American Archaeological Research Institute (CAARI),https://caari.org/,1,socle,el
+Chypre,Musées et sites,Fondation Pierides,https://www.pieridesfoundation.com.cy/,3,socle,el
+Chypre,Musées et sites,Fondation culturelle de la Banque de Chypre,https://www.boccf.org/,3,socle,el
+Croatie,Recherche et universités,Institut za arheologiju,https://www.iarh.hr/,1,socle,hr
+Croatie,Musées et sites,Arheološki muzej u Zagrebu,https://www.amz.hr/,1,socle,hr
+Croatie,Musées et sites,Arheološki muzej u Splitu,https://www.armus.hr/,1,socle,hr
+Croatie,Musées et sites,Arheološki muzej Zadar,https://amzd.hr/,1,socle,hr
+Croatie,Musées et sites,Arheološki muzej Istre,https://www.ami-pula.hr/,1,socle,hr
+Croatie,Musées et sites,Muzej hrvatskih arheoloških spomenika,https://www.mhas-split.hr/,1,socle,hr
+Croatie,Autorité nationale,Hrvatski restauratorski zavod,https://www.hrz.hr/,1,socle,hr
+Croatie,Musées et sites,Arheološki muzej Narona,https://www.a-m-narona.hr/,2,socle,hr
+Croatie,Musées et sites,Arheološki muzej Osijek,https://amo.hr/,1,socle,hr
+Croatie,Musées et sites,Muzej krapinskih neandertalaca,https://www.mhz.hr/,2,socle,hr
+Croatie,Musées et sites,Muzej antičkog stakla,https://www.mas-zadar.hr/,3,socle,hr
+Croatie,Musées et sites,Muzej vučedolske kulture,https://vucedol.hr/,2,socle,hr
+Croatie,Recherche et universités,"Filozofski fakultet Zagreb, Odsjek za arheologiju",https://arheo.ffzg.unizg.hr/,1,socle,hr
+Croatie,Recherche et universités,"Sveučilište u Zadru, Odjel za arheologiju",https://arheologija.unizd.hr/,1,socle,hr
+Croatie,Revues et sociétés savantes,Hrvatsko arheološko društvo,https://www.hrvatskoarheoloskodrustvo.hr/,2,socle,hr
+Croatie,Musées et sites,Međunarodni centar za podvodnu arheologiju,https://icua.hr/,1,socle,hr
+Danemark,Autorité nationale,Slots- og Kulturstyrelsen,https://slks.dk/,1,socle,da
+Danemark,Musées et sites,Nationalmuseet,https://natmus.dk/,1,socle,da
+Danemark,Musées et sites,Moesgaard Museum,https://www.moesgaardmuseum.dk/,1,socle,da
+Danemark,Musées et sites,"Vikingeskibsmuseet, Roskilde",https://www.vikingeskibsmuseet.dk/,1,socle,da
+Danemark,Musées et sites,ROMU,https://romu.dk/,1,socle,da
+Danemark,Musées et sites,Museum Sydøstdanmark,https://www.museerne.dk/,1,socle,da
+Danemark,Musées et sites,Museum Sønderjylland,https://msj.dk/,1,socle,da
+Danemark,Musées et sites,Odense Bys Museer (Museum Odense),https://museumodense.dk/,1,socle,da
+Danemark,Musées et sites,Sydvestjyske Museer,https://musvest.dk/,1,socle,da
+Danemark,Musées et sites,Nordjyske Museer,https://nordjyskemuseer.dk/,1,socle,da
+Danemark,Musées et sites,Viborg Museum,https://viborgmuseum.dk/,2,socle,da
+Danemark,Musées et sites,VejleMuseerne,https://www.vejlemuseerne.dk/,1,socle,da
+Danemark,Musées et sites,Museum Midtjylland,https://museummidtjylland.dk/,2,socle,da
+Danemark,Musées et sites,Museum Lolland-Falster,https://museumlollandfalster.dk/,1,socle,da
+Danemark,Musées et sites,Museum Nordsjælland,https://museumns.dk/,2,socle,da
+Danemark,Musées et sites,Museum Vestsjælland,https://vestmuseum.dk/,2,socle,da
+Danemark,Musées et sites,Københavns Museum,https://cphmuseum.kk.dk/,1,socle,da
+Danemark,Musées et sites,Bornholms Museum,https://www.bornholmsmuseum.dk/,1,socle,da
+Danemark,Musées et sites,Museum Silkeborg,https://museumsilkeborg.dk/,2,socle,da
+Danemark,Musées et sites,Langelands Museum,https://langelandsmuseum.dk/,3,socle,da
+Danemark,Musées et sites,ARKVEST,https://ringkobingfjordmuseer.dk/,2,socle,da
+Danemark,Musées et sites,Horsens Museum,https://horsensmuseum.dk/,3,socle,da
+Danemark,Recherche et universités,"Aarhus Universitet, archéologie",https://cas.au.dk/,2,socle,da
+Danemark,Recherche et universités,"Københavns Universitet, Saxo-Instituttet",https://saxo.ku.dk/,2,socle,da
+Danemark,Revues et sociétés savantes,Jysk Arkæologisk Selskab,https://jyskarkaeologiskselskab.dk/,3,socle,da
+Danemark,Revues et sociétés savantes,Danmarks Oldtid / Skalk,https://skalk.dk/,2,socle,da
+Estonie,Autorité nationale,Muinsuskaitseamet,https://www.muinsuskaitseamet.ee/,1,socle,et
+Estonie,Recherche et universités,"Université de Tartu, histoire et archéologie",https://ajaloo-arheoloogia.ut.ee/,1,socle,et
+Estonie,Recherche et universités,"Université de Tallinn, collection archéologique",https://www.tlu.ee/,2,socle,et
+Estonie,Musées et sites,Eesti Ajaloomuuseum,https://www.ajaloomuuseum.ee/,2,socle,et
+Estonie,Musées et sites,Eesti Meremuuseum,https://meremuuseum.ee/,1,socle,et
+Estonie,Revues et sociétés savantes,Estonian Journal of Archaeology,https://kirj.ee/estonian-journal-of-archaeology/,2,socle,et
+Estonie,Revues et sociétés savantes,Archaeological Fieldwork in Estonia,https://www.arheoloogia.ee/,2,socle,et
+Estonie,Recherche et universités,ERR Novaator,https://novaator.err.ee/,3,socle,et
+Finlande,Autorité nationale,Museovirasto,https://www.museovirasto.fi/fi/ajankohtaista,1,socle,fi
+Finlande,Musées et sites,Kansallismuseo,https://www.suomenkansallismuseo.fi/,1,socle,fi
+Finlande,Recherche et universités,"Université d'Helsinki, archéologie",https://www.helsinki.fi/en/archaeology,2,socle,fi
+Finlande,Recherche et universités,Université de Turku,https://www.utu.fi/fi/ajankohtaista,2,socle,fi
+Finlande,Recherche et universités,Université d'Oulu,https://www.oulu.fi/fi,2,socle,fi
+Finlande,Revues et sociétés savantes,Suomen arkeologinen seura,https://www.sarks.fi/,1,socle,fi
+Finlande,Musées et sites,Aboa Vetus Ars Nova,https://avan.fi/,1,socle,fi
+Finlande,Musées et sites,"Siida, musée sami",https://siida.fi/,2,socle,fi
+Finlande,Musées et sites,Ålands kulturhistoriska museum,https://www.museum.ax/,2,socle,fi
+Finlande,Musées et sites,Pirkanmaan maakuntamuseo,https://www.vapriikki.fi/,3,socle,fi
+Finlande,Revues et sociétés savantes,Kalmistopiiri,https://kalmistopiiri.fi/,3,socle,fi
+Géorgie,Autorité nationale,Agence nationale pour la préservation du patrimoine culturel,https://heritagesites.ge/,1,socle,ka
+Géorgie,Musées et sites,Musée national géorgien,https://museum.ge/,1,socle,ka
+Géorgie,Recherche et universités,Université d'État de Tbilissi,https://www.tsu.ge/,3,socle,ka
+Grèce,Autorité nationale,"Ministère de la Culture, communiqués",https://www.culture.gov.gr/el/Information/SitePages/view.aspx,1,socle,el
+Grèce,Musées et sites,"Musée national archéologique, Athènes",https://www.namuseum.gr/,1,socle,el
+Grèce,Musées et sites,Musée de l'Acropole,https://www.theacropolismuseum.gr/,1,socle,el
+Grèce,Musées et sites,Musée archéologique de Thessalonique,https://www.amth.gr/,1,socle,el
+Grèce,Musées et sites,Musée archéologique d'Héraklion,https://heraklionmuseum.gr/,1,socle,el
+Grèce,Musées et sites,Musée de la civilisation byzantine,https://mbp.gr/,2,socle,el
+Grèce,Revues et sociétés savantes,Société archéologique d'Athènes,https://www.archetai.gr/,1,socle,el
+Grèce,Revues et sociétés savantes,Archaiologia Online,https://www.archaiologia.gr/,1,socle,el
+Grèce,Recherche et universités,"Université Aristote, école d'histoire et d'archéologie",https://www.hist.auth.gr/,2,socle,el
+Grèce,Recherche et universités,"Université d'Athènes, histoire et archéologie",https://www.arch.uoa.gr/,2,socle,el
+Grèce,Recherche et universités,"Université de Crète, histoire et archéologie",https://www.history-archaeology.uoc.gr/,2,socle,el
+Grèce,Recherche et universités,Université d'Ioannina,https://hist-arch.uoi.gr/,3,socle,el
+Grèce,Instituts étrangers,American School of Classical Studies at Athens,https://www.ascsa.edu.gr/,1,socle,el
+Grèce,Instituts étrangers,Institut suédois d'Athènes,https://www.sia.gr/,2,socle,el
+Grèce,Instituts étrangers,École suisse d'archéologie en Grèce,https://www.esag.swiss/,1,socle,el
+Grèce,Instituts étrangers,Institut autrichien d'Athènes,https://www.oeaw.ac.at/oeai/standorte/athen,3,socle,el
+Grèce,Instituts étrangers,Institut norvégien d'Athènes,https://www.norwinst.gr/,3,socle,el
+Grèce,Instituts étrangers,Institut finlandais d'Athènes,https://www.finninstitute.gr/,3,socle,el
+Grèce,Instituts étrangers,Institut irlandais d'études helléniques,https://www.iihsa.ie/,3,socle,el
+Grèce,Instituts étrangers,Institut néerlandais d'Athènes,https://www.nia.gr/,3,socle,el
+Grèce,Recherche et universités,"FORTH, Institut d'études méditerranéennes",https://www.ims.forth.gr/,1,socle,el
+Grèce,Recherche et universités,"Fondation nationale de la recherche, Institut d'histoire",https://www.eie.gr/,2,socle,el
+Grèce,Musées et sites,Musée d'art cycladique,https://cycladic.gr/,2,socle,el
+Grèce,Musées et sites,Musée Benaki,https://www.benaki.org/,3,socle,el
+Grèce,Musées et sites,Musée des tombes royales d'Aigai,https://www.aigai.gr/,1,socle,el
+Hongrie,Musées et sites,Magyar Nemzeti Múzeum,https://mnm.hu/,1,socle,hu
+Hongrie,Autorité nationale,"Magyar Nemzeti Múzeum, Nemzeti Régészeti Intézet",https://nri.mnm.hu/,1,socle,hu
+Hongrie,Recherche et universités,"ELTE, institut des sciences archéologiques",https://regeszet.elte.hu/,1,socle,hu
+Hongrie,Recherche et universités,"HUN-REN, institut d'archéologie",https://ri.abtk.hu/,1,socle,hu
+Hongrie,Musées et sites,Budapesti Történeti Múzeum,https://www.btm.hu/,1,socle,hu
+Hongrie,Musées et sites,Aquincumi Múzeum,https://www.aquincum.hu/,1,socle,hu
+Hongrie,Musées et sites,"Móra Ferenc Múzeum, Szeged",https://moramuzeum.hu/,1,socle,hu
+Hongrie,Musées et sites,"Déri Múzeum, Debrecen",https://www.derimuzeum.hu/,1,socle,hu
+Hongrie,Musées et sites,Ferenczy Múzeumi Centrum,https://femuz.hu/,2,socle,hu
+Hongrie,Musées et sites,"Herman Ottó Múzeum, Miskolc",https://www.hermuz.hu/,1,socle,hu
+Hongrie,Musées et sites,"Janus Pannonius Múzeum, Pécs",https://jpm.hu/,1,socle,hu
+Hongrie,Musées et sites,"Szent István Király Múzeum, Székesfehérvár",https://szikm.hu/,1,socle,hu
+Hongrie,Musées et sites,"Laczkó Dezső Múzeum, Veszprém",https://www.ldm.hu/,2,socle,hu
+Hongrie,Musées et sites,"Savaria Múzeum, Szombathely",https://savariamuseum.hu/,2,socle,hu
+Hongrie,Musées et sites,"Wosinsky Mór Múzeum, Szekszárd",https://wmmm.hu/,2,socle,hu
+Hongrie,Musées et sites,"Damjanich János Múzeum, Szolnok",https://djm.hu/,2,socle,hu
+Hongrie,Musées et sites,"Dobó István Vármúzeum, Eger",https://www.egrivar.hu/,2,socle,hu
+Hongrie,Musées et sites,"Rippl-Rónai Múzeum, Kaposvár",https://www.smmi.hu/,3,socle,hu
+Hongrie,Musées et sites,"Göcseji Múzeum, Zalaegerszeg",https://zegimuzeumok.hu/,3,socle,hu
+Hongrie,Musées et sites,"Jósa András Múzeum, Nyíregyháza",https://josamuzeum.hu/,2,socle,hu
+Hongrie,Revues et sociétés savantes,Magyar Régészet,https://www.magyarregeszet.hu/,1,socle,hu
+Hongrie,Revues et sociétés savantes,Ásatás / Régészet portail,https://regeszet.org.hu/,2,socle,hu
+Islande,Autorité nationale,Minjastofnun Íslands,https://www.minjastofnun.is/,1,socle,is
+Islande,Musées et sites,Þjóðminjasafn Íslands,https://www.thjodminjasafn.is/,1,socle,is
+Islande,Opérateurs de fouilles,Fornleifastofnun Íslands,https://fornleif.is/,1,socle,is
+Islande,Opérateurs de fouilles,Antikva,https://www.antikva.is/,3,socle,is
+Islande,Recherche et universités,Université d'Islande,https://www.hi.is/,3,socle,is
+Islande,Musées et sites,Borgarsögusafn Reykjavíkur,https://borgarsogusafn.is/,1,socle,is
+Kosovo,Autorité nationale,Conseil du patrimoine culturel du Kosovo,https://kktk.rks-gov.net/,1,socle,"sq,sr"
+Kosovo,Autorité nationale,Institut archéologique du Kosovo,https://www.iakosova.org/,1,socle,"sq,sr"
+Kosovo,Musées et sites,Musée du Kosovo,http://www.muzeu-rks.org/,1,socle,"sq,sr"
+Lettonie,Autorité nationale,Nacionālā kultūras mantojuma pārvalde,https://www.nkmp.gov.lv/,1,socle,lv
+Lettonie,Musées et sites,Latvijas Nacionālais vēstures muzejs,https://lnvm.gov.lv/,1,socle,lv
+Lettonie,Recherche et universités,"Université de Lettonie, Institut d'histoire",https://www.lvi.lu.lv/,1,socle,lv
+Lettonie,Musées et sites,Rīgas vēstures un kuģniecības muzejs,https://www.rigamuz.lv/,2,socle,lv
+Lettonie,Musées et sites,Turaidas muzejrezervāts,https://tmr.gov.lv/,2,socle,lv
+Lettonie,Musées et sites,"Āraiši, parc archéologique",https://www.araisi.com/,2,socle,lv
+Lettonie,Musées et sites,Cēsu muzejs,https://cesumuzejs.lv/,3,socle,lv
+Lettonie,Revues et sociétés savantes,"Arheologi.lv, société des archéologues",https://www.arheologubiedriba.lv/,2,socle,lv
+Liechtenstein,Autorité nationale,"Amt für Kultur, Archäologie",https://www.llv.li/de/landesverwaltung/amt-fuer-kultur,1,socle,de
+Liechtenstein,Musées et sites,Liechtensteinisches Landesmuseum,https://www.landesmuseum.li/,1,socle,de
+Liechtenstein,Revues et sociétés savantes,Historischer Verein für das Fürstentum Liechtenstein,https://www.historischerverein.li/,3,socle,de
+Lituanie,Autorité nationale,Kultūros paveldo departamentas,https://kpd.lrv.lt/,1,socle,lt
+Lituanie,Musées et sites,Lietuvos nacionalinis muziejus,https://lnm.lt/,1,socle,lt
+Lituanie,Musées et sites,Valdovų rūmai,https://www.valdovurumai.lt/,1,socle,lt
+Lituanie,Musées et sites,Kernavės archeologinės vietovės muziejus,https://www.kernave.org/,1,socle,lt
+Lituanie,Recherche et universités,Lietuvos istorijos institutas,https://www.istorija.lt/,1,socle,lt
+Lituanie,Recherche et universités,"Université de Vilnius, archéologie",https://www.if.vu.lt/,2,socle,lt
+Lituanie,Recherche et universités,"Université de Klaipėda, institut d'histoire et d'archéologie de la Baltique",https://www.ku.lt/briai,1,socle,lt
+Lituanie,Musées et sites,Trakų istorijos muziejus,https://trakaimuziejus.lt/,2,socle,lt
+Lituanie,Musées et sites,Mažosios Lietuvos istorijos muziejus,https://www.mlimuziejus.lt/,2,socle,lt
+Lituanie,Revues et sociétés savantes,Lietuvos archeologijos draugija,https://lad.lt/,2,socle,lt
+Lituanie,Revues et sociétés savantes,Archaeologia Baltica,https://e-journals.ku.lt/journal/AB,3,socle,lt
+Luxembourg,Autorité nationale,Institut national de recherches archéologiques (INRA),https://inra.public.lu/,1,socle,"fr,lb,de"
+Luxembourg,Musées et sites,Nationalmusée um Fëschmaart (MNAHA),https://www.mnaha.lu/,1,socle,"fr,lb,de"
+Luxembourg,Autorité nationale,Institut national pour le patrimoine architectural (INPA),https://inpa.public.lu/,2,socle,"fr,lb,de"
+Luxembourg,Recherche et universités,Université du Luxembourg,https://www.uni.lu/,3,socle,"fr,lb,de"
+Luxembourg,Revues et sociétés savantes,Georges Kayser Altertumsfuerscher,https://www.gka.lu/,3,socle,"fr,lb,de"
+Luxembourg,Musées et sites,Lëtzebuerg City Museum,https://citymuseum.lu/,3,socle,"fr,lb,de"
+Macédoine du Nord,Autorité nationale,Uprava za zaštita na kulturnoto nasledstvo,https://uzkn.gov.mk/,1,socle,mk
+Macédoine du Nord,Musées et sites,Musée archéologique de Macédoine du Nord,https://amm.org.mk/,1,socle,mk
+Macédoine du Nord,Musées et sites,"Stobi, institution nationale",https://www.stobi.mk/,1,socle,mk
+Macédoine du Nord,Musées et sites,Institut et musée de Bitola,https://muzejbitola.mk/,2,socle,mk
+Macédoine du Nord,Musées et sites,Musée de la ville de Skopje,http://www.mgs.org.mk/,1,socle,mk
+Macédoine du Nord,Musées et sites,Musée d'Ohrid,https://muzejohrid.mk/,1,socle,mk
+Macédoine du Nord,Recherche et universités,"Université Saints-Cyrille-et-Méthode, faculté de philosophie",https://fzf.ukim.edu.mk/,3,socle,mk
+Malte,Autorité nationale,Heritage Malta,https://heritagemalta.mt/news/,1,socle,"en,mt"
+Malte,Autorité nationale,Superintendence of Cultural Heritage,https://culture.gov.mt/en/culturalheritage/,1,socle,"en,mt"
+Malte,Recherche et universités,"Université de Malte, département de classiques et d'archéologie",https://www.um.edu.mt/arts/classics-archaeology,1,socle,"en,mt"
+Malte,Revues et sociétés savantes,Archaeological Society Malta,https://archsoc.org.mt/,2,socle,"en,mt"
+Malte,Revues et sociétés savantes,Din l-Art Ħelwa,https://dinlarthelwa.org/,3,socle,"en,mt"
+Moldavie,Autorité nationale,Agence nationale d'archéologie,https://ana.md/,1,socle,ro
+Moldavie,Musées et sites,Musée national d'histoire de Moldavie,https://nationalmuseum.md/,1,socle,ro
+Moldavie,Recherche et universités,Institut du patrimoine culturel,https://ich.md/,1,socle,ro
+Moldavie,Recherche et universités,Université d'État de Moldavie,https://usm.md/,3,socle,ro
+Monaco,Musées et sites,Musée d'anthropologie préhistorique de Monaco,https://map.gouv.mc/,1,socle,fr
+Monaco,Autorité nationale,"Gouvernement princier, actualités",https://www.gouv.mc/Action-Gouvernementale,3,socle,fr
+Monténégro,Autorité nationale,Administration pour la protection des biens culturels,https://www.gov.me/uzkd,1,socle,"sr,hr"
+Monténégro,Musées et sites,Musée national du Monténégro,https://narodnimuzej.me/,1,socle,"sr,hr"
+Monténégro,Musées et sites,Musées de Budva,https://www.mgbudva.me/,2,socle,"sr,hr"
+Monténégro,Musées et sites,Musées et galeries de Podgorica,https://www.pgmuzeji.me/,2,socle,"sr,hr"
+Monténégro,Recherche et universités,Université du Monténégro,https://www.ucg.ac.me/,3,socle,"sr,hr"
+Norvège,Autorité nationale,Riksantikvaren,https://riksantikvaren.no/,1,socle,nb
+Norvège,Recherche et universités,"NIKU, institut norvégien de recherche sur le patrimoine",https://www.niku.no/,1,socle,nb
+Norvège,Musées et sites,"Kulturhistorisk museum, Oslo",https://www.khm.uio.no/,1,socle,nb
+Norvège,Musées et sites,NTNU Vitenskapsmuseet,https://www.ntnu.no/museum,1,socle,nb
+Norvège,Musées et sites,Universitetsmuseet i Bergen,https://www.uib.no/universitetsmuseet,1,socle,nb
+Norvège,Musées et sites,"Arkeologisk museum, Stavanger",https://www.uis.no/nb/arkeologisk-museum,1,socle,nb
+Norvège,Musées et sites,"Norges arktiske universitetsmuseum, Tromsø",https://uit.no/tmu,1,socle,nb
+Norvège,Musées et sites,Norsk Maritimt Museum,https://marmuseum.no/,1,socle,nb
+Norvège,Musées et sites,Stavanger maritime museum (MUST),https://www.stavangermuseum.no/,3,socle,nb
+Norvège,Revues et sociétés savantes,"Norark, portail de l'archéologie norvégienne",https://www.norark.no/,1,socle,nb
+Norvège,Revues et sociétés savantes,Norsk Arkeologisk Selskap,https://arkeologi.no/,1,socle,nb
+Norvège,Recherche et universités,"Forskning.no, archéologie",https://www.forskning.no/,1,socle,nb
+Norvège,Musées et sites,Lofotr Vikingmuseum,https://www.lofotr.no/,2,socle,nb
+Norvège,Musées et sites,Museum Vest / Alta Museum,https://www.altamuseum.no/,2,socle,nb
+Norvège,Service territorial,"Innlandet fylkeskommune, Secrets of the Ice",https://secretsoftheice.com/,1,socle,nb
+Norvège,Service territorial,Vestfold fylkeskommune,https://www.vestfoldfylke.no/,2,socle,nb
+Norvège,Musées et sites,Midgard vikingsenter,https://vestfoldmuseene.no/,2,socle,nb
+Pays-Bas,Autorité nationale,Rijksdienst voor het Cultureel Erfgoed,https://www.cultureelerfgoed.nl/actueel,1,socle,nl
+Pays-Bas,Musées et sites,Rijksmuseum van Oudheden,https://www.rmo.nl/,1,socle,nl
+Pays-Bas,Recherche et universités,"Universiteit Leiden, faculté d'archéologie",https://www.universiteitleiden.nl/en/archaeology,1,socle,nl
+Pays-Bas,Recherche et universités,"Rijksuniversiteit Groningen, institut d'archéologie",https://www.rug.nl/let/organization/vakgebied/archeologie/,1,socle,nl
+Pays-Bas,Recherche et universités,"Universiteit van Amsterdam, ACASA",https://acasa.uva.nl/,1,socle,nl
+Pays-Bas,Recherche et universités,Vrije Universiteit Amsterdam,https://vu.nl/nl/nieuws,3,socle,nl
+Pays-Bas,Musées et sites,Huis van Hilde,https://www.huisvanhilde.nl/,1,socle,nl
+Pays-Bas,Musées et sites,Archeon,https://www.archeon.nl/,2,socle,nl
+Pays-Bas,Musées et sites,Drents Museum,https://drentsmuseum.nl/,1,socle,nl
+Pays-Bas,Musées et sites,Valkhof Museum,https://www.valkhof.nl/,1,socle,nl
+Pays-Bas,Musées et sites,"Thermenmuseum, Heerlen",https://www.hetromeinsmuseum.nl/,1,socle,nl
+Pays-Bas,Revues et sociétés savantes,"AWN, Nederlandse Archeologievereniging",https://www.awn-archeologie.nl/,1,socle,nl
+Pays-Bas,Revues et sociétés savantes,Archeologie Online,https://www.archeologieonline.nl/nieuws,1,socle,nl
+Pays-Bas,Revues et sociétés savantes,Stichting voor de Nederlandse Archeologie (SNA),https://www.sna-archeologie.nl/,2,socle,nl
+Pays-Bas,Revues et sociétés savantes,Erfgoedstem,https://erfgoedstem.nl/,2,socle,nl
+Pays-Bas,Service territorial,Archéologie de la ville de Rotterdam (BOOR),https://www.rotterdam.nl/archeologie,1,socle,nl
+Pays-Bas,Service territorial,Archéologie de la ville d'Amsterdam,https://www.amsterdam.nl/kunst-cultuur/monumenten/archeologie/,1,socle,nl
+Pays-Bas,Service territorial,Archéologie de La Haye,https://www.denhaag.nl/nl/archeologie/,2,socle,nl
+Pays-Bas,Service territorial,Archéologie de la ville d'Utrecht,https://www.utrecht.nl/wonen-en-leven/bouwen/bouwprojecten-en-stedelijke-ontwikkeling/archeologie,2,socle,nl
+Pays-Bas,Service territorial,Archeologie West-Friesland,https://www.archeologiewestfriesland.nl/,1,socle,nl
+Pays-Bas,Opérateurs de fouilles,ADC ArcheoProjecten,https://www.archeologie.nl/,1,socle,nl
+Pays-Bas,Opérateurs de fouilles,RAAP,https://www.raap.nl/,1,socle,nl
+Pays-Bas,Opérateurs de fouilles,BAAC,https://www.baac.nl/,2,socle,nl
+Pays-Bas,Opérateurs de fouilles,Archol,https://archol.nl/,2,socle,nl
+Pays-Bas,Opérateurs de fouilles,Archeologisch Dienstencentrum / Transect,https://www.transect.nl/,3,socle,nl
+Pays-Bas,Opérateurs de fouilles,Antea Group Archeologie,https://anteagroup.nl/,3,socle,nl
+Pays-Bas,Revues et sociétés savantes,"PAN, Portable Antiquities of the Netherlands",https://portable-antiquities.nl/,2,socle,nl
+Pologne,Autorité nationale,Narodowy Instytut Dziedzictwa,https://nid.pl/,1,socle,pl
+Pologne,Musées et sites,"Państwowe Muzeum Archeologiczne, Varsovie",https://www.pma.pl/,1,socle,pl
+Pologne,Recherche et universités,Instytut Archeologii i Etnologii PAN,https://iaepan.edu.pl/,1,socle,pl
+Pologne,Revues et sociétés savantes,"Nauka w Polsce (PAP), archéologie",https://naukawpolsce.pl/,1,socle,pl
+Pologne,Revues et sociétés savantes,Archeowieści,https://archeowiesci.pl/,1,socle,pl
+Pologne,Revues et sociétés savantes,Archeologia Żywa,https://archeologia.com.pl/,1,socle,pl
+Pologne,Musées et sites,Muzeum Archeologiczne w Biskupinie,https://www.biskupin.pl/,1,socle,pl
+Pologne,Musées et sites,Muzeum Archeologiczne w Poznaniu,https://www.muzarp.poznan.pl/,1,socle,pl
+Pologne,Musées et sites,Muzeum Archeologiczne w Krakowie,https://ma.krakow.pl/,1,socle,pl
+Pologne,Musées et sites,Muzeum Archeologiczne w Gdańsku,https://archeologia.pl/,1,socle,pl
+Pologne,Musées et sites,Muzeum Archeologiczne i Etnograficzne w Łodzi,https://maie.lodz.pl/,1,socle,pl
+Pologne,Musées et sites,Muzeum Narodowe Morskie w Gdańsku,https://nmm.pl/,1,socle,pl
+Pologne,Recherche et universités,"Uniwersytet Warszawski, faculté d'archéologie",https://www.archeologia.uw.edu.pl/,1,socle,pl
+Pologne,Recherche et universités,Centrum Archeologii Śródziemnomorskiej UW,https://pcma.uw.edu.pl/,1,socle,pl
+Pologne,Recherche et universités,"Uniwersytet Jagielloński, institut d'archéologie",https://archeo.uj.edu.pl/,1,socle,pl
+Pologne,Recherche et universités,"Uniwersytet Adama Mickiewicza, faculté d'archéologie",https://archeo.amu.edu.pl/,1,socle,pl
+Pologne,Recherche et universités,"Uniwersytet Mikołaja Kopernika, institut d'archéologie",https://www.archeologia.umk.pl/,1,socle,pl
+Pologne,Recherche et universités,"Uniwersytet Wrocławski, institut d'archéologie",https://archeo.uni.wroc.pl/,1,socle,pl
+Pologne,Recherche et universités,"Uniwersytet Łódzki, institut d'archéologie",https://archeologia.uni.lodz.pl/,2,socle,pl
+Pologne,Recherche et universités,UMCS Lublin,https://www.umcs.pl/,3,socle,pl
+Pologne,Autorité nationale,"Wojewódzki Urząd Ochrony Zabytków, Lublin",https://www.wkz.lublin.pl/,1,socle,pl
+Pologne,Autorité nationale,"Wojewódzki Urząd Ochrony Zabytków, Varsovie",https://www.mwkz.pl/,1,socle,pl
+Pologne,Autorité nationale,"Wojewódzki Urząd Ochrony Zabytków, Gdańsk",https://www.ochronazabytkow.gda.pl/,1,socle,pl
+Pologne,Autorité nationale,"Wojewódzki Urząd Ochrony Zabytków, Cracovie",https://www.wuoz.malopolska.pl/,1,socle,pl
+Pologne,Autorité nationale,"Wojewódzki Urząd Ochrony Zabytków, Toruń",https://www.torun.wkz.gov.pl/,2,socle,pl
+Pologne,Autorité nationale,"Wojewódzki Urząd Ochrony Zabytków, Olsztyn",https://wuoz.olsztyn.pl/,2,socle,pl
+Pologne,Autorité nationale,"Wojewódzki Urząd Ochrony Zabytków, Wrocław",https://wosoz.ibip.wroc.pl/,2,socle,pl
+Pologne,Musées et sites,Zamek Królewski na Wawelu,https://wawel.krakow.pl/,2,socle,pl
+Pologne,Musées et sites,"Muzeum Początków Państwa Polskiego, Gniezno",https://mppp.pl/,1,socle,pl
+Pologne,Musées et sites,Muzeum Pierwszych Piastów na Lednicy,https://lednicamuzeum.pl/,1,socle,pl
+Pologne,Musées et sites,Muzeum w Grudziądzu,https://muzeum.grudziadz.pl/,3,socle,pl
+Portugal,Autorité nationale,"Património Cultural, I.P.",https://www.patrimoniocultural.gov.pt/,1,socle,pt
+Portugal,Autorité nationale,Museus e Monumentos de Portugal,https://www.museusemonumentos.pt/,1,socle,pt
+Portugal,Musées et sites,Museu Nacional de Arqueologia,https://www.museunacionalarqueologia.gov.pt/,1,socle,pt
+Portugal,Autorité nationale,Centro Nacional de Arqueologia Náutica e Subaquática (Portal do Arqueólogo),https://arqueologia.patrimoniocultural.pt/,1,socle,pt
+Portugal,Musées et sites,Museu e Parque Arqueológico do Côa,https://arte-coa.pt/,1,socle,pt
+Portugal,Musées et sites,Museu Nacional de Conímbriga,https://360.patrimoniocultural.gov.pt/en/explore/items/museu-nacional-de-conimbriga/,2,socle,pt
+Portugal,Musées et sites,"Museu D. Diogo de Sousa, Braga",https://www.museuddiogodesousa.gov.pt/,2,socle,pt
+Portugal,Musées et sites,Museu de Lisboa,https://www.museudelisboa.pt/,2,socle,pt
+Portugal,Musées et sites,Museu Arqueológico do Carmo,https://www.museuarqueologicodocarmo.pt/,1,socle,pt
+Portugal,Revues et sociétés savantes,Associação dos Arqueólogos Portugueses,https://www.arqueologos.pt/,1,socle,pt
+Portugal,Revues et sociétés savantes,Sindicato dos Trabalhadores de Arqueologia,https://starq.info/,2,socle,pt
+Portugal,Recherche et universités,"UNIARQ, Universidade de Lisboa",https://uniarq.net/,1,socle,pt
+Portugal,Recherche et universités,"ICArEHB, Universidade do Algarve",https://www.icarehb.com/,1,socle,pt
+Portugal,Recherche et universités,"Universidade do Minho, unité d'archéologie",https://www.uaum.uminho.pt/,1,socle,pt
+Portugal,Recherche et universités,"CEAACP, Coimbra et Mértola",https://www.uc.pt/fluc/ceaacp/,2,socle,pt
+Portugal,Recherche et universités,"HERCULES, Universidade de Évora",https://www.hercules.uevora.pt/,2,socle,pt
+Portugal,Musées et sites,Campo Arqueológico de Mértola,https://www.camertola.pt/,1,socle,pt
+Portugal,Revues et sociétés savantes,"Al-Madan, Centro de Arqueologia de Almada",https://www.caa.org.pt/,1,socle,pt
+Portugal,Revues et sociétés savantes,Sociedade Martins Sarmento,https://www.msarmento.org/,2,socle,pt
+Portugal,Opérateurs de fouilles,Era Arqueologia,https://www.era-arqueologia.pt/,1,socle,pt
+Portugal,Opérateurs de fouilles,Arqueologia e Património,https://arqueologiaepatrimonio.pt/,3,socle,pt
+Portugal,Opérateurs de fouilles,Neoépica,https://www.neoepica.pt/,3,socle,pt
+Portugal,Service territorial,"Açores, direction régionale de la culture",https://www.culturacores.azores.gov.pt/,2,socle,pt
+Roumanie,Autorité nationale,Institutul Național al Patrimoniului,https://patrimoniu.ro/,1,socle,ro
+Roumanie,Musées et sites,Muzeul Național de Istorie a României,https://www.mnir.ro/,1,socle,ro
+Roumanie,Recherche et universités,Institutul de Arheologie Vasile Pârvan,https://www.instarhparvan.ro/,1,socle,ro
+Roumanie,Recherche et universités,Institutul de Arheologie din Iași,https://arheo.ro/,1,socle,ro
+Roumanie,Recherche et universités,Institutul de Arheologie și Istoria Artei Cluj,https://institutarheologie-istoriaarteicj.ro/,1,socle,ro
+Roumanie,Musées et sites,Muzeul Național de Istorie a Transilvaniei,https://www.mnit.ro/,1,socle,ro
+Roumanie,Musées et sites,Muzeul Național de Istorie și Arheologie Constanța,https://www.minac.ro/,1,socle,ro
+Roumanie,Musées et sites,Muzeul Național al Unirii Alba Iulia,https://mnuai.ro/,1,socle,ro
+Roumanie,Musées et sites,Muzeul Civilizației Dacice și Romane Deva,https://www.mcdr.ro/,1,socle,ro
+Roumanie,Musées et sites,Muzeul Național Brukenthal,https://www.brukenthalmuseum.ro/,2,socle,ro
+Roumanie,Musées et sites,Muzeul Olteniei,https://muzeulolteniei.ro/,2,socle,ro
+Roumanie,Musées et sites,Muzeul Național al Banatului,https://muzeulbanatului.ro/,1,socle,ro
+Roumanie,Musées et sites,Muzeul Municipiului București,https://muzeulbucurestiului.ro/,1,socle,ro
+Roumanie,Musées et sites,Muzeul Județean Buzău,https://www.muzeubuzau.ro/,2,socle,ro
+Roumanie,Musées et sites,Muzeul Județean Prahova,https://www.histmuseumph.ro/,2,socle,ro
+Roumanie,Musées et sites,Complexul Muzeal Național Moldova Iași,https://palatulculturii.ro/,2,socle,ro
+Roumanie,Musées et sites,Complexul Muzeal Național Neamț,https://cmn-neamt.ro/,2,socle,ro
+Roumanie,Musées et sites,Muzeul Național al Bucovinei,https://muzeulbucovinei.ro/,2,socle,ro
+Roumanie,Musées et sites,ICEM Tulcea,https://www.icemtl.ro/,1,socle,ro
+Roumanie,Musées et sites,Muzeul Țării Crișurilor,https://mtariicrisurilor.ro/,2,socle,ro
+Roumanie,Revues et sociétés savantes,Cronica cercetărilor arheologice din România (cIMeC),https://cronica.cimec.ro/,2,socle,ro
+Roumanie,Recherche et universités,"Universitatea Babeș-Bolyai, histoire et philosophie",https://hiphi.ubbcluj.ro/,3,socle,ro
+Russie,Recherche et universités,"Institut d'archéologie, Académie des sciences de Russie",https://www.archaeolog.ru/,1,socle,ru
+Russie,Recherche et universités,"Institut d'histoire de la culture matérielle, Saint-Pétersbourg",https://www.archeo.ru/,1,socle,ru
+Russie,Musées et sites,Musée de l'Ermitage,https://www.hermitagemuseum.org/,1,socle,ru
+Russie,Musées et sites,"Musée historique d'État, Moscou",https://shm.ru/,1,socle,ru
+Russie,Recherche et universités,"Institut d'archéologie et d'ethnographie, Novossibirsk",https://archaeology.nsc.ru/,1,socle,ru
+Russie,Musées et sites,Musée-réserve de Novgorod,https://novgorodmuseum.ru/,1,socle,ru
+Russie,Musées et sites,Musée-réserve de Phanagorie,https://fanagoria.ru/,2,socle,ru
+Russie,Opérateurs de fouilles,Centre d'archéologie de Pskov,http://arheologpskov.ru,2,socle,ru
+Russie,Recherche et universités,"Université de Moscou, faculté d'histoire",https://www.hist.msu.ru/,3,socle,ru
+Russie,Autorité nationale,Département du patrimoine culturel de Moscou,https://www.mos.ru/dkn/,1,socle,ru
+Saint-Marin,Musées et sites,Musées d'État de Saint-Marin,https://www.museidistato.sm/,1,socle,it
+Saint-Marin,Recherche et universités,Université de Saint-Marin,https://www.unirsm.sm/,3,socle,it
+Serbie,Recherche et universités,"Arheološki institut, Belgrade",https://ai.ac.rs/,1,socle,sr
+Serbie,Autorité nationale,Republički zavod za zaštitu spomenika kulture,https://www.heritage.gov.rs/,1,socle,sr
+Serbie,Musées et sites,Narodni muzej Srbije,https://www.narodnimuzej.rs/,1,socle,sr
+Serbie,Musées et sites,Muzej grada Beograda,https://www.mgb.org.rs/,2,socle,sr
+Serbie,Musées et sites,Muzej Vojvodine,https://www.muzejvojvodine.org.rs/,1,socle,sr
+Serbie,Musées et sites,"Viminacium, parc archéologique",https://viminacium.org.rs/,1,socle,sr
+Serbie,Musées et sites,Muzej Srema,https://www.muzejsrema.com/,1,socle,sr
+Serbie,Musées et sites,Narodni muzej Niš,https://narodnimuzejnis.rs/,2,socle,sr
+Serbie,Musées et sites,Narodni muzej Zaječar (Felix Romuliana),https://www.muzejzajecar.org/,2,socle,sr
+Serbie,Recherche et universités,"Filozofski fakultet Beograd, archéologie",https://www.f.bg.ac.rs/arheologija,2,socle,sr
+Serbie,Revues et sociétés savantes,Srpsko arheološko društvo,https://arheologija.rs/,1,socle,sr
+Serbie,Recherche et universités,"BioSense, laboratoire BioArch",https://biosens.rs/,3,socle,sr
+Slovaquie,Recherche et universités,"Archeologický ústav SAV, Nitra",https://archeol.sav.sk/,1,socle,sk
+Slovaquie,Autorité nationale,Pamiatkový úrad SR,https://www.pamiatky.sk/,1,socle,sk
+Slovaquie,Musées et sites,"SNM, Archeologické múzeum",https://www.snm.sk/,1,socle,sk
+Slovaquie,Service territorial,"Mestský ústav ochrany pamiatok, Bratislava",https://muop.bratislava.sk/,1,socle,sk
+Slovaquie,Recherche et universités,"Univerzita Komenského, Katedra archeológie",https://fphil.uniba.sk/en/departments-and-research-centres/department-of-archaeology-and-cultural-anthropology/,1,socle,sk
+Slovaquie,Recherche et universités,"Univerzita Konštantína Filozofa, Katedra archeológie",https://www.ka.ff.ukf.sk/,2,socle,sk
+Slovaquie,Revues et sociétés savantes,Slovenská archeologická spoločnosť,https://sas.sav.sk/,3,socle,sk
+Slovaquie,Musées et sites,"Východoslovenské múzeum, Košice",https://www.vsmuzeum.sk/,2,socle,sk
+Slovaquie,Musées et sites,"Podtatranské múzeum, Poprad",https://www.muzeumpp.sk/,2,socle,sk
+Slovaquie,Recherche et universités,Slovenská akadémia vied,https://www.sav.sk/,2,socle,sk
+Slovénie,Autorité nationale,Zavod za varstvo kulturne dediščine Slovenije,https://www.zvkds.si/,1,socle,sl
+Slovénie,Musées et sites,Narodni muzej Slovenije,https://www.nms.si/,1,socle,sl
+Slovénie,Musées et sites,Muzej in galerije mesta Ljubljane,https://mgml.si/,1,socle,sl
+Slovénie,Recherche et universités,"ZRC SAZU, Inštitut za arheologijo",https://iza2.zrc-sazu.si/,1,socle,sl
+Slovénie,Recherche et universités,"Univerza v Ljubljani, Oddelek za arheologijo",https://arheologija.ff.uni-lj.si/,1,socle,sl
+Slovénie,Musées et sites,Pokrajinski muzej Ptuj Ormož,https://pmpo.si/,1,socle,sl
+Slovénie,Musées et sites,Pokrajinski muzej Celje,https://www.pokmuz-ce.si/,1,socle,sl
+Slovénie,Musées et sites,Pokrajinski muzej Koper,https://www.pokrajinskimuzejkoper.si/,2,socle,sl
+Slovénie,Musées et sites,"Dolenjski muzej, Novo mesto",https://www.dolenjskimuzej.si/,1,socle,sl
+Slovénie,Musées et sites,Pokrajinski muzej Maribor,https://www.museum-mb.si/,2,socle,sl
+Slovénie,Musées et sites,Gorenjski muzej,https://www.gorenjski-muzej.si/,3,socle,sl
+Slovénie,Revues et sociétés savantes,Slovensko arheološko društvo,https://www.arheologija.si/,2,socle,sl
+Suède,Autorité nationale,Riksantikvarieämbetet,https://www.raa.se/,1,socle,sv
+Suède,Opérateurs de fouilles,Arkeologerna (Statens historiska museer),https://arkeologerna.com/,1,socle,sv
+Suède,Musées et sites,Historiska museet,https://historiska.se/,1,socle,sv
+Suède,Musées et sites,Medelhavsmuseet,https://www.medelhavsmuseet.se/,3,socle,sv
+Suède,Musées et sites,"Vrak, Museum of Wrecks",https://www.vrak.se/,1,socle,sv
+Suède,Musées et sites,Statens maritima och transporthistoriska museer,https://www.smtm.se/,1,socle,sv
+Suède,Musées et sites,Vasamuseet,https://www.vasamuseet.se/,2,socle,sv
+Suède,Recherche et universités,"Uppsala universitet, archéologie",https://www.uu.se/en/department/archaeology-and-ancient-history,1,socle,sv
+Suède,Recherche et universités,"Stockholms universitet, archéologie",https://www.su.se/institutionen-for-arkeologi-och-antikens-kultur/,1,socle,sv
+Suède,Recherche et universités,"Lunds universitet, archéologie",https://www.ark.lu.se/,1,socle,sv
+Suède,Recherche et universités,"Göteborgs universitet, Historiska studier",https://www.gu.se/historiska-studier,2,socle,sv
+Suède,Recherche et universités,"Linnéuniversitetet, archéologie",https://lnu.se/,3,socle,sv
+Suède,Recherche et universités,Umeå universitet,https://www.umu.se/,3,socle,sv
+Suède,Musées et sites,Lunds universitets historiska museum,https://www.historiskamuseet.lu.se/,1,socle,sv
+Suède,Musées et sites,Gotlands Museum,https://www.gotlandsmuseum.se/,1,socle,sv
+Suède,Musées et sites,Kalmar läns museum,https://kalmarlansmuseum.se/,1,socle,sv
+Suède,Musées et sites,Västarvet / Bohusläns museum,https://www.bohuslansmuseum.se/,1,socle,sv
+Suède,Musées et sites,Jamtli,https://jamtli.com/,2,socle,sv
+Suède,Musées et sites,Jönköpings läns museum,https://jonkopingslansmuseum.se/,2,socle,sv
+Suède,Musées et sites,Malmö Museer / Sydsvensk Arkeologi,https://sydsvenskarkeologi.se/,1,socle,sv
+Suède,Musées et sites,Västerbottens museum,https://www.vbm.se/,2,socle,sv
+Suède,Musées et sites,Norrbottens museum,https://norrbottensmuseum.se/,1,socle,sv
+Suède,Musées et sites,Upplandsmuseet,https://www.upplandsmuseet.se/,1,socle,sv
+Suède,Musées et sites,Östergötlands museum,https://ostergotlandsmuseum.se/,2,socle,sv
+Suède,Musées et sites,Örebro läns museum,https://olm.se/,3,socle,sv
+Suède,Musées et sites,Stiftelsen Kulturmiljövård,https://www.kmmd.se/,2,socle,sv
+Suède,Musées et sites,Blekinge museum,https://www.blekingemuseum.se/,2,socle,sv
+Suède,Musées et sites,Stockholms stadsmuseum,https://stadsmuseet.stockholm.se/,2,socle,sv
+Suède,Opérateurs de fouilles,Arkeologikonsult,https://arkeologikonsult.se/,2,socle,sv
+Suède,Opérateurs de fouilles,Arkeologgruppen,https://www.arkeologgruppen.se/,2,socle,sv
+Suède,Revues et sociétés savantes,Svenska arkeologiska samfundet,https://www.arkeologiskasamfundet.se/,2,socle,sv
+Suède,Musées et sites,Birka vikingastaden,https://www.birkavikingastaden.se/,3,socle,sv
+Suisse,Autorité nationale,Office fédéral de la culture (OFC),https://www.bak.admin.ch/bak/fr/home.html,1,socle,"fr,de,it"
+Suisse,Revues et sociétés savantes,Archéologie Suisse,https://www.archaeologie-schweiz.ch/,1,socle,"fr,de,it"
+Suisse,Musées et sites,Musée national suisse,https://www.nationalmuseum.ch/,1,socle,"fr,de,it"
+Suisse,Musées et sites,"Laténium, Neuchâtel",https://latenium.ch/,1,socle,"fr,de,it"
+Suisse,Musées et sites,Augusta Raurica,https://www.augustaraurica.ch/,1,socle,"fr,de,it"
+Suisse,Musées et sites,Vindonissa / Kantonsarchäologie Aargau,https://www.ag.ch/de/themen/kultur-sport/archaeologie,1,socle,"fr,de,it"
+Suisse,Service territorial,Kantonsarchäologie Zürich,https://www.zh.ch/de/sport-kultur/kultur/kulturerbe/archaeologie.html,1,socle,"fr,de,it"
+Suisse,Service territorial,Archäologischer Dienst Bern,https://www.be.ch/archaeologie,1,socle,"fr,de,it"
+Suisse,Service territorial,Archäologische Bodenforschung Basel-Stadt,https://www.archaeologie.bs.ch/,1,socle,"fr,de,it"
+Suisse,Service territorial,Archäologie Baselland,https://www.archaeologie.bl.ch/,1,socle,"fr,de,it"
+Suisse,Service territorial,"Archéologie cantonale, Vaud",https://www.vd.ch/culture/archeologie,1,socle,"fr,de,it"
+Suisse,Service territorial,Service archéologique de l'État de Fribourg,https://www.fr.ch/saef,1,socle,"fr,de,it"
+Suisse,Service territorial,"Office cantonal d'archéologie, Valais",https://www.vs.ch/web/archeologie,1,socle,"fr,de,it"
+Suisse,Service territorial,"Service cantonal d'archéologie, Genève",https://www.ge.ch/organisation/service-cantonal-archeologie,1,socle,"fr,de,it"
+Suisse,Service territorial,"Office du patrimoine et de l'archéologie, Neuchâtel",https://www.ne.ch/autorites/DFDS/SCNE/archeologie,1,socle,"fr,de,it"
+Suisse,Service territorial,Archäologischer Dienst Graubünden,https://www.gr.ch/DE/institutionen/verwaltung/ekud/afk/adg,1,socle,"fr,de,it"
+Suisse,Service territorial,Amt für Archäologie Thurgau,https://archaeologie.tg.ch/,1,socle,"fr,de,it"
+Suisse,Service territorial,Kantonsarchäologie Luzern,https://da.lu.ch/archaeologie,1,socle,"fr,de,it"
+Suisse,Service territorial,Kantonsarchäologie Solothurn,https://so.ch/verwaltung/bau-und-justizdepartement/amt-fuer-denkmalpflege-und-archaeologie/archaeologie/,1,socle,"fr,de,it"
+Suisse,Service territorial,Kantonsarchäologie St. Gallen,https://www.sg.ch/kultur/archaeologie.html,1,socle,"fr,de,it"
+Suisse,Service territorial,Amt für Denkmalpflege und Archäologie Zug,https://zg.ch/de/planen-bauen/archaeologie,1,socle,"fr,de,it"
+Suisse,Service territorial,"Section d'archéologie et paléontologie, Jura",https://www.jura.ch/occ/sap,1,socle,"fr,de,it"
+Suisse,Service territorial,"Ufficio dei beni culturali, Ticino",https://www4.ti.ch/dt/dstm/sst/ubc/temi/archeologia/,1,socle,"fr,de,it"
+Suisse,Service territorial,Kantonsarchäologie Schaffhausen,https://sh.ch/CMS/Webseite/Kanton-Schaffhausen/Beh-rde/Verwaltung/Baudepartement/Planungs--und-Naturschutzamt/Kantonsarch-ologie,2,socle,"fr,de,it"
+Suisse,Musées et sites,Site et Musée romains d'Avenches,https://www.aventicum.org/,1,socle,"fr,de,it"
+Suisse,Musées et sites,Musée romain de Lausanne-Vidy,https://www.lausanne.ch/mrv,2,socle,"fr,de,it"
+Suisse,Musées et sites,"Musée d'art et d'histoire, Genève",https://www.mahmah.ch/,2,socle,"fr,de,it"
+Suisse,Musées et sites,"Musée cantonal d'archéologie et d'histoire, Lausanne",https://mcah.ch/,1,socle,"fr,de,it"
+Suisse,Musées et sites,Antikenmuseum Basel,https://www.antikenmuseumbasel.ch/,2,socle,"fr,de,it"
+Suisse,Musées et sites,Bernisches Historisches Museum,https://www.bhm.ch/,2,socle,"fr,de,it"
+Suisse,Recherche et universités,"Universität Basel, Departement Altertumswissenschaften",https://daw.philhist.unibas.ch/,1,socle,"fr,de,it"
+Suisse,Recherche et universités,"Universität Bern, Institut für Archäologische Wissenschaften",https://www.iaw.unibe.ch/,1,socle,"fr,de,it"
+Suisse,Recherche et universités,"Universität Zürich, Institut für Archäologie",https://www.archaeologie.uzh.ch/,1,socle,"fr,de,it"
+Suisse,Recherche et universités,"Université de Neuchâtel, institut d'archéologie",https://www.unine.ch/ia,1,socle,"fr,de,it"
+Suisse,Recherche et universités,"Université de Lausanne, IASA",https://www.unil.ch/iasa,1,socle,"fr,de,it"
+Suisse,Recherche et universités,"Université de Genève, laboratoire ARCAN",https://www.unige.ch/,3,socle,"fr,de,it"
+Tchéquie,Recherche et universités,"Archeologický ústav AV ČR, Prague",https://www.arup.cas.cz/,1,socle,cs
+Tchéquie,Recherche et universités,"Archeologický ústav AV ČR, Brno",https://arub.cz/,1,socle,cs
+Tchéquie,Autorité nationale,Národní památkový ústav,https://www.npu.cz/,1,socle,cs
+Tchéquie,Musées et sites,Národní muzeum,https://www.nm.cz/,1,socle,cs
+Tchéquie,Musées et sites,Moravské zemské muzeum,https://www.mzm.cz/,1,socle,cs
+Tchéquie,Musées et sites,Muzeum hlavního města Prahy,https://www.muzeumprahy.cz/,1,socle,cs
+Tchéquie,Opérateurs de fouilles,Ústav archeologické památkové péče Brno,https://www.uapp.cz/,1,socle,cs
+Tchéquie,Opérateurs de fouilles,Ústav archeologické památkové péče středních Čech,https://www.uappsc.cz/,1,socle,cs
+Tchéquie,Opérateurs de fouilles,"Ústav archeologické památkové péče severozápadních Čech, Most",https://www.uappmost.cz/,1,socle,cs
+Tchéquie,Opérateurs de fouilles,Archeologické centrum Olomouc,https://www.ac-olomouc.cz/,1,socle,cs
+Tchéquie,Opérateurs de fouilles,Archaia Praha,https://www.archaiapraha.cz/,1,socle,cs
+Tchéquie,Opérateurs de fouilles,Archaia Brno,https://www.archaiabrno.org/,1,socle,cs
+Tchéquie,Revues et sociétés savantes,Archeologie na dosah,https://www.archeologienadosah.cz/,1,socle,cs
+Tchéquie,Revues et sociétés savantes,Česká archeologická společnost,https://www.archeologickaspolecnost.cz/,2,socle,cs
+Tchéquie,Revues et sociétés savantes,Archeologický informační systém (AIS CR),https://www.aiscr.cz/,2,socle,cs
+Tchéquie,Recherche et universités,"Univerzita Karlova, Ústav pro archeologii",https://uprav.ff.cuni.cz/,1,socle,cs
+Tchéquie,Recherche et universités,"Masarykova univerzita, Ústav archeologie a muzeologie",https://archeo-muzeo.phil.muni.cz/,1,socle,cs
+Tchéquie,Recherche et universités,"Západočeská univerzita, Katedra archeologie",https://www.kar.zcu.cz/,1,socle,cs
+Tchéquie,Recherche et universités,"Univerzita Hradec Králové, archéologie",https://www.uhk.cz/,3,socle,cs
+Tchéquie,Recherche et universités,Český egyptologický ústav,https://cegu.ff.cuni.cz/,1,socle,cs
+Tchéquie,Musées et sites,Muzeum východních Čech v Hradci Králové,https://www.muzeumhk.cz/,1,socle,cs
+Tchéquie,Musées et sites,Západočeské muzeum v Plzni,https://www.zcm.cz/,1,socle,cs
+Tchéquie,Musées et sites,Jihočeské muzeum,https://www.muzeumcb.cz/,2,socle,cs
+Tchéquie,Musées et sites,Vlastivědné muzeum v Olomouci,https://www.vmo.cz/,2,socle,cs
+Tchéquie,Musées et sites,Archeopark Pavlov (Regionální muzeum v Mikulově),https://www.archeoparkpavlov.cz/,1,socle,cs
+Tchéquie,Musées et sites,Muzeum Komenského v Přerově,https://prerovmuzeum.cz/,2,socle,cs
+Tchéquie,Musées et sites,Východočeské muzeum v Pardubicích,https://www.vcm.cz/,2,socle,cs
+Tchéquie,Musées et sites,Muzeum města Brna,https://www.spilberk.cz/,3,socle,cs
+Tchéquie,Recherche et universités,Akademie věd ČR,https://www.avcr.cz/,2,socle,cs
+Turquie,Autorité nationale,Direction générale des biens culturels et des musées,https://kvmgm.ktb.gov.tr/,1,socle,tr
+Turquie,Autorité nationale,"Ministère de la Culture et du Tourisme, communiqués",https://basin.ktb.gov.tr/,1,socle,tr
+Turquie,Revues et sociétés savantes,"Anadolu Ajansı, culture",https://www.aa.com.tr/tr/kultur,3,socle,tr
+Turquie,Revues et sociétés savantes,Türk Tarih Kurumu,https://www.ttk.gov.tr/,1,socle,tr
+Turquie,Musées et sites,Istanbul Arkeoloji Müzeleri,https://muze.gov.tr/,3,socle,tr
+Turquie,Recherche et universités,"Koç Üniversitesi, ANAMED",https://anamed.ku.edu.tr/,1,socle,tr
+Turquie,Instituts étrangers,British Institute at Ankara,https://biaa.ac.uk/,1,socle,tr
+Turquie,Instituts étrangers,Institut français d'études anatoliennes,https://www.ifea-istanbul.net/,1,socle,tr
+Turquie,Instituts étrangers,Netherlands Institute in Turkey,https://www.nit-istanbul.org/,3,socle,tr
+Turquie,Recherche et universités,Türk Arkeoloji ve Kültürel Mirası Enstitüsü,https://www.tak.gov.tr/,1,socle,tr
+Turquie,Revues et sociétés savantes,Çatalhöyük Research Project,https://www.catalhoyuk.com/,2,socle,tr
+Turquie,Recherche et universités,"Göbeklitepe, DAI Tepe Telegrams",https://www.dainst.blog/the-tepe-telegrams/,1,socle,tr
+Turquie,Recherche et universités,Université d'Istanbul,https://edebiyat.istanbul.edu.tr/,3,socle,tr
+Turquie,Revues et sociétés savantes,Arkeologlar Derneği,https://www.arkeologlardernegi.org/,2,socle,tr
+Ukraine,Recherche et universités,"Institut d'archéologie, Académie nationale des sciences",https://iananu.org.ua/,1,socle,uk
+Ukraine,Musées et sites,Musée national d'histoire de l'Ukraine,https://nmiu.org/,1,socle,uk
+Ukraine,Musées et sites,Réserve nationale de Chersonèse,https://chersonesos.org/,2,socle,uk
+Ukraine,Musées et sites,Musée archéologique d'Odessa,https://archaeology.odessa.ua/,1,socle,uk
+Ukraine,Revues et sociétés savantes,Spilka arkheolohiv Ukrainy,https://vgosau.kiev.ua/,1,socle,uk
+Ukraine,Musées et sites,Réserve nationale Sainte-Sophie de Kyiv,https://st-sophia.org.ua/,2,socle,uk
+Ukraine,Musées et sites,Musée historique national de Dnipro,https://museum.dp.ua/,2,socle,uk
+Vatican,Musées et sites,Musées du Vatican,https://www.museivaticani.va/,1,socle,it
+Vatican,Autorité nationale,Pontificia Commissione di Archeologia Sacra,https://www.catacombeditalia.va/,1,socle,it
+Vatican,Revues et sociétés savantes,Vatican News,https://www.vaticannews.va/it.html,3,socle,it
+Croatie,Musées et sites,Gradski muzej Vinkovci,https://www.muzejvk.hr/,1,socle,hr
+Roumanie,Musées et sites,Muzeul Național al Carpaților Răsăriteni,https://mncr.ro/,1,socle,ro
+Hongrie,Musées et sites,Rómer Flóris Művészeti és Történeti Múzeum,https://www.romer.hu/,1,socle,hu
+Pays-Bas,Service territorial,Archéologie de la ville de Nimègue,https://www.nijmegen.nl/,1,socle,nl
+Finlande,Musées et sites,Lahden museot,https://www.lahdenmuseot.fi/,1,socle,fi
+Pologne,Recherche et universités,Uniwersytet Medyczny we Wrocławiu,https://www.umw.edu.pl/,3,socle,pl
+Pologne,Revues et sociétés savantes,Fundacja Relicta,https://relicta.org.pl/,2,socle,pl
+Italie,Service territorial,"SABAP Lucca, Massa Carrara e Pistoia",https://www.soprintendenzaluccaemassacarrara.cultura.gov.it,1,registre,it
+Italie,Service territorial,SABAP Sassari e Nuoro,https://www.sabap_ssnu.beniculturali.it,1,registre,it
+Italie,Musées et sites,Museo Nazionale Romano,https://museonazionaleromano.cultura.gov.it/,1,registre,it
+Italie,Musées et sites,Direzione regionale Musei Abruzzo,https://museiabruzzo.cultura.gov.it/,2,registre,it
+Espagne,Service territorial,Extremadura — patrimoine culturel,https://patrimonio.juntaex.es/,1,registre,es
+Espagne,Musées et sites,Museu de Mallorca,https://museudemallorca.caib.es/,2,registre,es
+Espagne,Relais public,Policía Nacional — presse,https://www.policia.es/_es/comunicacion_salaprensa.php,2,registre,es
+Albanie,,"Ministère du Tourisme, de la Culture et du Sport",https://mtks.gov.al/,,registre,sq
+Allemagne,,Délégué du gouvernement fédéral à la culture et aux médias (BKM),https://kulturstaatsminister.de/,,registre,de
+Arménie,,"Ministère de l'Éducation, de la Science, de la Culture et du Sport",https://escs.gov.am/en,,registre,hy
+Autriche,,"Ministère du Logement, des Arts, de la Culture, des Médias et du Sport",https://www.bmwkms.gv.at/,,registre,de
+Azerbaïdjan,,Ministère de la Culture,https://culture.gov.az/,,registre,az
+Belgique,,"Fédération Wallonie-Bruxelles, portail de la culture",https://www.culture.be/,,registre,"fr,nl"
+Belgique,,Ministère de la Communauté germanophone,https://ostbelgienlive.be/,,registre,"fr,nl"
+Biélorussie,,Ministère de la Culture,https://kultura.gov.by/en,,registre,"be,ru"
+Bulgarie,,Ministère de la Culture,https://mc.government.bg/,,registre,bg
+Chypre,,Vice-ministère de la Culture,http://www.culture.gov.cy/,,registre,el
+Croatie,Autorité nationale,Ministère de la Culture et des Médias,https://min-kulture.gov.hr/,,registre,hr
+Danemark,,Ministère de la Culture,https://kum.dk/,,registre,da
+Espagne,Autorité nationale,Ministère de la Culture,https://www.cultura.gob.es/,,registre,es
+Estonie,Autorité nationale,Ministère de la Culture,https://www.kul.ee/,,registre,et
+Finlande,,Ministère de l'Éducation et de la Culture,https://okm.fi/en,,registre,fi
+France,,Ministère de la Culture,https://www.culture.gouv.fr/,,registre,fr
+Géorgie,,Ministère de la Culture,https://culture.gov.ge/,,registre,ka
+Grèce,Autorité nationale,Ministère de la Culture,https://www.culture.gov.gr/,,registre,el
+Hongrie,,Ministère chargé des Relations sociales et de la Culture,https://kormany.hu/kormanyzat/tarsadalmi-kapcsolatokert-es-kulturaert-felelos-miniszterium,,registre,hu
+Islande,,"Ministère de la Culture, de l'Innovation et de l'Enseignement supérieur",https://www.stjornarradid.is/raduneyti/menningar-nyskopunar-og-haskolaraduneytid/,,registre,is
+Italie,Autorité nationale,Ministère de la Culture,https://cultura.gov.it/,,registre,it
+Kosovo,,Ministère de la Culture et du Tourisme,https://www.mkrs-ks.org/,,registre,"sq,sr"
+Lettonie,,Ministère de la Culture,https://www.km.gov.lv/,,registre,lv
+Lituanie,,Ministère de la Culture,https://lrkm.lrv.lt/lt/,,registre,lt
+Luxembourg,,Ministère de la Culture,https://mcult.gouvernement.lu/,,registre,"fr,lb,de"
+Macédoine du Nord,,Ministère de la Culture et du Tourisme,https://kultura.gov.mk/en-GB,,registre,mk
+Malte,,"Ministère de la Culture, des Terres et des Collectivités locales",https://culture.gov.mt/,,registre,"en,mt"
+Moldavie,,Ministère de la Culture,https://mc.gov.md/,,registre,ro
+Monaco,,Direction des affaires culturelles,https://culture.mc/,,registre,fr
+Monténégro,,Ministère de la Culture et des Médias,https://www.gov.me/mku,,registre,"sr,hr"
+Norvège,,Ministère de la Culture et de l'Égalité,https://www.regjeringen.no/no/dep/kud/id545/,,registre,nb
+Pays-Bas,,"Ministère de l'Éducation, de la Culture et des Sciences",https://www.rijksoverheid.nl/ministeries/ministerie-van-onderwijs-cultuur-en-wetenschap,,registre,nl
+Pologne,,Ministère de la Culture et du Patrimoine national,https://www.gov.pl/kultura,,registre,pl
+Portugal,,"Ministère de la Culture, de la Jeunesse et du Sport",https://portugal.gov.pt/gc25/area-de-governo/cultura-juventude-e-desporto,,registre,pt
+Roumanie,,Ministère de la Culture,https://www.cultura.ro/,,registre,ro
+Russie,,Ministère de la Culture,https://culture.gov.ru/,,registre,ru
+Saint-Marin,,Secrétariat d'État à l'Éducation et à la Culture,https://www.istruzioneecultura.sm/,,registre,it
+Serbie,,Ministère de la Culture,https://www.kultura.gov.rs/,,registre,sr
+Slovaquie,,Ministère de la Culture,https://www.culture.gov.sk/,,registre,sk
+Slovénie,,Ministère de la Culture,https://www.gov.si/en/state-authorities/ministries/ministry-of-culture/,,registre,sl
+Suède,,Ministère de la Culture,https://www.regeringen.se/sveriges-regering/kulturdepartementet/,,registre,sv
+Tchéquie,,Ministère de la Culture,https://mk.gov.cz/,,registre,cs
+Turquie,Autorité nationale,Ministère de la Culture et du Tourisme,https://www.ktb.gov.tr/,,registre,tr
+Ukraine,,Ministère de la Culture,https://mincult.gov.ua/,,registre,uk
+Vatican,,Dicastère pour la culture et l'éducation,https://www.dce.va/it.html,,registre,it
+Albanie,Autorité nationale,Agence du service archéologique (ASHA),https://www.asha.gov.al,,registre,sq
+Allemagne,Autorité nationale,Archäologisches Museum Hamburg (Helms-Museum),https://www.helmsmuseum.com,,registre,de
+Allemagne,Opérateurs de fouilles,ABDW – Archäologiebüro Dr. Woidich GmbH,https://archäologie-büro.de,,registre,de
+Allemagne,Opérateurs de fouilles,ABS Gesellschaft für Archäologische Baugrund-Sanierung mbH,https://abs-home.de,,registre,de
+Allemagne,Opérateurs de fouilles,ABS-iS,https://grabungsfirma.abs-is.de,,registre,de
+Allemagne,Opérateurs de fouilles,ADA – Archäologie Dr. Arnolds & Kollegen,https://ada-archaeologie.de,,registre,de
+Allemagne,Opérateurs de fouilles,ADILO GmbH,https://adilo-bayern.de,,registre,de
+Allemagne,Opérateurs de fouilles,AGIL – Büro für angewandte Archäologie,https://agil-online.de,,registre,de
+Allemagne,Opérateurs de fouilles,AIM-V Archäologie in Mecklenburg-Vorpommern GmbH,https://aim-v.de,,registre,de
+Allemagne,Opérateurs de fouilles,anthropol,https://anthropol.de,,registre,de
+Allemagne,Opérateurs de fouilles,ArchaeoBW GmbH,https://archaeobw.com,,registre,de
+Allemagne,Opérateurs de fouilles,ArchaeoConnect GmbH,https://archaeoconnect.de,,registre,de
+Allemagne,Opérateurs de fouilles,ArchaeoDig,https://archaeodig.de,,registre,de
+Allemagne,Opérateurs de fouilles,Archaeofakt Döhner & Uschmann GbR,https://archaeofakt.de,,registre,de
+Allemagne,Opérateurs de fouilles,ArchaeoFirm Poremba & Kunze GbR,https://archaeofirm.de,,registre,de
+Allemagne,Opérateurs de fouilles,Archaeologia Navalis,https://archaeologia-navalis.org,,registre,de
+Allemagne,Opérateurs de fouilles,Archaeologie.de (Becker & van der Graaf GbR),https://archaeologie.de,,registre,de
+Allemagne,Opérateurs de fouilles,ArchaeologieBüro NordHolz,https://archaenord.de,,registre,de
+Allemagne,Opérateurs de fouilles,Archaeonet GbR,https://archaeonet.de,,registre,de
+Allemagne,Opérateurs de fouilles,ArchaeoSupport,https://archaeosupport.de,,registre,de
+Allemagne,Opérateurs de fouilles,ArchaeoTask GmbH,https://archaeotask.de,,registre,de
+Allemagne,Opérateurs de fouilles,Archaeotec,https://archaeotec.com,,registre,de
+Allemagne,Opérateurs de fouilles,"Archäologen Linnemann, Quenders und Partner",https://LQArchaeologie.de,,registre,de
+Allemagne,Opérateurs de fouilles,Archäologie am Hellweg eG,https://archaeologie-am-hellweg.de,,registre,de
+Allemagne,Opérateurs de fouilles,Archäologie Wintergerst,https://archaeologie-wintergerst.de,,registre,de
+Allemagne,Opérateurs de fouilles,Archäologie-Agentur,https://archaeologie-agentur.de,,registre,de
+Allemagne,Opérateurs de fouilles,Archäologie-Zentrum GmbH,https://archaeologie-zentrum.com,,registre,de
+Allemagne,Opérateurs de fouilles,Archäologieberatung Winkler KG,https://archaeologieberatung-winkler.de,,registre,de
+Allemagne,Opérateurs de fouilles,ArchäologieWerkstatt,https://archaeologie-werkstatt.de,,registre,de
+Allemagne,Opérateurs de fouilles,Archäologische Ausgrabungen Andreas Pross,https://archaeologie-pross.de,,registre,de
+Allemagne,Opérateurs de fouilles,Archäologische Dienste,https://archaeologische-dienste.de,,registre,de
+Allemagne,Opérateurs de fouilles,Archäologische Dienste Nordost,https://ad-nordost.de,,registre,de
+Allemagne,Opérateurs de fouilles,Archäologische Dienstleistungen Blanck,https://blanck-archaeologie.de,,registre,de
+Allemagne,Opérateurs de fouilles,Archäologische Dokumentation Jochen Scherbaum,https://scherbaum-archaeologie.de,,registre,de
+Allemagne,Opérateurs de fouilles,archäomedes GmbH,https://archaeomedes.de,,registre,de
+Allemagne,Opérateurs de fouilles,Archäoplan,https://archaeoplan.de,,registre,de
+Allemagne,Opérateurs de fouilles,Archbau GmbH,https://archbau.com,,registre,de
+Allemagne,Opérateurs de fouilles,ArchON Bock + Höppner GbR,https://archaeologie-nordheide.de,,registre,de
+Allemagne,Opérateurs de fouilles,Arcontor Projekt GmbH,https://arcontor.online,,registre,de
+Allemagne,Opérateurs de fouilles,ARCTEAM GmbH,https://arcteam.de,,registre,de
+Allemagne,Opérateurs de fouilles,ArcTron GmbH,https://arctron.de,,registre,de
+Allemagne,Opérateurs de fouilles,ArGuS – Archäologische Grabungen und Sondagen,https://argus-koeln.de,,registre,de
+Allemagne,Opérateurs de fouilles,arthemus GmbH,https://arthemus-gmbh.de,,registre,de
+Allemagne,Opérateurs de fouilles,ASF – Archäologie-Service Franken GmbH,https://archaeologie-service-franken.de,,registre,de
+Allemagne,Opérateurs de fouilles,Breidenstein Geo- und Denkmaldienstleistungen,https://geodenkmal.de,,registre,de
+Allemagne,Opérateurs de fouilles,Buchholz + Partner GmbH,https://buchholz-und-partner.de,,registre,de
+Allemagne,Opérateurs de fouilles,Cathrin Patzelt,https://archaeologin.com,,registre,de
+Allemagne,Opérateurs de fouilles,CQ Cologne,https://cq-cologne.com,,registre,de
+Allemagne,Opérateurs de fouilles,denkmal3D GmbH & Co. KG,https://denkmal3.de,,registre,de
+Allemagne,Opérateurs de fouilles,Eastern Atlas GmbH & Co. KG,https://eastern-atlas.de,,registre,de
+Allemagne,Opérateurs de fouilles,EggensteinExca,https://eggenstein.info,,registre,de
+Allemagne,Opérateurs de fouilles,fodilus GmbH,https://fodilus.de,,registre,de
+Allemagne,Opérateurs de fouilles,Fundort – Büro für Archäologie,https://fundort.com,,registre,de
+Allemagne,Opérateurs de fouilles,GEOarch Dr. Markus Dotterweich,https://geoarch.de,,registre,de
+Allemagne,Opérateurs de fouilles,Goldschmidt Archäologie & Denkmalpflege,https://der-archaeologe.de,,registre,de
+Allemagne,Opérateurs de fouilles,Höhler-Brockmann Kulturdokumentation,https://höhler-brockmann.de,,registre,de
+Allemagne,Opérateurs de fouilles,Hyperscreen Archaeology GmbH,https://hyperscreen-archaeology.de,,registre,de
+Allemagne,Opérateurs de fouilles,Ibeling – Archäologische Grabungen und Sondagen,https://ibeling-grabungen.de,,registre,de
+Allemagne,Opérateurs de fouilles,IFAR – Institut für archäologische Recherche,https://ifar-archaeologie.de,,registre,de
+Allemagne,Opérateurs de fouilles,In Terra Veritas GmbH,https://itv-grabungen.de,,registre,de
+Allemagne,Opérateurs de fouilles,Kohler & Tomo Archäologie GbR,https://kt-archaeologie.de,,registre,de
+Allemagne,Opérateurs de fouilles,Martin Wurzel Archäologie und Umwelttechnik GmbH,https://wurzelbau.de,,registre,de
+Allemagne,Opérateurs de fouilles,Minerva X,https://minerva-x.de,,registre,de
+Allemagne,Opérateurs de fouilles,Ocklenburg-Archäologie,https://ocklenburg-archaeologie.de,,registre,de
+Allemagne,Opérateurs de fouilles,Ostalb-Archäologie GbR,https://ostalb-archaeologie.de,,registre,de
+Allemagne,Opérateurs de fouilles,Planum1 GmbH,https://planum1.de,,registre,de
+Allemagne,Opérateurs de fouilles,PZP Posselt & Zickgraf Prospektionen,https://www.pzp.de,,registre,de
+Allemagne,Opérateurs de fouilles,ReVe – Büro für Archäologie,https://reve-archaeologie.de,,registre,de
+Allemagne,Opérateurs de fouilles,Salisbury Archäologie GmbH,https://salisbury.hu/de,,registre,de
+Allemagne,Opérateurs de fouilles,SAPIENS Archäologie GmbH,https://sapiens-archaeologie.de,,registre,de
+Allemagne,Opérateurs de fouilles,SPAU GmbH,https://www.spau-gmbh.de,,registre,de
+Allemagne,Opérateurs de fouilles,Streichardt & Wedekind GbR (SWA),https://swa-online.de,,registre,de
+Allemagne,Opérateurs de fouilles,SubArch – Franziska Domen,https://subarch-franziskadomen.com,,registre,de
+Allemagne,Opérateurs de fouilles,submaris,https://submaris.com,,registre,de
+Allemagne,Opérateurs de fouilles,Südwest-Archäologie,https://suedwest-archaeologie.de,,registre,de
+Allemagne,Opérateurs de fouilles,SuLa – Stadt- und Landschaftsarchäologie,https://stadtarchaeologie-aker.org,,registre,de
+Allemagne,Opérateurs de fouilles,Terrestrial Archaeological Solutions GmbH,https://tas-archaeology.com,,registre,de
+Allemagne,Opérateurs de fouilles,Trident WA GmbH,https://trident.eu.com,,registre,de
+Allemagne,Opérateurs de fouilles,UwArc,https://uwarc.de,,registre,de
+Andorre,Autorité nationale,"Département du patrimoine culturel, gouvernement d'Andorre",https://www.govern.ad,,registre,ca
+Autriche,Revues et sociétés savantes,Archäologieland Steiermark (ALS),https://arch-stmk.at,,registre,de
+Autriche,Revues et sociétés savantes,ASIST – Archäologisch-Soziale Initiative Steiermark,https://www.asist.at,,registre,de
+Autriche,Revues et sociétés savantes,FIALE,https://www.fiale.at,,registre,de
+Autriche,Opérateurs de fouilles,Archäologie Service,https://www.archaeologie-service.at,,registre,de
+Autriche,Opérateurs de fouilles,ARDIG – Archäologischer Dienst GesmbH,https://www.ardig.at,,registre,de
+Autriche,Opérateurs de fouilles,ARGIS Archäologie Service GmbH,https://www.argis.at,,registre,de
+Autriche,Opérateurs de fouilles,Novetus GmbH,https://www.novetus.at,,registre,de
+Belgique,Autorité nationale,Agentschap Onroerend Erfgoed,https://www.onroerenderfgoed.be,,registre,"fr,nl"
+Belgique,Opérateurs de fouilles,A&B Archeologie (Acke & Bracke),https://abarcheologie.be,,registre,"fr,nl"
+Belgique,Opérateurs de fouilles,All-Archeo bv,https://www.all-archeo.be,,registre,"fr,nl"
+Belgique,Opérateurs de fouilles,ARON,https://www.aron-online.be,,registre,"fr,nl"
+Belgique,Opérateurs de fouilles,Fremen Geo,https://www.fremen.be,,registre,"fr,nl"
+Belgique,Opérateurs de fouilles,LAReS,https://www.laresarcheologie.be,,registre,"fr,nl"
+Belgique,Opérateurs de fouilles,Monument Vandekerckhove,https://www.monument-vandekerckhove.be,,registre,"fr,nl"
+Belgique,Opérateurs de fouilles,Ruben Willaert,https://rubenwillaert.be,,registre,"fr,nl"
+Belgique,Opérateurs de fouilles,Studiebureau Archeologie,https://studiebureau-archeologie.be,,registre,"fr,nl"
+Bosnie-Herzégovine,Opérateurs de fouilles,Tumulus d.o.o.,https://tumulus.ba,,registre,"bs,hr,sr"
+Croatie,Opérateurs de fouilles,Delmat Galiot d.o.o.,https://www.delmatgaliot.hr,,registre,hr
+Danemark,Musées et sites,Nordjyllands Kystmuseum,https://kystmuseet.dk,,registre,da
+Danemark,Musées et sites,Strandingsmuseet St. George,https://strandingsmuseet.dk,,registre,da
+Espagne,Autorité nationale,"Servei d'Arqueologia i Paleontologia, Generalitat de Catalunya",https://patrimoni.gencat.cat/arqueologia,,registre,es
+Espagne,Service territorial,Servei d'Arqueologia de Barcelona,https://ajuntament.barcelona.cat/arqueologiabarcelona,,registre,es
+Espagne,Opérateurs de fouilles,Actium Patrimoni Cultural,https://www.actium.cat,,registre,es
+Espagne,Opérateurs de fouilles,Antequem,https://www.antequem.cat,,registre,es
+Espagne,Opérateurs de fouilles,Arqueoestudio,https://www.arqueoestudio.com,,registre,es
+Espagne,Opérateurs de fouilles,Arqueòlegs.cat,https://www.arqueolegs.cat,,registre,es
+Espagne,Opérateurs de fouilles,Arqueovitis,https://www.arqueovitis.com,,registre,es
+Espagne,Opérateurs de fouilles,Arquex,https://www.arquex.es,,registre,es
+Espagne,Opérateurs de fouilles,Arrago,https://www.arragosl.com,,registre,es
+Espagne,Opérateurs de fouilles,Arrel SCP,https://www.arrel.net,,registre,es
+Espagne,Opérateurs de fouilles,Àtics,https://www.atics.org,,registre,es
+Espagne,Opérateurs de fouilles,ATRI Cultura i Patrimoni,https://www.atri.cat,,registre,es
+Espagne,Opérateurs de fouilles,Audema,https://www.audema.com,,registre,es
+Espagne,Opérateurs de fouilles,CAT Patrimoni,https://www.catpatrimoni.cat,,registre,es
+Espagne,Opérateurs de fouilles,Chroma,https://www.chroma.es,,registre,es
+Espagne,Opérateurs de fouilles,Cronos,https://www.cronossc.es,,registre,es
+Espagne,Opérateurs de fouilles,Dracma Arqueologia SCCL,https://www.dracmarqueologia.com,,registre,es
+Espagne,Opérateurs de fouilles,Estudios de Afección Patrimonial,https://www.estudiospatrimoniales.es,,registre,es
+Espagne,Opérateurs de fouilles,Global CHM,https://www.globalchm.net,,registre,es
+Espagne,Opérateurs de fouilles,Global Geomàtica,https://www.globalmediterranea.es,,registre,es
+Espagne,Opérateurs de fouilles,Iber Arqueologia,https://www.ibercultural.com,,registre,es
+Espagne,Opérateurs de fouilles,Iltirta Arqueologia,https://iltirta.com,,registre,es
+Espagne,Opérateurs de fouilles,In Situ SCP,https://insituarqueologia.cat,,registre,es
+Espagne,Opérateurs de fouilles,iPAT Serveis Culturals,https://ipatserveisculturals.com,,registre,es
+Espagne,Opérateurs de fouilles,Labrys,https://www.labrysarqueologia.com,,registre,es
+Espagne,Opérateurs de fouilles,Paleoymas,https://www.paleoymas.co,,registre,es
+Espagne,Opérateurs de fouilles,Petrea Patrimoni,https://www.petreapatrimoni.cat,,registre,es
+Espagne,Opérateurs de fouilles,Sistemes de Gestió de Patrimoni SCP,https://www.sgponline.biz,,registre,es
+Espagne,Opérateurs de fouilles,SOT Prospecció Arqueològica,https://www.sotprospection.com,,registre,es
+Espagne,Opérateurs de fouilles,STOA,https://stoa-arqueologia.com,,registre,es
+Espagne,Opérateurs de fouilles,TAR Arqueología,https://www.tar-arqueologia.com,,registre,es
+Espagne,Opérateurs de fouilles,Tempos Arqueólogos,https://www.tempos.es,,registre,es
+Espagne,Opérateurs de fouilles,Veclus,https://www.veclus.com,,registre,es
+Finlande,Autorité nationale,Museovirasto – services archéologiques de terrain,https://www.museovirasto.fi,,registre,fi
+Finlande,Musées et sites,Raision museo Harkko,https://www.raisio.fi/harkko,,registre,fi
+Finlande,Recherche et universités,"Université de Turku, archéologie",https://www.utu.fi,,registre,fi
+Finlande,Opérateurs de fouilles,Ahlman Group Oy,https://www.ahlmangroup.fi,,registre,fi
+Finlande,Opérateurs de fouilles,Ark-byroo,https://www.arkbyroo.fi,,registre,fi
+Finlande,Opérateurs de fouilles,ARK-sukellus Oy,https://www.ark-sukellus.fi,,registre,fi
+Finlande,Opérateurs de fouilles,Arkebuusi osk,https://www.arkebuusi.fi,,registre,fi
+Finlande,Opérateurs de fouilles,Arkeologitoimisto Aleksandria Oy,https://www.arkeologitoimisto.fi,,registre,fi
+Finlande,Opérateurs de fouilles,Heilu Oy,https://www.heilu.fi,,registre,fi
+Finlande,Opérateurs de fouilles,Keski-Pohjanmaan Arkeologiapalvelu,https://www.kparkeologia.fi,,registre,fi
+Finlande,Opérateurs de fouilles,Loxus Technologies Oy,https://www.loxus.com,,registre,fi
+Finlande,Opérateurs de fouilles,Maanala Oy,https://www.maanala.fi,,registre,fi
+Finlande,Opérateurs de fouilles,Mericon Oy,https://www.mericon.fi,,registre,fi
+Finlande,Opérateurs de fouilles,Mikroliitti Oy,https://www.mikroliitti.fi,,registre,fi
+Finlande,Opérateurs de fouilles,Monivesi Oy,https://www.monivesi.fi,,registre,fi
+Finlande,Opérateurs de fouilles,Muuritutkimus ky,https://www.muuritutkimus.com,,registre,fi
+Finlande,Opérateurs de fouilles,Nordic Maritime Group,https://www.nordicmaritimegroup.fi,,registre,fi
+Finlande,Opérateurs de fouilles,Osuuskunta Aura,https://www.auraok.fi,,registre,fi
+Finlande,Opérateurs de fouilles,Oy Sigillum Ab,https://sigillum.fi,,registre,fi
+Finlande,Opérateurs de fouilles,SubZone Oy,https://www.subzone.fi,,registre,fi
+France,Opérateurs de fouilles,Analyse Géophysique Conseil,https://www.analyse-gc.com,,registre,fr
+France,Opérateurs de fouilles,Geocarta,https://www.geocarta.net,,registre,fr
+Irlande,Opérateurs de fouilles,Fadó Archaeology,https://fadoarchaeology.com,3,registre,en
+Irlande,Opérateurs de fouilles,Gort Archaeology,https://gortarchaeology.ie,3,registre,en
+Italie,Opérateurs de fouilles,Adasto,https://www.adasto.com,,registre,it
+Italie,Opérateurs de fouilles,Akhet S.r.l.,https://www.akhet.it,,registre,it
+Italie,Opérateurs de fouilles,Archeosfera S.r.l.s.,https://www.archeosfera.com,,registre,it
+Italie,Opérateurs de fouilles,F.T. Studio srl,https://www.ftstudio.eu,,registre,it
+Italie,Opérateurs de fouilles,GEB Archeologia s.n.c.,https://www.gebarcheologia.com,,registre,it
+Italie,Opérateurs de fouilles,SAMA Scavi Archeologici Soc. Coop.,https://www.samascaviarcheologici.it,,registre,it
+Italie,Opérateurs de fouilles,SAP Società Archeologica srl,https://www.archeologica.it,,registre,it
+Italie,Opérateurs de fouilles,SCA Soc. Coop. Archeologica,https://www.scaweb.it,,registre,it
+Liechtenstein,Autorité nationale,"Amt für Kultur, section Archéologie",https://www.llv.li,,registre,de
+Luxembourg,Opérateurs de fouilles,ArcheoLux,https://www.archeolux.lu,,registre,"fr,lb,de"
+Luxembourg,Opérateurs de fouilles,BEST Ingénieurs-Conseils,https://www.best.lu,,registre,"fr,lb,de"
+Luxembourg,Opérateurs de fouilles,DokuPlus,https://www.dokuplus.lu,,registre,"fr,lb,de"
+Luxembourg,Opérateurs de fouilles,Schroeder & Associés,https://www.schroeder.lu,,registre,"fr,lb,de"
+Malte,Opérateurs de fouilles,AIS Environment,https://aisenvironment.mt,,registre,"en,mt"
+Monténégro,Autorité nationale,Centre de conservation et d'archéologie du Monténégro,https://www.ckacg.me,,registre,"sr,hr"
+Norvège,Musées et sites,Musée universitaire de Bergen,https://www.uib.no,,registre,nb
+Pologne,Opérateurs de fouilles,Archeodelta,https://www.archeodelta.pl,,registre,pl
+Pologne,Opérateurs de fouilles,Archeologix,https://www.archeologix.pl,,registre,pl
+Pologne,Opérateurs de fouilles,Delfa,https://www.delfa.pl,,registre,pl
+Pologne,Opérateurs de fouilles,MC Archeologia,https://mcarcheologia.pl,,registre,pl
+Pologne,Opérateurs de fouilles,PAPO Pracownia Archeologiczna,https://www.papoarcheo.pl,,registre,pl
+Pologne,Opérateurs de fouilles,Pracownia Archeologiczna Relikt,https://wykopaliska.com,,registre,pl
+Portugal,Opérateurs de fouilles,Archeo'Estudos,https://www.archeoestudos.com,,registre,pt
+Portugal,Opérateurs de fouilles,Crivarque,https://www.crivarque.com,,registre,pt
+Portugal,Opérateurs de fouilles,Dryas Octopetala,https://gdo.pt,,registre,pt
+Portugal,Opérateurs de fouilles,Empatia Arqueologia,https://empatia.pt,,registre,pt
+Portugal,Opérateurs de fouilles,Palimpsesto,https://palimpsesto.pt,,registre,pt
+Roumanie,Opérateurs de fouilles,Total Business Land,https://totalbusinessland.ro,,registre,ro
+Russie,Recherche et universités,"Centre d'archéologie de sauvetage, Institut d'histoire de la culture matérielle",https://rac.archeo.ru,,registre,ru
+Serbie,Autorité nationale,Institut de protection des monuments de Niš,https://www.zzsknis.rs,,registre,sr
+Serbie,Autorité nationale,Institut de protection des monuments de Valjevo,https://www.vaza.co.rs,,registre,sr
+Serbie,Autorité nationale,Institut de protection des monuments de Zrenjanin,https://www.zrenjaninheritage.com,,registre,sr
+Serbie,Autorité nationale,Institut intercommunal de protection des monuments de Subotica,https://www.heritage-su.org.rs,,registre,sr
+Serbie,Autorité nationale,Institut provincial de protection des monuments (Voïvodine),https://www.pzzzsk.rs,,registre,sr
+Serbie,Autorité nationale,Institut régional de protection des monuments de Smederevo,https://spomenicikulture.rs,,registre,sr
+Serbie,Service territorial,Institut de protection des monuments de Belgrade,https://beogradskonasledje.rs,,registre,sr
+Serbie,Service territorial,Institut de protection des monuments de Novi Sad,https://www.zzzskgns.rs,,registre,sr
+Slovaquie,Autorité nationale,Office des monuments de la République slovaque,https://www.pamiatky.gov.sk,,registre,sk
+Slovaquie,Musées et sites,Gemersko-malohontské múzeum,https://www.gmmuzeum.sk,,registre,sk
+Slovaquie,Musées et sites,Hradné múzeum vo Fiľakove,https://www.hradfilakovo.sk,,registre,sk
+Slovaquie,Musées et sites,Malokarpatské múzeum,https://www.muzeumpezinok.sk,,registre,sk
+Slovaquie,Musées et sites,Musée de la ville de Bratislava,https://www.muzeum.bratislava.sk,,registre,sk
+Slovaquie,Musées et sites,Múzeum Spiša,https://www.muzeumspisa.sk,,registre,sk
+Slovaquie,Musées et sites,Múzeum v Kežmarku,https://www.kezmarok.com,,registre,sk
+Slovaquie,Musées et sites,Podunajské múzeum,https://www.muzeumkn.sk,,registre,sk
+Slovaquie,Musées et sites,Ponitrianske múzeum,https://www.muzeumnitra.sk,,registre,sk
+Slovaquie,Musées et sites,Považské múzeum,https://www.pmza.sk,,registre,sk
+Slovaquie,Musées et sites,Tekovské múzeum,https://www.muzeumlevice.sk,,registre,sk
+Slovaquie,Musées et sites,Trenčianske múzeum,https://www.muzeumtn.sk,,registre,sk
+Slovaquie,Musées et sites,Vihorlatské múzeum,https://www.muzeumhumenne.sk,,registre,sk
+Slovaquie,Musées et sites,Zemplínske múzeum,https://www.zemplinskemuzeum.sk,,registre,sk
+Slovaquie,Recherche et universités,Université Comenius,https://www.fphil.uniba.sk,,registre,sk
+Slovaquie,Recherche et universités,Université Constantin-le-Philosophe,https://www.karch.ff.ukf.sk,,registre,sk
+Slovaquie,Recherche et universités,Université de Trnava,https://www.truni.sk,,registre,sk
+Slovaquie,Recherche et universités,"Université technique de Košice, Faculté des arts",https://www.fu.tuke.sk,,registre,sk
+Slovaquie,Revues et sociétés savantes,Institut slovaque d'archéologie et d'histoire (SAHI),https://www.sahi.sk,,registre,sk
+Slovaquie,Opérateurs de fouilles,376 A.D.,https://www.376ad.sk,,registre,sk
+Slovaquie,Opérateurs de fouilles,AA AVALA,https://www.avala.sk,,registre,sk
+Slovaquie,Opérateurs de fouilles,AA TERRA ANTIQUA,https://www.archeo.sk,,registre,sk
+Slovaquie,Opérateurs de fouilles,AB archeo,https://www.abarcheo.sk,,registre,sk
+Slovaquie,Opérateurs de fouilles,ACANTHA ARCHEOLOGY,https://www.archeosk.sk,,registre,sk
+Slovaquie,Opérateurs de fouilles,ACHILLES Group,https://www.achil.sk,,registre,sk
+Slovaquie,Opérateurs de fouilles,ARCHAEOJEDI,https://www.archaeojedi.com,,registre,sk
+Slovaquie,Opérateurs de fouilles,ARCHEO,https://www.archeosro.sk,,registre,sk
+Slovaquie,Opérateurs de fouilles,Archeo Sever,https://www.archeosever.sk,,registre,sk
+Slovaquie,Opérateurs de fouilles,Archeológia Spiš,https://www.archeologiaspis.sk,,registre,sk
+Slovaquie,Opérateurs de fouilles,ARCHEOLOGICKÁ AGENTÚRA,https://www.archeologickaagentura.sk,,registre,sk
+Slovaquie,Opérateurs de fouilles,ARCHEOVÝSKUM,https://www.archeovyskum.sk,,registre,sk
+Slovaquie,Opérateurs de fouilles,ITHAKA BB,https://www.ithaka.sk,,registre,sk
+Slovaquie,Opérateurs de fouilles,Midland Adventure,https://www.midlandadventure.eu,,registre,sk
+Slovaquie,Opérateurs de fouilles,PAMARCH,https://www.pamarch.sk,,registre,sk
+Slovaquie,Opérateurs de fouilles,TRIGLAV Archeologická spoločnosť,https://www.3glav.eu,,registre,sk
+Suède,Autorité nationale,Kulturmiljö Halland,https://www.kulturmiljohalland.se,,registre,sv
+Suède,Musées et sites,Dalarnas museum,https://www.dalarnasmuseum.se,,registre,sv
+Suède,Musées et sites,"Musées d'État maritimes, des transports et de la défense",https://www.statensmuseermtf.se,,registre,sv
+Suède,Musées et sites,Museiarkeologi Sydost / Kalmar läns museum,https://www.kalmarlansmuseum.se/arkeologi,,registre,sv
+Suède,Musées et sites,Västerviks museum,https://www.vasterviksmuseum.se/arkeologi,,registre,sv
+Suède,Revues et sociétés savantes,Kulturen,https://www.kulturen.com,,registre,sv
+Suède,Opérateurs de fouilles,AFRY Infrastructure,https://afry.com/sv,,registre,sv
+Suède,Opérateurs de fouilles,Evalda kulturmiljö,https://evaldas.se,,registre,sv
+Suède,Opérateurs de fouilles,Kraka kulturmiljö AB,https://www.krakakulturmiljo.se,,registre,sv
+Suède,Opérateurs de fouilles,Kulturlandskapet,https://www.kulturland.se,,registre,sv
+Suède,Opérateurs de fouilles,Norconsult Sverige,https://norconsult.se,,registre,sv
+Suède,Opérateurs de fouilles,Nordic Maritime Group AB,https://www.nordicmaritimegroup.com,,registre,sv
+Suède,Opérateurs de fouilles,Picea kulturarv,https://www.piceakulturarv.se,,registre,sv
+Suède,Opérateurs de fouilles,Rio Göteborg Natur- och kulturkooperativ,https://riogbg.se,,registre,sv
+Suède,Opérateurs de fouilles,Stigfinnaren Arkeologi och kulturhistoria,https://www.stigfinnaren.nu,,registre,sv
+Suède,Opérateurs de fouilles,Sweco,https://www.sweco.se,,registre,sv
+Suisse,Service territorial,Abteilung Denkmalpflege und Archäologie,https://www.ur.ch,,registre,"fr,de,it"
+Suisse,Service territorial,Amt für Denkmalpflege und Archäologie,https://www.zug.ch/ada,,registre,"fr,de,it"
+Suisse,Service territorial,Archäologie Glarus,https://www.gl.ch,,registre,"fr,de,it"
+Suisse,Service territorial,Archäologie Schwyz,https://www.sz.ch/kultur,,registre,"fr,de,it"
+Suisse,Service territorial,Archéologie de la Ville de Zurich,https://www.stadt-zuerich.ch,,registre,"fr,de,it"
+Suisse,Service territorial,Division Archéologie cantonale,https://www.vd.ch,,registre,"fr,de,it"
+Suisse,Service territorial,Fachstelle für Archäologie Nidwalden,https://www.nw.ch/fsarchaeologie,,registre,"fr,de,it"
+Suisse,Service territorial,Fachstelle für Denkmalpflege und Archäologie,https://www.denkmalpflege.ow.ch,,registre,"fr,de,it"
+Suisse,Service territorial,Kantonsarchäologie Aargau,https://www.ag.ch/archaeologie,,registre,"fr,de,it"
+Suisse,Service territorial,Kantonsarchäologie Appenzell Ausserrhoden,https://www.ar.ch/staatsarchiv,,registre,"fr,de,it"
+Suisse,Service territorial,Kantonsarchäologie Appenzell Innerrhoden,https://www.ai.ch,,registre,"fr,de,it"
+Suisse,Service territorial,Office cantonal d'archéologie,https://www.vs.ch/fr/web/archeologie,,registre,"fr,de,it"
+Suisse,Service territorial,Office du patrimoine et de l'archéologie,https://www.ne.ch,,registre,"fr,de,it"
+Suisse,Service territorial,Section d'archéologie et paléontologie,https://www.jura.ch,,registre,"fr,de,it"
+Suisse,Service territorial,Service archéologique du canton de Berne,https://www.kultur.bkd.be.ch,,registre,"fr,de,it"
+Suisse,Service territorial,Service cantonal d'archéologie,https://www.ge.ch/dossier/archeologie-genevoise,,registre,"fr,de,it"
+Suisse,Service territorial,Ufficio dei beni culturali,https://www.ti.ch/archeologia,,registre,"fr,de,it"
+Ukraine,Autorité nationale,Service d'archéologie de sauvetage (filiale de l'Institut),https://iananu.org.ua/spivpratsya/ras,,registre,uk
+Ukraine,Autorité nationale,Service de protection archéologique d'Ukraine (filiale de l'Institut),https://iananu.org.ua/spivpratsya/oasu,,registre,uk
+Royaume-Uni,Service territorial,Gwynedd Council — actualités,https://www.gwynedd.llyw.cymru/en/Council/News/Press-releases/Press-releases.aspx,2,registre,en
+Royaume-Uni,Musées et sites,Orkney Museum,https://www.orkney.gov.uk/our-services/museums-and-heritage/,2,registre,en
+Royaume-Uni,Relais public,BBC News — archéologie,https://www.bbc.co.uk/news/topics/cjnwl8q4qxzt,3,registre,en
+Albanie,Musées et sites,Muzeu Arkeologjik Durrës,http://www.durresmuzeu.tpginc.net/,,Wikidata Q5316767,sq
+Albanie,Musées et sites,Muzeu arkeologjik i Apolonisë,https://apolloniaarchaeologicalpark.al/,,Wikidata Q6940744,sq
+Albanie,Musées et sites,Muzeu arkeologjik i Korçës,https://muzeuarkeologjik.wordpress.com/,,Wikidata Q25570525,sq
+Autriche,Musées et sites,Museum Lauriacum,https://museum-lauriacum.at/,,Wikidata Q29897087,de
+Autriche,Musées et sites,Archäologisches Museum Innsbruck,https://www.uibk.ac.at/archaeologie-museum/,,Wikidata Q87404499,de
+Autriche,Musées et sites,Museum ATARHOF,http://www.archaeofreunde.at/,,Wikidata Q94948219,de
+Autriche,Musées et sites,Römermuseum Teurnia,https://landesmuseum.ktn.gv.at/standorte/teurnia,,Wikidata Q133842312,de
+Autriche,Musées et sites,Ephesos Museum,http://www.khm.at/it/besuchen/collezioni/museo-di-efeso/,,Wikidata Q672373,de
+Autriche,Musées et sites,Domgrabungsmuseum Salzburg,https://www.salzburgmuseum.at/haeuser/domgrabungsmuseum/,,Wikidata Q1237374,de
+Autriche,Musées et sites,Römermuseum Tulln,http://www.roemermuseum-tulln.at/,,Wikidata Q2179618,de
+Autriche,Musées et sites,Archäologisches Museum Fließ,http://museum.fliess.at/,,Wikidata Q17310346,de
+Autriche,Musées et sites,Archäologiemuseum Schloss Eggenberg,https://www.museum-joanneum.at/en/archaeology-museum-schloss-eggenberg,,Wikidata Q85933449,de
+Autriche,Musées et sites,Museum Stillfried - Zentrum der Urzeit,https://www.museumstillfried.at/,,Wikidata Q86301321,de
+Autriche,Musées et sites,Kulm-Keltendorf,https://www.kulm-keltendorf.at/,,Wikidata Q87191572,de
+Autriche,Revues et sociétés savantes,Archäologie Österreichs,https://oeguf.ac.at/archaeologie-oesterreichs,,Wikidata Q89105872,de
+Autriche,Musées et sites,Festung Hohensalzburg,https://www.salzburg-burgen.at/de/hohensalzburg-castle/,,Wikidata Q679292,de
+Autriche,Recherche et universités,Österreichisches Archäologisches Institut,https://www.oeaw.ac.at/oeai/home,,Wikidata Q306557,de
+Autriche,Recherche et universités,Insitut für Realienkunde des Mittelalters und der Frühen Neuzeit,https://www.imareal.sbg.ac.at/en/,,Wikidata Q93469115,de
+Autriche,Recherche et universités,Interdisziplinäres Forschungsinstitut für Archäologie,https://vias.univie.ac.at/,,Wikidata Q117757833,de
+Autriche,Musées et sites,Aguntum,https://www.aguntum.at,,Wikidata Q398648,de
+Autriche,Musées et sites,Memorial Gusen,http://www.gusen.org/the-kz-gusen-memorial/,,Wikidata Q1645842,de
+Autriche,Musées et sites,Stadtmuseum Wels: Minoriten - Archäologische Sammlung,https://www.wels.at/welsmarketing/oesterreich-poi/detail/401838/stadtmuseum-wels-minoriten-archaeologische-sammlung.html,,Wikidata Q84592438,de
+Autriche,Musées et sites,Tempus Museum für Archäologie,http://www.museum-tempus.at/,,Wikidata Q86201632,de
+Autriche,Musées et sites,Archäologische Sammlungen der Universität Graz,https://museumonline-antike.uni-graz.at,,Wikidata Q86691735,de
+Autriche,Musées et sites,Archäologisches Freilichtmuseum Goldbichl,http://www.goldbichl.at/,,Wikidata Q87191556,de
+Autriche,Musées et sites,Archekult Traunkirchen,https://www.archekult-traunkirchen.at/,,Wikidata Q136523572,de
+Autriche,Recherche et universités,Universität Wien,https://www.univie.ac.at/,,Wikidata Q165980,de
+Autriche,Musées et sites,Haus der Natur Salzburg,http://www.hausdernatur.at,,Wikidata Q1590790,de
+Autriche,Revues et sociétés savantes,Archäologischer Rat Österreichs,https://www.oeaw.ac.at/arch-rat/,,Wikidata Q142535301,de
+Autriche,Revues et sociétés savantes,Sonius. Archäologische Botschaften aus Oberösterreich,http://sonius.at/gesarch/zeitschrift,,Wikidata Q111082965,de
+Autriche,Revues et sociétés savantes,Österreichische Gesellschaft für Mittelalter- und Neuzeitarchäologie (ÖGMN),https://www.oegm.or.at,,Wikidata Q121069858,de
+Azerbaïdjan,Recherche et universités,"Tarix, Etnoqrafiya və Arxeologiya İnstitutu",http://ameanb.nakhchivan.az/?p=22,,Wikidata Q16417462,az
+Belgique,Musées et sites,musée archéologique de Velzeke,http://www.pam-ov.be/velzeke,,Wikidata Q2014815,"fr,nl"
+Belgique,Musées et sites,Provinciaal Archeologisch Museum Ename,http://www.pam-ename.be,,Wikidata Q2114070,"fr,nl"
+Belgique,Musées et sites,Regionaal Archeologisch Museum van de Schelde,http://www.vobow.be/museum,,Wikidata Q2161432,"fr,nl"
+Belgique,Musées et sites,Musea Maaseik - Regionaal archeologisch Museum en Apotheekmuseum,http://www.museamaaseik.be,,Wikidata Q14254203,"fr,nl"
+Belgique,Musées et sites,Archeologisch Museum De Kolonie,https://museumdekolonie.com/,,Wikidata Q63123553,"fr,nl"
+Belgique,Musées et sites,musée archéologique d'Arlon,http://www.ial.be,,Wikidata Q3329423,"fr,nl"
+Belgique,Revues et sociétés savantes,Société royale d'archéologie de Bruxelles,http://www.srab.be/,,Wikidata Q3488637,"fr,nl"
+Belgique,Revues et sociétés savantes,Académie royale d'archéologie de Belgique,https://www.acad.be/nl,,Wikidata Q26233864,"fr,nl"
+Belgique,Musées et sites,Archéoforum,http://www.archeoforumdeliege.be/,,Wikidata Q2216083,"fr,nl"
+Belgique,Musées et sites,Musée Régional d'Archéologie et d'Histoire de Visé et Centre de documentation historique,https://www.mahvi.be,,Wikidata Q42169119,"fr,nl"
+Belgique,Musées et sites,Archeologisch Site Museum,http://www.kortemark.be,,Wikidata Q66005063,"fr,nl"
+Belgique,Musées et sites,Archeologisch centrum van de abdij Affligem,http://www.abdijaffligem.be,,Wikidata Q106556689,"fr,nl"
+Belgique,Musées et sites,Romeins Archeologisch Museum Oudenburg,https://ram.oudenburg.be/ram,,Wikidata Q106557067,"fr,nl"
+Belgique,Musées et sites,Heemkundig en Archeologisch Museum Sint-Huibrechts Lille,http://www.heemkunde-shlille.be/,,Wikidata Q106557380,"fr,nl"
+Belgique,Musées et sites,Musée d'archéologie d'Art et d'Histoire de Nivelles,https://www.nivelles.be/musee/home,,Wikidata Q130236176,"fr,nl"
+Belgique,Revues et sociétés savantes,Société d'émulation de Bruges,http://www.genootschapvoorgeschiedenis.be/,,Wikidata Q2267896,"fr,nl"
+Belgique,Revues et sociétés savantes,Biekorf.,http://www.tijdschriftbiekorf.be,,Wikidata Q3039683,"fr,nl"
+Belgique,Revues et sociétés savantes,Antwerpse Vereniging voor Romeinse Archeologie,http://www.avra.be/,,Wikidata Q13429952,"fr,nl"
+Belgique,Revues et sociétés savantes,Dienst Archeologie Mechelen,https://www.mechelen.be/archeologie,,Wikidata Q106556947,"fr,nl"
+Belgique,Revues et sociétés savantes,Stad Antwerpen dienst archeologie,http://www.antwerpen.be/archeologie,,Wikidata Q106557323,"fr,nl"
+Belgique,Musées et sites,Grand Curtius,https://www.grandcurtius.be,,Wikidata Q2304164,"fr,nl"
+Belgique,Revues et sociétés savantes,"Société royale d'archéologie, d'histoire et de paléontologie de Charleroi",https://archeologiecharleroi.be/,,Wikidata Q3488632,"fr,nl"
+Belgique,Revues et sociétés savantes,Institut archéologique liégeois,http://www.ialg.be/,,Wikidata Q3151833,"fr,nl"
+Belgique,Revues et sociétés savantes,Les Chercheurs de la Wallonie,http://www.chercheursdelawallonie.be,,Wikidata Q3231433,"fr,nl"
+Belgique,Recherche et universités,musée de l'Industrie,https://www.industriemuseum.be/nl,,Wikidata Q2245203,"fr,nl"
+Belgique,Revues et sociétés savantes,Vlaamse Vereniging voor Industriële Archeologie,http://www.industrieelerfgoed.be,,Wikidata Q98841140,"fr,nl"
+Belgique,Revues et sociétés savantes,Agilas,http://www.agilas.be,,Wikidata Q106518355,"fr,nl"
+Belgique,Revues et sociétés savantes,Archeologie Zuid-West-Vlaanderen,http://www.archeologiezwvl.be,,Wikidata Q106556419,"fr,nl"
+Belgique,Revues et sociétés savantes,V.z.w. Vereniging voor Oudheidkundig Bodemonderzoek in West-Vlaanderen (archeologie),http://www.vobow.be/,,Wikidata Q106556585,"fr,nl"
+Belgique,Revues et sociétés savantes,Legia - forum voor ijzertijdstudie,http://www.legia-forum.org,,Wikidata Q106556914,"fr,nl"
+Belgique,Revues et sociétés savantes,Mechelse Vereniging voor Stadsarcheologie,http://mvsa.be,,Wikidata Q106556940,"fr,nl"
+Belgique,Revues et sociétés savantes,"Koninklijke Kring voor Oudheidkunde, Letteren en Kunst van Mechelen",http://www.oudheidkundigekring.be/mechelen/,,Wikidata Q106556950,"fr,nl"
+Belgique,Revues et sociétés savantes,Museum Rupelklei,http://www.museum-rupelklei.be,,Wikidata Q106557012,"fr,nl"
+Belgique,Revues et sociétés savantes,Archeologische werkgroep Mercurius,https://archeologiemercurius.be/,,Wikidata Q106557271,"fr,nl"
+Biélorussie,Musées et sites,Berestye Archeological Museum,http://brokm.vbreste.by/filial-arheologicheskii-muzei-bereste.html,,Wikidata Q2499504,"fr,en,be,ru"
+Biélorussie,Musées et sites,musée historico-archéologique d'État de Hrodna,http://museum-grodno.by,,Wikidata Q4150043,"fr,en,be,ru"
+Biélorussie,Musées et sites,Mscislaŭ Historical and Archaeological Museum,https://mstislavl.museum.by,,Wikidata Q18815143,"fr,en,be,ru"
+Bosnie-Herzégovine,Musées et sites,"Archaeological Museum ""Roman Municipality""",https://www.municipiumskelani.net/,,Wikidata Q20434698,"fr,en,bs,hr,sr"
+Bulgarie,Musées et sites,Sozopol Archaeological Museum,https://sozopol-museums.bg/arheologicheski-muzey/,,Wikidata Q637064,"fr,en,bg"
+Bulgarie,Musées et sites,musée archéologique de Varna,https://www.museumvarna.com/ekspozitsii/arheologicheski-muzey/,,Wikidata Q637089,"fr,en,bg"
+Bulgarie,Musées et sites,Preslav Fortress,http://www.museum-preslav.com,,Wikidata Q637093,"fr,en,bg"
+Bulgarie,Musées et sites,Archeological Museum Sandanski,https://museum-sandanski.com/,,Wikidata Q6033147,"fr,en,bg"
+Bulgarie,Musées et sites,Septemvri Archaeological Museum,https://archaeological-museum-septemvri.com/,,Wikidata Q12272396,"fr,en,bg"
+Bulgarie,Musées et sites,Archaeological museum of Hisarya,https://museumhisarya.bg/,,Wikidata Q115142060,"fr,en,bg"
+Bulgarie,Musées et sites,musée archéologique de Nessebar,https://www.ancient-nessebar.com/html/main_bg.php?menu=sights_arheolo,,Wikidata Q637004,"fr,en,bg"
+Bulgarie,Musées et sites,Abritus,https://abritus.bg/arheologicheski-rezervat-abritus,,Wikidata Q331488,"fr,en,bg"
+Bulgarie,Musées et sites,forteresse de Choumen,https://museum-shumen.eu/ova_sev/ганкц-шуменска-крепост/,,Wikidata Q1408968,"fr,en,bg"
+Bulgarie,Musées et sites,stade romain de Plovdiv,http://ancient-stadium-plovdiv.eu/,,Wikidata Q7205170,"fr,en,bg"
+Bulgarie,Musées et sites,Ethnographic-Archaeological museum (Elhovo),https://www.museum-elhovo.com/,,Wikidata Q12280000,"fr,en,bg"
+Bulgarie,Musées et sites,"National Historical and Archaeological Reserve ""Pliska""",https://xn----7sbb3acmfmvip.bg/,,Wikidata Q12287850,"fr,en,bg"
+Bulgarie,Musées et sites,thermes romains de Varna,http://www.archaeo.museumvarna.com/bg/other2/list/id/1,,Wikidata Q12292389,"fr,en,bg"
+Chypre,Musées et sites,Larnaca District Archaeological Museum,http://www.mcw.gov.cy,,Wikidata Q6489690,"fr,en,el"
+Chypre,Musées et sites,Musée archéologique de Limassol,https://www.visitcyprus.com/index.php/fr/discovercyprus/culture/museums-galleries/142-archaeological-museum-of-the-lemesos-limassol-district,,Wikidata Q52161730,"fr,en,el"
+Chypre,Musées et sites,Parc archéologique de Paphos,http://www.visitpafos.org.cy/Archaeological_Park.aspx,,Wikidata Q12065255,"fr,en,el"
+Croatie,Musées et sites,Muzej Međimurja Čakovec,https://mmc.hr/,,Wikidata Q6826747,hr
+Danemark,Revues et sociétés savantes,Arabian Archaeology and Epigraphy,http://www.blackwellpublishing.com/journal.asp?ref=0905-7196&site=1,,Wikidata Q4783361,da
+Danemark,Revues et sociétés savantes,Danish Journal of Archaeology,https://tidsskrift.dk/dja/index,,Wikidata Q55060349,da
+Danemark,Musées et sites,Middelaldercentret,https://www.middelaldercentret.dk/,,Wikidata Q10659122,da
+Danemark,Musées et sites,Antikmuseet,https://antikmuseet.au.dk/,,Wikidata Q12301953,da
+Danemark,Musées et sites,Sagnlandet Lejre,http://www.sagnlandet.dk/,,Wikidata Q1478334,da
+Danemark,Musées et sites,Lejre Museum,http://www.lejremuseum.dk/,,Wikidata Q12324207,da
+Estonie,Revues et sociétés savantes,Eesti Arheoloogide Liit,https://arheoloogideliit.ee/,,Wikidata Q123945886,et
+Finlande,Revues et sociétés savantes,Archaeologia Medii Aevi Finlandiae,http://www.skas.fi/etusivu/amaf-sarja/digiamaf/,,Wikidata Q15750783,fi
+Finlande,Musées et sites,Kierikkikeskus,https://kierikki.fi/en/,,Wikidata Q11871304,fi
+Finlande,Revues et sociétés savantes,Brändön kirkko,https://www.brandokumlingeforsamling.fi/kyrkor-och-lokaler/brando-kyrka,,Wikidata Q10436955,fi
+Finlande,Recherche et universités,Arkeologian oppiaine,https://www.utu.fi/fi/yliopisto/humanistinen-tiedekunta/arkeologia,,Wikidata Q63455753,fi
+Finlande,Revues et sociétés savantes,Finnish Society for Medieval Archaeology,http://www.skas.fi,,Wikidata Q121598239,fi
+Finlande,Revues et sociétés savantes,Maritime Archaeological Society of Finland,http://www.mas.fi,,Wikidata Q121598293,fi
+Géorgie,Recherche et universités,Ivane Javakhishvili Institute of History and Ethnology,https://institutehist.ucoz.net/,,Wikidata Q16370763,"fr,en,ka"
+Grèce,Musées et sites,Xenokrateio Archaeological Museum,https://www.efaaitl.gr/museums/%CE%B1%CF%81%CF%87%CE%B1%CE%B9%CE%BF%CE%BB%CE%BF%CE%B3%CE%B9%CE%BA%CE%BF-%CE%BE%CE%B5%CE%BD%CE%BF%CE%BA%CF%81%CE%B1%CF%84%CE%B5%CE%B9%CE%BF-%CE%BC%CE%BF%CF%85%CF%83%CE%B5%CE%B9%CE%BF/,,Wikidata Q110221608,"fr,en,el"
+Grèce,Musées et sites,Polycentric Museum of Aigai,https://www.aigai.gr/en/polycentric-museum-of-aigai,,Wikidata Q115783628,"fr,en,el"
+Grèce,Musées et sites,musée archéologique de Patras,http://www.ampatron.gr/,,Wikidata Q637025,"fr,en,el"
+Grèce,Musées et sites,musée épigraphique d'Athènes,https://epigraphicmuseum.gr/,,Wikidata Q2732854,"fr,en,el"
+Grèce,Musées et sites,Archaeological Museum of Arta,http://efaart.gr/portfolio/mouseio-artas/,,Wikidata Q4785390,"fr,en,el"
+Grèce,Musées et sites,Museum of Ancient Eleutherna,https://mae.uoc.gr,,Wikidata Q24885614,"fr,en,el"
+Grèce,Musées et sites,Archaeological Museum of Igoumenitsa,https://www.igoumenitsamuseum.gr/,,Wikidata Q61862147,"fr,en,el"
+Grèce,Musées et sites,Loutra Aidipsou Archaeological Collection,https://www.efaeuv.gr/museums/aidipsos/aidipsos-gr.html,,Wikidata Q64827869,"fr,en,el"
+Grèce,Musées et sites,"Neapoli Archaeological Museum, Lakonia",http://www.amnv.gr/,,Wikidata Q65006881,"fr,en,el"
+Grèce,Musées et sites,Oreoi Archaeological Collection,https://www.efaeuv.gr/museums/oreoi/oreoi-gr.html,,Wikidata Q65807799,"fr,en,el"
+Grèce,Musées et sites,"Museum of Archaeology and History of Art, Athens University",http://museum2.arch.uoa.gr/,,Wikidata Q106440758,"fr,en,el"
+Grèce,Musées et sites,Athens International Airport Archaeological Collection,https://www.aia.gr/en/traveler/airport-information/art-and-culture/permanent-exhibitions,,Wikidata Q4813502,"fr,en,el"
+Grèce,Musées et sites,musée archéologique de Tégée,http://www.tegeamuseum.gr/,,Wikidata Q17573714,"fr,en,el"
+Grèce,Musées et sites,Musée archéologique d'Érétrie,https://www.unil.ch/esag/en/home/menuinst/eretria/museum-and-site.html,,Wikidata Q42114772,"fr,en,el"
+Grèce,Musées et sites,Diachronic museum of Larissa,http://dml.culture.gr/index.php/en/,,Wikidata Q57920397,"fr,en,el"
+Grèce,Revues et sociétés savantes,Mediterranean Archaeology and Archaeometry,http://www.rhodes.aegean.gr/maa_journal/,,Wikidata Q15763430,"fr,en,el"
+Grèce,Musées et sites,Musée archéologique de Nicopolis,https://nicopolismuseum.gr/,,Wikidata Q287290,"fr,en,el"
+Grèce,Musées et sites,musée archéologique de Thèbes,https://www.mthv.gr/en/,,Wikidata Q637075,"fr,en,el"
+Grèce,Musées et sites,Aiani Archaeological Museum,https://www.mouseioaianis.gr/,,Wikidata Q4696528,"fr,en,el"
+Grèce,Musées et sites,musée archéologique de l'ancienne Corinthe,https://www.corinth-museum.gr/,,Wikidata Q4785384,"fr,en,el"
+Grèce,Musées et sites,Musée archéologique de Dion,https://www.dion-olympos.gr/αρχαιολογικο-μουσειο-διου,,Wikidata Q4785396,"fr,en,el"
+Grèce,Musées et sites,Archaeological Museum of Ioannina,http://www.amio.gr/,,Wikidata Q4785409,"fr,en,el"
+Grèce,Musées et sites,Archaeological Museum of Mytilene,https://www.efales.gr/sight/neo-ktirio-arhaiologikoy-moyseioy-mytilinis,,Wikidata Q4785419,"fr,en,el"
+Grèce,Musées et sites,musée archéologique de Pella,http://www.pella-museum.gr/,,Wikidata Q4785424,"fr,en,el"
+Grèce,Musées et sites,Archaeological Park of Dion,http://www.ancientdion.org/,,Wikidata Q38251447,"fr,en,el"
+Grèce,Recherche et universités,Fouilles de l'agora d'Athènes,https://agathe.gr,,Wikidata Q110976907,"fr,en,el"
+Grèce,Recherche et universités,bibliothèque nordique d'Athènes,http://www.norlib.gr,,Wikidata Q1184957,"fr,en,el"
+Grèce,Recherche et universités,Australian Archaeological Institute at Athens,https://sydney.edu.au/arts/our-research/centres-institutes-and-groups/australian-archaeological-institute-at-athens.html,,Wikidata Q781330,"fr,en,el"
+Grèce,Recherche et universités,École belge d'Athènes,http://www.ebsa.info,,Wikidata Q815519,"fr,en,el"
+Grèce,Recherche et universités,Institut Canadien en Grèce,https://www.cig-icg.gr/fr/,,Wikidata Q1032154,"fr,en,el"
+Grèce,Recherche et universités,Institut danois d'Athènes,http://www.diathens.gr/,,Wikidata Q1164915,"fr,en,el"
+Grèce,Recherche et universités,Institut norvégien à Athènes,https://norwinst.w.uib.no/,,Wikidata Q2000254,"fr,en,el"
+Grèce,Musées et sites,Christian Chalkidiki Exhibition,http://www.museumsofmacedonia.gr/Archaeological_and_Byzantine/Arx_Christ_Chalkidikh.html,,Wikidata Q5109415,"fr,en,el"
+Grèce,Musées et sites,Musée Paul et Alexandra Kanellopoulos,https://pacf.gr/en/,,Wikidata Q4306141,"fr,en,el"
+Grèce,Recherche et universités,Corinth Excavations,https://www.ascsa.edu.gr/excavations/ancient-corinth,,Wikidata Q5170664,"fr,en,el"
+Grèce,Recherche et universités,Institute for Aegean Prehistory Study Center for East Crete,http://www.instapstudycenter.net/,,Wikidata Q6039138,"fr,en,el"
+Grèce,Recherche et universités,Christian Archaeological Society,http://www.chae.gr/,,Wikidata Q18168629,"fr,en,el"
+Hongrie,Revues et sociétés savantes,Archaeologiai Értesítő,http://www.akkrt.hu,,Wikidata Q776367,hu
+Hongrie,Revues et sociétés savantes,Hungarian Archaeology,http://www.hungarianarchaeology.hu,,Wikidata Q96707515,hu
+Hongrie,Musées et sites,Gorsium Régészeti Park És Szabadtéri Múzeum,http://www.gorsium.org/,,Wikidata Q1027637,hu
+Hongrie,Musées et sites,Viski Károly Múzeum,https://www.viskikarolymuzeum.hu/,,Wikidata Q66763774,hu
+Hongrie,Musées et sites,Iseum Savariense,http://iseum.savariamuseum.hu/,,Wikidata Q111883317,hu
+Hongrie,Recherche et universités,Régészeti Intézet,http://ri.btk.mta.hu/en/,,Wikidata Q30273440,hu
+Hongrie,Revues et sociétés savantes,Magyar Régészeti és Művészettörténeti Társulat,https://mrmt.hu/,,Wikidata Q130724496,hu
+Lettonie,Musées et sites,Rīgas Skolu muzejs,https://skolumuzejs.lv/,,Wikidata Q4504543,lv
+Luxembourg,Musées et sites,Nationalmusée um Fëschmaart,https://www.nationalmusee.lu/fr/,,Wikidata Q122763022,"fr,lb,de"
+Macédoine du Nord,Musées et sites,Kumanovo Museum,https://kumanovomuseum.com/,,Wikidata Q47068550,"fr,en,mk"
+Malte,Musées et sites,National Museum of Archaeology,https://heritagemalta.org/national-museum-of-archaeology/,,Wikidata Q2898298,"en,mt"
+Malte,Musées et sites,Għar Dalam,https://heritagemalta.org/ghar-dalam/,,Wikidata Q742598,"en,mt"
+Malte,Musées et sites,Gozo Museum of Archaeology,https://heritagemalta.org/gozo-museum-of-archaeology/,,Wikidata Q3329557,"en,mt"
+Malte,Musées et sites,Domvs Romana,https://heritagemalta.mt/explore/domvs-romana/,,Wikidata Q5291392,"en,mt"
+Monténégro,Musées et sites,Archaeological Museum of Montenegro,https://en.narodnimuzej.me/posjeta-arheoloski-muzej-sa-lapidarijumom/,,Wikidata Q140546130,"fr,en,sr,hr"
+Norvège,Musées et sites,Bryggens Museum,http://www.bymuseet.no/vaare-museer/bryggens-museum/,,Wikidata Q4980773,nb
+Norvège,Revues et sociétés savantes,Nicolay,http://www.nicolaytidsskrift.no/,,Wikidata Q50085475,nb
+Norvège,Recherche et universités,"Institutt for arkeologi, konservering og historie",https://hf.uio.no/iakh/om,,Wikidata Q19375724,nb
+Norvège,Recherche et universités,"Institutt for arkeologi, historie og religionsvitenskap",https://uit.no/enhet/ahr,,Wikidata Q65118827,nb
+Norvège,Recherche et universités,Det norske institutt i Roma,https://www.hf.uio.no/dnir/,,Wikidata Q1965176,nb
+Pays-Bas,Musées et sites,Allard Pierson Museum,http://www.allardpiersonmuseum.nl/,,Wikidata Q1244372,nl
+Pays-Bas,Musées et sites,Archeologisch Museum Haarlem,https://www.archeologischmuseumhaarlem.nl/,,Wikidata Q4785912,nl
+Pays-Bas,Musées et sites,Gemeentelijk Archeologisch Museum,http://www.museumaardenburg.eu/,,Wikidata Q56451691,nl
+Pays-Bas,Musées et sites,Eicha Museum,http://www.eichamuseum.nl,,Wikidata Q110907400,nl
+Pays-Bas,Revues et sociétés savantes,PalArch’s Journal of Archaeology of Egypt/Egyptology,http://www.palarch.nl/category/egypt/,,Wikidata Q68315151,nl
+Pays-Bas,Musées et sites,Museum Het Valkhof,http://www.museumhetvalkhof.nl,,Wikidata Q1127079,nl
+Pays-Bas,Musées et sites,Eindhoven Museum,https://eindhovenmuseum.nl/,,Wikidata Q1278103,nl
+Pays-Bas,Musées et sites,Hunebedcentrum,http://www.hunebedcentrum.eu/,,Wikidata Q2679819,nl
+Pays-Bas,Musées et sites,Archeologisch & Paleontologisch Museum Hertogsgemaal,http://www.museumhertogsgemaal.nl,,Wikidata Q110907395,nl
+Pays-Bas,Musées et sites,Allard Pierson,https://allardpierson.nl/en/,,Wikidata Q130736773,nl
+Pays-Bas,Musées et sites,Remigiusmuseum,https://heemkundekringlith.nl/activiteiten/remigiusmuseum/,,Wikidata Q143205739,nl
+Pays-Bas,Musées et sites,Archeologisch Museum Baduhenna,https://www.baduhenna.nl/,,Wikidata Q143205742,nl
+Pays-Bas,Musées et sites,Archeologiemuseum Houten,https://www.archeologiehouten.nl/archeologie-museum-houten/,,Wikidata Q143205743,nl
+Pays-Bas,Revues et sociétés savantes,Computer Applications and Quantitative Methods in Archaeology,http://caa-international.org/,,Wikidata Q30299672,nl
+Pays-Bas,Revues et sociétés savantes,EXARC,https://exarc.net/,,Wikidata Q74435184,nl
+Pays-Bas,Revues et sociétés savantes,Steunpunt Archeologie en Monumenten Utrecht,https://www.landschaperfgoedutrecht.nl/erfgoed/steunpunt-archeologie-en-monumenten-utrecht/,,Wikidata Q92135276,nl
+Pays-Bas,Revues et sociétés savantes,Centrum voor Archeologie,https://www.centrumvoorarcheologie.nl/,,Wikidata Q133808471,nl
+Pays-Bas,Recherche et universités,Faculteit der Archeologie,https://www.universiteitleiden.nl/archeologie,,Wikidata Q61662973,nl
+Pays-Bas,Musées et sites,Vestingmuseum Oudeschans,http://www.vesting-oudeschans.nl,,Wikidata Q15961660,nl
+Pays-Bas,Opérateurs de fouilles,Hazenberg Archeologie,http://www.hazenbergarcheologie.nl/,,Wikidata Q29738674,nl
+Pays-Bas,Opérateurs de fouilles,Vestigia,http://www.vestigia.nl/,,Wikidata Q30259208,nl
+Pays-Bas,Musées et sites,Museumgebouw Kam,https://www.museumhetvalkhof.nl/gac/over-het-gac.html,,Wikidata Q2447629,nl
+Pays-Bas,Revues et sociétés savantes,De Vondst,https://www.devondst.nl/,,Wikidata Q111081377,nl
+Pologne,Musées et sites,Zamek w Ciechanowie,http://zamekwciechanowie.pl/,,Wikidata Q1011352,pl
+Pologne,Musées et sites,Rezerwat Archeologiczny Genius Loci,http://muzarp.poznan.pl/rezerwat/,,Wikidata Q9307806,pl
+Pologne,Musées et sites,Rezerwat archeologiczny kultury łużyckiej w Częstochowie,http://www.rezerwat.muzeumczestochowa.pl/,,Wikidata Q9307825,pl
+Pologne,Musées et sites,Muzeum Starożytnego Hutnictwa Mazowieckiego w Pruszkowie,http://www.mshm.pl/,,Wikidata Q11787217,pl
+Pologne,Musées et sites,Rezerwat Archeologiczny Zawodzie,http://www.muzeumwkaliszu.pl,,Wikidata Q11834468,pl
+Pologne,Musées et sites,Muzeum Historii Ziemi Kamieńskiej w Kamieniu Pomorskim,http://www.mhzk.eu/,,Wikidata Q20032665,pl
+Pologne,Autorité nationale,Muzeum Szlachty Mazowieckiej w Ciechanowie,http://muzeumciechanow.pl/,,Wikidata Q30069408,pl
+Pologne,Musées et sites,Muzeum Prus Górnych w Morągu,https://morag.muzeum.olsztyn.pl/,,Wikidata Q136351049,pl
+Pologne,Musées et sites,Muzeum Narodowe w Warszawie,https://www.mnw.art.pl/,,Wikidata Q153306,pl
+Pologne,Musées et sites,Muzeum Książąt Czartoryskich w Krakowie,https://mnk.pl/oddzial/muzeum-ksiazat-czartoryskich,,Wikidata Q1450630,pl
+Pologne,Revues et sociétés savantes,Archaeologia Polona,http://www.iaepan.edu.pl/archaeologia-polona/,,Wikidata Q2859983,pl
+Pologne,Musées et sites,ICHOT „Brama Poznania”,http://bramapoznania.pl/,,Wikidata Q11713349,pl
+Pologne,Musées et sites,Muzeum Archeologiczne Środkowego Nadodrza w Świdnicy,http://www.muzeum-swidnica.org/index.html,,Wikidata Q11786907,pl
+Pologne,Musées et sites,Muzeum Regionalne w Kraśniku,http://zamek-lublin.pl/index.php?r=700&l=pl,,Wikidata Q11787178,pl
+Pologne,Musées et sites,Muzeum Regionalne w Wiślicy,https://mnki.pl/wislica/eng/visitors/tickets_and_opening_hours,,Wikidata Q11787185,pl
+Pologne,Musées et sites,Muzeum Regionalne im. Andrzeja Kaubego w Wolinie,http://www.muzeumwolin.pl,,Wikidata Q11787188,pl
+Pologne,Musées et sites,Muzeum Archeologiczno-Historyczne w Stargardzie Szczecińskim,http://www.muzeum-stargard.pl,,Wikidata Q11787322,pl
+Pologne,Musées et sites,Muzeum Archeologiczno-Historyczne w Głogowie,http://www.glogow.pl/mah/,,Wikidata Q16579835,pl
+Pologne,Musées et sites,Muzeum Archeologiczne we Wrocławiu,http://www.muzeum.miejskie.wroclaw.pl/CMS/muzeum_archeologiczne/muzeum_archeologiczne.html,,Wikidata Q24945346,pl
+Pologne,Musées et sites,Centrum Konserwacji Wraków Statków,https://nmm.pl/en/shipwreck-conservation-centre/,,Wikidata Q26879943,pl
+Pologne,Revues et sociétés savantes,Archeologia,http://www.iaepan.vot.pl/wydawnictwo/czasopisma/archeologia/o-czasopismie,,Wikidata Q9158964,pl
+Pologne,Revues et sociétés savantes,International Society for Archaeological Prospection,https://www.archprospection.org/,,Wikidata Q140676866,pl
+Pologne,Musées et sites,Grodzisko in Sopot,https://archeologia.pl/oddzialy/grodzisko-sopot,,Wikidata Q5610072,pl
+Pologne,Musées et sites,Muzeum im. Jacka Malczewskiego w Radomiu,http://www.muzeum.edu.pl,,Wikidata Q11787300,pl
+Pologne,Musées et sites,Muzeum w Elblągu,http://www.muzeum.elblag.pl,,Wikidata Q15284137,pl
+Pologne,Musées et sites,Centrum Kulturowo-Archeologiczne w Nowej Słupi,http://www.dymarki.pl/,,Wikidata Q20033880,pl
+Pologne,Musées et sites,Muzeum Historyczno-Archeologiczne w Ostrowcu Świętokrzyskim,http://www.muzeumostrowiec.pl/,,Wikidata Q112010670,pl
+Pologne,Revues et sociétés savantes,Pomerania Antiqua,http://www.archeologia.pl/pomorania-antiqua,,Wikidata Q28674081,pl
+Pologne,Revues et sociétés savantes,Trzy Epoki Pracownia Archeologiczna,http://trzyepoki.pl/,,Wikidata Q107518740,pl
+Pologne,Musées et sites,Skansen w Wolinie,https://jomsborg-vineta.com/,,Wikidata Q9337638,pl
+Pologne,Opérateurs de fouilles,Polskie Pracownie Konserwacji Zabytków,https://www.ppkz.pl/,,Wikidata Q11826541,pl
+Pologne,Revues et sociétés savantes,Sprawozdania Archeologiczne,http://www.archeo.pan.krakow.pl/sprawozdaniaarcheologiczne.htm,,Wikidata Q9340621,pl
+Pologne,Revues et sociétés savantes,Kwartalnik Historii Kultury Materialnej,https://journals.iaepan.pl/khkm,,Wikidata Q11751600,pl
+Portugal,Musées et sites,Museu da Lucerna,https://www.cm-castroverde.pt/pt/226/museu-da-lucerna.aspx,,Wikidata Q20060375,pt
+Portugal,Musées et sites,Museu Arqueológico de São Miguel de Odrinhas,http://museuarqueologicodeodrinhas.cm-sintra.pt,,Wikidata Q115704197,pt
+Portugal,Musées et sites,Museu Municipal de Arqueologia de Loulé,https://museudeloule.pt,,Wikidata Q125504229,pt
+Portugal,Musées et sites,Museu arqueológico e etnográfico Manuel Vicente Guerreiro,https://cm-almodovar.pt/locais/museu-arqueologico-etnografico-manuel-vicente-guerreiro/?mp=851&mc=1571,,Wikidata Q130236387,pt
+Portugal,Revues et sociétés savantes,Portugália,http://ojs.letras.up.pt/index.php/Port,,Wikidata Q57083089,pt
+Portugal,Revues et sociétés savantes,"Centro de Estudos em Arqueologia, Artes e Ciências do Património",https://www.uc.pt/ceaacp/,,Wikidata Q140645931,pt
+Portugal,Musées et sites,Museu Pio XII,http://www.museupioxii.com/,,Wikidata Q7199605,pt
+Portugal,Musées et sites,Museu da Lourinhã,https://museulourinha.org/,,Wikidata Q10333702,pt
+Portugal,Musées et sites,Museu Dr. Joaquim Manso,https://www.culturacentro.gov.pt/museu-dr-joaquim-manso/,,Wikidata Q94953949,pt
+Portugal,Musées et sites,Núcleo Museográfico do Casal da Falagueira,https://www.cm-amadora.pt/cultura/museu-municipal-de-arqueologia/646-nucleo-museografico-do-casal-da-falagueira-nucleo-sede.html,,Wikidata Q112324995,pt
+Portugal,Musées et sites,Museu de Arqueologia,https://www.fcbraganca.pt/museu/museu-arqueologia/,,Wikidata Q116796240,pt
+Portugal,Musées et sites,Museu de Arqueologia e Etnografia de Elvas António Tomás Pires,https://www.cm-elvas.pt/descobrir/cultura/museus/museu-de-arqueologia-e-etnografia-antonio-tomas-pires/,,Wikidata Q118137127,pt
+Portugal,Musées et sites,MIAA - Museu Ibérico de Arqueologia e Arte de Abrantes,https://www.museusdeabrantes.pt/miaa/miaa.html,,Wikidata Q122363157,pt
+Portugal,Revues et sociétés savantes,Associação Profissional dos Arqueólogos,http://www.aparqueologos.org,,Wikidata Q16494977,pt
+Portugal,Revues et sociétés savantes,Associação Portuguesa de Arqueologia Industrial,https://apaiassociacao.wixsite.com/apai,,Wikidata Q85869091,pt
+Portugal,Opérateurs de fouilles,Dryas Arqueologia (Portugal),http://www.dryas.pt/,,Wikidata Q30263750,pt
+Portugal,Opérateurs de fouilles,CRIVARQUE Estudos de Impacto e Trabalhos Geo-Arqueológicos (Portugal),http://www.crivarque.net,,Wikidata Q136663892,pt
+Roumanie,Musées et sites,Muzeul Arheologic Adamclisi,http://ghidulmuzeelor.cimec.ro/id.asp?k=246,,Wikidata Q18537512,ro
+Roumanie,Musées et sites,Muzeul Principia,https://albaiuliaqr.ro/muzeul-principia/,,Wikidata Q134469895,ro
+Roumanie,Musées et sites,Muzeul de Istorie și Arheologie,https://www.icemtl.ro/muzeul-de-istorie-si-arheologie/,,Wikidata Q134530852,ro
+Russie,Musées et sites,Archeology and Ethnography Museum in Ufa,http://ikuzeev.ru/museum,,Wikidata Q4306214,"fr,en,ru"
+Russie,Musées et sites,Pereslavl-Zalessky Museum-Preserve,https://www.museumpereslavl.ru/,,Wikidata Q4350929,"fr,en,ru"
+Russie,Musées et sites,Museum of Archaeology of Moscow,http://mosmuseum.ru/association/archeology/,,Wikidata Q21042388,"fr,en,ru"
+Russie,Revues et sociétés savantes,"Archaeology, Ethnology & Anthropology of Eurasia",http://www.archaeology.nsc.ru/lists/list9/allitems.aspx,,Wikidata Q4070691,"fr,en,ru"
+Russie,Musées et sites,Gorgippia Museum,http://museumanapa.ru/,,Wikidata Q4070684,"fr,en,ru"
+Russie,Musées et sites,Kurskiĭ gosudarstvennyĭ oblastnoĭ muzeĭ arkheologii,http://archeo-kursk.ru/glavnaya/index.html,,Wikidata Q4248851,"fr,en,ru"
+Russie,Musées et sites,Museum of Evolutionary Ecology and Archeology,http://museum.vgi.volsu.ru/,,Wikidata Q4306063,"fr,en,ru"
+Russie,Musées et sites,Church-Archaeological Cabinet,http://www.acmus.ru,,Wikidata Q4504541,"fr,en,ru"
+Russie,Musées et sites,"musée d'histoire, d'archéologie et de paléontologie d'Azov",https://azovmuseum.ru,,Wikidata Q16487835,"fr,en,ru"
+Russie,Musées et sites,Krasnodarskiĭ gosudarstvennyĭ istoriko-arkheologicheskiĭ muzeĭ-zapovednik im. E.D. Felit︠s︡yna,https://felicina.ru/,,Wikidata Q16666886,"fr,en,ru"
+Russie,Musées et sites,Staroladozhskiĭ istoriko-arkhitekturnyĭ i arkheologicheskiĭ muzeĭ-zapovednik,http://www.oldladoga.spb.ru,,Wikidata Q18409116,"fr,en,ru"
+Russie,Musées et sites,Museum of History and Archaeology of the Middle Urals,http://uole-museum.ru/museums/muzej-istorii-i-arheologii-urala/,,Wikidata Q105486673,"fr,en,ru"
+Russie,Musées et sites,EONOS,https://eonos.business.site/,,Wikidata Q123490506,"fr,en,ru"
+Russie,Musées et sites,Spassky Historical and Archaeological Museum,https://spasskmuseum.ru,,Wikidata Q128211611,"fr,en,ru"
+Russie,Recherche et universités,"Institute of History, Archaeology and Ethnography of the Peoples of Far-East",http://ihaefe.org/en/,,Wikidata Q30263224,"fr,en,ru"
+Russie,Musées et sites,Kostyonki museum,http://kostenki-museum.ru,,Wikidata Q7723928,"fr,en,ru"
+Russie,Recherche et universités,Institut d'anthropologie et d'ethnographie Mikloukho-Maklaï,http://iea-ras.ru/,,Wikidata Q4201873,"fr,en,ru"
+Russie,Musées et sites,Bilär Museum-Preserve,http://билярскийзаповедник.рф,,Wikidata Q4086803,"fr,en,ru"
+Russie,Recherche et universités,Institut d'histoire et d'archéologie,http://www.ihist.uran.ru/,,Wikidata Q4201532,"fr,en,ru"
+Russie,Recherche et universités,"Institute of History, Archaeology and Ethnography",https://instituteofhistory.ru/,,Wikidata Q21639922,"fr,en,ru"
+Russie,Recherche et universités,Republic of Tatarstan Academy of Sciences Älfrit Xaliqof Institute of Archeology,https://archtat.tatarstan.ru/,,Wikidata Q86667162,"fr,en,ru"
+Serbie,Musées et sites,Lepenski Vir Museum,http://www.narodnimuzej.rs/o-muzeju/izlozbeni-prostori/muzej-lepenski-vir/,,Wikidata Q97194734,"fr,en,sr"
+Serbie,Musées et sites,Museum of the Rudnik-Takovo region,https://www.muzejgm.org,,Wikidata Q12755800,"fr,en,sr"
+Serbie,Musées et sites,Imperial Palace of Sirmium,https://carskapalata.rs/,,Wikidata Q31184181,"fr,en,sr"
+Serbie,Musées et sites,Archaeological Museum of Đerdap,http://www.narodnimuzej.rs/o-muzeju/izlozbeni-prostori/arheoloshki-muzej-erdapa-u-kladovu/,,Wikidata Q97193213,"fr,en,sr"
+Serbie,Musées et sites,Museum of Subjugation - Archaeological Exhibition,https://muzejpirot.com/,,Wikidata Q135448381,"fr,en,sr"
+Serbie,Revues et sociétés savantes,Department of Archaeology of the National Museum Pančevo,https://www.muzejpancevo.rs/arheologija/,,Wikidata Q139836071,"fr,en,sr"
+Slovaquie,Musées et sites,Archeologické múzeum (Košice),https://www.bpmk.sk/dolna-brana-archeologia/,,Wikidata Q3329443,sk
+Slovaquie,Musées et sites,Slovenské národné múzeum – Archeologické múzeum v Bratislave,https://www.snm.sk/muzea-snm/archeologicke-muzeum/archeologicke-muzeum/o-muzeu,,Wikidata Q111784432,sk
+Slovaquie,Musées et sites,Archeologické múzeum Veľkej Moravy v Bojnej,https://hradiskovaly.sk/muzeum-velkej-moravy/,,Wikidata Q127449960,sk
+Slovaquie,Recherche et universités,Archeologický ústav SAV,http://archeol.sav.sk/index.php/en/,,Wikidata Q1299262,sk
+Suède,Musées et sites,Fotevikens Museum,https://www.fotevikenvikingaby.se/,,Wikidata Q1426033,sv
+Suède,Revues et sociétés savantes,Current Swedish Archaeology,https://publicera.kb.se/csa/index,,Wikidata Q15754237,sv
+Suède,Revues et sociétés savantes,Lund Archaeological Review,https://journals.lub.lu.se/lar,,Wikidata Q15764803,sv
+Suède,Musées et sites,Lödöse museum,https://www.lodosemuseum.se,,Wikidata Q10572802,sv
+Suède,Musées et sites,Gamla Uppsala museum,https://www.raa.se/evenemang-och-upplevelser/upplev-kulturarvet/gamla-uppsala-museum/,,Wikidata Q20669931,sv
+Suède,Musées et sites,Vrak – marinarkeologiskt museum,https://www.vrakmuseum.se/,,Wikidata Q49103261,sv
+Suède,Revues et sociétés savantes,Stiftelsen Uppåkra Arkeologiska Center,https://www.uppakra.se,,Wikidata Q120063209,sv
+Suède,Musées et sites,Vikingabyn Storholmen,https://www.storholmen.org/,,Wikidata Q117319650,sv
+Suède,Recherche et universités,ArchLab,http://archlab.se,,Wikidata Q132158043,sv
+Suède,Recherche et universités,Uppsala University Department of Archaeology & Ancient History,https://www.uu.se/institution/arkeologi-och-antik-historia,,Wikidata Q126365371,sv
+Suisse,Musées et sites,Nouveau Musée Bienne,https://www.nmbiel.ch,,Wikidata Q74516,"fr,de,it"
+Suisse,Musées et sites,Cabinet des monnaies et collection d'antiquités de Winterthour,http://www.muenzkabinett.ch,,Wikidata Q1773583,"fr,de,it"
+Suisse,Musées et sites,Musée Romain d'Avenches,https://www.aventicum.org/fr/musee-romain,,Wikidata Q3330774,"fr,de,it"
+Suisse,Musées et sites,Musée municipal d'Archéologie,http://www.locarno.ch/pages/uff_content.aspx?id_contenuto=430,,Wikidata Q27484731,"fr,de,it"
+Suisse,Musées et sites,Musée d'Argovie,https://www.museumaargau.ch/,,Wikidata Q27485205,"fr,de,it"
+Suisse,Musées et sites,Archäologisches Museum Kanton Solothurn,http://www.archaeo-so.ch/,,Wikidata Q27485403,"fr,de,it"
+Suisse,Musées et sites,Archäologie im Pächterhaus,http://www.museumpaechterhaus.ch,,Wikidata Q27488923,"fr,de,it"
+Suisse,Musées et sites,Archäologische Sammlung der Universität Zürich,https://www.archaeologische-sammlung.uzh.ch/de.html,,Wikidata Q27490199,"fr,de,it"
+Suisse,Musées et sites,Archäologisches Museum,http://www.bellinzonaturismo.ch/it/castelli/montebello.aspx,,Wikidata Q56810164,"fr,de,it"
+Suisse,Musées et sites,Basilique musée romain,https://www.mrn.ch,,Wikidata Q643983,"fr,de,it"
+Suisse,Musées et sites,Pfahlbaumuseum Lüscherz,http://www.pfahlbaumuseum.ch/,,Wikidata Q2082181,"fr,de,it"
+Suisse,Musées et sites,musée romain d'Augst,https://www.augusta-raurica.ch,,Wikidata Q2179606,"fr,de,it"
+Suisse,Musées et sites,Musée de Vindonissa,https://www.museumaargau.ch/vindonissa-museum,,Wikidata Q2527007,"fr,de,it"
+Suisse,Musées et sites,musée romain de Vallon,http://www.museevallon.ch,,Wikidata Q3330778,"fr,de,it"
+Suisse,Musées et sites,Musée lapidaire,http://www.ursinia.ch,,Wikidata Q27479989,"fr,de,it"
+Suisse,Musées et sites,Museum Eschenz,http://www.museum-eschenz.ch,,Wikidata Q27480213,"fr,de,it"
+Suisse,Musées et sites,Site archéologique de la cathédrale Saint-Pierre,http://www.site-archeologique.ch,,Wikidata Q27481264,"fr,de,it"
+Suisse,Musées et sites,Village lacustre de Gletterens,http://www.village-lacustre.ch,,Wikidata Q27481324,"fr,de,it"
+Suisse,Musées et sites,"Le Prieuré, villa romaine avec peintures murales",http://www.villaromainedepully.ch,,Wikidata Q3558926,"fr,de,it"
+Suisse,Musées et sites,Ausstellung Urgeschichte (Chur),https://www.chur.ch/museum/6433,,Wikidata Q27479981,"fr,de,it"
+Suisse,Recherche et universités,section d’archéologie et paléontologie du canton du Jura,https://www.jura.ch/fr/Autorites/Archeologie/Accueil/Archeologie-et-paleontologie.html,,Wikidata Q140473027,"fr,de,it"
+Suisse,Autorité nationale,Section d’archéologie et paléontologie (Canton du Jura),http://w3.jura.ch/services/oph/sar/,,Wikidata Q27487096,"fr,de,it"
+Suisse,Recherche et universités,Bibliothèque d'art et d'archéologie,https://www.mahmah.ch/mah-recherche/bibliotheque-dart-et-darcheologie,,Wikidata Q18031152,"fr,de,it"
+Suisse,Recherche et universités,service archéologique du canton de Schaffhouse,https://sh.ch/CMS/Webseite/Kanton-Schaffhausen/Beh-rde/Verwaltung/Baudepartement/Amt-f-r-Denkmalpflege-und-Arch-ologie/Kantonsarch-ologie-3608-DE.html,,Wikidata Q27488770,"fr,de,it"
+Suisse,Musées et sites,Museum.BL (Collection),https://www.museum.bl.ch,,Wikidata Q1954396,"fr,de,it"
+Suisse,Recherche et universités,Archives cantonales vaudoises,https://www.vd.ch/toutes-les-autorites/archives-cantonales-vaudoises-acv,,Wikidata Q2860411,"fr,de,it"
+Suisse,Musées et sites,Musée historique Castelgrande,https://www.bellinzonaevalli.ch/it/commons/details/Castelgrande/2793.html,,Wikidata Q27479756,"fr,de,it"
+Suisse,Recherche et universités,Kantonsarchäologie (Kanton Zürich),http://www.are.zh.ch/internet/baudirektion/are/de/archaeologie/archaeologie.html,,Wikidata Q27480036,"fr,de,it"
+Suisse,Recherche et universités,Service cantonal d’archéologie (Canton de Genève),http://www.ge.ch/patrimoine/sca/welcome.asp,,Wikidata Q27481263,"fr,de,it"
+Suisse,Musées et sites,"Abbaye de Saint-Maurice - Basilique, trésor et site archéologique",http://www.stmaurice.ch,,Wikidata Q27488720,"fr,de,it"
+Suisse,Musées et sites,Archäologisches Museum Schötz (ehem. Wiggertaler Heimatmuseum),https://www.hvwiggertal.ch/Museum,,Wikidata Q27488800,"fr,de,it"
+Suisse,Recherche et universités,Amt für Denkmalpflege und Archäologie des Kantons Zug,https://www.zg.ch/behoerden/direktion-des-innern/amt-fuer-denkmalpflege-und-archaeologie/archiv-und-funde,,Wikidata Q27490172,"fr,de,it"
+Suisse,Recherche et universités,Servizio archeologico dei Grigioni,https://www.gr.ch/DE/institutionen/verwaltung/ekud/afk/adg/ueberuns/Seiten/Willkommen.aspx,,Wikidata Q33121081,"fr,de,it"
+Suisse,Recherche et universités,Denkmalpflege und Archäologie,https://da.lu.ch/,,Wikidata Q33121295,"fr,de,it"
+Suisse,Musées et sites,Parco archeologico di Tremona Castello,http://aram-ti.ch/,,Wikidata Q56876372,"fr,de,it"
+Suisse,Opérateurs de fouilles,Alterthümer-Magazin,https://are.zh.ch/internet/baudirektion/are/de/archaeologie/denkmalpflege/alterthuemer-magazin.html,,Wikidata Q85986330,"fr,de,it"
+Tchéquie,Revues et sociétés savantes,Památky archeologické,https://www.arup.cas.cz/publikace/pamatky-archeologicke/,,Wikidata Q1228775,cs
+Tchéquie,Revues et sociétés savantes,Archaeologia historica,http://digilib.phil.muni.cz/handle/11222.digilib/128132,,Wikidata Q63991660,cs
+Tchéquie,Musées et sites,Muzeum Volyňských Čechů,https://muzeum-podborany.webnode.cz/,,Wikidata Q106473003,cs
+Tchéquie,Musées et sites,Villa Nova Uhřínov,http://www.villanova.cz/,,Wikidata Q110521586,cs
+Tchéquie,Musées et sites,Archeoskanzen Modrá,http://www.archeoskanzen.cz/,,Wikidata Q10855094,cs
+Tchéquie,Revues et sociétés savantes,Evropská asociace archeologů (European Association of Archaeologists),https://www.e-a-a.org/,,Wikidata Q1292049,cs
+Turquie,Musées et sites,Silifke Müzesi,http://www.silifkemuzesi.gov.tr/,,Wikidata Q637053,tr
+Turquie,Musées et sites,Çorum Müzesi,http://yesilirmakbasinmuseums.org.tr/corum/mn1.html,,Wikidata Q637119,tr
+Turquie,Musées et sites,Antalya Müzesi,http://www.antalyamuzesi.gov.tr/,,Wikidata Q843241,tr
+Turquie,Musées et sites,Manisa Müzesi,http://www.manisakulturturizm.gov.tr/belge/1-56221/muzeler.html,,Wikidata Q4785413,tr
+Turquie,Musées et sites,Bergama Müzesi (İzmir),http://www.kulturvarliklari.gov.tr/TR-44101/izmir-bergama-muze-mudurlugu.html,,Wikidata Q6052546,tr
+Turquie,Musées et sites,İzmir Arkeoloji Müzesi,http://www.izmirmuzesi.gov.tr,,Wikidata Q6102069,tr
+Turquie,Musées et sites,Kahramanmaraş Arkeoloji Müzesi,http://www.kmarasarkeolojimuzesi.gov.tr,,Wikidata Q18410357,tr
+Turquie,Musées et sites,Sinop Arkeoloji Müzesi,http://www.sinopmuzesi.gov.tr,,Wikidata Q28219932,tr
+Turquie,Musées et sites,Anamur Müzesi,"http://www.kulturvarliklari.gov.tr/TR,44123/mersin-anamur-muze-mudurlugu.html",,Wikidata Q28220948,tr
+Turquie,Musées et sites,Edirne Müzesi,"http://www.edirnemuzesi.gov.tr/TR,104844/edirne-arkeoloji-ve-etnografya-muzesi.html",,Wikidata Q28220963,tr
+Turquie,Musées et sites,Güray Müze,https://www.guraymuze.com/,,Wikidata Q125797576,tr
+Turquie,Musées et sites,İzmir Kültür Sanat Fabrikası Arkeoloji ve Etnografya Müzesi,https://izmirkultursanatfabrikasi.gov.tr/tr/muzeler/iksf,,Wikidata Q138090222,tr
+Turquie,Musées et sites,Anadolu Medeniyetleri Müzesi,http://www.anadolumedeniyetlerimuzesi.gov.tr/,,Wikidata Q754322,tr
+Turquie,Musées et sites,Mersin Müzesi,http://www.mersin.web.tr/mersin3.htm,,Wikidata Q6820610,tr
+Turquie,Musées et sites,Likya Uygarlıkları Müzesi,https://turkishmuseums.com/museum/detail/1958-antalya-museum-of-lycian-civilizations/1958/4,,Wikidata Q112573488,tr
+Turquie,Revues et sociétés savantes,Sardis,http://sardisexpedition.org,,Wikidata Q232615,tr
+Turquie,Recherche et universités,Türk Eskiçağ Bilimleri Enstitüsü,http://www.turkinst.org,,Wikidata Q124354671,tr
+Turquie,Revues et sociétés savantes,Alman Arkeoloji Enstitüsü,https://www.dainst.org/istanbul,,Wikidata Q1205539,tr
+Turquie,Musées et sites,Tekkeköy Mağaraları Arkeoloji Vadisi Müze Evi,http://www.samsun.gov.tr/arkeoloji-vadisi-muze-evi,,Wikidata Q19612689,tr
+Turquie,Musées et sites,Mersin Arkeoloji Müzesi,http://www.mersinmuzesi.gov.tr/TR-102580/muze-hakkinda.html,,Wikidata Q60785782,tr
+Turquie,Musées et sites,Pamukkale Arkeoloji Müzesi,https://turkishmuseums.com/museum/detail/2029-denizli-hierapolis-pamukkale-arkeoloji-muzesi/2029/1,,Wikidata Q116511018,tr
+Turquie,Musées et sites,Çorum Arkeoloji Müzesi,https://corum.ktb.gov.tr/TR-99866/corum-arkeoloji-muzesi.html,,Wikidata Q137705242,tr
+Turquie,Musées et sites,Zeugma Mozaik Müzesi,http://www.zeugma.org.tr/,,Wikidata Q196982,tr
+Turquie,Musées et sites,Erimtan Arkeoloji ve Sanat Müzesi,http://erimtanmuseum.org,,Wikidata Q56435626,tr
+Ukraine,Musées et sites,musée du Trésor national de l'histoire de l'Ukraine,https://goldenukr.com.ua/,,Wikidata Q3400166,"fr,en,uk"
+Ukraine,Musées et sites,Lviv University Archaeological Museum,http://museums.lnu.edu.ua/archeology/,,Wikidata Q4070686,"fr,en,uk"
+Ukraine,Musées et sites,Verkhnii Saltiv,https://vsaltiv.at.ua/,,Wikidata Q12075079,"fr,en,uk"
+Ukraine,Musées et sites,Історико-культурний заповідник «Більськ»,http://bilsk.com.ua,,Wikidata Q12075089,"fr,en,uk"
+Ukraine,Musées et sites,Музей історії Десятинної церкви,http://mdch.kiev.ua/,,Wikidata Q15133436,"fr,en,uk"
+Ukraine,Musées et sites,Musée d'Histoire et de la Culture de Bakhtchyssaraï,https://handvorec.ru/,,Wikidata Q4079985,"fr,en,uk"
+Ukraine,Musées et sites,Історико-археологічний музей «Прадавня Аратта — Україна»,http://www.arattaukraine.com,,Wikidata Q12075077,"fr,en,uk"
+Ukraine,Musées et sites,Le musée-réserve historique et archéologique de Chersonèse,http://www.chersonesos.org/?p=museum&l=eng,,Wikidata Q12132913,"fr,en,uk"
+Ukraine,Musées et sites,Національний історико-археологічний заповідник «Ольвія»,https://olbio.org.ua/,,Wikidata Q12132964,"fr,en,uk"
+Ukraine,Musées et sites,Pereiaslav-Khmelnytskyi Archaeology Museum,http://niez.com.ua/,,Wikidata Q27007506,"fr,en,uk"
+Ukraine,Musées et sites,Черкаський міський археологічний музей Середньої Наддніпрянщини,http://archaeologicalmuseum.ra.ck.ua/,,Wikidata Q28704672,"fr,en,uk"
+Ukraine,Recherche et universités,Institute of Marine Biology,http://imb.odessa.ua/,,Wikidata Q17298593,"fr,en,uk"
+Ukraine,Musées et sites,Археологічний музей Київського національного університету імені Тараса Шевченка,http://museums.knu.ua/arch.php,,Wikidata Q139845847,"fr,en,uk"
+Ukraine,Recherche et universités,"Кафедра історіографії, джерелознавства та археології ХНУ імені В.Н. Каразіна",http://history.karazin.ua/,,Wikidata Q15711364,"fr,en,uk"
+Ukraine,Revues et sociétés savantes,Департамент підводної спадщини Інституту археології НАН України,http://www.dps-ia.kiev.ua,,Wikidata Q4158554,"fr,en,uk"
+Vatican,Musées et sites,Museo Pio-Clementino,https://www.museivaticani.va/content/museivaticani/it/collezioni/musei/museo-pio-clementino/Museo-Pio-Clementino.html,,Wikidata Q1439912,it
+Vatican,Musées et sites,Museo gregoriano profano,http://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-gregoriano-profano.html,,Wikidata Q3868391,it
+Croatie,Musées et sites,Musée archéologique de Split,http://www.mdc.hr/split-arheoloski,,"registre, adresse Wikidata Q598800",hr
+Danemark,Musées et sites,Kroppedal Museum,https://kroppedal.dk,,"registre, adresse Wikidata Q205631",da
+Danemark,Musées et sites,Museum Østjylland,http://www.museumoj.randers.dk/,,"registre, adresse Wikidata Q12323111",da
+Danemark,Musées et sites,Museum Salling,http://www.museumsalling.dk/,,"registre, adresse Wikidata Q12327936",da
+Danemark,Musées et sites,De Kulturhistoriske Museer i Holstebro,http://www.kulhus.dk/,,"registre, adresse Wikidata Q20033233",da
+Danemark,Musées et sites,Vendsyssel Historiske Museum,http://www.vhm.dk/,,"registre, adresse Wikidata Q12340694",da
+Danemark,Musées et sites,Vesthimmerlands Museum,http://www.vesthimmerlandsmuseum.dk/,,"registre, adresse Wikidata Q16324163",da
+Danemark,Musées et sites,Museum Thy,http://museumthy.dk/,,"registre, adresse Wikidata Q36166585",da
+Danemark,Musées et sites,Odense Bys Museer,http://museum.odense.dk/,,"registre, adresse Wikidata Q7077667",da
+Estonie,Recherche et universités,Université de Tartu,https://ut.ee,,"registre, adresse Wikidata Q204181",et
+Finlande,Musées et sites,Keski-Suomen museo,https://www.jkl.fi/keskisuomenmuseo,,"registre, adresse Wikidata Q11871078",fi
+Finlande,Musées et sites,Kymenlaakson museo,https://www.merikeskusvellamo.fi,,"registre, adresse Wikidata Q18346674",fi
+Pays-Bas,Opérateurs de fouilles,Arcadis Nederland,https://www.arcadis.com,,"registre, adresse Wikidata Q631507",nl
+Pays-Bas,Opérateurs de fouilles,Sweco Nederland,https://www.sweco.nl/,,"registre, adresse Wikidata Q134607239",nl
+Portugal,Opérateurs de fouilles,Archeofactu,https://www.archeofactu.pt,,"registre, adresse Wikidata Q134271576",pt
+Royaume-Uni,Opérateurs de fouilles,South West Archaeology,https://www.swarch.net/,,"registre, adresse Wikidata Q106628744",en
+Slovénie,Musées et sites,Tolminski muzej,http://www.tol-muzej.si/,,"registre, adresse Wikidata Q7814457",sl
+Slovénie,Opérateurs de fouilles,Avgusta d.o.o.,https://www.arheoloske-raziskave.si/,,"registre, adresse Wikidata Q141747971",sl
+Suède,Musées et sites,Länsmuseet Gävleborg,http://lansmuseetgavleborg.se/,,"registre, adresse Wikidata Q10571945",sv
+Suède,Musées et sites,Västernorrlands museum,https://vnmuseum.se,,"registre, adresse Wikidata Q10590390",sv
+Tchéquie,Musées et sites,Jihomoravské muzeum ve Znojmě,https://www.muzeumznojmo.cz/,,"registre, adresse Wikidata Q2381115",cs
+Tchéquie,Autorité nationale,Vojenský historický ústav,http://www.vhu.cz/,,"registre, adresse Wikidata Q11863304",cs
+Tchéquie,Musées et sites,Husitské muzeum v Táboře,http://www.husitskemuzeum.cz/,,"registre, adresse Wikidata Q22671042",cs
+Tchéquie,Musées et sites,Hornické muzeum Příbram,https://www.muzeum-pribram.cz/,,"registre, adresse Wikidata Q6865534",cs
+Tchéquie,Musées et sites,Městské muzeum v Čelákovicích,http://www.muzeum-celakovice.com/en/,,"registre, adresse Wikidata Q41567487",cs
+Tchéquie,Musées et sites,Masarykovo muzeum v Hodoníně,http://www.masaryk.info/masarykovo-muzeum-hodonin/,,"registre, adresse Wikidata Q85626759",cs
+Tchéquie,Musées et sites,Milevské muzeum,http://www.muzeumvmilevsku.cz/,,"registre, adresse Wikidata Q85843704",cs
+Tchéquie,Musées et sites,Muzeum Brněnska,https://www.muzeumbrnenska.cz/,,"registre, adresse Wikidata Q12038998",cs
+Tchéquie,Musées et sites,Muzeum jižního Plzeňska v Blovicích,http://www.muzeum-blovice.cz,,"registre, adresse Wikidata Q12039017",cs
+Tchéquie,Musées et sites,Muzeum Karlovy Vary,https://kvmuz.cz/pobocky/muzeum-karlovy-vary,,"registre, adresse Wikidata Q41567146",cs
+Tchéquie,Musées et sites,Muzeum Českého ráje v Turnově,http://www.muzeum-turnov.cz/,,"registre, adresse Wikidata Q41567327",cs
+Tchéquie,Musées et sites,Muzeum jihovýchodní Moravy ve Zlíně,http://www.muzeum-zlin.cz/cs/,,"registre, adresse Wikidata Q41567335",cs
+Tchéquie,Musées et sites,Muzeum Jindřichohradecka,https://www.mjh.cz/,,"registre, adresse Wikidata Q85541565",cs
+Tchéquie,Musées et sites,Muzeum Blanenska,http://www.muzeum-blanenska.cz/,,"registre, adresse Wikidata Q85542385",cs
+Tchéquie,Musées et sites,Muzeum Českého krasu,http://muzeum-beroun.cz/,,"registre, adresse Wikidata Q85601612",cs
+Tchéquie,Musées et sites,Muzeum a galerie v Prostějově,http://www.muzeumpv.cz/,,"registre, adresse Wikidata Q85831374",cs
+Tchéquie,Musées et sites,Muzeum Českého lesa v Tachově,https://www.muzeumtachov.cz/,,"registre, adresse Wikidata Q85838565",cs
+Tchéquie,Musées et sites,Muzeum a galerie Orlických hor v Rychnově nad Kněžnou,https://www.moh.cz,,"registre, adresse Wikidata Q30258496",cs
+Tchéquie,Musées et sites,Muzeum a galerie severního Plzeňska v Mariánské Týnici,http://www.marianskatynice.cz,,"registre, adresse Wikidata Q86920578",cs
+Tchéquie,Musées et sites,Muzeum Podkrkonoší v Trutnově,http://www.muzeumtrutnov.cz,,"registre, adresse Wikidata Q85542964",cs
+Tchéquie,Musées et sites,Muzeum Těšínska,http://www.muzeumct.cz/,,"registre, adresse Wikidata Q6944427",cs
+Tchéquie,Musées et sites,Muzeum Novojičínska,http://www.muzeum.novy-jicin.cz/,,"registre, adresse Wikidata Q10856828",cs
+Tchéquie,Musées et sites,Muzeum Kroměřížska,http://www.muzeum-km.cz/,,"registre, adresse Wikidata Q16162154",cs
+Tchéquie,Musées et sites,Muzeum středního Pootaví Strakonice,http://www.muzeum-st.cz,,"registre, adresse Wikidata Q29063092",cs
+Tchéquie,Musées et sites,Muzeum Náchodska,https://www.muzeumnachod.cz/,,"registre, adresse Wikidata Q65494513",cs
+Tchéquie,Musées et sites,Muzeum regionu Boskovicka,http://www.muzeum-boskovicka.cz,,"registre, adresse Wikidata Q85609175",cs
+Tchéquie,Musées et sites,Muzeum Mladoboleslavska,https://www.muzeummb.cz/,,"registre, adresse Wikidata Q85721222",cs
+Tchéquie,Musées et sites,Muzeum T.G.M. Rakovník,http://www.muzeumtgm.cz,,"registre, adresse Wikidata Q85832491",cs
+Tchéquie,Musées et sites,Muzeum Podblanicka,https://www.muzeumpodblanicka.cz/,,"registre, adresse Wikidata Q85836027",cs
+Tchéquie,Musées et sites,Muzeum Vyškovska,http://www.muzeum-vyskovska.cz,,"registre, adresse Wikidata Q86925124",cs
+Tchéquie,Musées et sites,Prácheňské muzeum v Písku,http://www.prachenskemuzeum.cz/,,"registre, adresse Wikidata Q11087861",cs
+Tchéquie,Musées et sites,Národní zemědělské muzeum,https://www.nzm.cz/,,"registre, adresse Wikidata Q12041679",cs
+Tchéquie,Musées et sites,Oblastní muzeum v Chomutově,https://www.muzeumchomutov.cz/,,"registre, adresse Wikidata Q41567548",cs
+Tchéquie,Musées et sites,Oblastní muzeum v Litoměřicích,http://www.muzeumlitomerice.cz/,,"registre, adresse Wikidata Q41567549",cs
+Tchéquie,Musées et sites,Polabské muzeum,https://www.polabskemuzeum.cz/,,"registre, adresse Wikidata Q11821376",cs
+Tchéquie,Musées et sites,Muzeum Vysočiny Jihlava,https://mvji.cz/,,"registre, adresse Wikidata Q22250036",cs
+Tchéquie,Musées et sites,Oblastní muzeum v Lounech,http://www.muzeumlouny.cz/,,"registre, adresse Wikidata Q30121564",cs
+Tchéquie,Musées et sites,Prachatické muzeum,http://www.prachatickemuzeum.cz,,"registre, adresse Wikidata Q41567572",cs
+Tchéquie,Musées et sites,Regionální muzeum a galerie v Jičíně,http://www.muzeumhry.cz/,,"registre, adresse Wikidata Q41567774",cs
+Tchéquie,Musées et sites,Oblastní muzeum Praha - východ,https://www.muzeumbrandys.cz,,"registre, adresse Wikidata Q85609334",cs
+Tchéquie,Musées et sites,Oblastní muzeum v Děčíně,http://www.muzeumdc.cz/,,"registre, adresse Wikidata Q85624964",cs
+Tchéquie,Musées et sites,Oblastní muzeum v Ústí nad Labem,http://www.muzeumusti.cz/,,"registre, adresse Wikidata Q85694428",cs
+Tchéquie,Musées et sites,Ostravské muzeum,http://www.ostrmuz.cz/website/mainmenu/muzeum/,,"registre, adresse Wikidata Q3565047",cs
+Tchéquie,Musées et sites,Slezské zemské muzeum,http://www.szm.cz/,,"registre, adresse Wikidata Q651366",cs
+Tchéquie,Musées et sites,Vlastivědné muzeum a galerie v České Lípě,https://www.muzeumcl.cz,,"registre, adresse Wikidata Q1595593",cs
+Tchéquie,Musées et sites,Regionální muzeum v Chrudimi,http://www.muzeumcr.cz,,"registre, adresse Wikidata Q5114318",cs
+Tchéquie,Musées et sites,Regionální muzeum Mělník,https://www.muzeum-melnik.cz,,"registre, adresse Wikidata Q12049106",cs
+Tchéquie,Musées et sites,Regionální muzeum v Teplicích,https://www.muzeum-teplice.cz,,"registre, adresse Wikidata Q15712565",cs
+Tchéquie,Musées et sites,Regionální muzeum v Litomyšli,http://www.rml.cz,,"registre, adresse Wikidata Q18915622",cs
+Tchéquie,Musées et sites,Regionální muzeum K. A. Polánka v Žatci,http://www.muzeumzatec.cz,,"registre, adresse Wikidata Q21716072",cs
+Tchéquie,Musées et sites,Vlastivědné muzeum Dr. Hostaše v Klatovech,http://www.klatovynet.cz/muzeumkt/,,"registre, adresse Wikidata Q30258800",cs
+Tchéquie,Musées et sites,Severočeské muzeum v Liberci,http://www.muzeumlb.cz/,,"registre, adresse Wikidata Q30258839",cs
+Tchéquie,Musées et sites,Regionální muzeum v Českém Krumlově,http://muzeumck.cz/english/,,"registre, adresse Wikidata Q38076930",cs
+Tchéquie,Musées et sites,Regionální muzeum v Kolíně,http://www.muzeumkolin.cz/,,"registre, adresse Wikidata Q41567778",cs
+Tchéquie,Musées et sites,Regionální muzeum v Mikulově,https://www.rmm.cz/,,"registre, adresse Wikidata Q68045199",cs
+Tchéquie,Musées et sites,Regionální muzeum ve Vysokém Mýtě,https://www.muzeum-myto.cz,,"registre, adresse Wikidata Q7943996",cs
+Tchéquie,Musées et sites,Slovácké muzeum v Uherském Hradišti,http://www.slovackemuzeum.cz/,,"registre, adresse Wikidata Q12054890",cs
+Tchéquie,Musées et sites,Středočeské muzeum,http://www.muzeum-roztoky.cz/,,"registre, adresse Wikidata Q18642684",cs
+Tchéquie,Recherche et universités,Univerzita Karlova,https://cuni.cz,,"registre, adresse Wikidata Q31519",cs
+Tchéquie,Recherche et universités,Jihočeská univerzita v Českých Budějovicích,http://www.jcu.cz,,"registre, adresse Wikidata Q1428711",cs
+Tchéquie,Recherche et universités,Univerzita Palackého v Olomouci,http://www.upol.cz/en/,,"registre, adresse Wikidata Q1637611",cs
+Tchéquie,Recherche et universités,Západočeská univerzita v Plzni,https://www.zcu.cz/,,"registre, adresse Wikidata Q1973888",cs
+Tchéquie,Recherche et universités,Slezská univerzita v Opavě,http://www.slu.cz/,,"registre, adresse Wikidata Q354333",cs
+Tchéquie,Recherche et universités,Masarykova univerzita,https://www.muni.cz,,"registre, adresse Wikidata Q763586",cs
+Tchéquie,Musées et sites,Vlastivědné muzeum v Šumperku,http://www.muzeum-sumperk.cz/,,"registre, adresse Wikidata Q21685652",cs
+Tchéquie,Musées et sites,Vlastivědné muzeum Jesenicka,http://www.muzeum.jesenik.net//,,"registre, adresse Wikidata Q53233732",cs
+Tchéquie,Revues et sociétés savantes,Labrys,http://labrys.cz/,,"registre, adresse Wikidata Q41567182",cs
