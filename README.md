@@ -108,6 +108,7 @@ de mesure est déjà dans le site. Tant que ce site n'existe pas dans Plausible,
 - `expositions.py` : les fiches d'exposition.
 - `agenda.py` : les rendez-vous de l'agenda.
 - `musees.py` : la base des musées et ses corrections.
+- `tools/regions.py` : la liste des pays et de leurs régions.
 - `build.py` : la génération du site (accueil, France, Europe, Monde, Expositions, Agenda, flux RSS).
 - `referencement.py` : les titres, descriptions et données lus par les moteurs de recherche et les réseaux sociaux.
 - `apropos.py` : la page « À propos et mentions légales » (éditeur, contact, hébergeur).
@@ -215,6 +216,7 @@ une rubrique, complétez la liste `RUBRIQUES` de la page. L'adresse et la clé d
 ### Musées
 
 La rubrique liste les musées et sites archéologiques qui serviront à collecter actualités, expositions et horaires. Elle
+accueille aussi les musées d'autres pays : chaque fiche porte un **pays** et une **région ou province**, choisis dans des listes. Elle
 permet de chercher, filtrer, corriger, ajouter ou retirer un musée, et de confirmer les comptes Facebook, Instagram et YouTube.
 Dans la liste, un « V » sur fond vert signale une fiche validée, un « x » sur fond orange une fiche qui reste à valider ; les filtres
 « À valider » et « Validés » les isolent. **Valider la fiche** enregistre vos corrections et pose le tag « Validé » ; **Enregistrer sans
@@ -223,7 +225,11 @@ Le cadre **Photo** enregistre une photo du musée, depuis l'ordinateur ou le té
 1 400 pixels au plus et rangée dans `data/images` ; une photo remplacée ou retirée en est effacée.
 Cette base n'est pas affichée sur le site public, mais ses photos, comme tout le dépôt, sont accessibles à qui en connaît l'adresse. Le relevé est dans `data/musees.json` et peut être remplacé en entier par un relevé plus
 récent ; vos modifications sont à part, dans `data/musees_corrections.json`, et l'emportent toujours. `musees.charger()`
-rend la base corrigée.
+rend la base corrigée. Un nouveau relevé doit indiquer le `pays` et la `region` de chaque musée.
+
+Les pays et leurs régions sont dans `data/regions.json`, tirés de deux bases mondiales en libre accès qui suivent la norme
+ISO 3166-2 : [Unicode CLDR](https://cldr.unicode.org) (licence Unicode) et [Wikidata](https://www.wikidata.org) (CC0).
+`python tools/regions.py` refait ce fichier ; n'y corrigez rien à la main, mais dans les exceptions du programme.
 
 Le cadre **Contacts** d'une fiche garde autant de contacts que nécessaire : email et service, et si besoin prénom, nom et fonction.
 Ce sont des données personnelles : elles ne sont jamais écrites dans ce dépôt, qui est public, mais dans les issues du dépôt privé

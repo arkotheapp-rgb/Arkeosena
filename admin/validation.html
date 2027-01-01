@@ -1255,7 +1255,7 @@ const LIENS_MUSEE = [["site", "Site internet"], ["actualites", "Page Actualités
 const COMPTES = [["facebook", "Facebook"], ["instagram", "Instagram"], ["youtube", "YouTube"]];
 const VERIFIE = "Vérifié par l'éditeur";
 const TITULAIRES = ["Propre au musée", "Commune ou réseau"];
-const CHAMPS_MUSEE = ["nom", "ville", "departement", "region", "type", "adresse", "telephone", ...LIENS_MUSEE.map(l => l[0]), "facebook", "instagram", "youtube",
+const CHAMPS_MUSEE = ["nom", "ville", "pays", "region", "type", "adresse", "telephone", ...LIENS_MUSEE.map(l => l[0]), "facebook", "instagram", "youtube",
   "horaires", "note", "facebook_titulaire", "facebook_source", "instagram_titulaire", "instagram_source", "youtube_titulaire", "youtube_source", "image", "credit", "valide"];
 // Une validation que GitHub n'a pas enregistrée ne compte pas.
 const estValide = m => !!m.valide && !(m.attente === "echec" && m.refuses?.valide);
@@ -1271,7 +1271,7 @@ const ETATS_MUSEE = [
   ["Corrigés ou ajoutés par vous", m => !m.retire && m.corrige],
   ["Retirés de la base", m => m.retire],
 ];
-let musees = [], erreurMusees = "";
+let musees = [], regionsDuPays = {}, erreurMusees = "";  // pays -> { zone, regions } : data/regions.json, préparé par tools/regions.py
 // Contacts des musées : des données personnelles, qui ne doivent jamais entrer dans ce dépôt, public. Elles sont dans
 // les issues d'un dépôt privé, une par musée. Supprimer l'issue sur GitHub efface aussi l'historique des contacts.
 const API_CONTACTS = "https://api.github.com/repos/arkotheapp-rgb/arkeosena-contacts";
@@ -1372,7 +1372,7 @@ async function enregistrerContacts(m, liste) {
   contacts.set(m.id, { n: issue.number, liste });
   brouillonsContacts.delete(m.id);
 }
-const filtres = { texte: "", region: "", type: "", etat: 0 };
+const filtres = { texte: "", pays: "", region: "", type: "", etat: 0 };
 const brouillons = new Map();  // identifiant -> champs modifiés, pas encore enregistrés
 const nouvelId = () => "E" + [...crypto.getRandomValues(new Uint8Array(5))].map(o => o.toString(16).padStart(2, "0")).join("");
 const sansAccent = s => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, " ").toLowerCase();
@@ -1395,8 +1395,9 @@ async function chargerMusees() {
   erreurMusees = "";
   const enAjout = musees.find(m => m.nouveau);
   try {
-    const [releve, corrections, demandes] = await Promise.all([lireDonnees("musees.json"), lireDonnees("musees_corrections.json"),
+    const [releve, corrections, regions, demandes] = await Promise.all([lireDonnees("musees.json"), lireDonnees("musees_corrections.json"), lireDonnees("regions.json"),
       gh(`/issues?state=open&labels=${encodeURIComponent("musée")}&per_page=100&direction=asc`)]);
+    regionsDuPays = regions;
     const parId = new Map(releve.map(m => [m.id, { ...m }]));
     const appliquer = (id, champs, etat) => {
       if (!parId.has(id)) { if (!id.startsWith("E")) return; parId.set(id, { id }); }
@@ -1417,10 +1418,10 @@ async function chargerMusees() {
   } catch (e) { erreurMusees = e.message; }
   await chargerContacts();
 }
-const mots = m => sansAccent([m.nom, m.ville, m.departement, m.region, m.id, ...listeContacts(m.id).flatMap(c => Object.values(c))].join(" "));
+const mots = m => sansAccent([m.nom, m.ville, m.pays, m.region, m.id, ...listeContacts(m.id).flatMap(c => Object.values(c))].join(" "));
 function museesFiltres() {
   const cherches = sansAccent(filtres.texte).split(/\s+/).filter(Boolean);
-  return musees.filter(m => m.nouveau || (ETATS_MUSEE[filtres.etat][1](m) && (!filtres.region || m.region === filtres.region)
+  return musees.filter(m => m.nouveau || (ETATS_MUSEE[filtres.etat][1](m) && (!filtres.pays || m.pays === filtres.pays) && (!filtres.region || m.region === filtres.region)
     && (!filtres.type || m.type === filtres.type) && cherches.every(c => mots(m).includes(c))))
     .sort((a, b) => !!b.nouveau - !!a.nouveau || (a.ville || "").localeCompare(b.ville || "", "fr") || (a.nom || "").localeCompare(b.nom || "", "fr"));
 }
@@ -1436,7 +1437,7 @@ function repereMusee(m) {
 function listeMusees() {
   const liste = museesFiltres();
   $("#nb-musees").textContent = `${liste.filter(m => !m.nouveau).length} résultat(s)`;
-  $("#resultats").innerHTML = liste.map(m => `<button data-id="${esc(m.id)}" ${m.id === courante ? 'aria-current="true"' : ""}><span class="s">${esc(m.ville || "Ville à préciser")}${m.departement ? " · " + esc(m.departement) : ""}${
+  $("#resultats").innerHTML = liste.map(m => `<button data-id="${esc(m.id)}" ${m.id === courante ? 'aria-current="true"' : ""}><span class="s">${esc(m.ville || "Ville à préciser")}${[m.region, m.pays !== "France" && m.pays].filter(Boolean).map(x => " · " + esc(x)).join("")}${
     etiquetteMusee(m) ? ` · <span class="etat">${etiquetteMusee(m)}</span>` : ""}</span><span class="t">${repereMusee(m)}${esc(m.nom || "Musée sans nom")}</span></button>`).join("") || `<p class="note" style="padding:0 12px">Aucun musée ne correspond à ces critères.</p>`;
   return liste;
 }
@@ -1444,12 +1445,15 @@ function afficherMusees() {
   onglets();
   if (erreurMusees && !musees.length) { enFiche(false); $("#app").innerHTML = `<p id="message">La base des musées n'a pas pu être lue : ${esc(erreurMusees)}. Cliquez sur ↻ pour réessayer.</p>`; return; }
   const options = (liste, choix) => liste.map(([v, nom]) => `<option value="${esc(v)}" ${String(v) === String(choix) ? "selected" : ""}>${esc(nom)}</option>`).join("");
-  const regions = [...new Set(musees.map(m => m.region).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr")).map(r => [r, r]);
+  const presents = (k, liste) => [...new Set(liste.map(m => m[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr")).map(v => [v, v]);
+  const optionsPays = () => options([["", "Tous les pays"], ...presents("pays", musees)], filtres.pays);
+  const optionsRegion = () => options([["", "Toutes les régions"], ...presents("region", musees.filter(m => !filtres.pays || m.pays === filtres.pays))], filtres.region);
   $("#app").style.cssText = "flex:1;display:flex;min-height:0";
   $("#app").innerHTML = `<main style="flex:1">
   <nav id="liste" aria-label="Musées"><button id="b-musee"><span class="t"><b>+ Ajouter un musée</b></span></button>
-    <div class="filtres"><input id="q-texte" type="search" aria-label="Chercher un musée" placeholder="Nom, ville, département…" value="${esc(filtres.texte)}">
-      <select id="q-region" aria-label="Région">${options([["", "Toutes les régions"], ...regions], filtres.region)}</select>
+    <div class="filtres"><input id="q-texte" type="search" aria-label="Chercher un musée" placeholder="Nom, ville, région, pays…" value="${esc(filtres.texte)}">
+      <select id="q-pays" aria-label="Pays">${optionsPays()}</select>
+      <select id="q-region" aria-label="Région">${optionsRegion()}</select>
       <select id="q-type" aria-label="Type">${options([["", "Tous les types"], ...TYPES_MUSEE.map(t => [t, t])], filtres.type)}</select>
       <select id="q-etat" aria-label="État">${options(ETATS_MUSEE.map(([nom], i) => [i, nom]), filtres.etat)}</select>
       <p class="note" id="nb-musees" role="status"></p></div>
@@ -1458,21 +1462,38 @@ function afficherMusees() {
   <section id="cadre"></section></main>`;
   const liste = museesFiltres();
   if (!musees.some(m => m.id === courante)) courante = liste[0]?.id ?? null;
-  listeMusees(); ficheMusee(regions);
+  listeMusees(); ficheMusee();
   $("#resultats [aria-current]")?.scrollIntoView({ block: "nearest" });
-  for (const k of ["texte", "region", "type", "etat"]) $("#q-" + k).oninput = e => { filtres[k] = e.target.value; listeMusees(); };
+  for (const k of ["texte", "pays", "region", "type", "etat"]) $("#q-" + k).oninput = e => {
+    filtres[k] = e.target.value;
+    if (k === "pays") { filtres.region = ""; $("#q-region").innerHTML = optionsRegion(); }
+    listeMusees();
+  };
   $("#liste").onclick = ev => {
     const b = ev.target.closest("button"); if (!b) return;
     if (b.id || b.dataset.id !== courante) {
       garderMusee();
-      if (b.id && !musees.some(m => m.nouveau)) musees.push({ id: nouvelId(), nouveau: true, type: TYPES_MUSEE[0] });
+      if (b.id && !musees.some(m => m.nouveau)) musees.push({ id: nouvelId(), nouveau: true, pays: filtres.pays || "France", type: TYPES_MUSEE[0] });
       courante = b.id ? musees.find(m => m.nouveau).id : b.dataset.id;
-      listeMusees(); ficheMusee(regions); $("#fiche").scrollTop = 0;
+      listeMusees(); ficheMusee(); $("#fiche").scrollTop = 0;
     }
     ouvrirFiche();
   };
 }
-function ficheMusee(regions) {
+// Les pays rangés par zone, la France en tête. Une valeur absente de la liste reste proposée, pour ne pas la perdre.
+function optionsPaysMusee(choisi) {
+  const option = p => `<option ${p === choisi ? "selected" : ""}>${esc(p)}</option>`;
+  const noms = Object.keys(regionsDuPays).sort((a, b) => a.localeCompare(b, "fr")), zone = z => noms.filter(p => regionsDuPays[p].zone === z);
+  return (choisi ? "" : `<option value="">Choisir un pays</option>`) + [...(choisi && !regionsDuPays[choisi] ? [choisi] : []), ...zone("France")].map(option).join("")
+    + [["Europe", "Europe"], ["Monde", "Reste du monde"]].map(([z, nom]) => `<optgroup label="${nom}">${zone(z).map(option).join("")}</optgroup>`).join("");
+}
+function champRegion(pays, choisie) {
+  const liste = regionsDuPays[pays]?.regions || [];
+  if (!liste.length && !choisie) return `<input type="hidden" id="u-region" value="">`;  // pays sans régions : Monaco, Vatican…
+  return `<label for="u-region">Région ou province *</label><select id="u-region"><option value="">Choisir une région</option>${
+    [...(choisie && !liste.includes(choisie) ? [choisie] : []), ...liste].map(r => `<option ${r === choisie ? "selected" : ""}>${esc(r)}</option>`).join("")}</select>`;
+}
+function ficheMusee() {
   const origine = musees.find(m => m.id === courante);
   if (!origine) { if (document.body.classList.contains("en-fiche")) fermerFiche(); $("#fiche").innerHTML = `<p class="note">Choisissez un musée dans la liste.</p>`; $("#cadre").innerHTML = ""; return; }
   const m = { ...origine, ...brouillons.get(origine.id) }, etat = origine.retire ? "Retiré de la base" : origine.nouveau ? "Nouvelle fiche" : etatMusee(m);
@@ -1480,7 +1501,6 @@ function ficheMusee(regions) {
   const lien = (k, nom) => `<label for="u-${k}">${nom}</label><div class="lien"><input id="u-${k}" type="url" value="${esc(m[k])}" placeholder="https://…">${
     /^https?:\/\//.test(m[k] || "") ? `<a href="${esc(m[k])}" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir : ${nom}">Ouvrir</a>` : ""}</div>`;
   const choix = (k, liste, vide) => `<select id="u-${k}">${m[k] ? "" : `<option value="">${vide}</option>`}${liste.map(v => `<option ${v === m[k] ? "selected" : ""}>${esc(v)}</option>`).join("")}</select>`;
-  const departements = [...new Set(musees.map(x => x.departement).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
   $("#fiche").innerHTML = `
     <div class="retour tel"><button type="button" id="b-retour">‹ Liste</button><span>${esc(m.ville)}</span></div>
     <div class="entete"><div class="site">${origine.nouveau ? "Ajouter un musée" : esc(m.nom)}</div>
@@ -1489,9 +1509,8 @@ function ficheMusee(regions) {
     ${origine.attente === "cours" ? `<div class="avis oui">Modification en cours d'enregistrement, une à deux minutes.</div>`
       : origine.attente === "echec" ? `<div class="avis non">La dernière modification n'a pas pu être enregistrée. Vérifiez la fiche, puis enregistrez de nouveau.</div>` : ""}
     ${champ("nom", "Nom *")}
-    <div class="deux"><div>${champ("ville", "Ville *")}</div><div>${champ("departement", "Département", 'list="departements"')}</div></div>
-    <datalist id="departements">${departements.map(d => `<option value="${esc(d)}">`).join("")}</datalist>
-    <label for="u-region">Région *</label>${choix("region", regions.map(r => r[0]), "Choisir une région")}
+    <div class="deux"><div>${champ("ville", "Ville *")}</div><div><label for="u-pays">Pays *</label><select id="u-pays">${optionsPaysMusee(m.pays)}</select></div></div>
+    <div id="bloc-region">${champRegion(m.pays, m.region)}</div>
     <label for="u-type">Type *</label>${choix("type", TYPES_MUSEE, "Choisir un type")}
     <fieldset id="photos"><legend>Photo</legend>
       <input type="hidden" id="u-image" value="${esc(m.image)}"><div id="u-apercu"></div>
@@ -1521,6 +1540,7 @@ function ficheMusee(regions) {
   $("#cadre").innerHTML = `<div class="barre">Site du musée${page ? `<a href="${esc(page)}" target="_blank" rel="noopener noreferrer">Si la page reste blanche, l'ouvrir ici</a>` : " : adresse inconnue"}</div>
     ${page ? `<iframe ${GRAND.matches ? "src" : "data-src"}="${esc(page)}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups" title="Site du musée"></iframe>` : ""}`;
   $("#b-retour").onclick = () => { garderMusee(); listeMusees(); fermerFiche(); };
+  $("#u-pays").onchange = e => { $("#bloc-region").innerHTML = champRegion(e.target.value, ""); };
   const montrerPhoto = () => {
     const url = $("#u-image").value, bloc = $("#u-apercu");
     $("#b-sans").hidden = $("#bloc-credit").hidden = !url;
@@ -1577,7 +1597,8 @@ function garderMusee() {
   if (liste) { if (memesContacts(liste, contacts.get(m.id)?.liste || [])) brouillonsContacts.delete(m.id); else brouillonsContacts.set(m.id, liste); }
 }
 function erreurMusee(m) {
-  for (const [k, nom] of [["nom", "le nom du musée"], ["ville", "la ville"], ["region", "la région"], ["type", "le type"]]) if (!m[k]) return [k, `Indiquez ${nom}.`];
+  for (const [k, nom] of [["nom", "le nom du musée"], ["ville", "la ville"], ["pays", "le pays"], ["region", "la région"], ["type", "le type"]])
+    if (!m[k] && (k !== "region" || regionsDuPays[m.pays]?.regions.length)) return [k, `Indiquez ${nom}.`];
   for (const [k, nom] of [...LIENS_MUSEE, ...COMPTES]) if (m[k] && !/^https?:\/\/[^\s<>"]+$/.test(m[k])) return [k, `${nom} : indiquez l'adresse complète (https://…).`];
   if (m.image && !m.credit) return ["credit", "Indiquez le crédit de la photo."];
   return null;
@@ -1859,7 +1880,7 @@ function ficheSource() {
   if ($("#b-oui")) $("#b-oui").onclick = () => demanderSource(origine, { action: "enregistrer", champs: saisirSource() });
   if ($("#b-fiche-musee")) $("#b-fiche-musee").onclick = () => {
     if (!musees.some(m => m.id === origine.musee)) { toast("Ce musée n'est plus dans la base."); return; }
-    Object.assign(filtres, { texte: "", region: "", type: "", etat: 0 });
+    Object.assign(filtres, { texte: "", pays: "", region: "", type: "", etat: 0 });
     file = "musee"; courante = origine.musee; afficher();
   };
   if ($("#b-non")) $("#b-non").onclick = ev => {

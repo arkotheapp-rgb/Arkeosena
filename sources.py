@@ -43,7 +43,7 @@ ACCES = ["Flux actif", "Page à lire", "Passe par RSS.app", "Pas encore testé",
 EUROPE = set("""Albanie Allemagne Andorre Arménie Autriche Azerbaïdjan Belgique Biélorussie Bosnie-Herzégovine Bulgarie Chypre Croatie
 Danemark Espagne Estonie Finlande Géorgie Grèce Hongrie Irlande Islande Italie Kosovo Lettonie Liechtenstein Lituanie Luxembourg
 Macédoine_du_Nord Malte Moldavie Monaco Monténégro Norvège Pays-Bas Pologne Portugal Roumanie Royaume-Uni Russie Saint-Marin Serbie
-Slovaquie Slovénie Suède Suisse Tchéquie Turquie Ukraine Vatican""".split())
+Slovaquie Slovénie Suède Suisse Tchéquie Turquie Ukraine Vatican Gibraltar Guernesey Jersey Île_de_Man Îles_Féroé""".split())
 FILTRES = {"non": False, "oui": True, "strict": "strict"}
 ETAT = ["lu_le", "nb", "proposes", "erreur", "reste", "flux"]  # résultat de la dernière lecture
 
@@ -102,7 +102,7 @@ def des_musees() -> list[dict]:
             # Les actualités d'un musée parlent surtout de sa vie : on n'y garde que ce qui touche à l'archéologie.
             archeo = archeo and usage != "actualites"
             sortie.append({"id": f"{m['id']}-{usage}", "nom": nom_musee(m), "type": "page", "url": url, "usage": usage,
-                           "zone": "France", "origine": "musee", "musee": m["id"], "lieu": m["nom"], "ville": m["ville"],
+                           "zone": zone_du_pays(m["pays"]), "pays": m["pays"], "origine": "musee", "musee": m["id"], "lieu": m["nom"], "ville": m["ville"],
                            "filtre": False if propre and archeo else True if propre else "strict", "actif": True})
     return sortie
 
@@ -151,7 +151,7 @@ def rapprocher(catalogue: list[dict]) -> None:
             s["reperees"] = list(fiches)
         debut = re.split(r" : |, ", s["nom"])[0]
         pays = next((r["pays"] for r in fiches.values() if r.get("pays")), "") or (debut if debut in connus else "") \
-            or ("France" if s.get("zone") == "France" else "")
+            or s.get("pays") or ("France" if s.get("zone") == "France" else "")
         s.update({k: x for k, x in (("pays", pays), *((k, next((r[k] for r in fiches.values() if r.get(k)), ""))
                                                       for k in ("famille", "priorite"))) if x})
 
