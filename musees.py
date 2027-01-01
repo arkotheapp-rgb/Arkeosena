@@ -5,6 +5,8 @@
 - `data/musees_corrections.json` : ce que l'éditeur a corrigé, ajouté ou retiré, par identifiant. Ces valeurs
   l'emportent sur le relevé.
 
+- `data/regions.json` : les pays et leurs régions, proposés dans la fiche ; préparé par `tools/regions.py`.
+
 `charger()` rend la base corrigée, à utiliser pour toute collecte. Lancé par issues.py quand la page
 d'administration pose l'étiquette « modifier » sur une issue « musée ».
 """
@@ -17,17 +19,18 @@ import sys
 import collect
 
 RELEVE = collect.BASE / "data" / "musees.json"
+REGIONS = collect.BASE / "data" / "regions.json"
 CORRECTIONS = collect.BASE / "data" / "musees_corrections.json"
 MARQUE = "<!-- arkeosena:musee "
 RE_MUSEE = re.compile(r"<!-- arkeosena:musee (\{.*?\}) -->", re.S)
 # Mêmes listes dans admin/validation.html
 LIENS = ["site", "facebook", "instagram", "youtube", "actualites", "expositions", "agenda", "infos_pratiques", "rss", "reference"]
-CHAMPS = ["nom", "ville", "departement", "region", "type", "adresse", "telephone", *LIENS, "horaires", "note",
+CHAMPS = ["nom", "ville", "pays", "region", "type", "adresse", "telephone", *LIENS, "horaires", "note",
           "facebook_titulaire", "facebook_source", "instagram_titulaire", "instagram_source",
           "youtube_titulaire", "youtube_source",
           "image", "credit",  # photo du musée, dans data/images, et son auteur
           "valide"]  # valide : date à laquelle l'éditeur a validé la fiche, vide si elle reste à valider
-OBLIGATOIRES = ["nom", "ville", "region", "type"]
+OBLIGATOIRES = ["nom", "ville", "pays", "type"]  # et la région, si le pays en a
 TYPES = ["Musée d'archéologie", "Site archéologique ou centre d'interprétation",
          "Musée généraliste avec fonds archéologique"]
 
@@ -76,6 +79,13 @@ def erreur(m: dict) -> str:
     manquants = [c for c in OBLIGATOIRES if not m.get(c)]
     if manquants:
         return "champs manquants : " + ", ".join(manquants)
+    pays = _json(REGIONS, {}).get(m["pays"])
+    if not pays:
+        return "pays inconnu"
+    if pays["regions"] and not m.get("region"):
+        return "champs manquants : region"
+    if m.get("region") and m["region"] not in pays["regions"]:
+        return f"région inconnue pour ce pays ({m['pays']})"
     if m["type"] not in TYPES:
         return "type inconnu"
     if m.get("valide") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", m["valide"]):

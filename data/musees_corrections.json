@@ -2,14 +2,15 @@
  "E40ea919b9c": {
   "nom": "Museo de Huelva",
   "ville": "Huelva",
-  "region": "Bourgogne-Franche-Comté",
+  "pays": "Espagne",
+  "region": "Andalousie",
   "type": "Musée d'archéologie",
   "valide": "2027-01-01"
  },
  "E4afe376780": {
   "nom": "Musée des Beaux-Arts",
   "ville": "Angers",
-  "departement": "Maine-et-Loire",
+  "pays": "France",
   "region": "Pays de la Loire",
   "type": "Musée généraliste avec fonds archéologique",
   "adresse": "14 Rue du Musée - 49100 Angers",
@@ -23,7 +24,7 @@
  "E89908aeb76": {
   "nom": "Musée d’Angoulême",
   "ville": "Angoulême",
-  "departement": "Charente",
+  "pays": "France",
   "region": "Nouvelle-Aquitaine",
   "type": "Musée d'archéologie",
   "valide": "2026-12-28",

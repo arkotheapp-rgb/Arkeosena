@@ -275,7 +275,7 @@ def fiche_expo(s: dict, it: dict) -> dict:
     """Fiche à compléter dans la page d'administration, au format de expositions.py."""
     e = {c: "" for c in (*expositions.CHAMPS, "communique")}
     return e | {"id": cle(it), "titre": titre_expo(it["titre"]),
-                "source": s["nom"], "lien": it["lien"], "lieu": s["lieu"], "ville": s["ville"], "pays": "France" if s.get("zone") == "France" else "",
+                "source": s["nom"], "lien": it["lien"], "lieu": s["lieu"], "ville": s["ville"], "pays": s.get("pays") or ("France" if s.get("zone") == "France" else ""),
                 "debut": it["debut"], "fin": it["fin"], "periode": collect.detecter_periode(f"{it['titre']} {it['chapo']}") or "Non précisée",
                 "origine": "collecte"}
 

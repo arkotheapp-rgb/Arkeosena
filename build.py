@@ -353,7 +353,7 @@ def dates_expo(e: dict, etat: str = "") -> str:
 PAYS_EUROPE = set("""albanie allemagne andorre angleterre autriche belgique bosnie-herzégovine bulgarie chypre croatie danemark
 écosse espagne estonie finlande grèce hongrie irlande islande italie kosovo lettonie liechtenstein lituanie luxembourg
 malte moldavie monaco monténégro norvège pays-bas pologne portugal roumanie royaume-uni serbie slovaquie slovénie suède
-suisse tchéquie ukraine vatican""".split()) | {"macédoine du nord", "pays de galles", "république tchèque", "irlande du nord", "saint-marin"}
+suisse tchéquie ukraine vatican gibraltar guernesey jersey""".split()) | {"île de man", "îles féroé", "macédoine du nord", "pays de galles", "république tchèque", "irlande du nord", "saint-marin"}
 
 
 def zone_pays(pays: str) -> str:
