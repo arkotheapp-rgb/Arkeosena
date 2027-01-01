@@ -1,19 +1,3 @@
-[inrap] échec : 403 Client Error: Forbidden for url: https://www.inrap.fr/rss.xml?modele=kml2.xml&output=stdout
-/home/runner/work/Arkeosena/Arkeosena/collect.py:97: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a URL than HTML or XML.
-
-If you meant to use Beautiful Soup to parse the web page found at a certain URL, then something has gone wrong. You should use an Python package like 'requests' to fetch the content behind the URL. Once you have the content as a string, you can feed that string into Beautiful Soup.
-
-However, if you want to parse some data that happens to look like a URL, then nothing has gone wrong: you are using Beautiful Soup correctly, and this warning is spurious and can be filtered. To make this warning go away, run this code before calling the BeautifulSoup constructor:
-
-    from bs4 import MarkupResemblesLocatorWarning
-    import warnings
-
-    warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
-    
-  s = BeautifulSoup(s, "html.parser").get_text(" ")
-[romanite] échec : 403 Client Error: Forbidden for url: https://museedelaromanite.fr/feed
-[facebook] page non répertoriée dans sources.yaml : https://www.facebook.com/reel/30493840716890235/
-[es-aragon-patrimoine] échec : 502 Server Error: Bad Gateway for url: https://patrimonioculturaldearagon.es/feed/
 /home/runner/work/Arkeosena/Arkeosena/pages.py:234: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
 
 Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
@@ -51,6 +35,7 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [A001-expositions] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 [S8b7f7be3fe] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 [S831a10fc43] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
+[S5b45a0a352] 0 lus, 0 proposé(s) : erreur du site (503)
 [Sa0c2ca79d4] 0 lus, 0 proposé(s) : site injoignable
 [S0bc6ff5fd0] 0 lus, 0 proposé(s) : le site ne répond pas
 [Sa706d71040] 0 lus, 0 proposé(s) : le site ne répond pas
@@ -60,179 +45,58 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [Se742a98467] 0 lus, 0 proposé(s) : le site ne répond pas
 [M1174-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M1174-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[eveha] 10 lus
-[archeodunum] 5 lus
-[autun] 12 lus
-[cnrs-journal] 10 lus
-[cnrs-journal-tout] 10 lus
-[cnrs-inshs] 10 lus
-[culture-archeo] 3 lus
-[ccj] 10 lus
-[pacea] 10 lus
-[archeorient] 5 lus
-[antea] 10 lus
-[loiret] 10 lus
-[traces] 10 lus
-[sda04] 15 lus
-[paleotime] 5 lus
-[hades] 10 lus
-[arkemine] 10 lus
-[pasdecalais] 10 lus
-[adlfi] 10 lus
-[baefe] 10 lus
-[mom] 10 lus
-[arar] 10 lus
-[aoroc] 13 lus
-[ifao] 13 lus
-[ifpo] 10 lus
-[efa] 10 lus
-[efeo] 12 lus
-[gisacum] 5 lus
-[atemporelle] 8 lus
-[autun-ville] 10 lus
-[aix] 10 lus
-[besancon] 25 lus
-[bethune] 10 lus
-[seine-et-marne] 10 lus
-[sete] 10 lus
-[frejus] 10 lus
-[haute-savoie] 15 lus
-[saint-denis] 10 lus
-[bordeaux-metropole] 10 lus
-[pyrenees-orientales] 12 lus
-[nice] 24 lus
-[laval] 10 lus
-[aisne] 10 lus
-[lot] 10 lus
-[facebook] 9 lus
-[it-musees] 10 lus
-[it-subaquatique] 10 lus
-[it-sicile] 50 lus
-[it-sabap-ancone] 9 lus
-[it-sabap-naples-metropole] 10 lus
-[it-sabap-ascoli] 10 lus
-[it-sabap-foggia] 10 lus
-[it-sabap-padoue] 10 lus
-[it-sabap-brescia] 10 lus
-[it-sabap-lecce] 10 lus
-[it-sabap-caserte] 10 lus
-[it-sabap-catanzaro] 10 lus
-[it-sabap-chieti] 10 lus
-[it-sabap-come] 10 lus
-[it-sabap-naples] 12 lus
-[it-sabap-cosenza] 10 lus
-[it-sabap-cremone] 10 lus
-[it-sabap-florence] 10 lus
-[it-sabap-frioul] 10 lus
-[it-sabap-frosinone] 12 lus
-[it-sabap-aquila] 10 lus
-[it-sabap-ligurie] 10 lus
-[it-sabap-milan] 5 lus
-[it-sabap-molise] 6 lus
-[it-sabap-pavie] 10 lus
-[it-sabap-parme] 12 lus
-[it-sabap-pise] 10 lus
-[it-sabap-ravenne] 10 lus
-[it-sabap-reggio-calabre] 10 lus
-[it-sabap-rome-metropole] 10 lus
-[it-sabap-salerne] 10 lus
-[it-sabap-verone] 10 lus
-[it-sabap-viterbe] 10 lus
-[it-musee-cagliari] 10 lus
-[it-musee-reggio] 9 lus
-[it-paestum] 100 lus
-[it-champs-phlegreens] 4 lus
-[it-colisee] 10 lus
-[it-via-appia] 9 lus
-[it-cerveteri] 10 lus
-[it-herculanum] 10 lus
-[it-ostie] 10 lus
-[it-molise-musees] 10 lus
-[it-villa-hadriana] 10 lus
-[it-univ-foggia] 10 lus
-[es-andalousie] 68 lus
-[es-aragon] 20 lus
-[es-canaries] 50 lus
-[es-el-hierro] 10 lus
-[es-fuerteventura] 10 lus
-[es-la-palma] 10 lus
-[es-castille-la-manche] 10 lus
-[es-catalogne-patrimoine] 10 lus
-[es-catalogne-tribuna] 10 lus
-[es-galice] 10 lus
-[es-el-ejido] 10 lus
-[es-musees-galice] 10 lus
-[es-baelo-claudia] 20 lus
-[es-carmona] 20 lus
-[es-castulo] 20 lus
-[es-italica] 20 lus
-[es-madinat-al-zahra] 20 lus
-[es-antequera] 20 lus
-[es-musee-alicante] 10 lus
-[es-musee-grenade] 20 lus
-[es-musee-seville] 20 lus
-[es-musee-ibiza] 10 lus
-[es-inaph] 30 lus
-[es-icac] 10 lus
-[es-univ-alicante] 30 lus
-[es-univ-grenade] 40 lus
-[es-univ-la-laguna] 10 lus
-[de-brandebourg] 10 lus
-[de-schaumburg] 10 lus
-[de-brunswick] 30 lus
-[de-cologne] 15 lus
-[de-einbeck] 10 lus
-[de-goettingen] 10 lus
-[de-hildesheim] 10 lus
-[de-luebeck] 50 lus
-[de-stade] 10 lus
-[de-rotenburg] 10 lus
-[de-goeppingen] 8 lus
-[de-landshut] 873 lus
-[de-deggendorf] 839 lus
-[de-univ-mayence] 20 lus
-[de-univ-tuebingen] 7 lus
-[de-kiel-prehistoire] 15 lus
-[de-palafittes] 10 lus
-[de-musee-hambourg] 12 lus
-[de-saalburg] 10 lus
-[de-glauberg] 10 lus
-[de-villa-borg] 10 lus
-[de-musee-weimar] 10 lus
-[de-oerlinghausen] 10 lus
-[uk-hed-irlande-du-nord] 100 lus
-[uk-worcestershire] 6 lus
-[uk-orca] 10 lus
-[uk-ulas] 10 lus
-[uk-colchester] 10 lus
-[uk-heneb] 10 lus
-[uk-mola] 10 lus
-[uk-ars] 10 lus
-[uk-cfa] 20 lus
-[uk-cotswold] 10 lus
-[uk-digventures] 10 lus
-[uk-msds] 10 lus
-[uk-pca] 10 lus
-[uk-historic-england] 20 lus
-[uk-devon] 10 lus
-[uk-manchester] 3 lus
-[uk-tvas] 10 lus
-[uk-univ-cambridge] 10 lus
-[uk-cambridge-archeologie] 10 lus
-[uk-univ-exeter] 10 lus
-[uk-univ-aberdeen] 15 lus
-[uk-nms] 10 lus
-[uk-vindolanda] 31 lus
-[uk-mary-rose] 10 lus
-[uk-socantscot] 10 lus
-[uk-archaeology-scotland] 12 lus
-[uk-dig-it] 12 lus
-[uk-ness-of-brodgar] 20 lus
-[uk-nelincs] 10 lus
-[uk-hull] 5 lus
-[uk-suffolk] 10 lus
-[uk-worcester-musees] 10 lus
-[uk-govan] 10 lus
+[M0980-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0989-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0990-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0123-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1156-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M1156-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M0131-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1199-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0180-agenda] 0 lus, 0 proposé(s) : site injoignable
+[M1200-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0252-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0259-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0287-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0015-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0790-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0696-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M0074-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[A036-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0848-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0545-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0545-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0455-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0455-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0560-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0560-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1210-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M1210-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M0765-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0874-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0883-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M5003-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M5003-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M5001-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M5001-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1051-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0357-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0347-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0184-agenda] 0 lus, 0 proposé(s) : le site ne répond pas
+[M0186-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0200-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0211-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0233-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0233-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0281-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[ie-nms] 7 lus
+[ie-heritage-ireland] 10 lus
+[ie-discovery-programme] 10 lus
+[ie-kilkenny] 10 lus
+[ie-offaly] 10 lus
+[ie-atu] 10 lus
+[ie-iai] 10 lus
+[ie-abarta] 10 lus
 [M0987-expositions] 5 lus, 0 proposé(s)
 [M0123-expositions] 2 lus, 0 proposé(s)
 [M1036-expositions] 8 lus, 3 proposé(s)
@@ -293,7 +157,6 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [E89908aeb76-expositions] 3 lus, 0 proposé(s)
 [S085849efe9] 1 lus, 0 proposé(s)
 [S1e9c461523] 9 lus, 0 proposé(s)
-[S5b45a0a352] 19 lus, 1 proposé(s)
 [S7a2d6fc343] 12 lus, 0 proposé(s)
 [Sb8e2803bac] 12 lus, 0 proposé(s)
 [S9559a31c67] 10 lus, 0 proposé(s)
@@ -346,72 +209,7 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [S15fff54446] 12 lus, 0 proposé(s)
 [S614791b66c] 13 lus, 0 proposé(s)
 [M0107-agenda] 1 lus, 0 proposé(s)
-[M0978-agenda] 56 lus, 0 proposé(s)[M0980-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0989-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0990-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0123-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1156-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M1156-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M0131-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1199-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1200-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0252-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0259-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0287-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0015-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0790-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0696-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M0074-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[A036-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0848-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0545-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0545-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0455-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0455-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0560-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0560-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1210-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M1210-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M0765-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0874-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0883-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M5003-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M5003-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M5001-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M5001-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1051-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0357-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0347-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0184-agenda] 0 lus, 0 proposé(s) : le site ne répond pas
-[M0186-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0200-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0211-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0233-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0233-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0281-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0321-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0514-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0515-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0515-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0525-agenda] 0 lus, 0 proposé(s) : site injoignable
-[M0534-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0798-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0798-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0812-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0447-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M7051-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M7051-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0773-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0773-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0952-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0405-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0379-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[A010-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[A018-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[A016-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[A001-actualites] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
-[A001-agenda] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
-
+[M0978-agenda] 56 lus, 0 proposé(s)
 [M0982-agenda] 2 lus, 0 proposé(s)
 [M0987-actualites] 3 lus, 0 proposé(s)
 [M0989-actualites] 1 lus, 0 proposé(s)
@@ -425,7 +223,6 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [M0138-actualites] 12 lus, 0 proposé(s)
 [M0138-agenda] 9 lus, 0 proposé(s)
 [M0346-agenda] 1 lus, 0 proposé(s)
-[M0180-agenda] 1 lus, 0 proposé(s)
 [A038-actualites] 60 lus, 0 proposé(s)
 [A038-agenda] 11 lus, 0 proposé(s)
 [M0221-actualites] 48 lus, 0 proposé(s)
@@ -464,7 +261,7 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [M0581-agenda] 4 lus, 0 proposé(s)
 [M0585-actualites] 9 lus, 0 proposé(s)
 [M0585-agenda] 2 lus, 0 proposé(s)
-[M0493-actualites] 5 lus, 0 proposé(s)
+[M0493-actualites] 4 lus, 0 proposé(s)
 [M0498-actualites] 1 lus, 0 proposé(s)
 [M0498-agenda] 7 lus, 0 proposé(s)
 [A045-actualites] 4 lus, 0 proposé(s)
@@ -508,7 +305,29 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [M0189-agenda] 4 lus, 0 proposé(s)
 [M0208-agenda] 3 lus, 0 proposé(s)
 [M0211-agenda] 7 lus, 0 proposé(s)
-[M0301-actualites] 21 lus, 0 proposé(s)
+[M0301-actualites] 21 lus, 0 proposé(s)[M0321-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0514-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0515-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0515-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0525-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0534-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0798-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0798-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
+[M0812-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0447-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M7051-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M7051-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0773-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0773-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0952-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0405-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0379-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[A010-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[A018-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[A016-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[A001-actualites] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
+[A001-agenda] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
+
 [M0301-agenda] 11 lus, 0 proposé(s)
 [M0303-actualites] 3 lus, 0 proposé(s)
 [M0303-agenda] 8 lus, 0 proposé(s)
@@ -583,4 +402,4 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [A046-agenda] 3 lus, 1 proposé(s)
 [E40ea919b9c-actualites] 5 lus, 0 proposé(s)
 [E89908aeb76-agenda] 3 lus, 0 proposé(s)
-Essai : 42 fiche(s) et 8 exposition(s) seraient proposées -> tools/essai_collecte.csv
+Essai : 4 fiche(s) et 8 exposition(s) seraient proposées -> tools/essai_collecte.csv
