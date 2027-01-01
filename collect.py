@@ -436,7 +436,7 @@ def collecter(fixtures: Path | None = None, depuis_jours: int = 90, essai: Path 
                 continue  # offres d'emploi, pages administratives…
             if s.get("filtre") == "strict" and not contient(texte.lower(), MOTS_STRICTS):
                 continue
-            if s.get("filtre") is True and not (veille._archeo(it["titre"], it["chapo"], it["contenu"]) if s.get("multilingue")
+            if s.get("filtre") is True and not (veille._archeo(*(re.sub(s.get("neutre") or r"(?!)", " ", it[k], flags=re.I) for k in ("titre", "chapo", "contenu"))) if s.get("multilingue")
                                                  else veille.RE_ARCHEO.search(texte) if it.get("zone") == "Europe"
                                                  else est_archeo(texte)):
                 if examines and examines[-1]["lien"] == it["lien"]:

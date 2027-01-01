@@ -14420,11 +14420,11 @@
   "zone": "Europe",
   "famille": "Opérateurs de fouilles",
   "acces": "Flux actif",
-  "note": "Royaume-Uni. Archéologie sous-marine.",
+  "note": "Royaume-Uni. Archéologie sous-marine. Flux essayé le 01/01/2027 : presque uniquement des animations ou des annonces, non branché.",
   "releve": "Archéologie préventive en Europe",
   "teste_le": "2027-01-01",
   "flux": "https://maritimearchaeologytrust.org/feed/",
-  "priorite": "1"
+  "priorite": "2"
  },
  {
   "id": "Se1abd832a8",
@@ -20846,10 +20846,11 @@
   "pays": "Royaume-Uni",
   "zone": "Europe",
   "famille": "Opérateurs de fouilles",
-  "priorite": "1",
+  "priorite": "2",
   "acces": "Flux actif",
   "releve": "Liste Royaume-Uni",
-  "teste_le": "2027-01-01"
+  "teste_le": "2027-01-01",
+  "note": "Flux essayé le 01/01/2027 : presque uniquement des animations ou des annonces, non branché."
  },
  {
   "id": "S75fd6d2725",
@@ -21704,10 +21705,11 @@
   "pays": "Royaume-Uni",
   "zone": "Europe",
   "famille": "Musées et sites",
-  "priorite": "1",
+  "priorite": "2",
   "acces": "Flux actif",
   "releve": "Liste Royaume-Uni",
-  "teste_le": "2027-01-01"
+  "teste_le": "2027-01-01",
+  "note": "Flux essayé le 01/01/2027 : presque uniquement des animations ou des annonces, non branché."
  },
  {
   "id": "Se57f995495",
@@ -21791,10 +21793,11 @@
   "pays": "Royaume-Uni",
   "zone": "Europe",
   "famille": "Musées et sites",
-  "priorite": "1",
+  "priorite": "2",
   "acces": "Flux actif",
   "releve": "Liste Royaume-Uni",
-  "teste_le": "2027-01-01"
+  "teste_le": "2027-01-01",
+  "note": "Flux essayé le 01/01/2027 : presque uniquement des animations ou des annonces, non branché."
  },
  {
   "id": "S1187262ba1",
@@ -21916,10 +21919,11 @@
   "pays": "Royaume-Uni",
   "zone": "Europe",
   "famille": "Musées et sites",
-  "priorite": "1",
+  "priorite": "2",
   "acces": "Flux actif",
   "releve": "Liste Royaume-Uni",
-  "teste_le": "2027-01-01"
+  "teste_le": "2027-01-01",
+  "note": "Flux essayé le 01/01/2027 : presque uniquement des animations ou des annonces, non branché."
  },
  {
   "id": "Sadfdae2c47",
@@ -21929,10 +21933,11 @@
   "pays": "Royaume-Uni",
   "zone": "Europe",
   "famille": "Musées et sites",
-  "priorite": "1",
+  "priorite": "2",
   "acces": "Flux actif",
   "releve": "Liste Royaume-Uni",
-  "teste_le": "2027-01-01"
+  "teste_le": "2027-01-01",
+  "note": "Flux essayé le 01/01/2027 : presque uniquement des animations ou des annonces, non branché."
  },
  {
   "id": "Scb7241b6c5",
@@ -21942,10 +21947,11 @@
   "pays": "Royaume-Uni",
   "zone": "Europe",
   "famille": "Musées et sites",
-  "priorite": "1",
+  "priorite": "2",
   "acces": "Flux actif",
   "releve": "Liste Royaume-Uni",
-  "teste_le": "2027-01-01"
+  "teste_le": "2027-01-01",
+  "note": "Flux essayé le 01/01/2027 : presque uniquement des animations ou des annonces, non branché."
  },
  {
   "id": "S242ea04858",
@@ -22104,10 +22110,11 @@
   "pays": "Royaume-Uni",
   "zone": "Europe",
   "famille": "Musées et sites",
-  "priorite": "1",
+  "priorite": "2",
   "acces": "Flux actif",
   "releve": "Liste Royaume-Uni",
-  "teste_le": "2027-01-01"
+  "teste_le": "2027-01-01",
+  "note": "Flux essayé le 01/01/2027 : presque uniquement des animations ou des annonces, non branché."
  },
  {
   "id": "S770d70c8c6",
@@ -22723,9 +22730,9 @@
   "pays": "Royaume-Uni",
   "zone": "Europe",
   "famille": "Revues et sociétés savantes",
-  "priorite": "1",
+  "priorite": "2",
   "acces": "Flux actif",
-  "note": "Production audiovisuelle avec des archéologues, associée à des fouilles de terrain.",
+  "note": "Production audiovisuelle avec des archéologues, associée à des fouilles de terrain. Flux essayé le 01/01/2027 : presque uniquement des animations ou des annonces, non branché.",
   "releve": "Liste Royaume-Uni",
   "teste_le": "2027-01-01"
  },
