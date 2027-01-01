@@ -13,7 +13,47 @@ However, if you want to parse some data that happens to look like a URL, then no
   s = BeautifulSoup(s, "html.parser").get_text(" ")
 [romanite] échec : 403 Client Error: Forbidden for url: https://museedelaromanite.fr/feed
 [facebook] page non répertoriée dans sources.yaml : https://www.facebook.com/reel/30493840716890235/
-[es-aragon-patrimoine] échec : 502 Server Error: Bad Gateway for url: https://patrimonioculturaldearagon.es/feed/
+[it-musees] échec : HTTPSConnectionPool(host='musei.cultura.gov.it', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='musei.cultura.gov.it', port=443) at 0x7f3a855c43b0>, 'Connection to musei.cultura.gov.it timed out. (connect timeout=30)'))
+[it-subaquatique] échec : HTTPSConnectionPool(host='patrimoniosubacqueo.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='patrimoniosubacqueo.cultura.gov.it', port=443) at 0x7f3a855c5820>, 'Connection to patrimoniosubacqueo.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-ancone] échec : HTTPSConnectionPool(host='sabapancona.cultura.gov.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='sabapancona.cultura.gov.it', port=443) at 0x7f3a8536d310>, 'Connection to sabapancona.cultura.gov.it timed out. (connect timeout=30)'))
+[it-sabap-naples-metropole] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-ascoli] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-foggia] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-padoue] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-brescia] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-lecce] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-caserte] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-catanzaro] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-chieti] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-come] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-cosenza] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-cremone] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-florence] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-frioul] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-frosinone] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-aquila] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-ligurie] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-milan] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-molise] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-pavie] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-parme] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-pise] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-ravenne] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-reggio-calabre] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-rome-metropole] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-salerne] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-verone] échec : cultura.gov.it ne répond pas, site non essayé
+[it-sabap-viterbe] échec : cultura.gov.it ne répond pas, site non essayé
+[it-musee-cagliari] échec : cultura.gov.it ne répond pas, site non essayé
+[it-musee-reggio] échec : cultura.gov.it ne répond pas, site non essayé
+[it-paestum] échec : cultura.gov.it ne répond pas, site non essayé
+[it-champs-phlegreens] échec : cultura.gov.it ne répond pas, site non essayé
+[it-colisee] échec : HTTPSConnectionPool(host='colosseo.it', port=443): Max retries exceeded with url: /feed/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='colosseo.it', port=443) at 0x7f3a8536ecf0>, 'Connection to colosseo.it timed out. (connect timeout=30)'))
+[it-cerveteri] échec : cultura.gov.it ne répond pas, site non essayé
+[it-herculanum] échec : cultura.gov.it ne répond pas, site non essayé
+[it-ostie] échec : cultura.gov.it ne répond pas, site non essayé
+[it-molise-musees] échec : cultura.gov.it ne répond pas, site non essayé
+[it-villa-hadriana] échec : cultura.gov.it ne répond pas, site non essayé
 /home/runner/work/Arkeosena/Arkeosena/pages.py:234: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
 
 Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
@@ -52,6 +92,7 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [S8b7f7be3fe] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 [S831a10fc43] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 [Sa0c2ca79d4] 0 lus, 0 proposé(s) : site injoignable
+[S38bc73e3f6] 0 lus, 0 proposé(s) : erreur du site (503)
 [S0bc6ff5fd0] 0 lus, 0 proposé(s) : le site ne répond pas
 [Sa706d71040] 0 lus, 0 proposé(s) : le site ne répond pas
 [S3c79991b44] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
@@ -60,6 +101,19 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [Se742a98467] 0 lus, 0 proposé(s) : le site ne répond pas
 [M1174-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M1174-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0980-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0989-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0990-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0123-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1156-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M1156-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M0131-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1199-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1200-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0252-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0259-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0287-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0015-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [eveha] 10 lus
 [archeodunum] 5 lus
 [autun] 12 lus
@@ -105,52 +159,12 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [aisne] 10 lus
 [lot] 10 lus
 [facebook] 9 lus
-[it-musees] 10 lus
-[it-subaquatique] 10 lus
 [it-sicile] 50 lus
-[it-sabap-ancone] 9 lus
-[it-sabap-naples-metropole] 10 lus
-[it-sabap-ascoli] 10 lus
-[it-sabap-foggia] 10 lus
-[it-sabap-padoue] 10 lus
-[it-sabap-brescia] 10 lus
-[it-sabap-lecce] 10 lus
-[it-sabap-caserte] 10 lus
-[it-sabap-catanzaro] 10 lus
-[it-sabap-chieti] 10 lus
-[it-sabap-come] 10 lus
 [it-sabap-naples] 12 lus
-[it-sabap-cosenza] 10 lus
-[it-sabap-cremone] 10 lus
-[it-sabap-florence] 10 lus
-[it-sabap-frioul] 10 lus
-[it-sabap-frosinone] 12 lus
-[it-sabap-aquila] 10 lus
-[it-sabap-ligurie] 10 lus
-[it-sabap-milan] 5 lus
-[it-sabap-molise] 6 lus
-[it-sabap-pavie] 10 lus
-[it-sabap-parme] 12 lus
-[it-sabap-pise] 10 lus
-[it-sabap-ravenne] 10 lus
-[it-sabap-reggio-calabre] 10 lus
-[it-sabap-rome-metropole] 10 lus
-[it-sabap-salerne] 10 lus
-[it-sabap-verone] 10 lus
-[it-sabap-viterbe] 10 lus
-[it-musee-cagliari] 10 lus
-[it-musee-reggio] 9 lus
-[it-paestum] 100 lus
-[it-champs-phlegreens] 4 lus
-[it-colisee] 10 lus
 [it-via-appia] 9 lus
-[it-cerveteri] 10 lus
-[it-herculanum] 10 lus
-[it-ostie] 10 lus
-[it-molise-musees] 10 lus
-[it-villa-hadriana] 10 lus
 [it-univ-foggia] 10 lus
 [es-andalousie] 68 lus
+[es-aragon-patrimoine] 10 lus
 [es-aragon] 20 lus
 [es-canaries] 50 lus
 [es-el-hierro] 10 lus
@@ -233,6 +247,10 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [uk-suffolk] 10 lus
 [uk-worcester-musees] 10 lus
 [uk-govan] 10 lus
+[ie-nms] 7 lus
+[ie-heritage-ireland] 10 lus
+[ie-discovery-programme] 10 lus
+[ie-atu] 10 lus
 [M0987-expositions] 5 lus, 0 proposé(s)
 [M0123-expositions] 2 lus, 0 proposé(s)
 [M1036-expositions] 8 lus, 3 proposé(s)
@@ -306,7 +324,6 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [S543a18dc6d] 15 lus, 0 proposé(s)
 [Se3dcbc4c6e] 100 lus, 0 proposé(s)
 [S0e8f81e064] 15 lus, 0 proposé(s)
-[S38bc73e3f6] 17 lus, 0 proposé(s)
 [S7660fa91f4] 6 lus, 0 proposé(s)
 [S8710545ff7] 10 lus, 0 proposé(s)
 [S33ced2e63d] 49 lus, 0 proposé(s)
@@ -346,20 +363,32 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [S15fff54446] 12 lus, 0 proposé(s)
 [S614791b66c] 13 lus, 0 proposé(s)
 [M0107-agenda] 1 lus, 0 proposé(s)
-[M0978-agenda] 56 lus, 0 proposé(s)[M0980-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0989-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0990-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0123-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1156-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M1156-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M0131-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1199-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1200-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0252-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0259-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0287-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0015-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0790-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0978-agenda] 56 lus, 0 proposé(s)
+[M0982-agenda] 2 lus, 0 proposé(s)
+[M0987-actualites] 3 lus, 0 proposé(s)
+[M0989-actualites] 1 lus, 0 proposé(s)
+[M1000-agenda] 6 lus, 0 proposé(s)
+[A004-actualites] 9 lus, 0 proposé(s)
+[A004-agenda] 60 lus, 0 proposé(s)
+[M0123-actualites] 33 lus, 0 proposé(s)
+[M1036-actualites] 7 lus, 0 proposé(s)
+[M1036-agenda] 6 lus, 0 proposé(s)
+[M1043-agenda] 15 lus, 0 proposé(s)
+[M0138-actualites] 12 lus, 0 proposé(s)
+[M0138-agenda] 9 lus, 0 proposé(s)
+[M0346-agenda] 1 lus, 0 proposé(s)
+[M0180-agenda] 1 lus, 0 proposé(s)
+[A038-actualites] 60 lus, 0 proposé(s)
+[A038-agenda] 11 lus, 0 proposé(s)
+[M0221-actualites] 48 lus, 0 proposé(s)
+[M0221-agenda] 1 lus, 0 proposé(s)
+[M0259-actualites] 3 lus, 0 proposé(s)
+[M0327-actualites] 4 lus, 0 proposé(s)
+[M0327-agenda] 4 lus, 0 proposé(s)
+[M0015-agenda] 13 lus, 0 proposé(s)
+[M0025-actualites] 60 lus, 0 proposé(s)
+[M0025-agenda] 7 lus, 0 proposé(s)
+[M0790-actualites] 12 lus, 0 proposé(s)[M0790-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0696-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
 [M0074-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [A036-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
@@ -393,7 +422,7 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [M0514-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0515-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
 [M0515-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0525-agenda] 0 lus, 0 proposé(s) : site injoignable
+[M0525-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0534-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0798-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
 [M0798-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
@@ -412,31 +441,6 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [A001-actualites] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 [A001-agenda] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 
-[M0982-agenda] 2 lus, 0 proposé(s)
-[M0987-actualites] 3 lus, 0 proposé(s)
-[M0989-actualites] 1 lus, 0 proposé(s)
-[M1000-agenda] 6 lus, 0 proposé(s)
-[A004-actualites] 9 lus, 0 proposé(s)
-[A004-agenda] 60 lus, 0 proposé(s)
-[M0123-actualites] 33 lus, 0 proposé(s)
-[M1036-actualites] 7 lus, 0 proposé(s)
-[M1036-agenda] 6 lus, 0 proposé(s)
-[M1043-agenda] 15 lus, 0 proposé(s)
-[M0138-actualites] 12 lus, 0 proposé(s)
-[M0138-agenda] 9 lus, 0 proposé(s)
-[M0346-agenda] 1 lus, 0 proposé(s)
-[M0180-agenda] 1 lus, 0 proposé(s)
-[A038-actualites] 60 lus, 0 proposé(s)
-[A038-agenda] 11 lus, 0 proposé(s)
-[M0221-actualites] 48 lus, 0 proposé(s)
-[M0221-agenda] 1 lus, 0 proposé(s)
-[M0259-actualites] 3 lus, 0 proposé(s)
-[M0327-actualites] 4 lus, 0 proposé(s)
-[M0327-agenda] 4 lus, 0 proposé(s)
-[M0015-agenda] 13 lus, 0 proposé(s)
-[M0025-actualites] 60 lus, 0 proposé(s)
-[M0025-agenda] 7 lus, 0 proposé(s)
-[M0790-actualites] 12 lus, 0 proposé(s)
 [A025-actualites] 10 lus, 0 proposé(s)
 [M0612-agenda] 3 lus, 0 proposé(s)
 [M0800-agenda] 10 lus, 0 proposé(s)
@@ -464,7 +468,7 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [M0581-agenda] 4 lus, 0 proposé(s)
 [M0585-actualites] 9 lus, 0 proposé(s)
 [M0585-agenda] 2 lus, 0 proposé(s)
-[M0493-actualites] 5 lus, 0 proposé(s)
+[M0493-actualites] 4 lus, 0 proposé(s)
 [M0498-actualites] 1 lus, 0 proposé(s)
 [M0498-agenda] 7 lus, 0 proposé(s)
 [A045-actualites] 4 lus, 0 proposé(s)
@@ -583,4 +587,4 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [A046-agenda] 3 lus, 1 proposé(s)
 [E40ea919b9c-actualites] 5 lus, 0 proposé(s)
 [E89908aeb76-agenda] 3 lus, 0 proposé(s)
-Essai : 42 fiche(s) et 8 exposition(s) seraient proposées -> tools/essai_collecte.csv
+Essai : 44 fiche(s) et 8 exposition(s) seraient proposées -> tools/essai_collecte.csv
