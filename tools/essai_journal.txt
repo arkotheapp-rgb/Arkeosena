@@ -13,6 +13,7 @@ However, if you want to parse some data that happens to look like a URL, then no
   s = BeautifulSoup(s, "html.parser").get_text(" ")
 [romanite] échec : 403 Client Error: Forbidden for url: https://museedelaromanite.fr/feed
 [facebook] page non répertoriée dans sources.yaml : https://www.facebook.com/reel/30493840716890235/
+[es-aragon-patrimoine] échec : 502 Server Error: Bad Gateway for url: https://patrimonioculturaldearagon.es/feed/
 /home/runner/work/Arkeosena/Arkeosena/pages.py:234: XMLParsedAsHTMLWarning: It looks like you're using an HTML parser to parse an XML document.
 
 Assuming this really is an XML document, what you're doing might work, but you should know that using an XML parser will be more reliable. To parse this document as XML, make sure you have the Python package 'lxml' installed, and pass the keyword argument `features="xml"` into the BeautifulSoup constructor.
@@ -42,7 +43,6 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [M1052-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0357-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0233-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0028-expositions] 0 lus, 0 proposé(s) : site injoignable
 [M0321-expositions] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0515-expositions] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
 [M0798-expositions] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
@@ -52,21 +52,14 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [S8b7f7be3fe] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 [S831a10fc43] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 [Sa0c2ca79d4] 0 lus, 0 proposé(s) : site injoignable
+[S0bc6ff5fd0] 0 lus, 0 proposé(s) : le site ne répond pas
+[Sa706d71040] 0 lus, 0 proposé(s) : le site ne répond pas
 [S3c79991b44] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
 [S8af0fe45db] 0 lus, 0 proposé(s) : site injoignable
 [S4b6f394beb] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [Se742a98467] 0 lus, 0 proposé(s) : le site ne répond pas
 [M1174-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M1174-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0980-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0989-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0990-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M0123-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1156-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M1156-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
-[M0131-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1199-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
-[M1200-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [eveha] 10 lus
 [archeodunum] 5 lus
 [autun] 12 lus
@@ -158,7 +151,6 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [it-villa-hadriana] 10 lus
 [it-univ-foggia] 10 lus
 [es-andalousie] 68 lus
-[es-aragon-patrimoine] 10 lus
 [es-aragon] 20 lus
 [es-canaries] 50 lus
 [es-el-hierro] 10 lus
@@ -208,6 +200,39 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [de-villa-borg] 10 lus
 [de-musee-weimar] 10 lus
 [de-oerlinghausen] 10 lus
+[uk-hed-irlande-du-nord] 100 lus
+[uk-worcestershire] 6 lus
+[uk-orca] 10 lus
+[uk-ulas] 10 lus
+[uk-colchester] 10 lus
+[uk-heneb] 10 lus
+[uk-mola] 10 lus
+[uk-ars] 10 lus
+[uk-cfa] 20 lus
+[uk-cotswold] 10 lus
+[uk-digventures] 10 lus
+[uk-msds] 10 lus
+[uk-pca] 10 lus
+[uk-historic-england] 20 lus
+[uk-devon] 10 lus
+[uk-manchester] 3 lus
+[uk-tvas] 10 lus
+[uk-univ-cambridge] 10 lus
+[uk-cambridge-archeologie] 10 lus
+[uk-univ-exeter] 10 lus
+[uk-univ-aberdeen] 15 lus
+[uk-nms] 10 lus
+[uk-vindolanda] 31 lus
+[uk-mary-rose] 10 lus
+[uk-socantscot] 10 lus
+[uk-archaeology-scotland] 12 lus
+[uk-dig-it] 12 lus
+[uk-ness-of-brodgar] 20 lus
+[uk-nelincs] 10 lus
+[uk-hull] 5 lus
+[uk-suffolk] 10 lus
+[uk-worcester-musees] 10 lus
+[uk-govan] 10 lus
 [M0987-expositions] 5 lus, 0 proposé(s)
 [M0123-expositions] 2 lus, 0 proposé(s)
 [M1036-expositions] 8 lus, 3 proposé(s)
@@ -240,6 +265,7 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [M0211-expositions] 8 lus, 0 proposé(s)
 [M0301-expositions] 15 lus, 0 proposé(s)
 [M0303-expositions] 2 lus, 0 proposé(s)
+[M0028-expositions] 11 lus, 0 proposé(s)
 [M0309-expositions] 2 lus, 0 proposé(s)
 [M0312-expositions] 2 lus, 0 proposé(s)
 [M0803-expositions] 14 lus, 0 proposé(s)
@@ -282,8 +308,6 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [S0e8f81e064] 15 lus, 0 proposé(s)
 [S38bc73e3f6] 17 lus, 0 proposé(s)
 [S7660fa91f4] 6 lus, 0 proposé(s)
-[S0bc6ff5fd0] 30 lus, 0 proposé(s)
-[Sa706d71040] 10 lus, 4 proposé(s)
 [S8710545ff7] 10 lus, 0 proposé(s)
 [S33ced2e63d] 49 lus, 0 proposé(s)
 [S4d258cf56a] 50 lus, 0 proposé(s)
@@ -322,24 +346,16 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [S15fff54446] 12 lus, 0 proposé(s)
 [S614791b66c] 13 lus, 0 proposé(s)
 [M0107-agenda] 1 lus, 0 proposé(s)
-[M0978-agenda] 56 lus, 0 proposé(s)
-[M0982-agenda] 2 lus, 0 proposé(s)
-[M0987-actualites] 3 lus, 0 proposé(s)
-[M0989-actualites] 1 lus, 0 proposé(s)
-[M1000-agenda] 6 lus, 0 proposé(s)
-[A004-actualites] 9 lus, 0 proposé(s)
-[A004-agenda] 60 lus, 0 proposé(s)
-[M0123-actualites] 33 lus, 0 proposé(s)
-[M1036-actualites] 7 lus, 0 proposé(s)
-[M1036-agenda] 6 lus, 0 proposé(s)
-[M1043-agenda] 15 lus, 0 proposé(s)
-[M0138-actualites] 12 lus, 0 proposé(s)
-[M0138-agenda] 9 lus, 0 proposé(s)
-[M0346-agenda] 1 lus, 0 proposé(s)
-[M0180-agenda] 1 lus, 0 proposé(s)
-[A038-actualites] 60 lus, 0 proposé(s)
-[A038-agenda] 11 lus, 0 proposé(s)
-[M0221-actualites] 48 lus, 0 proposé(s)[M0252-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0978-agenda] 56 lus, 0 proposé(s)[M0980-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0989-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0990-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0123-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1156-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M1156-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique
+[M0131-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1199-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M1200-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0252-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0259-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0287-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0015-actualites] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
@@ -377,7 +393,7 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [M0514-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0515-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
 [M0515-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
-[M0525-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
+[M0525-agenda] 0 lus, 0 proposé(s) : site injoignable
 [M0534-agenda] 0 lus, 0 proposé(s) : aucun contenu reconnu sur cette page
 [M0798-actualites] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
 [M0798-agenda] 0 lus, 0 proposé(s) : le site refuse la lecture automatique (403)
@@ -396,6 +412,23 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [A001-actualites] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 [A001-agenda] 0 lus, 0 proposé(s) : certificat de sécurité du site invalide
 
+[M0982-agenda] 2 lus, 0 proposé(s)
+[M0987-actualites] 3 lus, 0 proposé(s)
+[M0989-actualites] 1 lus, 0 proposé(s)
+[M1000-agenda] 6 lus, 0 proposé(s)
+[A004-actualites] 9 lus, 0 proposé(s)
+[A004-agenda] 60 lus, 0 proposé(s)
+[M0123-actualites] 33 lus, 0 proposé(s)
+[M1036-actualites] 7 lus, 0 proposé(s)
+[M1036-agenda] 6 lus, 0 proposé(s)
+[M1043-agenda] 15 lus, 0 proposé(s)
+[M0138-actualites] 12 lus, 0 proposé(s)
+[M0138-agenda] 9 lus, 0 proposé(s)
+[M0346-agenda] 1 lus, 0 proposé(s)
+[M0180-agenda] 1 lus, 0 proposé(s)
+[A038-actualites] 60 lus, 0 proposé(s)
+[A038-agenda] 11 lus, 0 proposé(s)
+[M0221-actualites] 48 lus, 0 proposé(s)
 [M0221-agenda] 1 lus, 0 proposé(s)
 [M0259-actualites] 3 lus, 0 proposé(s)
 [M0327-actualites] 4 lus, 0 proposé(s)
@@ -548,5 +581,6 @@ If you want or need to use an HTML parser on this document, you can make this wa
 [A002-agenda] 2 lus, 0 proposé(s)
 [A006-agenda] 1 lus, 0 proposé(s)
 [A046-agenda] 3 lus, 1 proposé(s)
+[E40ea919b9c-actualites] 5 lus, 0 proposé(s)
 [E89908aeb76-agenda] 3 lus, 0 proposé(s)
-Essai : 6 fiche(s) et 8 exposition(s) seraient proposées -> tools/essai_collecte.csv
+Essai : 42 fiche(s) et 8 exposition(s) seraient proposées -> tools/essai_collecte.csv
