@@ -5614,12 +5614,7 @@
   "note": "Son site ne répond pas à la collecte. Sa page Facebook est dans la liste suivie par RSS.app.",
   "canal": "facebook",
   "filtre": "non",
-  "reperees": [
-   "S1924cf65b4"
-  ],
-  "pays": "Suisse",
-  "famille": "Service territorial",
-  "priorite": "1"
+  "pays": "Suisse"
  },
  {
   "id": "Sd108e75abe",

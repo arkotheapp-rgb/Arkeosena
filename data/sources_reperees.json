@@ -10638,7 +10638,7 @@
  {
   "id": "Sb66688a6a1",
   "nom": "Agentschap Onroerend Erfgoed",
-  "url": "https://www.onroerenderfgoed.be",
+  "url": "https://www.onroerenderfgoed.be/nieuws",
   "pays": "Belgique",
   "zone": "Europe",
   "famille": "Autorité nationale",
@@ -12117,7 +12117,7 @@
  {
   "id": "S5ec6312eb3",
   "nom": "Museovirasto – services archéologiques de terrain",
-  "url": "https://www.museovirasto.fi",
+  "url": "https://www.museovirasto.fi/fi/ajankohtaista",
   "pays": "Finlande",
   "zone": "Europe",
   "famille": "Autorité nationale",
@@ -12194,15 +12194,16 @@
  {
   "id": "Sc91e14a575",
   "nom": "Université de Turku, archéologie",
-  "url": "https://www.utu.fi",
+  "url": "https://www.utu.fi/fi/ajankohtaista",
   "pays": "Finlande",
   "zone": "Europe",
   "famille": "Recherche et universités",
   "acces": "Flux actif",
   "releve": "Archéologie préventive en Europe",
-  "teste_le": "2027-01-01",
   "flux": "https://www.utu.fi/fi/rss",
-  "priorite": "2"
+  "teste_le": "2027-01-01",
+  "priorite": "2",
+  "note": "Trouvée automatiquement."
  },
  {
   "id": "Sdb5941f016",
@@ -13712,7 +13713,7 @@
  {
   "id": "Sef05317aaa",
   "nom": "Amt für Kultur, section Archéologie",
-  "url": "https://www.llv.li",
+  "url": "https://www.llv.li/de/landesverwaltung/amt-fuer-kultur",
   "pays": "Liechtenstein",
   "zone": "Europe",
   "famille": "Autorité nationale",
@@ -14106,7 +14107,7 @@
  {
   "id": "Sfaa030f447",
   "nom": "Musée universitaire de Bergen",
-  "url": "https://www.uib.no",
+  "url": "https://www.uib.no/universitetsmuseet",
   "pays": "Norvège",
   "zone": "Europe",
   "famille": "Musées et sites",
@@ -17180,14 +17181,14 @@
  {
   "id": "S500ae8b24a",
   "nom": "Museiarkeologi Sydost / Kalmar läns museum",
-  "url": "https://www.kalmarlansmuseum.se/arkeologi",
+  "url": "https://kalmarlansmuseum.se/",
   "pays": "Suède",
   "zone": "Europe",
   "famille": "Musées et sites",
   "acces": "Flux actif",
   "releve": "Archéologie préventive en Europe",
-  "teste_le": "2027-01-01",
   "flux": "https://kalmarlansmuseum.se/feed/",
+  "teste_le": "2027-01-01",
   "priorite": "2"
  },
  {
@@ -26730,18 +26731,6 @@
   "releve": "Recensement automatique"
  },
  {
-  "id": "S5dd39d741e",
-  "nom": "Onroerend Erfgoed (Flandre)",
-  "url": "https://www.onroerenderfgoed.be/nieuws",
-  "pays": "Belgique",
-  "zone": "Europe",
-  "famille": "Autorité nationale",
-  "priorite": "1",
-  "acces": "Page à lire",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
   "id": "S65da855a11",
   "nom": "Musées royaux d'Art et d'Histoire",
   "url": "https://www.artandhistory.museum/",
@@ -27632,18 +27621,6 @@
   "teste_le": "2027-01-01"
  },
  {
-  "id": "S87a8b83c19",
-  "nom": "Museovirasto",
-  "url": "https://www.museovirasto.fi/fi/ajankohtaista",
-  "pays": "Finlande",
-  "zone": "Europe",
-  "famille": "Autorité nationale",
-  "priorite": "1",
-  "acces": "Page à lire",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
   "id": "S6d1c9964d8",
   "nom": "Kansallismuseo",
   "url": "https://www.suomenkansallismuseo.fi/",
@@ -27666,20 +27643,6 @@
   "acces": "Page à lire",
   "releve": "Recensement automatique",
   "teste_le": "2027-01-01"
- },
- {
-  "id": "Sf05ad676d5",
-  "nom": "Université de Turku",
-  "url": "https://www.utu.fi/fi/ajankohtaista",
-  "flux": "https://www.utu.fi/fi/rss",
-  "pays": "Finlande",
-  "zone": "Europe",
-  "famille": "Recherche et universités",
-  "priorite": "2",
-  "acces": "Flux actif",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01",
-  "note": "Trouvée automatiquement."
  },
  {
   "id": "Se04bfa2e20",
@@ -27765,18 +27728,6 @@
   "famille": "Recherche et universités",
   "priorite": "3",
   "acces": "Page à lire",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
-  "id": "S23b9d596d3",
-  "nom": "Ministère de la Culture, communiqués",
-  "url": "https://www.culture.gov.gr/el/Information/SitePages/view.aspx",
-  "pays": "Grèce",
-  "zone": "Europe",
-  "famille": "Autorité nationale",
-  "priorite": "1",
-  "acces": "Robot refusé",
   "releve": "Recensement automatique",
   "teste_le": "2027-01-01"
  },
@@ -28454,18 +28405,6 @@
   "teste_le": "2027-01-01"
  },
  {
-  "id": "Sae0eb71f43",
-  "nom": "Amt für Kultur, Archäologie",
-  "url": "https://www.llv.li/de/landesverwaltung/amt-fuer-kultur",
-  "pays": "Liechtenstein",
-  "zone": "Europe",
-  "famille": "Autorité nationale",
-  "priorite": "1",
-  "acces": "Page à lire",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
   "id": "S964081ae64",
   "nom": "Liechtensteinisches Landesmuseum",
   "url": "https://www.landesmuseum.li/",
@@ -28913,18 +28852,6 @@
   "id": "Sf8b0f4f870",
   "nom": "Kulturhistorisk museum, Oslo",
   "url": "https://www.khm.uio.no/",
-  "pays": "Norvège",
-  "zone": "Europe",
-  "famille": "Musées et sites",
-  "priorite": "1",
-  "acces": "Page à lire",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
-  "id": "Scc6d19c113",
-  "nom": "Universitetsmuseet i Bergen",
-  "url": "https://www.uib.no/universitetsmuseet",
   "pays": "Norvège",
   "zone": "Europe",
   "famille": "Musées et sites",
@@ -30788,19 +30715,6 @@
   "teste_le": "2027-01-01"
  },
  {
-  "id": "Sc4e2f79702",
-  "nom": "Kalmar läns museum",
-  "url": "https://kalmarlansmuseum.se/",
-  "flux": "https://kalmarlansmuseum.se/feed/",
-  "pays": "Suède",
-  "zone": "Europe",
-  "famille": "Musées et sites",
-  "priorite": "1",
-  "acces": "Flux actif",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
   "id": "S37d07be3eb",
   "nom": "Jamtli",
   "url": "https://jamtli.com/",
@@ -30971,54 +30885,6 @@
   "teste_le": "2027-01-01"
  },
  {
-  "id": "S1e86752462",
-  "nom": "Archéologie cantonale, Vaud",
-  "url": "https://www.vd.ch/culture/archeologie",
-  "pays": "Suisse",
-  "zone": "Europe",
-  "famille": "Service territorial",
-  "priorite": "1",
-  "acces": "Robot refusé",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
-  "id": "S1924cf65b4",
-  "nom": "Office cantonal d'archéologie, Valais",
-  "url": "https://www.vs.ch/web/archeologie",
-  "pays": "Suisse",
-  "zone": "Europe",
-  "famille": "Service territorial",
-  "priorite": "1",
-  "acces": "Ne répond pas au robot",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
-  "id": "S4f7af0f604",
-  "nom": "Service cantonal d'archéologie, Genève",
-  "url": "https://www.ge.ch/organisation/service-cantonal-archeologie",
-  "pays": "Suisse",
-  "zone": "Europe",
-  "famille": "Service territorial",
-  "priorite": "1",
-  "acces": "Ne répond pas au robot",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
-  "id": "S318a2f974f",
-  "nom": "Office du patrimoine et de l'archéologie, Neuchâtel",
-  "url": "https://www.ne.ch/autorites/DFDS/SCNE/archeologie",
-  "pays": "Suisse",
-  "zone": "Europe",
-  "famille": "Service territorial",
-  "priorite": "1",
-  "acces": "Ne répond pas au robot",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
   "id": "S89afe83e33",
   "nom": "Amt für Denkmalpflege und Archäologie Zug",
   "url": "https://zg.ch/de/planen-bauen/archaeologie",
@@ -31027,18 +30893,6 @@
   "famille": "Service territorial",
   "priorite": "1",
   "acces": "Page à lire",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
-  "id": "S0d44e146d7",
-  "nom": "Section d'archéologie et paléontologie, Jura",
-  "url": "https://www.jura.ch/occ/sap",
-  "pays": "Suisse",
-  "zone": "Europe",
-  "famille": "Service territorial",
-  "priorite": "1",
-  "acces": "Robot refusé",
   "releve": "Recensement automatique",
   "teste_le": "2027-01-01"
  },
@@ -31791,19 +31645,6 @@
   "id": "S5750389f2c",
   "nom": "Archäologisches Museum Fließ",
   "url": "http://museum.fliess.at/",
-  "pays": "Autriche",
-  "zone": "Europe",
-  "famille": "Musées et sites",
-  "priorite": "2",
-  "acces": "Page à lire",
-  "note": "Trouvée automatiquement.",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
-  "id": "Scc1846efd2",
-  "nom": "Archäologiemuseum Schloss Eggenberg",
-  "url": "https://www.museum-joanneum.at/en/archaeology-museum-schloss-eggenberg",
   "pays": "Autriche",
   "zone": "Europe",
   "famille": "Musées et sites",
@@ -32671,19 +32512,6 @@
   "teste_le": "2027-01-01"
  },
  {
-  "id": "S9aaac0bb0c",
-  "nom": "Polycentric Museum of Aigai",
-  "url": "https://www.aigai.gr/en/polycentric-museum-of-aigai",
-  "pays": "Grèce",
-  "zone": "Europe",
-  "famille": "Musées et sites",
-  "priorite": "3",
-  "acces": "Page à lire",
-  "note": "Aucun mot d'archéologie sur la page : à vérifier. Trouvée automatiquement.",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
   "id": "S8980e8398e",
   "nom": "musée archéologique de Patras",
   "url": "http://www.ampatron.gr/",
@@ -33179,19 +33007,6 @@
   "teste_le": "2027-01-01"
  },
  {
-  "id": "Sc76638172a",
-  "nom": "Det norske institutt i Roma",
-  "url": "https://www.hf.uio.no/dnir/",
-  "pays": "Norvège",
-  "zone": "Europe",
-  "famille": "Recherche et universités",
-  "priorite": "3",
-  "acces": "Page à lire",
-  "note": "Aucun mot d'archéologie sur la page : à vérifier. Trouvée automatiquement.",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
   "id": "Se2ed5e164c",
   "nom": "Archeologisch Museum Haarlem",
   "url": "https://www.archeologischmuseumhaarlem.nl/",
@@ -33348,19 +33163,6 @@
   "zone": "Europe",
   "famille": "Revues et sociétés savantes",
   "priorite": "3",
-  "acces": "Page à lire",
-  "note": "Trouvée automatiquement.",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
-  "id": "S7805ef30c1",
-  "nom": "Faculteit der Archeologie",
-  "url": "https://www.universiteitleiden.nl/archeologie",
-  "pays": "Pays-Bas",
-  "zone": "Europe",
-  "famille": "Recherche et universités",
-  "priorite": "2",
   "acces": "Page à lire",
   "note": "Trouvée automatiquement.",
   "releve": "Recensement automatique",
@@ -34102,19 +33904,6 @@
   "teste_le": "2027-01-01"
  },
  {
-  "id": "S80993c3f09",
-  "nom": "Slovenské národné múzeum – Archeologické múzeum v Bratislave",
-  "url": "https://www.snm.sk/muzea-snm/archeologicke-muzeum/archeologicke-muzeum/o-muzeu",
-  "pays": "Slovaquie",
-  "zone": "Europe",
-  "famille": "Musées et sites",
-  "priorite": "3",
-  "acces": "Page à lire",
-  "note": "Trouvée automatiquement.",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
   "id": "Sfb37bc9d0e",
   "nom": "Archeologické múzeum Veľkej Moravy v Bojnej",
   "url": "https://hradiskovaly.sk/muzeum-velkej-moravy/",
@@ -34124,20 +33913,6 @@
   "famille": "Musées et sites",
   "priorite": "3",
   "acces": "Flux à l'arrêt",
-  "note": "Trouvée automatiquement.",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
-  "id": "Sa66b88bda8",
-  "nom": "Archeologický ústav SAV",
-  "url": "http://archeol.sav.sk/index.php/en/",
-  "flux": "https://archeol.sav.sk/index.php/en/feed/",
-  "pays": "Slovaquie",
-  "zone": "Europe",
-  "famille": "Recherche et universités",
-  "priorite": "2",
-  "acces": "Flux actif",
   "note": "Trouvée automatiquement.",
   "releve": "Recensement automatique",
   "teste_le": "2027-01-01"
@@ -34252,19 +34027,6 @@
   "teste_le": "2027-01-01"
  },
  {
-  "id": "S5331952bff",
-  "nom": "Uppsala University Department of Archaeology & Ancient History",
-  "url": "https://www.uu.se/institution/arkeologi-och-antik-historia",
-  "pays": "Suède",
-  "zone": "Europe",
-  "famille": "Recherche et universités",
-  "priorite": "2",
-  "acces": "Page à lire",
-  "note": "Trouvée automatiquement.",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
   "id": "S5d11650a9c",
   "nom": "Nouveau Musée Bienne",
   "url": "https://www.nmbiel.ch",
@@ -34274,19 +34036,6 @@
   "priorite": "3",
   "acces": "Page à lire",
   "note": "Aucun mot d'archéologie sur la page : à vérifier. Trouvée automatiquement.",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
-  "id": "S680fbf3f1e",
-  "nom": "Musée Romain d'Avenches",
-  "url": "https://www.aventicum.org/fr/musee-romain",
-  "pays": "Suisse",
-  "zone": "Europe",
-  "famille": "Musées et sites",
-  "priorite": "2",
-  "acces": "Page à lire",
-  "note": "Trouvée automatiquement.",
   "releve": "Recensement automatique",
   "teste_le": "2027-01-01"
  },
@@ -34379,19 +34128,6 @@
   "priorite": "2",
   "acces": "Page à lire",
   "note": "Renvoie vers augustaraurica.ch. Trouvée automatiquement.",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
-  "id": "S7d2779fbb8",
-  "nom": "Musée de Vindonissa",
-  "url": "https://www.museumaargau.ch/vindonissa-museum",
-  "pays": "Suisse",
-  "zone": "Europe",
-  "famille": "Musées et sites",
-  "priorite": "2",
-  "acces": "Page à lire",
-  "note": "Trouvée automatiquement.",
   "releve": "Recensement automatique",
   "teste_le": "2027-01-01"
  },
@@ -34686,19 +34422,6 @@
   "teste_le": "2027-01-01"
  },
  {
-  "id": "S6aaac7374b",
-  "nom": "Anamur Müzesi",
-  "url": "http://www.kulturvarliklari.gov.tr/TR,44123/mersin-anamur-muze-mudurlugu.html",
-  "pays": "Turquie",
-  "zone": "Europe",
-  "famille": "Musées et sites",
-  "priorite": "2",
-  "acces": "Page à lire",
-  "note": "Trouvée automatiquement.",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
   "id": "Sd9b852c0e2",
   "nom": "Edirne Müzesi",
   "url": "http://www.edirnemuzesi.gov.tr/TR,104844/edirne-arkeoloji-ve-etnografya-muzesi.html",
@@ -34829,19 +34552,6 @@
   "teste_le": "2027-01-01"
  },
  {
-  "id": "S83a00a84f1",
-  "nom": "Pamukkale Arkeoloji Müzesi",
-  "url": "https://turkishmuseums.com/museum/detail/2029-denizli-hierapolis-pamukkale-arkeoloji-muzesi/2029/1",
-  "pays": "Turquie",
-  "zone": "Europe",
-  "famille": "Musées et sites",
-  "priorite": "3",
-  "acces": "Page à lire",
-  "note": "Trouvée automatiquement.",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
   "id": "Sfe7e0761c1",
   "nom": "Zeugma Mozaik Müzesi",
   "url": "http://www.zeugma.org.tr/",
@@ -34937,19 +34647,6 @@
   "teste_le": "2027-01-01"
  },
  {
-  "id": "S974795ec80",
-  "nom": "Le musée-réserve historique et archéologique de Chersonèse",
-  "url": "http://www.chersonesos.org/?p=museum&l=eng",
-  "pays": "Ukraine",
-  "zone": "Europe",
-  "famille": "Musées et sites",
-  "priorite": "3",
-  "acces": "Page à lire",
-  "note": "Renvoie vers chersonesos.org:443. Trouvée automatiquement.",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
   "id": "S82aa367751",
   "nom": "Pereiaslav-Khmelnytskyi Archaeology Museum",
   "url": "http://niez.com.ua/",
@@ -35008,20 +34705,6 @@
   "nom": "Museo Pio-Clementino",
   "url": "https://www.museivaticani.va/content/museivaticani/it/collezioni/musei/museo-pio-clementino/Museo-Pio-Clementino.html",
   "flux": "https://www.museivaticani.va/content/museivaticani/it/eventi-e-novita/notizie.rss.xml",
-  "pays": "Vatican",
-  "zone": "Europe",
-  "famille": "Musées et sites",
-  "priorite": "2",
-  "acces": "Flux actif",
-  "note": "Trouvée automatiquement.",
-  "releve": "Recensement automatique",
-  "teste_le": "2027-01-01"
- },
- {
-  "id": "Se62c6cf958",
-  "nom": "Museo gregoriano profano",
-  "url": "http://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-gregoriano-profano.html",
-  "flux": "https://www.museivaticani.va/content/museivaticani/en/eventi-e-novita/notizie.rss.xml",
   "pays": "Vatican",
   "zone": "Europe",
   "famille": "Musées et sites",

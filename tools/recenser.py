@@ -282,6 +282,27 @@ def remarques(r: dict) -> str:
     return ". ".join(n)
 
 
+def meme_organisme(a: dict, b: dict) -> bool:
+    """Deux noms d'un même organisme : même site, même famille et un mot distinctif commun (« Archéologie cantonale, Vaud »)."""
+    site = [urlparse(x.get("url", "")).netloc.lower().removeprefix("www.") for x in (a, b)]
+    mots = [{m for m in sources._simple(x["nom"]).replace("'", " ").split() if len(m) > 4} for x in (a, b)]
+    return bool(site[0]) and site[0] == site[1] and a.get("famille") == b.get("famille") and bool(mots[0] & mots[1])
+
+
+def rapprocher(fiches: list[dict], registre: list[dict]) -> list[dict]:
+    """Écarte les nouvelles fiches d'un organisme déjà au registre sous un autre nom ; lui donne leur adresse si la sienne échoue."""
+    lisible, gardees = ("Flux actif", "Page à lire"), []
+    connus = {c for s in registre for c in sources.cles(s)}
+    for f in fiches:
+        double = None if connus & set(sources.cles(f)) else next(
+            (s for s in registre + gardees if s.get("pays") == f["pays"] and meme_organisme(s, f)), None)
+        if double is None:
+            gardees.append(f)
+        elif f["acces"] in lisible and double.get("acces") not in lisible and not double.get("modifie"):
+            double.update({k: f[k] for k in ("url", "flux", "acces", "teste_le") if k in f})
+    return gardees
+
+
 def verser(teste_le: str) -> None:
     lignes = []
     for r in lire(RAPPORT):
@@ -295,6 +316,7 @@ def verser(teste_le: str) -> None:
     registre = sources.reperees()
     avant = collections.Counter(s.get("pays") for s in registre)
     fiches = [f for l in lignes if (f := imp.convertir(l, "", "Recensement automatique", teste_le))]
+    fiches = rapprocher(fiches, registre)
     print("%d ajoutées, %d complétées" % imp.verser(registre, fiches))
     sources._ecrire(sources.REPEREES, registre)
     sources.publier_catalogue()
