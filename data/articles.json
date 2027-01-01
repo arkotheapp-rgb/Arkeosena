@@ -191,18 +191,26 @@
       "periode": "Moyen Âge",
       "datation": "",
       "titre": "Les vestiges d'un possible palais nasride révélés près de l'Alhambra",
-      "chapo": "Pendant un siècle, seul un tracé au crayon sur un plan de 1924 signalait une construction près de la Alberca Rota. Les fouilles menées à Grenade confirment aujourd'hui la présence d'une résidence palatine de l'époque nasride.",
+      "chapo": "Pendant un siècle, seul un tracé au crayon sur un plan de 1924 signalait une construction près de la Alberca Rota. Des fouilles menées à Grenade révèlent aujourd'hui les restes d'un possible palais nasride.",
       "decouverte": "Les fouilles menées au Cerro del Sol, sur les hauteurs de l'Alhambra, ont permis d'identifier les restes d'un possible palais nasride. Selon la source, il pourrait s'agir d'une almunia royale, une propriété à la fois résidentielle, de loisir et agricole.\n\nLe bâtiment est de plan rectangulaire, estimé à environ 41 mètres de long sur 12 mètres de large. Les archéologues ont retrouvé des sols en briques disposées en épi, des murs encore couverts en partie d'enduits, un pavage extérieur et les talus qui délimitaient un jardin en contrebas autour duquel se répartissaient les pièces.\n\nUn détail retient particulièrement l'attention : quatre petites cavités devant la salle ouest pourraient avoir accueilli des plantes. Elles donneraient une idée du rôle des jardins dans ces résidences.",
-      "interet": "Les Nasrides furent la dernière dynastie musulmane de la péninsule Ibérique, et ils ont laissé à Grenade l'Alhambra. Les recherches montrent que le palais n'était pas isolé : il faisait partie d'un territoire de palais, de jardins, de champs et de bassins qui s'étendait au-delà des murailles.\n\nL'étude du site permet aussi de comprendre comment l'eau était acheminée vers ces domaines, notamment grâce à des norias tirées par des animaux. Selon la source, les fouilles offrent une occasion rare d'étudier une résidence palatine dans toute son étendue, ce qui n'avait pas été possible pour d'autres bâtiments nasrides fouillés au début du XXe siècle.",
+      "interet": "Les Nasrides furent la dernière dynastie musulmane de la péninsule Ibérique, et ils ont laissé à Grenade l'Alhambra. Selon la source, le palais pourrait avoir fait partie d'un territoire de palais, de jardins, de champs et de bassins qui s'étendait au-delà des murailles.\n\nL'étude du site permet aussi de comprendre comment l'eau était acheminée vers ces domaines, notamment grâce à des norias tirées par des animaux. Selon la source, les fouilles offrent une occasion rare d'étudier une résidence palatine dans toute son étendue, ce qui n'avait pas été possible pour d'autres bâtiments nasrides fouillés au cours de la première moitié du XXe siècle.",
       "ce_que_l_on_sait": "Les fouilles ont été lancées en novembre, dans la Dehesa du Generalife, lors d'une première campagne.\nLe bâtiment identifié est de plan rectangulaire, d'environ 41 mètres sur 12.\nLe site est situé près de la grande alberca (bassin) qui donne son nom au lieu.\nDans le secteur de l'Aljibe de la Lluvia, les archéologues ont aussi mis au jour un vaste édifice médiéval lié à l'agriculture, construit à flanc de pente et doté de piliers de renfort.\nUn projet de recherche de trois ans doit suivre ces premiers résultats.",
       "ce_que_l_on_ne_sait_pas": "La source indique que l'identification comme almunia royale est une hypothèse qui devra être vérifiée au fil des recherches. Les archéologues proposent aussi une reconstitution provisoire, avec un jardin à quatre parterres, des salles de réception et un possible pavillon, sans qu'elle soit confirmée. Les études sur d'éventuels séismes ayant pu endommager les constructions sont en cours.",
       "fouilles": "Patronato de la Alhambra y Generalife, dépendant de la Consejería de Cultura, Patrimonio Histórico y Deporte de la Junta d'Andalousie. Les travaux du site de la Alberca Rota sont dirigés par Julio Navarro Palazón et Javier Valera Martínez, de l'École d'études arabes du CSIC. Ceux de l'Aljibe de la Lluvia sont codirigés par Luca Mattei et Emilio Cano Padilla, dans le cadre d'un projet européen avec l'Université de Grenade, et l'Institut géologique et minier d'Espagne (CSIC) réalise des études sismiques.",
-      "reseau": "À l'Alhambra de Grenade, des fouilles révèlent les restes d'un possible palais nasride, sans doute une résidence royale entourée de jardins. Elles éclairent l'organisation d'un territoire où l'eau, l'agriculture et l'architecture étaient liées.",
+      "reseau": "À l'Alhambra, des fouilles mettent au jour un possible palais nasride, peut-être une résidence royale. Elles éclairent un territoire où l'eau, les cultures et l'architecture étaient liées.",
       "question": "Ce bâtiment était-il bien une almunia royale nasride, une résidence de la famille royale ?",
       "recherche_image": "Alhambra Grenade",
-      "images_proposees": [],
-      "image": null
-    }
+      "image": null,
+      "images_proposees": []
+    },
+    "complements": [
+      {
+        "nom": "",
+        "lien": "https://muddnapoli.it/area-archeologica-monumentale-un-nuovo-percorso-di-visita/",
+        "texte": "",
+        "etat": "lue"
+      }
+    ]
   },
   {
     "id": "edefa7baa170",
@@ -356,7 +364,73 @@
     "collecte_le": "2026-12-31T20:04:52+00:00",
     "langue": "italien",
     "titre_source": "Duomo di Napoli, inaugurata l’Area Archeologica Monumentale",
-    "issue": 295
+    "issue": 295,
+    "redaction": {
+      "avis": "a_publier",
+      "motif_avis": "Inauguration d'un espace archéologique de l'Antiquité tardive ouvert au public à Naples, après plus de dix ans de fouilles et de restauration.",
+      "pays": "Italie",
+      "lieu": "Naples, près du Duomo (cathédrale), au Palazzo Arcivescovile",
+      "zone": "Europe",
+      "periode": "Antiquité / Antiquité tardive",
+      "datation": "Fondation du quadriportique dans la seconde moitié du Ve siècle",
+      "titre": "À Naples, un quadriportique paléochrétien rouvert au public",
+      "chapo": "Après plus de dix ans de fouilles et de restauration, un espace archéologique situé près de la cathédrale de Naples est désormais accessible au public. Il conserve des traces d'un complexe fondé à la fin de l'Antiquité, dont certains éléments restent à étudier.",
+      "decouverte": "Le 22 décembre, l'Area Archeologica Monumentale du Duomo de Naples a été inaugurée. Le public peut désormais visiter le quadriportique (cour entourée de galeries couvertes) du Palazzo Arcivescovile, le palais de l'archevêque. Le parcours relie aussi le Battistero di San Giovanni in Fonte, un baptistère fondé entre la fin du IVe et le début du Ve siècle.\n\nLe quadriportique, construit au Ve siècle sur des structures romaines, avait été redécouvert en 1929. Les fouilles et travaux, lancés en 2015, ont mis au jour des pavements de marbre, des mosaïques polychromes, des structures de l'époque romaine et une grande vasque circulaire revêtue de marbre, d'environ 3,90 mètres de diamètre.\n\nL'espace présente aussi deux plaques de marbre du IXe siècle qui listent les fêtes de l'Église napolitaine et les dates d'enterrement des premiers évêques. Elles rappellent deux dates liées à saint Janvier (San Gennaro) : le 13 avril et le 19 septembre.",
+      "interet": "Le quadriportique témoigne de la Naples paléochrétienne, c'est-à-dire des premiers siècles du christianisme dans la ville. Selon la source, le complexe a été fondé dans la seconde moitié du Ve siècle, à une époque où la nouvelle religion s'implante progressivement dans les villes de l'Empire romain tardif.\n\nLa présence de structures romaines plus anciennes montre aussi que le lieu était déjà occupé bien avant cette fondation. Le Battistero voisin, lui aussi visible dans le parcours, est l'un des plus anciens baptistères d'Occident à avoir conservé son décor d'origine, avec un cycle de mosaïques paléochrétiennes. La Soprintendente Rosalia D'Apice a souligné, lors de l'inauguration, le rôle du patrimoine culturel dans la création de liens entre les communautés.",
+      "ce_que_l_on_sait": "Les travaux de restauration et les fouilles se sont déroulés sur plus de dix ans, sous la direction scientifique de la Soprintendance. Le complexe a été fondé dans la seconde moitié du Ve siècle. Les vestiges comprennent des pavements de marbre, des mosaïques polychromes, des structures romaines et une grande vasque circulaire en marbre. Les deux plaques du IXe siècle sont exposées dans l'espace. L'espace est géré par la Fondation Napoli C'entro ETS, via le MUDD (Musée diocésain diffus de Naples).",
+      "ce_que_l_on_ne_sait_pas": "La fonction de la grande vasque circulaire en marbre reste objet d'approfondissement scientifique. Selon les hypothèses avancées, elle pourrait être liée à l'accueil dans la résidence de l'évêque, ou correspondre aux fontes maiores (grandes fontaines) voulues par l'évêque Sotere. La source ne précise pas d'autres points encore à l'étude.",
+      "fouilles": "Soprintendenza Archeologia, Belle Arti e Paesaggio per il Comune di Napoli (SABAP), avec Giuliana Boenzi et Federico Lizzani pour la direction scientifique des fouilles. Les interventions ont été réalisées avec le soutien de l'Archidiocèse de Naples, dans un projet financé par ALES (ex-ARCUS). Les fouilles archéologiques ont été financées par le ministère de la Culture italien.",
+      "reseau": "À Naples, un quadriportique paléochrétien près de la cathédrale ouvre au public. Fondé au Ve siècle sur des structures romaines, il garde une grande vasque en marbre dont la fonction reste à étudier.",
+      "question": "À quoi servait la grande vasque circulaire en marbre découverte dans le complexe ?",
+      "recherche_image": "Duomo di Napoli",
+      "image": null,
+      "images_proposees": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Facciata_Duomo_di_Napoli_-_BW_2013-05-16.jpg/960px-Facciata_Duomo_di_Napoli_-_BW_2013-05-16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Facciata_Duomo_di_Napoli_-_BW_2013-05-16.jpg",
+          "titre": "Facciata Duomo di Napoli - BW 2013-05-16",
+          "description": "Naples, cathedral",
+          "auteur": "Berthold Werner",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Napoli_Cappella_di_Santa_Restituta_BW_2013-05-16_11-11-42.jpg/960px-Napoli_Cappella_di_Santa_Restituta_BW_2013-05-16_11-11-42.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Napoli_Cappella_di_Santa_Restituta_BW_2013-05-16_11-11-42.jpg",
+          "titre": "Napoli Cappella di Santa Restituta BW 2013-05-16 11-11-42",
+          "description": "Naples, cathedral, Basilica di Santa Restituta",
+          "auteur": "Berthold Werner",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Naples_Cathedral_-_Duomo_di_Napoli%2C_Fa%C3%A7ade_%285315-Pan%29.jpg/960px-Naples_Cathedral_-_Duomo_di_Napoli%2C_Fa%C3%A7ade_%285315-Pan%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Naples_Cathedral_-_Duomo_di_Napoli,_Fa%C3%A7ade_(5315-Pan).jpg",
+          "titre": "Naples Cathedral - Duomo di Napoli, Façade (5315-Pan)",
+          "description": "Façade of the Naples Cathedral ( Cattedrale di Santa Maria Assunta ).",
+          "auteur": "Marco Ober",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Napoli_BW_2013-05-16_11-37-23_DxO.jpg/960px-Napoli_BW_2013-05-16_11-37-23_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Napoli_BW_2013-05-16_11-37-23_DxO.jpg",
+          "titre": "Napoli BW 2013-05-16 11-37-23 DxO",
+          "description": "Naples, cathedral",
+          "auteur": "Berthold Werner",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ]
+    },
+    "complements": [
+      {
+        "nom": "",
+        "lien": "https://muddnapoli.it/area-archeologica-monumentale-un-nuovo-percorso-di-visita/",
+        "texte": "",
+        "etat": "lue"
+      }
+    ]
   },
   {
     "id": "00b8daeef7e7",
