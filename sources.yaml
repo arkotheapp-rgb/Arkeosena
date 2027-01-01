@@ -600,3 +600,10 @@ sources:
 
 # À ajouter ensuite : les pages d'actualités de chaque DRAC (la page commune
 # « actualités des régions » n'est presque plus alimentée : dernière actualité en février 2026).
+
+  # ---- Irlande : flux de priorité 1 (tools/monde/irlande.csv, sondage du 01/01/2027), tri anglais du Royaume-Uni ----
+  # Quatre autres flux, essayés le 01/01/2027, ne donnent presque que des annonces : voir leurs fiches du registre.
+  - {<<: *royaume-uni, id: ie-nms, nom: "Irlande : Service des monuments nationaux", url: "https://www.archaeology.ie/feed/"}
+  - {<<: *royaume-uni, id: ie-heritage-ireland, nom: "Irlande : Heritage Ireland (monuments de l'État)", url: "https://heritageireland.ie/feed/"}
+  - {<<: *royaume-uni, id: ie-discovery-programme, nom: "Irlande : Discovery Programme", url: "https://discoveryprogramme.ie/feed/"}
+  - {<<: *royaume-uni, id: ie-atu, nom: "Irlande : Atlantic Technological University", url: "https://www.atu.ie/news/feed", zone_fixe: false}

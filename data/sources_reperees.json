@@ -23382,10 +23382,11 @@
   "pays": "Irlande",
   "zone": "Europe",
   "famille": "Service territorial",
-  "priorite": "1",
+  "priorite": "2",
   "acces": "Flux actif",
   "releve": "Liste Irlande",
-  "teste_le": "2027-01-01"
+  "teste_le": "2027-01-01",
+  "note": "Flux essayé le 01/01/2027 : ne donne presque que son agenda et des appels à projets."
  },
  {
   "id": "S51c79cbc72",
@@ -23512,9 +23513,9 @@
   "pays": "Irlande",
   "zone": "Europe",
   "famille": "Service territorial",
-  "priorite": "1",
+  "priorite": "2",
   "acces": "Flux actif",
-  "note": "Actualités générales : garder l'archéologie par mots-clés.",
+  "note": "Actualités générales : garder l'archéologie par mots-clés. Flux essayé le 01/01/2027 : ne donne que des avis administratifs.",
   "releve": "Liste Irlande",
   "teste_le": "2027-01-01"
  },
@@ -24299,10 +24300,11 @@
   "pays": "Irlande",
   "zone": "Europe",
   "famille": "Revues et sociétés savantes",
-  "priorite": "1",
+  "priorite": "2",
   "acces": "Flux actif",
   "releve": "Liste Irlande",
-  "teste_le": "2027-01-01"
+  "teste_le": "2027-01-01",
+  "note": "Flux essayé le 01/01/2027 : ne donne que la vie de la profession."
  },
  {
   "id": "S9b72e0db9d",
@@ -24732,10 +24734,11 @@
   "pays": "Irlande",
   "zone": "Europe",
   "famille": "Opérateurs de fouilles",
-  "priorite": "1",
+  "priorite": "2",
   "acces": "Flux actif",
   "releve": "Liste Irlande",
-  "teste_le": "2027-01-01"
+  "teste_le": "2027-01-01",
+  "note": "Flux essayé le 01/01/2027 : ne donne que des balados et des audioguides."
  },
  {
   "id": "Sf4799191aa",
