@@ -59,7 +59,7 @@ RE_ARCHEO = re.compile(
     r"\brömer(?:lager|kastell|stra(?:ß|ss)e|stadt|villa)?\b|\brömisch(?!-kath)(?:e[nrsm]?)?\b(?! reich)|\bkastells?\b|\blimes\b|merowing|karoling|ottonisch|al[ae]mannisch|\bgermanen\b|\bwikinger|"
     r"höhlenmalerei|venusfigur|faustkeil|bestattungs(?:br[aä]uch|sitte)|metallzeit|spätantike|doppeläxte|grobkeramik|steinzeitlich|"
     # Anglais. « roman » seul est aussi un mot français et allemand.
-    r"\bexcavated?\b|\bunearth|anglo-saxon|\bhoards?\b|hill-?forts?\b|\bbrochs?\b|\bcrannogs?\b|\bpict(?:s|ish)\b|\bstone age\b|\bstone circle|\bhenge\b|stonehenge|\blong barrow|\bround barrow|burial (?:ground|mound|site|chamber)|"
+    r"\bexcavated?\b|\bunearth|anglo-saxon|\bhoards?\b|hill-?forts?\b|\bbrochs?\b|\bcrannogs?\b|\bpict(?:s|ish)\b|\bstone age (?!au\b)\w|\bstone circle|\bhenge\b|stonehenge|\blong barrow|\bround barrow|burial (?:ground|mound|site|chamber)|"
     r"\b(?:chambered|passage) (?:tomb|cairn)|shipwreck|neanderthal|palaeolith|medieval (?:village|hamlet|settlement|cemetery|burial|graves?)|\bwreck site|roundhouse|hunter-gatherer|\bancient dna\b|\bromano-british|hadrian.s wall|antonine wall|"
     r"\broman(?:[- ]era)? (?:britain|scotland|wales|emperor|villas?|forts?|fortress|towns?|cit(?:y|ies)|roads?|coins?|temple|cemeter(?:y|ies)|burials?|graves?|settlements?|baths?|bathhouse|army|empire|period|world|frontier|soldiers?|pottery|kilns?|remains|mosaics?|site|farmstead|finds?|artefacts?|objects?|sculpture|altar|times)\b", re.I)
 # Le nom d'un musée ou d'un service ne dit rien du sujet de la page.
