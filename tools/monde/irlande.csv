@@ -1,13 +1,13 @@
 pays,famille,nom,langue,url,origine
 Irlande,A,National Monuments Service,en,https://www.archaeology.ie/about-us/corporate-information/news/,liste initiale
 Irlande,A,"Département du Logement, des Collectivités locales et du Patrimoine — communiqués",en,https://www.gov.ie/en/department-of-housing-local-government-and-heritage/press-releases/,liste initiale
-Irlande,A,"Département de la Culture, des Communications et du Sport — communiqués",en,https://www.gov.ie/en/department-of-culture-communications-and-sport/press-releases/,liste initiale
-Irlande,A,National Museum of Ireland — actualités,en,https://www.museum.ie/en-IE/News,liste initiale
+Irlande,A,"Département de la Culture, des Communications et du Sport",en,https://www.gov.ie/en/department-of-culture-communications-and-sport/press-releases/,liste initiale
+Irlande,A,National Museum of Ireland,en,https://www.museum.ie/en-IE/News,liste initiale
 Irlande,A,Heritage Council (An Chomhairle Oidhreachta),en,https://www.heritagecouncil.ie/news,liste initiale
 Irlande,A,Office of Public Works (OPW),en,https://www.gov.ie/en/office-of-public-works/press-releases/,liste initiale
-Irlande,A,Heritage Ireland (sites gérés par l'OPW),en,https://heritageireland.ie/news/,liste initiale
+Irlande,A,Heritage Ireland (sites gérés par l'OPW),en,https://heritageireland.ie/visit/press-releases/,liste initiale
 Irlande,A,World Heritage Ireland,en,https://www.worldheritageireland.ie/category/news-and-events,liste initiale
-Irlande,A,Transport Infrastructure Ireland — actualités,en,https://www.tii.ie/en/news/,liste initiale
+Irlande,A,Transport Infrastructure Ireland,en,https://www.tii.ie/en/news/,liste initiale
 Irlande,A,Transport Infrastructure Ireland — archéologie,en,https://www.tii.ie/en/technical-services/archaeology/,liste initiale
 Irlande,A,Uisce Éireann — actualités,en,https://www.water.ie/news,liste initiale
 Irlande,A,Discovery Programme,en,https://discoveryprogramme.ie/news/,liste initiale
@@ -18,50 +18,50 @@ Irlande,A,Geological Survey Ireland,en,https://www.gsi.ie/en-ie/events-and-news/
 Irlande,A,National Library of Ireland,en,https://www.nli.ie/news-stories,liste initiale
 Irlande,A,Creative Ireland,en,https://www.creativeireland.gov.ie/en/news/,liste initiale
 Irlande,A,Coillte (forêts publiques),en,https://www.coillte.ie/news/,liste initiale
-Irlande,A,Bord na Móna (tourbières),en,https://www.bordnamona.ie/news/,liste initiale
+Irlande,A,Bord na Móna (tourbières),en,https://www.bordnamona.ie/,liste initiale
 Irlande,B,Carlow County Council,en,https://carlow.ie/news,liste initiale
 Irlande,B,Cavan County Council,en,https://www.cavancoco.ie/news/,liste initiale
 Irlande,B,Clare County Council,en,https://www.clarecoco.ie/news/,liste initiale
 Irlande,B,Clare Heritage — service patrimoine du comté,en,https://heritage.clareheritage.org/,liste initiale
 Irlande,B,Cork City Council,en,https://www.corkcity.ie/en/council-services/news-room/latest-news/,liste initiale
 Irlande,B,Cork County Council,en,https://www.corkcoco.ie/en/news,liste initiale
-Irlande,B,Heritage Unit of Cork County Council,en,https://heritage.corkcoco.ie/,liste initiale
+Irlande,B,Heritage Unit of Cork County Council,en,https://corkcoco.ie/en/resident/heritage-and-conservation/archaeological-heritage,liste initiale
 Irlande,B,Donegal County Council,en,https://www.donegalcoco.ie/en/news,liste initiale
 Irlande,B,Dublin City Council — actualités,en,https://www.dublincity.ie/news,liste initiale
 Irlande,B,Dublin City Council — archéologie,en,https://www.dublincity.ie/residential/planning/archaeology-conservation-heritage/archaeology,liste initiale
-Irlande,B,Dún Laoghaire-Rathdown County Council,en,https://www.dlrcoco.ie/news,liste initiale
+Irlande,B,Dún Laoghaire-Rathdown County Council,en,https://www.dlrcoco.ie/,liste initiale
 Irlande,B,Fingal County Council — actualités,en,https://www.fingal.ie/news,liste initiale
-Irlande,B,Fingal County Council — archéologie communautaire,en,https://www.fingal.ie/council/service/community-archaeology,liste initiale
+Irlande,B,Fingal County Council — archéologie communautaire,en,https://www.fingal.ie/community-and-archaeology,liste initiale
 Irlande,B,Galway City Council,en,https://www.galwaycity.ie/news,liste initiale
 Irlande,B,Galway County Council,en,https://www.galway.ie/en/news,liste initiale
 Irlande,B,Galway County Heritage Office,en,https://heritage.galwaycommunityheritage.org/,liste initiale
 Irlande,B,Kerry County Council,en,https://www.kerrycoco.ie/news/,liste initiale
-Irlande,B,Kildare County Council,en,https://kildarecoco.ie/AllServices/Communications/PressReleases/,liste initiale
+Irlande,B,Kildare County Council,en,https://kildarecoco.ie/News/,liste initiale
 Irlande,B,Kilkenny County Council,en,https://www.kilkennycoco.ie/eng/news/,liste initiale
 Irlande,B,Kilkenny Heritage — office du patrimoine,en,https://kilkennyheritage.ie/,liste initiale
 Irlande,B,Laois County Council,en,https://laois.ie/news,liste initiale
 Irlande,B,Leitrim County Council,en,https://www.leitrim.ie/council/news/,liste initiale
 Irlande,B,Limerick City and County Council,en,https://www.limerick.ie/council/newsroom/news,liste initiale
 Irlande,B,Limerick — archéologie,en,https://www.limerick.ie/council/services/planning-and-placemaking/heritage-conservation-and-biodiversity/archaeology,liste initiale
-Irlande,B,Longford County Council,en,https://www.longfordcoco.ie/news/,liste initiale
+Irlande,B,Longford County Council,en,https://www.longfordcoco.ie/your-council/news/,liste initiale
 Irlande,B,Louth County Council — communiqués,en,https://louthcoco.ie/louth_county_council/recent_press_releases/,liste initiale
 Irlande,B,Mayo County Council,en,https://www.mayo.ie/news,liste initiale
-Irlande,B,Meath County Council,en,https://www.meath.ie/council/your-council/news-and-media/news,liste initiale
+Irlande,B,Meath County Council,en,https://www.meath.ie/council/news,liste initiale
 Irlande,B,Monaghan County Council,en,https://monaghan.ie/news/,liste initiale
 Irlande,B,Offaly County Council,en,https://www.offaly.ie/news/,liste initiale
-Irlande,B,Roscommon County Council,en,https://www.roscommoncoco.ie/en/news/,liste initiale
+Irlande,B,Roscommon County Council,en,https://www.roscommoncoco.ie/en/news-events/,liste initiale
 Irlande,B,Sligo County Council,en,https://www.sligococo.ie/news/,liste initiale
 Irlande,B,South Dublin County Council,en,https://www.sdcc.ie/en/news/,liste initiale
 Irlande,B,Tipperary County Council,en,https://www.tipperarycoco.ie/news,liste initiale
 Irlande,B,Waterford City and County Council,en,https://waterfordcouncil.ie/news/,liste initiale
-Irlande,B,Westmeath County Council,en,https://www.westmeathcoco.ie/en/news/,liste initiale
+Irlande,B,Westmeath County Council,en,https://www.westmeathcoco.ie/en/ourservices/yourcouncil/councilnews/,liste initiale
 Irlande,B,Wexford County Council,en,https://www.wexfordcoco.ie/news,liste initiale
 Irlande,B,Wicklow County Council,en,https://www.wicklow.ie/Living/Your-Council/News,liste initiale
 Irlande,B,Wicklow Heritage — office du patrimoine,en,https://heritage.wicklowheritage.org/,liste initiale
 Irlande,B,Our Irish Heritage (réseau des patrimoines locaux),en,https://www.ouririshheritage.org/,liste initiale
 Irlande,D,University College Dublin — School of Archaeology,en,https://www.ucd.ie/archaeology/news/,liste initiale
 Irlande,D,University College Dublin — actualités,en,https://www.ucd.ie/newsandopinion/news/,liste initiale
-Irlande,D,University College Cork — Archaeology,en,https://www.ucc.ie/en/archaeology/news/,liste initiale
+Irlande,D,University College Cork — Archaeology,en,https://www.ucc.ie/en/archaeology/,liste initiale
 Irlande,D,University College Cork — actualités,en,https://www.ucc.ie/en/news/,liste initiale
 Irlande,D,University of Galway — Archaeology,en,https://www.universityofgalway.ie/colleges-and-schools/arts-social-sciences-and-celtic-studies/geography-archaeology-irish-studies/disciplines/archaeology/news-events-socialmedia/news/,liste initiale
 Irlande,D,University of Galway — actualités,en,https://www.universityofgalway.ie/about-us/news-and-events/news-archive/,liste initiale
@@ -80,14 +80,13 @@ Irlande,D,"Dublin Institute for Advanced Studies, School of Celtic Studies",en,h
 Irlande,D,Royal Irish Academy,en,https://www.ria.ie/news/,liste initiale
 Irlande,D,Research Ireland,en,https://www.researchireland.ie/news/,liste initiale
 Irlande,D,UCD Humanities Institute,en,https://www.ucd.ie/humanities/news/,liste initiale
-Irlande,D,Irish Archaeology Field School,en,https://iafs.ie/,liste initiale
-Irlande,D,Caherconnell Archaeology Field School,en,https://caherconnell.com/archaeology-field-school/,liste initiale
+Irlande,D,Caherconnell Archaeology Field School,en,https://caherconnell.com/archaeology,liste initiale
 Irlande,D,Achill Archaeological Field School,en,https://www.achill-fieldschool.com/,liste initiale
 Irlande,D,"The Maree Project, University of Galway",en,https://www.universityofgalway.ie/colleges-and-schools/arts-social-sciences-and-celtic-studies/geography-archaeology-irish-studies/disciplines/archaeology/research/ireland-atlantic-europe/the-maree-project/,liste initiale
 Irlande,E,"National Museum of Ireland — Archaeology, Kildare Street",en,https://www.museum.ie/en-IE/Museums/Archaeology,liste initiale
 Irlande,E,Brú na Bóinne,en,https://www.worldheritageireland.ie/bru-na-boinne/,liste initiale
 Irlande,E,Sceilg Mhichíl,en,https://www.worldheritageireland.ie/sceilg-mhichil/,liste initiale
-Irlande,E,Carlow County Museum,en,https://carlowmuseum.com/,liste initiale
+Irlande,E,Carlow County Museum,en,https://www.carlowmuseum.ie/,liste initiale
 Irlande,E,Cavan County Museum,en,https://www.cavanmuseum.ie/,liste initiale
 Irlande,E,Clare Museum,en,https://www.claremuseum.ie/,liste initiale
 Irlande,E,Cork Public Museum,en,https://www.corkcity.ie/en/cork-public-museum/,liste initiale
@@ -95,7 +94,7 @@ Irlande,E,Donegal County Museum,en,https://www.donegalcoco.ie/en/services/cultur
 Irlande,E,Kerry County Museum,en,https://kerrymuseum.ie/,liste initiale
 Irlande,E,Galway City Museum,en,https://galwaycitymuseum.ie/,liste initiale
 Irlande,E,Limerick Museum,en,https://www.limerick.ie/limerick-museum,liste initiale
-Irlande,E,"County Museum, Dundalk (Louth)",en,https://www.dundalkmuseum.ie/,liste initiale
+Irlande,E,"County Museum, Dundalk (Louth)",en,https://www.louthcoco.ie/en/services/county-museum/,liste initiale
 Irlande,E,Monaghan County Museum,en,https://monaghan.ie/museum/,liste initiale
 Irlande,E,Tipperary Museum of Hidden History,en,https://www.hiddenhistory.ie/,liste initiale
 Irlande,E,Waterford Treasures,en,https://www.waterfordtreasures.com/,liste initiale
@@ -104,12 +103,11 @@ Irlande,E,Rathcroghan Visitor Centre,en,https://www.rathcroghan.ie/,liste initia
 Irlande,E,Craggaunowen,en,https://www.craggaunowen.ie/,liste initiale
 Irlande,E,"Irish National Heritage Park, Wexford",en,https://www.irishheritage.ie/,liste initiale
 Irlande,E,"Spike Island, Cork",en,https://www.spikeislandcork.ie/,liste initiale
-Irlande,E,"Medieval Mile Museum, Kilkenny",en,https://www.medievalmilemuseum.ie/,liste initiale
+Irlande,E,Museum of Medieval Kilkenny (ancien Medieval Mile Museum),en,https://www.medievalmilemuseum.ie/,liste initiale
 Irlande,E,Burren Centre / Burrenbeo Trust,en,https://burrenbeo.com/,liste initiale
 Irlande,E,Lough Gur Visitor Centre,en,https://loughgur.com/,liste initiale
 Irlande,E,Músaem Chorca Dhuibhne,en,https://www.westkerrymuseum.com/,liste initiale
 Irlande,E,"Hunt Museum, Limerick",en,https://www.huntmuseum.com/,liste initiale
-Irlande,E,"Swords Castle, Fingal",en,https://www.fingal.ie/council/service/swords-castle,liste initiale
 Irlande,E,Chester Beatty,en,https://chesterbeatty.ie/,liste initiale
 Irlande,H,Royal Society of Antiquaries of Ireland,en,https://rsai.ie/,liste initiale
 Irlande,H,Institute of Archaeologists of Ireland,en,https://www.iai.ie/,liste initiale
@@ -119,20 +117,19 @@ Irlande,H,History Ireland,en,https://historyireland.com/,liste initiale
 Irlande,H,Group for the Study of Irish Historic Settlement,en,https://irishsettlement.ie/,liste initiale
 Irlande,H,Irish Post-Medieval Archaeology Group,en,https://ipmag.ie/,liste initiale
 Irlande,H,Irish Quaternary Association,en,https://www.iqua.ie/,liste initiale
-Irlande,H,Association of Young Irish Archaeologists,en,https://ayiaconference.wordpress.com/,liste initiale
-Irlande,H,Galway Archaeological and Historical Society,en,https://gahs.ie/,liste initiale
+Irlande,H,Galway Archaeological and Historical Society,en,https://gahs.ie/failte-welcome/,liste initiale
 Irlande,H,Cork Historical and Archaeological Society,en,https://corkhist.ie/,liste initiale
 Irlande,H,Kerry Archaeological and Historical Society,en,https://www.kerryhistory.ie/,liste initiale
 Irlande,H,County Kildare Archaeological Society,en,https://www.kildarearchsoc.ie/,liste initiale
 Irlande,H,County Louth Archaeological and Historical Society,en,https://clahs.ie/,liste initiale
-Irlande,H,Meath Archaeological and Historical Society,en,https://meathhistory.ie/,liste initiale
-Irlande,H,Waterford Archaeological and Historical Society,en,https://www.waterfordarchaeologicalsociety.com/,liste initiale
+Irlande,H,Meath Archaeological and Historical Society,en,https://mahs.ie/,liste initiale
+Irlande,H,Waterford Archaeological and Historical Society,en,https://www.waterford-history.org/,liste initiale
 Irlande,H,Kilkenny Archaeological Society,en,https://kilkennyarchaeologicalsociety.ie/,liste initiale
-Irlande,H,Thomond Archaeological and Historical Society,en,https://thomondsociety.org/,liste initiale
+Irlande,H,Thomond Archaeological and Historical Society,en,https://tahs.ie/category/news,liste initiale
 Irlande,H,Clare Archaeological and Historical Society,en,https://clarearchaeology.ie/,liste initiale
 Irlande,H,Offaly History,en,https://www.offalyhistory.com/,liste initiale
 Irlande,H,Old Dublin Society,en,https://www.olddublinsociety.ie/,liste initiale
-Irlande,H,Old Carlow Society,en,https://www.carlowhistorical.com/,liste initiale
+Irlande,H,Carlow Historical and Archaeological Society,en,https://www.carlowhistorical.com/,liste initiale
 Irlande,H,Wexford Historical Society,en,https://www.wexfordhistoricalsociety.com/,liste initiale
 Irlande,H,Federation of Local History Societies,en,https://localhistory.ie/,liste initiale
 Irlande,H,American Society of Irish Medieval Studies,en,https://www.asims.org/,liste initiale
@@ -140,11 +137,10 @@ Irlande,H,Irish Museums Association,en,https://irishmuseums.org/,liste initiale
 Irlande,H,ICOMOS Ireland,en,https://www.icomos.ie/,liste initiale
 Irlande,H,Irish Heritage Trust,en,https://www.irishheritagetrust.ie/,liste initiale
 Irlande,H,An Taisce,en,https://www.antaisce.org/news,liste initiale
-Irlande,H,Irish Archaeology (blog),en,https://irisharchaeology.ie/,liste initiale
 Irlande,G,RTÉ News,en,https://www.rte.ie/news/,liste initiale
 Irlande,G,RTÉ Brainstorm,en,https://www.rte.ie/brainstorm/,liste initiale
 Irlande,G,"MerrionStreet, portail du gouvernement",en,https://www.gov.ie/en/press-releases/,liste initiale
-Irlande,G,Oireachtas — questions parlementaires,en,https://www.oireachtas.ie/en/press-centre/press-releases/,liste initiale
+Irlande,G,Oireachtas — communiqués,en,https://www.oireachtas.ie/en/press-centre/press-releases/,liste initiale
 Irlande,C,ACAS – Aisling Collins Archaeology Services,en,https://acas.ie,liste initiale
 Irlande,C,Aegis Archaeology,en,https://aegisarchaeology.com,liste initiale
 Irlande,C,Alison McQueen & Associates,en,https://archaeologists.ie,liste initiale
@@ -175,7 +171,9 @@ Irlande,A,EirGrid (réseau électrique),en,https://www.eirgrid.ie/news,ajout apr
 Irlande,D,"Irish Heritage School, Birr",en,https://www.irishheritageschool.com/,ajout après contrôle
 Irlande,D,"Castles in Communities, Ballintober",en,https://sites.google.com/view/irelandcastlesincommunities,ajout après contrôle
 Irlande,E,"Waterford County Museum, Dungarvan",en,https://www.waterfordmuseum.ie/,ajout après contrôle
-Irlande,E,Millmount Museum / Old Drogheda Society,en,https://www.millmount.net/,ajout après contrôle
+Irlande,E,Millmount Museum / Old Drogheda Society,en,https://droghedamuseum.ie/,ajout après contrôle
 Irlande,H,Old Dundalk Society,en,https://www.olddundalksociety.ie/,ajout après contrôle
 Irlande,H,Clogher Historical Society,en,https://www.clogherhistory.ie/,ajout après contrôle
 Irlande,B,"Limerick — King's Island Walled Town, actualités",en,https://www.limerick.ie/council/services/planning-and-placemaking/projects/kings-island-walled-town/news,ajout après contrôle
+Irlande,D,University College Cork — faculté des lettres et sciences sociales (CACSSS),en,https://www.ucc.ie/en/cacsss/news/2026/,ajout après contrôle
+Irlande,C,Laurence Dunne Archaeology,en,https://www.ldarch.ie/,ajout après contrôle
