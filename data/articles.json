@@ -372,17 +372,18 @@
       "lieu": "Naples, près du Duomo (cathédrale), au Palazzo Arcivescovile",
       "zone": "Europe",
       "periode": "Antiquité / Antiquité tardive",
-      "datation": "Fondation du complexe dans la seconde moitié du Ve siècle",
+      "datation": "Fondation du quadriportique dans la seconde moitié du Ve siècle",
       "titre": "À Naples, un quadriportique paléochrétien rouvert au public",
       "chapo": "Après plus de dix ans de fouilles et de restauration, un espace archéologique situé près de la cathédrale de Naples est désormais accessible au public. Il conserve des traces d'un complexe fondé à la fin de l'Antiquité, dont certains éléments restent à étudier.",
-      "decouverte": "Le 22 décembre, l'Area Archeologica Monumentale du Duomo de Naples a été inaugurée. Le public peut désormais visiter le quadriportique (cour entourée de galeries couvertes) du Palazzo Arcivescovile, le palais de l'archevêque.\n\nLes travaux, lancés en 2015, ont mis au jour des pavements de marbre, des mosaïques polychromes, des structures de l'époque romaine et une grande vasque circulaire revêtue de marbre.",
-      "interet": "Le quadriportique témoigne de la Naples paléochrétienne, c'est-à-dire des premiers siècles du christianisme dans la ville. Selon la source, le complexe a été fondé dans la seconde moitié du Ve siècle, à une époque où la nouvelle religion s'implante progressivement dans les villes de l'Empire romain tardif.\n\nLa présence de structures romaines plus anciennes montre aussi que le lieu était déjà occupé bien avant cette fondation. La Soprintendente Rosalia D'Apice a souligné, lors de l'inauguration, le rôle du patrimoine culturel dans la création de liens entre les communautés.",
-      "ce_que_l_on_sait": "Les travaux de restauration et les fouilles se sont déroulés sur plus de dix ans, sous la direction scientifique de la Soprintendance. Le complexe a été fondé dans la seconde moitié du Ve siècle. Les vestiges comprennent des pavements de marbre, des mosaïques polychromes, des structures romaines et une grande vasque circulaire en marbre. L'espace est géré par la Fondation Napoli C'entro ETS, via le MUDD (Musée diocésain diffus de Naples).",
-      "ce_que_l_on_ne_sait_pas": "La fonction de la grande vasque circulaire en marbre reste objet d'approfondissement scientifique. La source ne précise pas d'autres points encore à l'étude.",
-      "fouilles": "Soprintendenza Archeologia, Belle Arti e Paesaggio per il Comune di Napoli (SABAP), avec Giuliana Boenzi et Federico Lizzani pour la direction scientifique des fouilles. Les interventions ont été réalisées avec le soutien de l'Archidiocèse de Naples, et les fouilles financées par le ministère de la Culture italien.",
-      "reseau": "À Naples, un quadriportique paléochrétien lié au Duomo est désormais ouvert au public. Fondé dans la seconde moitié du Ve siècle, il conserve mosaïques, marbres et une grande vasque dont la fonction reste à étudier.",
+      "decouverte": "Le 22 décembre, l'Area Archeologica Monumentale du Duomo de Naples a été inaugurée. Le public peut désormais visiter le quadriportique (cour entourée de galeries couvertes) du Palazzo Arcivescovile, le palais de l'archevêque. Le parcours relie aussi le Battistero di San Giovanni in Fonte, un baptistère fondé entre la fin du IVe et le début du Ve siècle.\n\nLe quadriportique, construit au Ve siècle sur des structures romaines, avait été redécouvert en 1929. Les fouilles et travaux, lancés en 2015, ont mis au jour des pavements de marbre, des mosaïques polychromes, des structures de l'époque romaine et une grande vasque circulaire revêtue de marbre, d'environ 3,90 mètres de diamètre.\n\nL'espace présente aussi deux plaques de marbre du IXe siècle qui listent les fêtes de l'Église napolitaine et les dates d'enterrement des premiers évêques. Elles rappellent deux dates liées à saint Janvier (San Gennaro) : le 13 avril et le 19 septembre.",
+      "interet": "Le quadriportique témoigne de la Naples paléochrétienne, c'est-à-dire des premiers siècles du christianisme dans la ville. Selon la source, le complexe a été fondé dans la seconde moitié du Ve siècle, à une époque où la nouvelle religion s'implante progressivement dans les villes de l'Empire romain tardif.\n\nLa présence de structures romaines plus anciennes montre aussi que le lieu était déjà occupé bien avant cette fondation. Le Battistero voisin, lui aussi visible dans le parcours, est l'un des plus anciens baptistères d'Occident à avoir conservé son décor d'origine, avec un cycle de mosaïques paléochrétiennes. La Soprintendente Rosalia D'Apice a souligné, lors de l'inauguration, le rôle du patrimoine culturel dans la création de liens entre les communautés.",
+      "ce_que_l_on_sait": "Les travaux de restauration et les fouilles se sont déroulés sur plus de dix ans, sous la direction scientifique de la Soprintendance. Le complexe a été fondé dans la seconde moitié du Ve siècle. Les vestiges comprennent des pavements de marbre, des mosaïques polychromes, des structures romaines et une grande vasque circulaire en marbre. Les deux plaques du IXe siècle sont exposées dans l'espace. L'espace est géré par la Fondation Napoli C'entro ETS, via le MUDD (Musée diocésain diffus de Naples).",
+      "ce_que_l_on_ne_sait_pas": "La fonction de la grande vasque circulaire en marbre reste objet d'approfondissement scientifique. Selon les hypothèses avancées, elle pourrait être liée à l'accueil dans la résidence de l'évêque, ou correspondre aux fontes maiores (grandes fontaines) voulues par l'évêque Sotere. La source ne précise pas d'autres points encore à l'étude.",
+      "fouilles": "Soprintendenza Archeologia, Belle Arti e Paesaggio per il Comune di Napoli (SABAP), avec Giuliana Boenzi et Federico Lizzani pour la direction scientifique des fouilles. Les interventions ont été réalisées avec le soutien de l'Archidiocèse de Naples, dans un projet financé par ALES (ex-ARCUS). Les fouilles archéologiques ont été financées par le ministère de la Culture italien.",
+      "reseau": "À Naples, un quadriportique paléochrétien près de la cathédrale ouvre au public. Fondé au Ve siècle sur des structures romaines, il garde une grande vasque en marbre dont la fonction reste à étudier.",
       "question": "À quoi servait la grande vasque circulaire en marbre découverte dans le complexe ?",
       "recherche_image": "Duomo di Napoli",
+      "image": null,
       "images_proposees": [
         {
           "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Facciata_Duomo_di_Napoli_-_BW_2013-05-16.jpg/960px-Facciata_Duomo_di_Napoli_-_BW_2013-05-16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -420,15 +421,14 @@
           "licence": "CC BY-SA 3.0",
           "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
         }
-      ],
-      "image": null
+      ]
     },
     "complements": [
       {
         "nom": "",
         "lien": "https://muddnapoli.it/area-archeologica-monumentale-un-nuovo-percorso-di-visita/",
         "texte": "",
-        "etat": "illisible"
+        "etat": "lue"
       }
     ]
   },
