@@ -69,6 +69,11 @@ HORS_SUJET = re.compile(r"fotograf|photograph|post office|station|railway|school
 SUSPECT = re.compile(r"casino|slot|\bbet\b|betting|domain (?:is )?(?:for sale|parked|name)|for sale|parked|buy this domain|"
                      r"account suspended|default web ?page|welcome to nginx|apache2|under construction|404|not found|hostinger|godaddy", re.I)
 
+# Éditeurs internationaux et annuaires : leurs pages décrivent une revue ou un musée, elles n'annoncent rien.
+SANS_NOUVELLES = re.compile(r"brill|ingentaconnect|swetswise|sciencedirect|elsevier|tandfonline|springer|wiley|cambridge\.org|oup\.com|"
+                            r"academic\.oup|jstor|degruyter|peeters|brepols|persee|doi\.org|muse\.jhu|worldcat|issn|odysseus\.culture|"
+                            r"archaeologicalmuseums\.gr|(?:^|\.)museum\.ru|muze\.gov\.tr|archive\.org|sites\.google|tripod|geocities", re.I)
+
 
 def simple(t: str) -> str:
     return " ".join(re.findall(r"\w+", t.lower()))
@@ -131,6 +136,8 @@ def adresses_manquantes(pays: str, fiches: list[dict]) -> list[dict]:
         notes: dict[str, tuple] = {}
         for l in lignes:
             note = difflib.SequenceMatcher(None, simple(l["n"]), simple(l["l"])).ratio()
+            if " " not in simple(l["n"]) and simple(l["n"]) not in urlparse(l["url"]).netloc.lower():
+                continue  # un nom d'un seul mot est trop souvent celui d'un autre
             if note > notes.get(l["n"], (0.84,))[0]:
                 notes[l["n"]] = (note, l["url"], l["i"].rsplit("/", 1)[-1])
         for n, (_, url, qid) in notes.items():
@@ -184,6 +191,13 @@ def lister(pays: list[str], anciennete: int) -> None:
     with ThreadPoolExecutor(2) as pool:  # Wikidata n'accepte que quelques requêtes à la fois
         for trouvees in pool.map(chercher, taches):
             lignes += trouvees
+    # Revendiqué par la Russie et par un autre pays (Crimée) : gardé dans l'autre pays.
+    ailleurs = {l["origine"] for l in lignes if l["origine"].startswith("Wikidata") and l["pays"] != "Russie"}
+    lignes = [l for l in lignes if l["pays"] != "Russie" or l["origine"] not in ailleurs]
+    # Plusieurs fiches sur un même site : c'est un portail, pas le site de chacun.
+    par_site = collections.Counter(urlparse(l["url"]).netloc for l in lignes if l["origine"].startswith("Wikidata"))
+    lignes = [l for l in lignes if not l["origine"].startswith("Wikidata")
+              or par_site[urlparse(l["url"]).netloc] < 4 and not SANS_NOUVELLES.search(urlparse(l["url"]).netloc)]
     # Une même page ne se sonde qu'une fois ; l'ordre ci-dessus dit qui l'emporte : socle, registre, Wikidata.
     vues, gardees = set(), []
     for l in lignes:

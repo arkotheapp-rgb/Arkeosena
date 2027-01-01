@@ -7,7 +7,7 @@ on:
     - cron: "35 2 2 * *"  # le 2 du mois, heure UTC
   push:
     branches: [claude/project-thread-d5ia9y]  # ESSAI
-    paths: [tools/monde/europe/socle.csv]
+    paths: [tools/monde/europe/socle.csv, tools/recenser.py]
   workflow_dispatch:
     inputs:
       pays:
