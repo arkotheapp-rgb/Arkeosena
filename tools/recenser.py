@@ -65,8 +65,9 @@ TYPES = [
     (r"business|company|enterprise|commercial", "Opérateurs de fouilles"),
     (r"organi[sz]ation|foundation|publisher|publishing", "Revues et sociétés savantes"),
 ]
+PARE_FEU = re.compile(r"^(?:one|just a) moment|attention required|access denied|security check|js check|verify(?:ing)? you", re.I)
 HORS_SUJET = re.compile(r"fotograf|photograph|post office|station|railway|school building|street|hotel|film|video game|album", re.I)
-SUSPECT = re.compile(r"casino|slot|\bbet\b|betting|domain (?:is )?(?:for sale|parked|name)|for sale|parked|buy this domain|"
+SUSPECT = re.compile(r"casino|\bbet\b|betting|domain (?:is )?(?:for sale|parked|name)|for sale|parked|buy this domain|"
                      r"account suspended|default web ?page|welcome to nginx|apache2|under construction|404|not found|hostinger|godaddy", re.I)
 
 # Éditeurs internationaux et annuaires : leurs pages décrivent une revue ou un musée, elles n'annoncent rien.
@@ -167,7 +168,7 @@ def lister(pays: list[str], anciennete: int) -> None:
     registre = [s for s in sources.reperees() if s.get("pays") in pays and s.get("etat") != "ecartee"]
     connus = {c for s in registre if s.get("url") for c in sources.cles(s)}
     limite = (date.today() - timedelta(days=anciennete)).isoformat()
-    lignes = [dict(l, origine="socle", langue=PAYS[l["pays"]][1]) for l in lire(SOCLE) if l["pays"] in pays]
+    lignes = [dict(l, origine="socle", langue=PAYS[l["pays"]][1]) for l in lire(SOCLE) if l["pays"] in pays and l["url"]]
     lignes += [{"pays": s["pays"], "famille": s.get("famille", ""), "nom": s["nom"], "url": s["url"], "priorite": s.get("priorite", ""),
                 "origine": "registre", "langue": PAYS[s["pays"]][1]}
                for s in registre if s.get("url") and not facebook(s["url"]) and s.get("teste_le", "") < limite]
@@ -218,20 +219,34 @@ def lister(pays: list[str], anciennete: int) -> None:
 
 def sonder() -> None:
     lignes = lire(LISTE)
+
+    def encore(r: dict) -> dict:
+        """Second essai, plus tard et moins de sites à la fois : un silence passager ne doit pas passer pour un refus."""
+        if r["http"] != "injoignable" or introuvable(r) or not sonder_monde.lire(requests.Session(), r["url"])[0]:
+            return r
+        return sonder_monde.sonder({k: r[k] for k in COLS})
     with ThreadPoolExecutor(64) as pool:
-        ecrire(RAPPORT, list(pool.map(sonder_monde.sonder, lignes)))
+        res = list(pool.map(sonder_monde.sonder, lignes))
+    with ThreadPoolExecutor(32) as pool:
+        ecrire(RAPPORT, list(pool.map(encore, res)))
+
+
+def introuvable(r: dict) -> bool:
+    return bool(re.search("resolve|name or service", r["erreur"], re.I))
 
 
 def acces(r: dict) -> str:
     http, err = r["http"], r["erreur"].lower()
+    if not r["flux"] and PARE_FEU.search(r["titre_page"]):
+        return "Robot refusé"
     if http == "200":
         if not r["flux"]:
             return "Page à lire"
         frais = (date.today() - timedelta(days=183)).isoformat()
         return "Flux actif" if (r["dernier"] or r["date_page"]) >= frais else "Flux à l'arrêt"
-    if http in ("401", "403", "406", "418", "429", "503"):
+    if http in ("202", "307", "401", "403", "406", "418", "429", "473", "503"):
         return "Robot refusé"
-    if http in ("404", "410") or "resolve" in err or "name or service" in err:
+    if http in ("404", "410") or introuvable(r):
         return "Adresse à retrouver"
     return "Certificat du site incomplet" if "certificate" in err or "ssl" in err else "Ne répond pas au robot"
 
@@ -253,11 +268,13 @@ def remarques(r: dict) -> str:
     n = []
     if SUSPECT.search(r["titre_page"]):
         n.append("Le site semble avoir changé de main ou être hors service : à vérifier")
-    elif r["http"] == "200" and not parle_d_archeologie(r):
+    elif r["http"] == "200" and r["origine"] != "socle" and not PARE_FEU.search(r["titre_page"]) and not parle_d_archeologie(r):
         n.append("Aucun mot d'archéologie sur la page : à vérifier")
     avant, apres = (urlparse(r[k]).netloc.removeprefix("www.") for k in ("url", "url_finale"))
     if apres and avant.split(".")[-2:] != apres.split(".")[-2:]:
         n.append(f"Renvoie vers {apres}")
+    if r["pays"] == "Ukraine" and (apres or avant).endswith(".ru"):
+        n.append("Site russe d'un lieu situé en Ukraine : à examiner avant de le suivre")
     if r["origine"].startswith("Wikidata"):
         n.append("Trouvée automatiquement")
     elif "adresse Wikidata" in r["origine"]:
@@ -271,6 +288,8 @@ def verser(teste_le: str) -> None:
         if r["origine"].startswith("Wikidata") and (r["http"] != "200" or SUSPECT.search(r["titre_page"])):
             continue  # une adresse morte trouvée par un robot n'apprend rien à l'éditeur
         etat = acces(r)
+        if r["origine"] == "socle" and introuvable(r):
+            r["url"] = ""  # l'adresse du socle n'existe pas ou plus : mieux vaut aucune adresse qu'une fausse
         lignes.append({"Pays": r["pays"], "Source": r["nom"], "Adresse": r["url"], "Flux RSS": r["flux"], "Famille": r["famille"],
                        "Priorité": priorite(r), "Accès": etat, "Remarque": remarques(r)})
     registre = sources.reperees()
