@@ -356,7 +356,65 @@
     "collecte_le": "2026-12-31T20:04:52+00:00",
     "langue": "italien",
     "titre_source": "Duomo di Napoli, inaugurata l’Area Archeologica Monumentale",
-    "issue": 295
+    "issue": 295,
+    "redaction": {
+      "avis": "a_publier",
+      "motif_avis": "Inauguration d'un espace archéologique de l'Antiquité tardive ouvert au public à Naples, après plus de dix ans de fouilles et de restauration.",
+      "pays": "Italie",
+      "lieu": "Naples, près du Duomo (cathédrale), au Palazzo Arcivescovile",
+      "zone": "Europe",
+      "periode": "Antiquité / Antiquité tardive",
+      "datation": "Fondation du complexe dans la seconde moitié du Ve siècle",
+      "titre": "À Naples, un quadriportique paléochrétien rouvert au public",
+      "chapo": "Après plus de dix ans de fouilles et de restauration, un espace archéologique situé près de la cathédrale de Naples est désormais accessible au public. Il conserve des traces d'un complexe fondé à la fin de l'Antiquité, dont certains éléments restent à étudier.",
+      "decouverte": "Le 22 décembre, l'Area Archeologica Monumentale du Duomo de Naples a été inaugurée. Le public peut désormais visiter le quadriportique (cour entourée de galeries couvertes) du Palazzo Arcivescovile, le palais de l'archevêque.\n\nLes travaux, lancés en 2015, ont mis au jour des pavements de marbre, des mosaïques polychromes, des structures de l'époque romaine et une grande vasque circulaire revêtue de marbre.",
+      "interet": "Le quadriportique témoigne de la Naples paléochrétienne, c'est-à-dire des premiers siècles du christianisme dans la ville. Selon la source, le complexe a été fondé dans la seconde moitié du Ve siècle, à une époque où la nouvelle religion s'implante progressivement dans les villes de l'Empire romain tardif.\n\nLa présence de structures romaines plus anciennes montre aussi que le lieu était déjà occupé bien avant cette fondation. La Soprintendente Rosalia D'Apice a souligné, lors de l'inauguration, le rôle du patrimoine culturel dans la création de liens entre les communautés.",
+      "ce_que_l_on_sait": "Les travaux de restauration et les fouilles se sont déroulés sur plus de dix ans, sous la direction scientifique de la Soprintendance. Le complexe a été fondé dans la seconde moitié du Ve siècle. Les vestiges comprennent des pavements de marbre, des mosaïques polychromes, des structures romaines et une grande vasque circulaire en marbre. L'espace est géré par la Fondation Napoli C'entro ETS, via le MUDD (Musée diocésain diffus de Naples).",
+      "ce_que_l_on_ne_sait_pas": "La fonction de la grande vasque circulaire en marbre reste objet d'approfondissement scientifique. La source ne précise pas d'autres points encore à l'étude.",
+      "fouilles": "Soprintendenza Archeologia, Belle Arti e Paesaggio per il Comune di Napoli (SABAP), avec Giuliana Boenzi et Federico Lizzani pour la direction scientifique des fouilles. Les interventions ont été réalisées avec le soutien de l'Archidiocèse de Naples, et les fouilles financées par le ministère de la Culture italien.",
+      "reseau": "À Naples, un quadriportique paléochrétien lié au Duomo est désormais ouvert au public. Fondé dans la seconde moitié du Ve siècle, il conserve mosaïques, marbres et une grande vasque dont la fonction reste à étudier.",
+      "question": "À quoi servait la grande vasque circulaire en marbre découverte dans le complexe ?",
+      "recherche_image": "Duomo di Napoli",
+      "images_proposees": [
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Facciata_Duomo_di_Napoli_-_BW_2013-05-16.jpg/960px-Facciata_Duomo_di_Napoli_-_BW_2013-05-16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Facciata_Duomo_di_Napoli_-_BW_2013-05-16.jpg",
+          "titre": "Facciata Duomo di Napoli - BW 2013-05-16",
+          "description": "Naples, cathedral",
+          "auteur": "Berthold Werner",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Napoli_Cappella_di_Santa_Restituta_BW_2013-05-16_11-11-42.jpg/960px-Napoli_Cappella_di_Santa_Restituta_BW_2013-05-16_11-11-42.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Napoli_Cappella_di_Santa_Restituta_BW_2013-05-16_11-11-42.jpg",
+          "titre": "Napoli Cappella di Santa Restituta BW 2013-05-16 11-11-42",
+          "description": "Naples, cathedral, Basilica di Santa Restituta",
+          "auteur": "Berthold Werner",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Naples_Cathedral_-_Duomo_di_Napoli%2C_Fa%C3%A7ade_%285315-Pan%29.jpg/960px-Naples_Cathedral_-_Duomo_di_Napoli%2C_Fa%C3%A7ade_%285315-Pan%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Naples_Cathedral_-_Duomo_di_Napoli,_Fa%C3%A7ade_(5315-Pan).jpg",
+          "titre": "Naples Cathedral - Duomo di Napoli, Façade (5315-Pan)",
+          "description": "Façade of the Naples Cathedral ( Cattedrale di Santa Maria Assunta ).",
+          "auteur": "Marco Ober",
+          "licence": "CC BY-SA 4.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+        },
+        {
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Napoli_BW_2013-05-16_11-37-23_DxO.jpg/960px-Napoli_BW_2013-05-16_11-37-23_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "page": "https://commons.wikimedia.org/wiki/File:Napoli_BW_2013-05-16_11-37-23_DxO.jpg",
+          "titre": "Napoli BW 2013-05-16 11-37-23 DxO",
+          "description": "Naples, cathedral",
+          "auteur": "Berthold Werner",
+          "licence": "CC BY-SA 3.0",
+          "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+        }
+      ],
+      "image": null
+    }
   },
   {
     "id": "00b8daeef7e7",
