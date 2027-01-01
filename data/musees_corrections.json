@@ -5,7 +5,22 @@
   "pays": "Espagne",
   "region": "Andalousie",
   "type": "Musée d'archéologie",
-  "valide": "2027-01-01"
+  "valide": "2027-01-01",
+  "adresse": "Alameda Sundheim, 13, 21003 Huelva, Espagne",
+  "telephone": "+34959650424",
+  "site": "https://www.museosdeandalucia.es/web/museodehuelva/inicio",
+  "facebook": "https://www.facebook.com/muhu.museo",
+  "instagram": "https://www.instagram.com/museohuelva/?hl=es",
+  "youtube": "https://www.youtube.com/channel/UCqPSkhhXrCAi4tAmLDhvgEw",
+  "actualites": "https://www.museosdeandalucia.es/web/museodehuelva/inicio",
+  "infos_pratiques": "https://www.museosdeandalucia.es/web/museodehuelva/informacion-general",
+  "horaires": "Du mardi au samedi de 9h00 à 21h00\nLes dimanches et jours fériés de 9h00 à 15h00\nFermé le lundi.",
+  "facebook_titulaire": "Propre au musée",
+  "facebook_source": "Saisi par l'éditeur",
+  "instagram_titulaire": "Propre au musée",
+  "instagram_source": "Saisi par l'éditeur",
+  "youtube_titulaire": "Propre au musée",
+  "youtube_source": "Saisi par l'éditeur"
  },
  "E4afe376780": {
   "nom": "Musée des Beaux-Arts",
