@@ -39,7 +39,7 @@ modeles:
     # Presque chaque page d'un service archéologique contient ces mots : ils ne disent rien du sujet.
     neutre: "\\b(?:\\w+ )?archaeology\\b|archaeological (?:trust|services?|unit|society|association|research services|institute|contractor|compan(?:y|ies)|archives?|collections?)|(?:society of )?antiquaries|iron age (?:festival|weekend)"
     # Emplois, agenda, vie des services et des musées, en anglais.
-    exclure: "\\bexhibition|\\bjobs?\\b|hiring|recruit|career|apprentice|internship|placement|trainee|\\btraining\\b|\\bcourses?\\b|\\blectures?\\b|\\btalks?\\b|\\bseminars?\\b|webinar|conference|symposium|workshop|\\bfestival|\\bevents?\\b|open day|\\btours?\\b|guided walk|what['’]s on|things to do|\\bprogramme\\b|half[- ]term|family|families|children|\\bkids\\b|\\bschools?\\b|easter\\b|christmas|festive|advent|halloween|new year|summer holiday|valentine|mother['’]s day|father['’]s day|\\bgifts?\\b|\\bshop\\b|\\btickets?\\b|opening (?:times|hours)|\\bclos(?:ed|ure|ing)\\b|volunteer|\\bawards?\\b|shortlist|nominat|nominee|\\bprize|honours|\\bMBE\\b|\\bOBE\\b|appoint|new (?:director|chair|trustee)|trustees?\\b|meet the|obituary|remembering|in memoriam|\\btributes?\\b|retire|anniversary|newsletter|e-connect|podcast|crossword|competition|giveaway|\\bquiz|\\bbooks?\\b|\\bpublications?\\b|now available|annual (?:report|review|general)|\\bAGM\\b|\\bballot|member(?:s|ship)\\b|fundrais|\\bdonat|sponsor|consultation|have your say|strategy|\\bpolicy\\b|tender|procurement|\\bgrants?\\b|funding|bursar|scholarship|studentship|\\bPhD\\b|graduat|\\bconcert|\\bcinema|\\bfilms?\\b|\\bartists?\\b|\\bpoe(?:m|t)|creative|knit|\\bcraft|recipe|shutterbox|photo competition|^day \\d+:|roadworks|council tax|winter ready|recycl|\\bjoin us|\\bbook now|save the date|(?:19|20)\\d\\d in review|\\bblog\\b"
+    exclure: "\\bexhibition|\\bjobs?\\b|hiring|recruit|career|apprentice|internship|placement|trainee|\\btraining\\b|\\bcourses?\\b|\\blectures?\\b|\\btalks?\\b|\\bseminars?\\b|webinar|conference|symposium|workshop|\\bfestival|\\bevents?\\b|open day|\\btours?\\b|guided walk|what['’]s on|things to do|\\bprogramme\\b|half[- ]term|family|families|children|\\bkids\\b|\\bschools?\\b|easter\\b|christmas|festive|advent|halloween|new year|summer holiday|valentine|mother['’]s day|father['’]s day|\\bgifts?\\b|\\bshop\\b|\\btickets?\\b|opening (?:times|hours)|\\bclos(?:ed|ure|ing)\\b|volunteer|\\bawards?\\b|shortlist|nominat|nominee|\\bprize|honours|\\bMBE\\b|\\bOBE\\b|appoint|new (?:director|chair|trustee)|trustees?\\b|meet the|obituary|remembering|in memoriam|\\btributes?\\b|retire|anniversary|newsletter|e-connect|podcast|crossword|competition|giveaway|\\bquiz|\\bbooks?\\b|\\bpublications?\\b|now available|annual (?:report|review|general)|\\bAGM\\b|\\bballot|member(?:s|ship)\\b|fundrais|\\bdonat|sponsor|consultation|have your say|strategy|\\bpolicy\\b|tender|procurement|\\bgrants?\\b|funding|bursar|scholarship|studentship|\\bPhD\\b|graduat|\\bconcert|\\bcinema|\\bfilms?\\b|\\bartists?\\b|\\bpoe(?:m|t)|creative|knit|\\bcraft|recipe|shutterbox|photo competition|^day \\d+:|roadworks|council tax|winter ready|recycl|\\bjoin us|\\bbook now|save the date|(?:19|20)\\d\\d in review|\\bblog\\b|technician|archaeology day\\b|\\bbeer\\b|what a year|^top |resource$|\\bissue \\d|coming soon|local museums"
 
 sources:
   - id: inrap
@@ -563,13 +563,13 @@ sources:
   - {<<: *allemagne, id: de-oerlinghausen, nom: "Allemagne : Musée de plein air d'Oerlinghausen", url: "https://www.afm-oerlinghausen.de/feed/"}
 
   # ---- Royaume-Uni : flux de priorité 1 (tools/monde/royaume_uni.csv, sondage du 01/01/2027) ----
+  # Neuf autres flux, essayés le 01/01/2027, ne donnent presque que des animations : voir leurs fiches du registre.
   - {<<: *royaume-uni, id: uk-hed-irlande-du-nord, nom: "Royaume-Uni : Département du patrimoine d'Irlande du Nord", url: "https://www.communities-ni.gov.uk/news/feed/communities"}
   - {<<: *royaume-uni, id: uk-worcestershire, nom: "Royaume-Uni : Service archéologique du Worcestershire", url: "https://www.explorethepast.co.uk/feed/"}
   - {<<: *royaume-uni, id: uk-orca, nom: "Royaume-Uni : Institut d'archéologie des Orcades (UHI)", url: "https://archaeologyorkney.com/feed/"}
   - {<<: *royaume-uni, id: uk-ulas, nom: "Royaume-Uni : Service archéologique de l'université de Leicester", url: "https://ulasnews.com/feed/", zone_fixe: false}
   - {<<: *royaume-uni, id: uk-colchester, nom: "Royaume-Uni : Colchester Archaeological Trust", url: "https://catuk.org/feed/"}
   - {<<: *royaume-uni, id: uk-heneb, nom: "Royaume-Uni : Heneb (pays de Galles)", url: "https://heneb.org.uk/feed/"}
-  - {<<: *royaume-uni, id: uk-maritime, nom: "Royaume-Uni : Maritime Archaeology Trust", url: "https://maritimearchaeologytrust.org/feed/"}
   - {<<: *royaume-uni, id: uk-mola, nom: "Royaume-Uni : MOLA (Londres)", url: "https://www.mola.org.uk/rss.xml", zone_fixe: false}
   - {<<: *royaume-uni, id: uk-ars, nom: "Royaume-Uni : Archaeological Research Services", url: "https://archaeologicalresearchservices.com/feed/"}
   - {<<: *royaume-uni, id: uk-cfa, nom: "Royaume-Uni : CFA Archaeology", url: "https://www.cfa-archaeology.co.uk/blog-feed.xml"}
@@ -580,26 +580,18 @@ sources:
   - {<<: *royaume-uni, id: uk-historic-england, nom: "Royaume-Uni : Historic England", url: "https://www.gov.uk/government/organisations/historic-england.atom"}
   - {<<: *royaume-uni, id: uk-devon, nom: "Royaume-Uni : Comté de Devon", url: "https://www.devon.gov.uk/news/feed/"}
   - {<<: *royaume-uni, id: uk-manchester, nom: "Royaume-Uni : Service archéologique du Grand Manchester", url: "https://gmaas.salford.ac.uk/feed/"}
-  - {<<: *royaume-uni, id: uk-border, nom: "Royaume-Uni : Border Archaeology", url: "https://www.borderarchaeology.com/feed/"}
   - {<<: *royaume-uni, id: uk-tvas, nom: "Royaume-Uni : Thames Valley Archaeological Services", url: "https://tvas.co.uk/feed/"}
   - {<<: *royaume-uni, id: uk-univ-cambridge, nom: "Royaume-Uni : Université de Cambridge", url: "https://www.cam.ac.uk/taxonomy/term/2175/feed", zone_fixe: false}
   - {<<: *royaume-uni, id: uk-cambridge-archeologie, nom: "Royaume-Uni : Département d'archéologie de Cambridge", url: "https://www.arch.cam.ac.uk/news/feed", zone_fixe: false}
   - {<<: *royaume-uni, id: uk-univ-exeter, nom: "Royaume-Uni : Université d'Exeter", url: "https://news.exeter.ac.uk/feed/", zone_fixe: false}
   - {<<: *royaume-uni, id: uk-univ-aberdeen, nom: "Royaume-Uni : Université d'Aberdeen", url: "https://www.abdn.ac.uk/news/rss.xml", zone_fixe: false}
   - {<<: *royaume-uni, id: uk-nms, nom: "Royaume-Uni : Musées nationaux d'Écosse", url: "https://media.nms.ac.uk/feed/rss"}
-  - {<<: *royaume-uni, id: uk-york-musees, nom: "Royaume-Uni : Musées d'York", url: "https://www.yorkmuseumstrust.org.uk/feed/atom/"}
   - {<<: *royaume-uni, id: uk-vindolanda, nom: "Royaume-Uni : Vindolanda", url: "https://www.vindolanda.com/handlers/rss.ashx?feed=1&IDModule=58a7a3e8-32d7-49ac-8fa0-6028844a8b44"}
   - {<<: *royaume-uni, id: uk-mary-rose, nom: "Royaume-Uni : Mary Rose Museum", url: "https://maryrose.org/feed/"}
-  - {<<: *royaume-uni, id: uk-salisbury, nom: "Royaume-Uni : Musée de Salisbury", url: "https://salisburymuseum.org.uk/feed/"}
-  - {<<: *royaume-uni, id: uk-exeter-musee, nom: "Royaume-Uni : Musée d'Exeter", url: "https://rammuseum.org.uk/feed/"}
-  - {<<: *royaume-uni, id: uk-tullie, nom: "Royaume-Uni : Musée Tullie de Carlisle", url: "https://tullie.org.uk/feed/"}
-  - {<<: *royaume-uni, id: uk-hull-musees, nom: "Royaume-Uni : Musées de Hull", url: "https://www.hullmuseums.co.uk/rss/news"}
-  - {<<: *royaume-uni, id: uk-shetland, nom: "Royaume-Uni : Musée des Shetland", url: "https://www.shetlandmuseumandarchives.org.uk/feed.rss"}
   - {<<: *royaume-uni, id: uk-socantscot, nom: "Royaume-Uni : Société des antiquaires d'Écosse", url: "https://www.socantscot.org/feed/"}
   - {<<: *royaume-uni, id: uk-archaeology-scotland, nom: "Royaume-Uni : Archaeology Scotland", url: "https://www.archaeologyscotland.org.uk/feed/"}
   - {<<: *royaume-uni, id: uk-dig-it, nom: "Royaume-Uni : Dig It! (Écosse)", url: "https://www.digitscotland.com/feed/"}
   - {<<: *royaume-uni, id: uk-ness-of-brodgar, nom: "Royaume-Uni : Ness of Brodgar", url: "https://www.nessofbrodgar.co.uk/feed/"}
-  - {<<: *royaume-uni, id: uk-time-team, nom: "Royaume-Uni : Time Team", url: "https://www.timeteamdigital.com/rss?projection=20481"}
   - {<<: *royaume-uni, id: uk-nelincs, nom: "Royaume-Uni : North East Lincolnshire", url: "https://www.nelincs.gov.uk/feed/"}
   - {<<: *royaume-uni, id: uk-hull, nom: "Royaume-Uni : Ville de Hull", url: "https://news.hull.gov.uk/feed/"}
   - {<<: *royaume-uni, id: uk-suffolk, nom: "Royaume-Uni : Service archéologique du Suffolk", url: "https://heritagesuffolk.wordpress.com/feed/"}
