@@ -128,8 +128,11 @@ def cles(s: dict) -> list[str]:
     """Ce qui identifie une source repérée : son identifiant, ses adresses, son nom dans son pays."""
     from pages import cle_lien
     adresses = [a for a in (s.get("url"), s.get("flux")) if a]
+    nom = _simple(s["nom"])
+    if len(re.findall(r"\w", nom)) < len(re.findall(r"\w", s["nom"])) / 2:  # grec, cyrillique… : rien n'en resterait
+        nom = s["nom"].lower()
     return [s["id"], *(cle_lien(a).lower() for a in adresses), *(h for a in adresses if (h := _hote(a))),
-            f"{s.get('pays', '')}|{_simple(s['nom'])}"]
+            f"{s.get('pays', '')}|{nom}"]
 
 
 def rapprocher(catalogue: list[dict]) -> None:
